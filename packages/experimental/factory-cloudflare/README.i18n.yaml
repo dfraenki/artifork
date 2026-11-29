@@ -1,0 +1,28 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/experimental/factory-cloudflare/README.md
+/:
+  en: 772c05887a7387de
+  zh: fdffb3c862ee662b
+/deepseek-ai-dsh-experimental-factory-cloudflare:
+  en: 67c32642d41eff56
+  zh: 3eac5c4660ce5553
+/deepseek-ai-dsh-experimental-factory-cloudflare/summary:
+  en: 772ed14570d1b3f0
+  zh: 5f7eb0598e85b8e7
+/deepseek-ai-dsh-experimental-factory-cloudflare/table-of-contents:
+  en: fe1ecb09a73d1c7a
+  zh: 59c196692f2e3453
+/deepseek-ai-dsh-experimental-factory-cloudflare/use-this-package:
+  en: 2ddd9787354e9350
+  zh: 8a463835f9f861a2
+/deepseek-ai-dsh-experimental-factory-cloudflare/understand-the-implementation:
+  en: 2bb29cea6ee94fff
+  zh: cafe20a3c1016bde
+/deepseek-ai-dsh-experimental-factory-cloudflare/model-experience:
+  en: 7937148ca788e211
+  zh: 2b849d613d971d48
+/deepseek-ai-dsh-experimental-factory-cloudflare/known-limitations-and-deferred-work:
+  en: 008aad5efc3f6cf0
+  zh: 62a8c514c34b04e6

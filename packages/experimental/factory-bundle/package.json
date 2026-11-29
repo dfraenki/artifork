@@ -35,6 +35,7 @@
   "dependencies": {
     "@deepseek-ai/dsh-experimental-factory": "workspace:*",
     "@deepseek-ai/dsh-experimental-factory-catalog": "workspace:*",
+    "@deepseek-ai/dsh-experimental-factory-cloudflare": "workspace:*",
     "@deepseek-ai/dsh-experimental-factory-observers": "workspace:*",
     "@deepseek-ai/dsh-experimental-factory-preview": "workspace:*"
   },

@@ -13,8 +13,19 @@ import z from '@deepseek-ai/schemastery'
 import type { ContentBlock } from '@deepseek-ai/dsh-llm'
 import { defineTool } from '@deepseek-ai/dsh-tools'
 import { SPAWN_RECORD_NAME } from '@deepseek-ai/dsh-experimental-factory'
-import type { CatalogReport, PublishReport, PublishTarget } from './catalog.ts'
-import { PUBLISH_TARGETS, publishApp, scanApps } from './catalog.ts'
+import type { CatalogEntry, CatalogReport, PublishRecord, PublishReport, PublishTarget } from './catalog.ts'
+import {
+  PUBLISH_MANIFEST_NAME,
+  PUBLISH_RECORD_NAME,
+  PUBLISH_TARGETS,
+  deriveStatus,
+  detectSurface,
+  publishApp,
+  scanApps,
+} from './catalog.ts'
+
+export { PUBLISH_MANIFEST_NAME, PUBLISH_RECORD_NAME, PUBLISH_TARGETS, deriveStatus, detectSurface }
+export type { CatalogEntry, PublishRecord }
 import { registerCatalogWeb } from './web.ts'
 
 export const name = 'factory-catalog'

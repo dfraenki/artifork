@@ -3,20 +3,20 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write packages/experimental/factory-bundle/README.md
 /:
-  en: 572a618f0f151d4c
-  zh: eab5e601255b4946
+  en: b095be212f382f78
+  zh: d72ac417442b50ed
 /deepseek-ai-dsh-experimental-factory-bundle:
   en: f873739b8d169ec9
   zh: d0576b9daa2034e7
 /deepseek-ai-dsh-experimental-factory-bundle/summary:
-  en: 395891ae8296915f
-  zh: 50ac61141e45e1c1
+  en: bd566f7a5ad82a2d
+  zh: 039489279d7384eb
 /deepseek-ai-dsh-experimental-factory-bundle/table-of-contents:
   en: 3460b3e585e0c020
   zh: da50d2faa299207b
 /deepseek-ai-dsh-experimental-factory-bundle/use-this-package:
-  en: 8a957d201d8fb208
-  zh: caa99c954f020d4b
+  en: c20a1a8bfc5cf3ae
+  zh: 7e2adbe697f85f7b
 /deepseek-ai-dsh-experimental-factory-bundle/understand-the-implementation:
   en: b8a0793ec4486a66
   zh: aac80140a5b2558d

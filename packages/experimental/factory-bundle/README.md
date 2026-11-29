@@ -1,5 +1,5 @@
 ---
-description: "Enable the Artifork software factory from the Plugins page: isolated self-replicating clones with the autonomous mutation loop, coaching observers, live preview, and the catalog with publish decisions."
+description: "Enable the Artifork software factory from the Plugins page: isolated self-replicating clones with the autonomous mutation loop, coaching observers, live preview, the catalog with publish decisions, and the native Cloudflare deploy and serverless remix."
 kind: "package-bundle"
 ---
 
@@ -9,7 +9,7 @@ English | [中文](README.zh.md)
 
 ## Summary
 
-The composition of the Artifork software factory: one bundle that mounts the four factory packages as ordinary Host rows, so the factory tools join the global tool layer every preset receives. `spawn_and_mutate` clones this checkout into an isolated directory that mutates itself into a target application through the autonomous mutation loop with git checkpoints and three-strike rollback; the coaching observers watch the loop and may pause it; the live preview serves the clone's own app on its reserved port for the human and the agent; and the catalog records every completed application with its publish decision. Inside a mutation clone the same rows load the clone side: role gating in each package reads the checkout's spawn record and mounts the loop, preview, and coaching tools the clone needs to work on itself.
+The composition of the Artifork software factory: one bundle that mounts the five factory packages as ordinary Host rows, so the factory tools join the global tool layer every preset receives. `spawn_and_mutate` clones this checkout into an isolated directory that mutates itself into a target application through the autonomous mutation loop with git checkpoints and three-strike rollback; the coaching observers watch the loop and may pause it; the live preview serves the clone's own app on its reserved port for the human and the agent; the catalog records every completed application with its publish decision; and the Cloudflare integration stores a verified connection in the harness home, deploys completed applications natively through wrangler, and remixes them into proper Cloudflare Workers projects. Inside a mutation clone the same rows load the clone side: role gating in each package reads the checkout's spawn record and mounts the loop, preview, and coaching tools the clone needs to work on itself.
 
 ## Table of Contents
 
@@ -23,7 +23,7 @@ The composition of the Artifork software factory: one bundle that mounts the fou
 <a id="use-this-package"></a>
 ## Use this package
 
-Open Plugins and enable Artifork software factory in the Official group; shipped profiles leave it disabled. The switch loads the four factory rows for live Agents immediately, and removing the selection retires them. A spawned clone does not need the switch: the factory's spawn prepares the clone's own web profile with this bundle already selected, so a clone boots with its mutation loop, preview, and coaching tools from the first start. The factory tools are model-facing; a session's agent calls `spawn_and_mutate` only when the human explicitly asks to spawn, replicate, or transform the factory itself.
+Open Plugins and enable Artifork software factory in the Official group; shipped profiles leave it disabled. The switch loads the five factory rows for live Agents immediately, and removing the selection retires them. A spawned clone does not need the switch: the factory's spawn prepares the clone's own web profile with this bundle already selected, so a clone boots with its mutation loop, preview, and coaching tools from the first start. The factory tools are model-facing; a session's agent calls `spawn_and_mutate` only when the human explicitly asks to spawn, replicate, or transform the factory itself.
 
 -----
 
