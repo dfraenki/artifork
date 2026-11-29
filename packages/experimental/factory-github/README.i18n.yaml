@@ -1,0 +1,28 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/experimental/factory-github/README.md
+/:
+  en: 5e16834aee473f12
+  zh: 8dfbe31a597975c3
+/deepseek-ai-dsh-experimental-factory-github:
+  en: 5470639a4998fe88
+  zh: 39a086a6be5e6b35
+/deepseek-ai-dsh-experimental-factory-github/summary:
+  en: 600e583c9c655c79
+  zh: ed9b7a1d9dac84ea
+/deepseek-ai-dsh-experimental-factory-github/table-of-contents:
+  en: fe1ecb09a73d1c7a
+  zh: 1f94b45c908c1a81
+/deepseek-ai-dsh-experimental-factory-github/use-this-package:
+  en: 596c8e1cd20e932d
+  zh: 40ed8a612c1b7078
+/deepseek-ai-dsh-experimental-factory-github/understand-the-implementation:
+  en: 34a7c7cb07d3f8d5
+  zh: b7f496c1581d9fa0
+/deepseek-ai-dsh-experimental-factory-github/model-experience:
+  en: bd659766ec5d40b0
+  zh: c930b60f7859d264
+/deepseek-ai-dsh-experimental-factory-github/known-limitations-and-deferred-work:
+  en: 654a0962faef2aec
+  zh: 568a0ac5fb95d653

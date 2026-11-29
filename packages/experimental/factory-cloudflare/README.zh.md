@@ -13,10 +13,10 @@ kind: "package-reference"
 
 ## 目录
 
-- [使用本包](#使用本包)
-- [理解实现](#理解实现)
-- [模型体验](#模型体验)
-- [已知限制与暂缓工作](#已知限制与暂缓工作)
+- [Use this package（使用本包）](#use-this-package)
+- [Understand the implementation（理解实现）](#understand-the-implementation)
+- [Model Experience（模型体验）](#model-experience)
+- [Known Limitations and Deferred Work（已知限制与暂缓工作）](#known-limitations-and-deferred-work)
 
 ## 使用本包
 

@@ -10028,12 +10028,21 @@ importers:
       '@deepseek-ai/dsh-experimental-factory-cloudflare':
         specifier: workspace:*
         version: link:../factory-cloudflare
+      '@deepseek-ai/dsh-experimental-factory-github':
+        specifier: workspace:*
+        version: link:../factory-github
+      '@deepseek-ai/dsh-experimental-factory-metrics':
+        specifier: workspace:*
+        version: link:../factory-metrics
       '@deepseek-ai/dsh-experimental-factory-observers':
         specifier: workspace:*
         version: link:../factory-observers
       '@deepseek-ai/dsh-experimental-factory-preview':
         specifier: workspace:*
         version: link:../factory-preview
+      '@deepseek-ai/dsh-experimental-factory-verify-live':
+        specifier: workspace:*
+        version: link:../factory-verify-live
     devDependencies:
       '@deepseek-ai/cordis':
         specifier: workspace:~
@@ -10086,6 +10095,50 @@ importers:
         specifier: workspace:*
         version: link:../../core/tools
 
+  packages/experimental/factory-github:
+    dependencies:
+      '@deepseek-ai/schemastery':
+        specifier: link:../../../vendor/schemastery
+        version: link:../../../vendor/schemastery
+    devDependencies:
+      '@deepseek-ai/cordis':
+        specifier: workspace:~
+        version: link:../../../vendor/cordis
+      '@deepseek-ai/dsh-experimental-factory':
+        specifier: workspace:*
+        version: link:../factory
+      '@deepseek-ai/dsh-system-prompt':
+        specifier: workspace:*
+        version: link:../../core/system-prompt
+      '@deepseek-ai/dsh-tools':
+        specifier: workspace:*
+        version: link:../../core/tools
+
+  packages/experimental/factory-metrics:
+    dependencies:
+      '@deepseek-ai/schemastery':
+        specifier: link:../../../vendor/schemastery
+        version: link:../../../vendor/schemastery
+    devDependencies:
+      '@deepseek-ai/cordis':
+        specifier: workspace:~
+        version: link:../../../vendor/cordis
+      '@deepseek-ai/dsh-experimental-factory':
+        specifier: workspace:*
+        version: link:../factory
+      '@deepseek-ai/dsh-experimental-factory-catalog':
+        specifier: workspace:*
+        version: link:../factory-catalog
+      '@deepseek-ai/dsh-host-webserver':
+        specifier: workspace:*
+        version: link:../../host/webserver
+      '@deepseek-ai/dsh-system-prompt':
+        specifier: workspace:*
+        version: link:../../core/system-prompt
+      '@deepseek-ai/dsh-tools':
+        specifier: workspace:*
+        version: link:../../core/tools
+
   packages/experimental/factory-observers:
     dependencies:
       '@deepseek-ai/schemastery':
@@ -10103,6 +10156,25 @@ importers:
         version: link:../../core/tools
 
   packages/experimental/factory-preview:
+    dependencies:
+      '@deepseek-ai/schemastery':
+        specifier: link:../../../vendor/schemastery
+        version: link:../../../vendor/schemastery
+    devDependencies:
+      '@deepseek-ai/cordis':
+        specifier: workspace:~
+        version: link:../../../vendor/cordis
+      '@deepseek-ai/dsh-experimental-factory':
+        specifier: workspace:*
+        version: link:../factory
+      '@deepseek-ai/dsh-system-prompt':
+        specifier: workspace:*
+        version: link:../../core/system-prompt
+      '@deepseek-ai/dsh-tools':
+        specifier: workspace:*
+        version: link:../../core/tools
+
+  packages/experimental/factory-verify-live:
     dependencies:
       '@deepseek-ai/schemastery':
         specifier: link:../../../vendor/schemastery
