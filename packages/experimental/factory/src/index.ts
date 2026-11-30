@@ -46,6 +46,7 @@ export {
 
 export {
   PAUSE_FLAG_NAME,
+  isPaused,
 } from './driver.ts'
 
 export {

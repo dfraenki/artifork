@@ -14,6 +14,8 @@
       name: '@deepseek-ai/dsh-experimental-factory-observers'
     - id: factory-catalog
       name: '@deepseek-ai/dsh-experimental-factory-catalog'
+    - id: factory-link
+      name: '@deepseek-ai/dsh-experimental-factory-link'
     - id: factory-cloudflare
       name: '@deepseek-ai/dsh-experimental-factory-cloudflare'
     - id: factory-metrics

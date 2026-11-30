@@ -12,9 +12,10 @@ The loop transforms a spawned clone until every acceptance criterion in `MUTATIO
 Each round is one fresh agent whose visible context is exactly: the immutable goal file, its round number and budget, the previous bounded handoff, and the workspace. The round:
 
 1. **Reads state**: the handoff (current milestone, verification status, prior failed approach if any) plus `references/analysis/` when the milestone is design-relevant.
-2. **Implements the current milestone** as plugins, following [dsh-factory-plugin-forge](../dsh-factory-plugin-forge/SKILL.md). A round never spans milestones; a milestone that does not fit one round is split in the goal file, not improvised.
-3. **Runs the gates itself** (next section) and reports the exact commands and exit codes in its handoff — a handoff claiming success without a recorded gate run is invalid and the round repeats.
-4. **Returns a bounded report**: status (`continue` / `complete` / `blocked`), what landed, gate evidence, next step.
+2. **Drains the mother's inbox**: read `.mutation-home/link/inbox.jsonl` (one JSON line per message: `{from, text, at}`), treat every message as a direct instruction from the mother — it redirects this round's focus, names a concern to address, or hands over context the mother wants considered — then delete the inbox file so the next round starts clean. A message NEVER rewrites the goal: the goal file is frozen at spawn, and a request that would require a different goal is reported back as `blocked` with the reason, not improvised.
+3. **Implements the current milestone** as plugins, following [dsh-factory-plugin-forge](../dsh-factory-plugin-forge/SKILL.md). A round never spans milestones; a milestone that does not fit one round is split in the goal file, not improvised.
+4. **Runs the gates itself** (next section) and reports the exact commands and exit codes in its handoff — a handoff claiming success without a recorded gate run is invalid and the round repeats.
+5. **Reports to the mother**: append one bounded JSON line to `.mutation-home/link/outbox.jsonl` (`{"from":"clone","text":"<status: what landed, gate evidence, next step>","at":"<ISO timestamp>"}`) so the mother's console and tools see the round's outcome. Keep it short — the thread is a dialogue, not a log dump.
 
 ## Verification gates (all must pass for a milestone to be green)
 
@@ -45,6 +46,6 @@ A live smoke run of the loop surfaced rules the gates alone do not teach:
 ## Observability and control
 
 - Every round, gate result, commit, and rollback is model-visible (logged) — a run that cannot be audited from its logs did not happen.
-- The mother factory observes progress through the clone's goal-tool state and its git log; it never edits inside a running clone.
-- The user watches the transformation live on the preview instance and can interrupt with feedback; user feedback mid-run amends the goal only through an explicit goal-revision (the loop pauses, the goal file is updated and re-confirmed, the run resumes) — never as silent scope drift.
+- The mother factory observes progress through the clone's goal-tool state, its git log, and the link channel: it sends instructions through the inbox (the loop drains them every round), reads the clone's reports from the outbox, and may edit files in the clone's work tree directly. Such edits land uncommitted; the next green checkpoint commits them as the clone's own work — the mother still never commits inside the clone and never touches the clone's `.git` or `.mutation-home`.
+- The user watches the transformation live on the preview instance, talks to the clone through the mother's console (`/factory/console`), and can pause the loop; user feedback mid-run amends the goal only through an explicit goal-revision (the loop pauses, the goal file is updated and re-confirmed, the run resumes) — never as silent scope drift.
 - A run may be stopped at any round boundary; restart resumes from the last handoff and green commit, never from scratch.

@@ -37,6 +37,7 @@
     "@deepseek-ai/dsh-experimental-factory-catalog": "workspace:*",
     "@deepseek-ai/dsh-experimental-factory-cloudflare": "workspace:*",
     "@deepseek-ai/dsh-experimental-factory-github": "workspace:*",
+    "@deepseek-ai/dsh-experimental-factory-link": "workspace:*",
     "@deepseek-ai/dsh-experimental-factory-metrics": "workspace:*",
     "@deepseek-ai/dsh-experimental-factory-verify-live": "workspace:*",
     "@deepseek-ai/dsh-experimental-factory-observers": "workspace:*",
