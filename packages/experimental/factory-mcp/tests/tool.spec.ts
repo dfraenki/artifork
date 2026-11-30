@@ -40,6 +40,13 @@ describe('resolveConfig', () => {
       .toEqual({ appsDir: join(workspace, 'apps'), app: 'piano' })
   })
 
+  it('pins a project scope with the project: prefix', () => {
+    expect(resolveConfig({ repositoryPath: workspace, scope: ' project:gadgets ' }).scope)
+      .toEqual({ appsDir: join(workspace, 'apps'), project: 'gadgets' })
+    expect(() => resolveConfig({ repositoryPath: workspace, scope: 'project:' })).toThrow('requires a project name')
+    expect(() => resolveConfig({ repositoryPath: workspace, scope: 'project:../x' })).toThrow('not a safe spawned-application name')
+  })
+
   it('refuses empty paths and unsafe scopes', () => {
     expect(() => resolveConfig({ repositoryPath: '   ' })).toThrow('repositoryPath must not be empty')
     expect(() => resolveConfig({ appsDir: '   ' })).toThrow('appsDir must not be empty')
@@ -48,10 +55,10 @@ describe('resolveConfig', () => {
 })
 
 describe('registryFor', () => {
-  it('exposes the artifork server identity', () => {
+  it('exposes the artifork server identity', async () => {
     const registry = registryFor(resolveConfig({ repositoryPath: workspace }))
     expect(registry.serverInfo).toEqual({ name: 'artifork', version: '0.2.2-alpha.2' })
-    expect(registry.tools().length).toBeGreaterThan(0)
+    expect((await registry.tools(new AbortController().signal)).length).toBeGreaterThan(0)
   })
 })
 

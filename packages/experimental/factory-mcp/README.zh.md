@@ -9,7 +9,7 @@ kind: "package-reference"
 
 ## Summary（摘要）
 
-本包把软件工厂变成一个 MCP 服务器：Artifork 本身，以及通过它暴露的每一个已生成应用与克隆，经由 Model Context Protocol 对外开放，让任何外部 MCP 客户端——另一个智能体、一个 IDE、一个聊天应用——能以对等的身份操作工厂。端点是挂载在组合的 web 服务器上、位于 `/factory/mcp` 的无状态 Streamable HTTP 服务器，处在 connection 服务的 Host/Origin 栅栏之后。六个工具覆盖整个工厂面（`artifork_apps`、`artifork_clone_status`、`artifork_message_clone`、`artifork_clone_messages`、`artifork_edit_clone_file`、`artifork_pause_clone`），MCP resources 则把每个克隆的冻结目标、合并的对话线程与实时状态暴露在 `artifork://apps/<app>/{goal,thread,status}` 之下——每一个已创建的应用都在这个完整服务器之内，可读可驱动。配置 `scope` 也可以把端点钉在单个克隆上。所有机制都是基于 factory-link 通道的 JSON-RPC、文件与目录操作；本包不包含任何模型判断。
+本包把软件工厂变成一个 MCP 服务器：Artifork 本身，以及通过它暴露的每一个已生成应用与克隆，经由 Model Context Protocol 对外开放，让任何外部 MCP 客户端——另一个智能体、一个 IDE、一个聊天应用——能以对等的身份操作工厂。端点是挂载在组合的 web 服务器上、位于 `/factory/mcp` 的无状态 Streamable HTTP 服务器，处在 connection 服务的 Host/Origin 栅栏之后。其形状与工厂一致：Artifork 持有项目，每个项目就是一座由克隆组成的工厂，而每个克隆都是一件可用的工具——注册表为每个克隆暴露一个 `clone_<app>` 能力工具，把任务发给克隆并取回它的报告；此外还有管理面（`artifork_apps`、`artifork_projects`、`artifork_clone_status`、`artifork_message_clone`、`artifork_clone_messages`、`artifork_edit_clone_file`、`artifork_pause_clone`），MCP resources 则把每个克隆的冻结目标、合并的对话线程与实时状态暴露在 `artifork://apps/<app>/{goal,thread,status}` 之下。配置 `scope` 可把端点钉在某个项目的全部克隆（`project:<name>`）或单个克隆（应用名）上。所有机制都是基于 factory-link 通道的 JSON-RPC、文件与目录操作；本包不包含任何模型判断。
 
 ## Table of Contents（目录）
 
@@ -20,7 +20,7 @@ kind: "package-reference"
 
 ## Use this package（使用本包）
 
-把本包作为插件注册到工厂母亲，当组合运行 web 服务器与 connection 服务时，它会在 `/factory/mcp` 提供 MCP 端点；把任何支持 Streamable HTTP 的 MCP 客户端指向 `http://127.0.0.1:<port>/factory/mcp` 即可。插件接受三个配置键：`repositoryPath`（默认为进程工作目录，拒绝为空）、`appsDir`（默认 `apps`，相对于 `repositoryPath`），以及 `scope`——未设置或为空时暴露包含所有应用的完整工厂，而填入某个已生成应用的名称则把端点钉在那个克隆上（工具去掉 `app` 参数并拒绝外部名称）。插件在突变克隆内部是惰性的：克隆绝不提供工厂自己的 MCP 端点。无头组合（没有 web 服务器）不提供端点——其余一切照旧。
+把本包作为插件注册到工厂母亲，当组合运行 web 服务器与 connection 服务时，它会在 `/factory/mcp` 提供 MCP 端点；把任何支持 Streamable HTTP 的 MCP 客户端指向 `http://127.0.0.1:<port>/factory/mcp` 即可。插件接受三个配置键：`repositoryPath`（默认为进程工作目录，拒绝为空）、`appsDir`（默认 `apps`，相对于 `repositoryPath`），以及 `scope`——未设置或为空时暴露包含所有项目与克隆的完整工厂，`project:<name>` 只暴露该项目的克隆，填入某个已生成应用的名称则把端点钉在那一个克隆工具上（工具去掉 `app` 参数并拒绝外部名称）。插件在突变克隆内部是惰性的：克隆绝不提供工厂自己的 MCP 端点。无头组合（没有 web 服务器）不提供端点——其余一切照旧。
 
 这些工具复用 factory-link 通道，因此外部客户端驱动的正是控制台与母亲的工具所驱动的：`artifork_apps` 列出每个已生成应用的里程碑进度、暂停状态与预览端口；`artifork_clone_status` 报告一个应用及其近期对话；`artifork_message_clone` 向克隆的收件箱排队一条指令（克隆在下一轮开始时读取）；`artifork_clone_messages` 读取克隆的发件箱汇报，可选 `clear`；`artifork_edit_clone_file` 向克隆的检出版写入一个文件（在克隆下一个绿色检查点之前保持未提交；拒绝 `.git` 与 `.mutation-home`）；`artifork_pause_clone` 写入或清除教练暂停标志。每个工具的失败都会以 MCP `isError` 工具结果与原因文本呈现——端点本身绝不会因坏调用而崩溃。
 

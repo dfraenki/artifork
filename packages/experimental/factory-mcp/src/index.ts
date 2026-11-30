@@ -1,10 +1,11 @@
 /**
  * The factory MCP plugin: exposes Artifork itself — and through it, every
- * spawned application and clone — over the Model Context Protocol, so any
- * external MCP client (another agent, an IDE, a chat app) can list the apps,
- * talk to them, read their state, write into their checkouts, and pause or
- * resume their loops. Factory-side only: a clone never serves the factory's
- * own MCP endpoint.
+ * project and every spawned application — over the Model Context Protocol.
+ * A project is one factory of clones, and every clone is exposed as its own
+ * usable `clone_<app>` tool: an external agent connecting to the full factory
+ * receives all of them; a project- or app-scoped endpoint only exposes that
+ * slice. Factory-side only: a clone never serves the factory's own MCP
+ * endpoint.
  * @module @deepseek-ai/dsh-experimental-factory-mcp
  */
 
@@ -30,8 +31,9 @@ export interface Config {
   /** Directory whose subdirectories are spawned applications; relative to repositoryPath. */
   appsDir?: string
   /**
-   * What the endpoint exposes: the whole factory (default) or, when set to a
-   * spawned application's name, just that one clone.
+   * What the endpoint exposes: the whole factory (default, every project and
+   * every clone), `project:<name>` for one project's clones, or a spawned
+   * application's name for just that one clone-tool.
    */
   scope?: string
 }
@@ -58,6 +60,11 @@ export function resolveConfig(config: Config): ResolvedConfig {
   const scope = config.scope?.trim() ?? ''
   if (scope.length === 0) {
     return { repositoryPath, appsDir: join(repositoryPath, appsDir), scope: { appsDir: join(repositoryPath, appsDir) } }
+  }
+  if (scope.startsWith('project:')) {
+    const project = scope.slice('project:'.length)
+    if (project.length === 0) throw new Error('factory-mcp scope project:<name> requires a project name')
+    return { repositoryPath, appsDir: join(repositoryPath, appsDir), scope: { appsDir: join(repositoryPath, appsDir), project: assertSafeAppName(project) } }
   }
   return { repositoryPath, appsDir: join(repositoryPath, appsDir), scope: { appsDir: join(repositoryPath, appsDir), app: assertSafeAppName(scope) } }
 }

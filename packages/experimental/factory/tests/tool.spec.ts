@@ -124,6 +124,19 @@ describe('parseArgs', () => {
       .toThrow('array of strings')
   })
 
+  it('passes an optional project through and refuses unsafe names', () => {
+    expect(factory.parseArgs({ goalMarkdown: GOAL, targetPath: '/tmp/clone', project: 'gadgets' }))
+      .toEqual({ goalMarkdown: GOAL, targetPath: '/tmp/clone', project: 'gadgets' })
+    expect(factory.parseArgs({ goalMarkdown: GOAL, targetPath: '/tmp/clone', referencePaths: ['a'], project: 'gadgets', requireRehearsalCoverage: true }))
+      .toEqual({ goalMarkdown: GOAL, targetPath: '/tmp/clone', referencePaths: ['a'], requireRehearsalCoverage: true, project: 'gadgets' })
+    expect(() => factory.parseArgs({ goalMarkdown: GOAL, targetPath: '/tmp/clone', project: '../escape' }))
+      .toThrow('safe spawned-application name')
+    expect(() => factory.parseArgs({ goalMarkdown: GOAL, targetPath: '/tmp/clone', project: '..' }))
+      .toThrow('safe spawned-application name')
+    expect(() => factory.parseArgs({ goalMarkdown: GOAL, targetPath: '/tmp/clone', project: 42 }))
+      .toThrow('safe spawned-application name')
+  })
+
   it('passes through the rehearsal coverage gate flag and rejects non-boolean values', () => {
     expect(factory.parseArgs({ goalMarkdown: GOAL, targetPath: '/tmp/clone', requireRehearsalCoverage: true }))
       .toEqual({ goalMarkdown: GOAL, targetPath: '/tmp/clone', requireRehearsalCoverage: true })
@@ -222,6 +235,15 @@ describe('spawn_and_mutate execute', () => {
     await expect(readFile(join(target, GOAL_FILE_NAME), 'utf8')).resolves.toContain('synth plugin suite')
     const stored = JSON.parse(await readFile(join(target, SPAWN_RECORD_NAME), 'utf8') as string)
     expect(stored.sourceCommit).toBe(head)
+  })
+
+  it('forwards the project into the clone record', async () => {
+    setup({ repositoryPath: mother })
+    const spawn = tool('spawn_and_mutate', { repositoryPath: mother })
+    const target = join(workspace, 'tool-clone-project')
+    await spawn.execute({ goalMarkdown: GOAL, targetPath: target, project: 'gadgets' }, exec())
+    const stored = JSON.parse(await readFile(join(target, SPAWN_RECORD_NAME), 'utf8') as string) as { project?: string }
+    expect(stored.project).toBe('gadgets')
   })
 
   it('forwards reference paths to the clone', async () => {

@@ -56,6 +56,8 @@ export interface SpawnRecord {
   readonly homePath: string
   /** Reserved localhost port for the clone's web profile. */
   readonly port: number
+  /** The project (one factory of clones) this clone belongs to; absent means the clone is its own single-clone project. */
+  readonly project?: string
 }
 
 /** Options for one clone spawn. */
@@ -68,6 +70,8 @@ export interface SpawnOptions {
   readonly goalMarkdown: string
   /** Optional files copied verbatim into the clone's `references/` directory. */
   readonly referencePaths?: readonly string[]
+  /** Optional project the clone joins; several clones under one project form one factory exposed by the MCP. */
+  readonly project?: string
   /** Cancellation signal forwarded to every child process and file operation. */
   readonly signal?: AbortSignal
 }
@@ -247,6 +251,9 @@ export interface SpawnOutcome {
   readonly rehearsedSkills: readonly string[]
 }
 
+/** The spawned-application name pattern shared by app directories and project names. */
+const SPAWN_NAME_PATTERN = /^[A-Za-z0-9._-]+$/
+
 /**
  * Spawn one isolated clone: clean-checkout proof, `git clone --no-hardlinks`,
  * remote cut, isolation facts, goal and references, distilled rehearsal skills,
@@ -255,6 +262,10 @@ export interface SpawnOutcome {
 export async function spawnClone(options: SpawnOptions): Promise<SpawnOutcome> {
   const { repositoryPath, targetPath, goalMarkdown, signal } = options
   const referencePaths = options.referencePaths ?? []
+  const project = options.project
+  if (project !== undefined && (!SPAWN_NAME_PATTERN.test(project) || project === '.' || project === '..')) {
+    throw new Error(`refusing to spawn: project ${JSON.stringify(project)} is not a safe spawned-application name`)
+  }
   const sourceCommit = await requireCleanCheckout(repositoryPath, signal)
   try {
     await access(targetPath, constants.F_OK)
@@ -277,6 +288,7 @@ export async function spawnClone(options: SpawnOptions): Promise<SpawnOutcome> {
     goalSha256,
     homePath: MUTATION_HOME_NAME,
     port,
+    ...(project === undefined ? {} : { project }),
   }
   await writeSpawnRecord(targetPath, record, signal)
   const rehearsedSkills = await copyRehearsalSkills(repositoryPath, targetPath, signal)

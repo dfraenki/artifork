@@ -199,6 +199,7 @@ describe('spawnClone', () => {
     expect(record.goalSha256).toMatch(/^[0-9a-f]{64}$/)
     expect(record.homePath).toBe(MUTATION_HOME_NAME)
     expect(record.port).toBeGreaterThan(0)
+    expect(record).not.toHaveProperty('project')
     expect(rehearsedSkills).toEqual([])
     await expect(readFile(join(target, GOAL_FILE_NAME), 'utf8')).resolves.toContain('electronic-music DAW')
     const stored = JSON.parse(await readFile(join(target, SPAWN_RECORD_NAME), 'utf8') as string)
@@ -215,6 +216,31 @@ describe('spawnClone', () => {
     await expect(git(target, ['status', '--porcelain'])).resolves.toBe('')
     expect(await git(mother, ['rev-parse', 'HEAD'])).toBe(motherHead)
     await expect(git(mother, ['status', '--porcelain'])).resolves.toBe('')
+  })
+
+  it('writes the project into the record and refuses unsafe project names', async () => {
+    const target = join(workspace, 'clone-project')
+    const { record } = await spawnClone({
+      repositoryPath: mother,
+      targetPath: target,
+      goalMarkdown: GOAL,
+      project: 'gadgets',
+    })
+    expect(record.project).toBe('gadgets')
+    const stored = JSON.parse(await readFile(join(target, SPAWN_RECORD_NAME), 'utf8') as string) as { project?: string }
+    expect(stored.project).toBe('gadgets')
+    await expect(spawnClone({
+      repositoryPath: mother,
+      targetPath: join(workspace, 'clone-bad-project'),
+      goalMarkdown: GOAL,
+      project: '../escape',
+    })).rejects.toThrow('is not a safe spawned-application name')
+    await expect(spawnClone({
+      repositoryPath: mother,
+      targetPath: join(workspace, 'clone-dot-project'),
+      goalMarkdown: GOAL,
+      project: '.',
+    })).rejects.toThrow('is not a safe spawned-application name')
   })
 
   it('refuses an existing target directory', async () => {

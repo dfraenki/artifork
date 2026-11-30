@@ -112,6 +112,7 @@ interface SpawnCallArgs {
   targetPath: string
   referencePaths?: string[]
   requireRehearsalCoverage?: boolean
+  project?: string
 }
 
 export function parseArgs(args: unknown): SpawnCallArgs {
@@ -135,18 +136,15 @@ export function parseArgs(args: unknown): SpawnCallArgs {
   if (requireRehearsalCoverage !== undefined && typeof requireRehearsalCoverage !== 'boolean') {
     throw new Error('spawn_and_mutate requireRehearsalCoverage must be a boolean')
   }
-  if (referencePaths === undefined) {
-    return requireRehearsalCoverage === undefined
-      ? { goalMarkdown, targetPath }
-      : { goalMarkdown, targetPath, requireRehearsalCoverage }
+  const project = record.project
+  if (project !== undefined && (typeof project !== 'string' || !/^[A-Za-z0-9._-]+$/.test(project) || project === '.' || project === '..')) {
+    throw new Error('spawn_and_mutate project must be a safe spawned-application name ([A-Za-z0-9._-], not "." or "..")')
   }
-  if (requireRehearsalCoverage === undefined) return { goalMarkdown, targetPath, referencePaths: referencePaths as string[] }
-  return {
-    goalMarkdown,
-    targetPath,
-    referencePaths: referencePaths as string[],
-    requireRehearsalCoverage,
-  }
+  const parsed: SpawnCallArgs = { goalMarkdown, targetPath }
+  if (referencePaths !== undefined) parsed.referencePaths = referencePaths as string[]
+  if (requireRehearsalCoverage !== undefined) parsed.requireRehearsalCoverage = requireRehearsalCoverage
+  if (project !== undefined) parsed.project = project
+  return parsed
 }
 
 interface SpawnToolResult {
@@ -496,6 +494,10 @@ export function apply(ctx: Context, config: Config): void {
         type: 'boolean',
         description: 'Refuse to spawn until every goal milestone has a green rehearsal attempt.',
       },
+      project: {
+        type: 'string',
+        description: 'Optional project the clone joins; several clones under one project form one factory exposed by the MCP endpoint.',
+      },
     },
     output: {
       schema: {
@@ -522,6 +524,7 @@ export function apply(ctx: Context, config: Config): void {
         targetPath: parsed.targetPath,
         goalMarkdown: parsed.goalMarkdown,
         ...parsed.referencePaths === undefined ? {} : { referencePaths: parsed.referencePaths },
+        ...parsed.project === undefined ? {} : { project: parsed.project },
         signal: exec.signal,
       })
       return {

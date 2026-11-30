@@ -20,7 +20,7 @@ function rpc(id: unknown, method: string, params?: unknown): unknown {
 function fakeRegistry(overrides: Partial<McpRegistry> = {}): McpRegistry {
   return {
     serverInfo: { name: 'artifork', version: 'test' },
-    tools: () => [{
+    tools: async () => [{
       name: 'echo',
       description: 'Echoes.',
       inputSchema: { type: 'object', properties: { text: { type: 'string' } } },
@@ -104,7 +104,7 @@ describe('handleMcpRequest', () => {
 
   it('reports thrown tool errors as isError results, even non-Error throws', async () => {
     const registry = fakeRegistry({
-      tools: () => [{
+      tools: async () => [{
         name: 'bomb',
         description: 'Throws.',
         inputSchema: { type: 'object', properties: {} },

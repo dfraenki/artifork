@@ -86,13 +86,15 @@ async function dispatch(id: unknown, message: RpcMessage, registry: McpRegistry,
         protocolVersion: typeof requested === 'string' ? requested : DEFAULT_PROTOCOL_VERSION,
         capabilities: { tools: { listChanged: false }, resources: { listChanged: false } },
         serverInfo: { ...registry.serverInfo },
-        instructions: 'Artifork: the software factory. List apps with artifork_apps, talk to a clone with artifork_message_clone, read its reports with artifork_clone_messages, and read its goal, dialogue, and status as resources under artifork://apps/.',
+        instructions: 'Artifork: the software factory. Its projects are factories of clones, and every clone is one of your tools: call clone_<app> with a task and get its report. Use artifork_apps and artifork_projects to see what exists, artifork_message_clone and artifork_clone_messages for direct dialogue, and read each clone\'s goal, dialogue, and status as resources under artifork://apps/.',
       })
     }
     case 'ping':
       return rpcResponse(id, {})
-    case 'tools/list':
-      return rpcResponse(id, { tools: registry.tools().map(publicTool) })
+    case 'tools/list': {
+      const tools = await registry.tools(signal)
+      return rpcResponse(id, { tools: tools.map(publicTool) })
+    }
     case 'tools/call': {
       let tool: McpTool | undefined
       let args: Record<string, unknown>
@@ -103,7 +105,7 @@ async function dispatch(id: unknown, message: RpcMessage, registry: McpRegistry,
         }
         const name = (params as Record<string, unknown>).name
         if (typeof name !== 'string') throw new Error('tools/call requires a tool name string')
-        tool = registry.tools().find(candidate => candidate.name === name)
+        tool = (await registry.tools(signal)).find(candidate => candidate.name === name)
         if (tool === undefined) throw new Error(`unknown tool ${JSON.stringify(name)}`)
         args = argsObject(params as Record<string, unknown>)
       } catch (error) {
