@@ -9,6 +9,11 @@ export type DesktopRuntimePatch =
 /** Every workspace patch requires an explicit Desktop decision; runtime-only entries may add or replace a patch. */
 export const DESKTOP_RUNTIME_PATCHES: Readonly<Record<string, DesktopRuntimePatch>> = {
   '@botiverse/oar@0.67.0': { scope: 'workspace-only', reason: 'Patched OAR adapters are embedded in the provider bundle.' },
+  '@deepseek-ai/libreoffice-kit@0.1.5': {
+    scope: 'runtime-only',
+    path: 'apps/desktop/patches/libreoffice-kit-electron-lstat-null.patch',
+    reason: "Electron's ASAR lstatSync returns null for missing entries even with throwIfNoEntry: false, so the kit's installed-engine probe reports phantom engines and the packaged Linux runtime never reaches its WASM fallback.",
+  },
   '@earendil-works/pi-ai@1.3.0': { scope: 'shared', reason: 'Runtime providers need the streamed argument parsing fix.' },
   '@electron/osx-sign@1.3.3': { scope: 'workspace-only', reason: 'Signing executes on the build host.' },
   '@fortune-sheet/core@1.0.4': { scope: 'workspace-only', reason: 'Patched spreadsheet code is embedded in the client bundle.' },
