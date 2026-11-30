@@ -1,8 +1,8 @@
 /** Native JSONL reads enforce developer relationships before exposing stored data. */
-import { Context } from '@deepseek-ai/cordis'
-import { SESSION_FORMAT_VERSION, SessionId } from '@deepseek-ai/dsh-session'
-import { SessionPersistenceCorruptionError } from '@deepseek-ai/dsh-session-persistence'
-import * as JsonlSessionPersistence from '@deepseek-ai/dsh-session-persistence-jsonl'
+import { Context } from '@artifork/cordis'
+import { SESSION_FORMAT_VERSION, SessionId } from '@artifork/session'
+import { SessionPersistenceCorruptionError } from '@artifork/session-persistence'
+import * as JsonlSessionPersistence from '@artifork/session-persistence-jsonl'
 import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'

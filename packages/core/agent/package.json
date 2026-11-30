@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-agent",
+  "name": "@artifork/agent",
   "description": "Agent interface, registry, initiator scope, and event vocabulary for the DeepSeek Harness",
   "version": "0.2.2-alpha.2",
   "publishConfig": {
@@ -34,35 +34,35 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-scope": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-projection": "workspace:*",
-    "@deepseek-ai/dsh-system-prompt": "workspace:*",
-    "@deepseek-ai/dsh-typert-protocol": "workspace:*",
-    "@deepseek-ai/dsh-util-values": "workspace:*",
-    "@deepseek-ai/dsh-workspace": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~"
+    "@artifork/llm": "workspace:*",
+    "@artifork/scope": "workspace:*",
+    "@artifork/session": "workspace:*",
+    "@artifork/session-projection": "workspace:*",
+    "@artifork/system-prompt": "workspace:*",
+    "@artifork/typert-protocol": "workspace:*",
+    "@artifork/util-values": "workspace:*",
+    "@artifork/workspace": "workspace:*",
+    "@artifork/cordis": "workspace:~"
   },
   "peerDependenciesMeta": {
-    "@deepseek-ai/dsh-workspace": {
+    "@artifork/workspace": {
       "optional": true
     }
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-scope": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-projection": "workspace:*",
-    "@deepseek-ai/dsh-system-prompt": "workspace:*",
-    "@deepseek-ai/dsh-typert-protocol": "workspace:*",
-    "@deepseek-ai/dsh-typert-registry": "workspace:*",
-    "@deepseek-ai/dsh-util-values": "workspace:*",
-    "@deepseek-ai/dsh-workspace": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~"
+    "@artifork/llm": "workspace:*",
+    "@artifork/scope": "workspace:*",
+    "@artifork/session": "workspace:*",
+    "@artifork/session-projection": "workspace:*",
+    "@artifork/system-prompt": "workspace:*",
+    "@artifork/typert-protocol": "workspace:*",
+    "@artifork/typert-registry": "workspace:*",
+    "@artifork/util-values": "workspace:*",
+    "@artifork/workspace": "workspace:*",
+    "@artifork/cordis": "workspace:~"
   },
   "dependencies": {
-    "@deepseek-ai/dsh-brand": "workspace:*",
+    "@artifork/brand": "workspace:*",
     "zod": "4.4.3"
   }
 }

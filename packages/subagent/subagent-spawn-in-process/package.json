@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-subagent-spawn-in-process",
+  "name": "@artifork/subagent-spawn-in-process",
   "description": "In-process spawn subagent backend: runs a fresh child agent on ctx.agents",
   "version": "0.2.2-alpha.2",
   "publishConfig": {
@@ -29,28 +29,28 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/dsh-subagent": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~"
+    "@artifork/subagent": "workspace:*",
+    "@artifork/cordis": "workspace:~"
   },
   "dependencies": {
-    "@deepseek-ai/schemastery": "workspace:~"
+    "@artifork/schemastery": "workspace:~"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis-plugin-loader": "workspace:~",
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-agent-loop": "workspace:*",
-    "@deepseek-ai/dsh-agent-loop-testkit": "workspace:*",
-    "@deepseek-ai/dsh-bash-local": "workspace:*",
-    "@deepseek-ai/dsh-subprocess-local": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-llm-deepseek": "workspace:*",
-    "@deepseek-ai/dsh-llm-deepseek-api-key": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-subagent": "workspace:*",
-    "@deepseek-ai/dsh-tool-bash": "workspace:*",
-    "@deepseek-ai/dsh-tool-subagent": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-session-projection": "workspace:*",
-    "@deepseek-ai/dsh-session-persistence-jsonl": "workspace:*"
+    "@artifork/cordis-plugin-loader": "workspace:~",
+    "@artifork/agent": "workspace:*",
+    "@artifork/agent-loop": "workspace:*",
+    "@artifork/agent-loop-testkit": "workspace:*",
+    "@artifork/bash-local": "workspace:*",
+    "@artifork/subprocess-local": "workspace:*",
+    "@artifork/llm": "workspace:*",
+    "@artifork/llm-deepseek": "workspace:*",
+    "@artifork/llm-deepseek-api-key": "workspace:*",
+    "@artifork/session": "workspace:*",
+    "@artifork/subagent": "workspace:*",
+    "@artifork/tool-bash": "workspace:*",
+    "@artifork/tool-subagent": "workspace:*",
+    "@artifork/cordis": "workspace:~",
+    "@artifork/session-projection": "workspace:*",
+    "@artifork/session-persistence-jsonl": "workspace:*"
   }
 }

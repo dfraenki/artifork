@@ -1,8 +1,8 @@
 import { mkdir, mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import type { Context } from '@deepseek-ai/cordis'
-import { MUTATION_HOME_NAME, resolveFreePort, writeSpawnRecord, type SpawnRecord } from '@deepseek-ai/dsh-experimental-factory'
+import type { Context } from '@artifork/cordis'
+import { MUTATION_HOME_NAME, resolveFreePort, writeSpawnRecord, type SpawnRecord } from '@artifork/experimental-factory'
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 import * as preview from '../src/index.ts'
 

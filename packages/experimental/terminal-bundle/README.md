@@ -3,7 +3,7 @@ description: "Keep shell processes alive across tool calls."
 kind: "package-bundle"
 ---
 
-# @deepseek-ai/dsh-experimental-terminal-bundle
+# @artifork/experimental-terminal-bundle
 
 English | [中文](README.zh.md)
 
@@ -25,7 +25,7 @@ Add six experimental global terminal tools to every Agent. The bundle owns an is
 <a id="use-this-package"></a>
 ## Use this package
 
-In `$DSH_HOME/profiles/<name>/package.json` (default home: `~/.dsh`), add `@deepseek-ai/dsh-experimental-terminal-bundle` to `dsh.profile.bundles` to enable its profile layer; remove it from that list to disable it. Restart that profile to apply the change; see the [profile reference](../../../apps/cli/reference/README.md#profile-boot). The [minimal preset](../../bundle/web-app/presets/minimal.patch.yml) loads its own persistent shell independently of this bundle.
+In `$DSH_HOME/profiles/<name>/package.json` (default home: `~/.dsh`), add `@artifork/experimental-terminal-bundle` to `dsh.profile.bundles` to enable its profile layer; remove it from that list to disable it. Restart that profile to apply the change; see the [profile reference](../../../apps/cli/reference/README.md#profile-boot). The [minimal preset](../../bundle/web-app/presets/minimal.patch.yml) loads its own persistent shell independently of this bundle.
 
 The selected layer adds its global tools to every Agent in the Host, in every preset including minimal. Hiding the management entry preserves existing selections; the [upgrade guide](../../../docs/upgrade-guide/v0.2.1-rc.2/persistent-terminal-controls/guide.md) explains how to disable a previously enabled layer.
 

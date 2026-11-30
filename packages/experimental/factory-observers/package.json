@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-experimental-factory-observers",
+  "name": "@artifork/experimental-factory-observers",
   "description": "Experimental factory coaching layer: three read-only coach observers with a deterministic directive channel and the skill master's pause power",
   "version": "0.2.2-alpha.2",
   "publishConfig": {
@@ -29,16 +29,16 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "@deepseek-ai/schemastery": "workspace:~"
+    "@artifork/schemastery": "workspace:~"
   },
   "peerDependencies": {
-    "@deepseek-ai/dsh-system-prompt": "workspace:*",
-    "@deepseek-ai/dsh-tools": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~"
+    "@artifork/system-prompt": "workspace:*",
+    "@artifork/tools": "workspace:*",
+    "@artifork/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-system-prompt": "workspace:*",
-    "@deepseek-ai/dsh-tools": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~"
+    "@artifork/system-prompt": "workspace:*",
+    "@artifork/tools": "workspace:*",
+    "@artifork/cordis": "workspace:~"
   }
 }

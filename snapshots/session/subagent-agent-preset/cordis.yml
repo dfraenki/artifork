@@ -1,32 +1,32 @@
 - insert:
     - id: subagent-model-selection-settings
-      name: '@deepseek-ai/dsh-tool-subagent/model-selection-settings'
+      name: '@artifork/tool-subagent/model-selection-settings'
     - id: agent-preset-registry
-      name: '@deepseek-ai/dsh-agent-preset-registry'
+      name: '@artifork/agent-preset-registry'
       config:
         default: parent
     - id: preset-parent
-      name: '@deepseek-ai/dsh-agent-preset'
+      name: '@artifork/agent-preset'
       config:
         id: parent
         name: Parent
         description: Headless parent tools.
         plugins: []
     - id: preset-reviewer
-      name: '@deepseek-ai/dsh-agent-preset'
+      name: '@artifork/agent-preset'
       config:
         id: reviewer
         name: Reviewer
         description: File review.
         plugins:
           - id: persona
-            name: '@deepseek-ai/dsh-persona'
+            name: '@artifork/persona'
             config:
               prefix: You are a file reviewer. Inspect the requested files and report your findings.
           - id: tool-fs
-            name: '@deepseek-ai/dsh-tool-fs'
+            name: '@artifork/tool-fs'
           - id: tool-subagent
-            name: '@deepseek-ai/dsh-tool-subagent'
+            name: '@artifork/tool-subagent'
             config:
               provider: spawn
               toolName: reviewer_delegate
@@ -37,7 +37,7 @@
         presets: [parent, reviewer, parent, reviewer, parent]
 
 - id: tool-subagent
-  name: '@deepseek-ai/dsh-tool-subagent'
+  name: '@artifork/tool-subagent'
   inject: [agentPresets]
   config:
     provider: spawn

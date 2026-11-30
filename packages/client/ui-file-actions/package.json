@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-client-ui-file-actions",
+  "name": "@artifork/client-ui-file-actions",
   "description": "Original-file saving and image clipboard actions for Web and Desktop",
   "version": "0.2.2-alpha.2",
   "publishConfig": {
@@ -32,10 +32,10 @@
   "dsh": {
     "client": {
       "inject": [
-        "@deepseek-ai/dsh-client-locale",
-        "@deepseek-ai/dsh-client-ui-context-menu",
-        "@deepseek-ai/dsh-api-workspace-files",
-        "@deepseek-ai/dsh-api-session-controller"
+        "@artifork/client-locale",
+        "@artifork/client-ui-context-menu",
+        "@artifork/api-workspace-files",
+        "@artifork/api-session-controller"
       ],
       "platform": "web"
     }
@@ -46,23 +46,23 @@
   },
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~"
+    "@artifork/cordis": "workspace:~"
   },
   "devDependencies": {
     "react": "^18.2.0",
-    "@deepseek-ai/dsh-client-ui-primitives": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-client-ui-slots": "workspace:*",
-    "@deepseek-ai/dsh-api-session-controller": "workspace:*",
-    "@deepseek-ai/dsh-client-test-runtime": "workspace:*",
-    "@deepseek-ai/dsh-util-file-drag": "workspace:*",
-    "@deepseek-ai/dsh-client-locale": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-context-menu": "workspace:*",
-    "@deepseek-ai/dsh-api-workspace-files": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-util-workspace-path": "workspace:*",
+    "@artifork/client-ui-primitives": "workspace:*",
+    "@artifork/cordis": "workspace:~",
+    "@artifork/client-ui-slots": "workspace:*",
+    "@artifork/api-session-controller": "workspace:*",
+    "@artifork/client-test-runtime": "workspace:*",
+    "@artifork/util-file-drag": "workspace:*",
+    "@artifork/client-locale": "workspace:*",
+    "@artifork/client-ui-context-menu": "workspace:*",
+    "@artifork/api-workspace-files": "workspace:*",
+    "@artifork/session": "workspace:*",
+    "@artifork/util-workspace-path": "workspace:*",
     "mime": "^4.1.0",
-    "@deepseek-ai/dsh-client-ui-renderer": "workspace:*"
+    "@artifork/client-ui-renderer": "workspace:*"
   },
   "files": [
     "locale/*.json",

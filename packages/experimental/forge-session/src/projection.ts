@@ -1,10 +1,10 @@
 /** Projection that folds shell results and binding records into one Session's change request bindings, and shows clients the bindings. */
 
 import { z } from 'zod'
-import { pluginRecordOf, SessionSeq } from '@deepseek-ai/dsh-session'
-import type { SessionEvent, SessionEventMap } from '@deepseek-ai/dsh-session'
-import type { ProjectionDefinition } from '@deepseek-ai/dsh-session-projection'
-import { assertNever } from '@deepseek-ai/dsh-util-values'
+import { pluginRecordOf, SessionSeq } from '@artifork/session'
+import type { SessionEvent, SessionEventMap } from '@artifork/session'
+import type { ProjectionDefinition } from '@artifork/session-projection'
+import { assertNever } from '@artifork/util-values'
 import { changeRequestUrls, commandEvidence, commandOf, ownChangeRequestUrls, pushedBranches, sameChangeRequestUrl } from './commands.ts'
 import type { PushedRef } from './commands.ts'
 import type { BindingOrigin, BindingRecord, BindingState, ForgeChangeRequestsState, PushedBranch } from './types.ts'

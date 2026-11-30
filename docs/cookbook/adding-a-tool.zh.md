@@ -8,8 +8,8 @@
 
 ```ts
 import { readFile } from 'node:fs/promises'
-import type { Context } from '@deepseek-ai/cordis'
-import { defineTool } from '@deepseek-ai/dsh-tools'
+import type { Context } from '@artifork/cordis'
+import { defineTool } from '@artifork/tools'
 
 export const name = 'my-tool'
 export const inject = ['tools']

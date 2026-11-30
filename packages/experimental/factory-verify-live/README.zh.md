@@ -3,7 +3,7 @@ description: "工厂的实机验证：对克隆预留端口上真实运行的预
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-experimental-factory-verify-live
+# @artifork/experimental-factory-verify-live
 
 [English](README.md) | 中文
 

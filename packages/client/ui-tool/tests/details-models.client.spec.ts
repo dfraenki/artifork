@@ -1,19 +1,19 @@
 // @vitest-environment jsdom
 /** Detail adapters accept the exact recorded result text and retain safe fallback paths. */
 import { describe, expect, it } from 'vitest'
-import type { ToolResultNode } from '@deepseek-ai/dsh-client-ui-chat/client'
-import { makeTranslate } from '@deepseek-ai/dsh-client-test-runtime'
-import { en, zh } from '@deepseek-ai/dsh-client-ui-conversation/src/client/locales.ts'
-import { en as commonEn } from '@deepseek-ai/dsh-client-locale/src/locales/en.ts'
-import { zh as commonZh } from '@deepseek-ai/dsh-client-locale/src/locales/zh.ts'
-import { statusLine } from '@deepseek-ai/dsh-tool-jobs/src/render.ts'
-import { presentation } from '@deepseek-ai/dsh-tool-session-query/src/presentation.ts'
-import { renderList, renderRead, renderSpawn } from '@deepseek-ai/dsh-tool-terminal/src/render.ts'
-import { formatSpillNotice } from '@deepseek-ai/dsh-spill-policy/notice'
+import type { ToolResultNode } from '@artifork/client-ui-chat/client'
+import { makeTranslate } from '@artifork/client-test-runtime'
+import { en, zh } from '@artifork/client-ui-conversation/src/client/locales.ts'
+import { en as commonEn } from '@artifork/client-locale/src/locales/en.ts'
+import { zh as commonZh } from '@artifork/client-locale/src/locales/zh.ts'
+import { statusLine } from '@artifork/tool-jobs/src/render.ts'
+import { presentation } from '@artifork/tool-session-query/src/presentation.ts'
+import { renderList, renderRead, renderSpawn } from '@artifork/tool-terminal/src/render.ts'
+import { formatSpillNotice } from '@artifork/spill-policy/notice'
 import { detailBadge, detailJson, detailList, detailRecord, inspectionItems, nonempty } from '../src/client/tool/models/detail-model-shared.ts'
 import { detailsCardModel } from '../src/client/tool/models/details-card-model.ts'
-import { SpillLocator } from '@deepseek-ai/dsh-spill'
-import { PartialArguments } from '@deepseek-ai/dsh-util-values'
+import { SpillLocator } from '@artifork/spill'
+import { PartialArguments } from '@artifork/util-values'
 
 const t = makeTranslate(en, commonEn)
 

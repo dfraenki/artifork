@@ -10,7 +10,7 @@
 
 - insert:
     - id: auto-review
-      name: '@deepseek-ai/dsh-experimental-auto-review'
+      name: '@artifork/experimental-auto-review'
     - id: headless-auto-review-fixture
       name: '../../../packages/experimental/auto-review/tests/fixtures/headless-reviewer.ts'
       config: {}

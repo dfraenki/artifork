@@ -6,10 +6,10 @@
  * derives them from its log, and builders for the attachment references
  * the Host's log carries.
  */
-import { AttachmentId, type FileAttachmentRef, type ImageAttachmentRef } from '@deepseek-ai/dsh-attachment'
-import { ok, type RemoteMock, type RemoteTable, type StreamScript, type UnaryRuleFn } from '@deepseek-ai/dsh-remote-mock'
-import type { SessionEvent } from '@deepseek-ai/dsh-session/types'
-import type { RemoteFailure, RemoteResult } from '@deepseek-ai/dsh-typert-protocol'
+import { AttachmentId, type FileAttachmentRef, type ImageAttachmentRef } from '@artifork/attachment'
+import { ok, type RemoteMock, type RemoteTable, type StreamScript, type UnaryRuleFn } from '@artifork/remote-mock'
+import type { SessionEvent } from '@artifork/session/types'
+import type { RemoteFailure, RemoteResult } from '@artifork/typert-protocol'
 import type {
   SessionAssistantStreamBaseline, SessionFollowFrame, SessionFollowRequest,
   SessionEventsPage, SessionPageRequest,

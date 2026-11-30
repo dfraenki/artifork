@@ -5,45 +5,45 @@
 /:
   en: b2fce08b0fa865da
   zh: 97e214d87ded4b54
-/deepseek-ai-dsh-sdk-minimal:
-  en: 807c43eedba7d53e
-  zh: 9f1efe5d6ac393f7
-/deepseek-ai-dsh-sdk-minimal/summary:
+/artifork-sdk-minimal:
+  en: c52d3ff99b4e1842
+  zh: a56e239def6a3ac6
+/artifork-sdk-minimal/summary:
   en: 31b83af058b212f9
   zh: 289678ac3738ee5e
-/deepseek-ai-dsh-sdk-minimal/table-of-contents:
+/artifork-sdk-minimal/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
-/deepseek-ai-dsh-sdk-minimal/use-this-package:
+/artifork-sdk-minimal/use-this-package:
   en: 44072e053b253924
   zh: fecb1b7986ac05d4
-/deepseek-ai-dsh-sdk-minimal/understand-the-implementation:
+/artifork-sdk-minimal/understand-the-implementation:
   en: 5db5d8f041867958
   zh: bff5ef3a2e140712
-/deepseek-ai-dsh-sdk-minimal/understand-the-implementation/source-map:
+/artifork-sdk-minimal/understand-the-implementation/source-map:
   en: 3784c554e96ab004
   zh: 0a05d4fe1e26b3b1
-/deepseek-ai-dsh-sdk-minimal/further-exploration:
+/artifork-sdk-minimal/further-exploration:
   en: 6909fc128c321153
   zh: 7d2a0866efdc5a69
-/deepseek-ai-dsh-sdk-minimal/model-experience:
+/artifork-sdk-minimal/model-experience:
   en: 215e7ba838619b7b
   zh: a311da3843709f90
-/deepseek-ai-dsh-sdk-minimal/model-experience/minimal-coding-agent-composition:
+/artifork-sdk-minimal/model-experience/minimal-coding-agent-composition:
   en: bd87e16b0c6e0506
   zh: c8ee5e3b4578754e
-/deepseek-ai-dsh-sdk-minimal/model-experience/minimal-coding-agent-composition/what-the-model-sees:
+/artifork-sdk-minimal/model-experience/minimal-coding-agent-composition/what-the-model-sees:
   en: df40d9529b566cfa
   zh: 4678769b4f85120b
-/deepseek-ai-dsh-sdk-minimal/model-experience/minimal-coding-agent-composition/token-effect:
+/artifork-sdk-minimal/model-experience/minimal-coding-agent-composition/token-effect:
   en: 9b7a23c7a447eb22
   zh: e01bfd06d19b7d18
-/deepseek-ai-dsh-sdk-minimal/model-experience/minimal-coding-agent-composition/kv-cache-effect:
+/artifork-sdk-minimal/model-experience/minimal-coding-agent-composition/kv-cache-effect:
   en: dd887b6519f40ab3
   zh: a98e56411fdc79df
-/deepseek-ai-dsh-sdk-minimal/known-limitations-and-deferred-work:
+/artifork-sdk-minimal/known-limitations-and-deferred-work:
   en: 00c4192d6af9f621
   zh: 460451ab6dc07c3a
-/deepseek-ai-dsh-sdk-minimal/known-limitations-and-deferred-work/dev-note:
+/artifork-sdk-minimal/known-limitations-and-deferred-work/dev-note:
   en: e67f633dc6fe7773
   zh: e88aeb617ffb74ea

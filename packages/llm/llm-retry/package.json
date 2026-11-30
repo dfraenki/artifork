@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-llm-retry",
+  "name": "@artifork/llm-retry",
   "description": "Provider-routed LLM request retry policy for the DeepSeek Harness",
   "version": "0.2.2-alpha.2",
   "publishConfig": {
@@ -33,37 +33,37 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-timeout": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-session-projection": "workspace:*"
+    "@artifork/brand": "workspace:*",
+    "@artifork/agent": "workspace:*",
+    "@artifork/llm": "workspace:*",
+    "@artifork/session": "workspace:*",
+    "@artifork/timeout": "workspace:*",
+    "@artifork/cordis": "workspace:~",
+    "@artifork/session-projection": "workspace:*"
   },
   "dependencies": {
-    "@deepseek-ai/schemastery": "workspace:~",
+    "@artifork/schemastery": "workspace:~",
     "zod": "4.4.3"
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/cordis-plugin-include": "workspace:~",
-    "@deepseek-ai/cordis-plugin-loader": "workspace:~",
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-agent-loop": "workspace:*",
-    "@deepseek-ai/dsh-agent-loop-testkit": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-llm-deepseek": "workspace:*",
-    "@deepseek-ai/dsh-llm-deepseek-api-key": "workspace:*",
-    "@deepseek-ai/dsh-llm-mock-server": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-projection": "workspace:*",
-    "@deepseek-ai/dsh-session-persistence-jsonl": "workspace:*",
-    "@deepseek-ai/dsh-system-prompt": "workspace:*",
-    "@deepseek-ai/dsh-timeout": "workspace:*",
-    "@deepseek-ai/dsh-tool-executor-native": "workspace:*",
-    "@deepseek-ai/dsh-tool-testkit": "workspace:*",
-    "@deepseek-ai/dsh-tools": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~"
+    "@artifork/brand": "workspace:*",
+    "@artifork/cordis-plugin-include": "workspace:~",
+    "@artifork/cordis-plugin-loader": "workspace:~",
+    "@artifork/agent": "workspace:*",
+    "@artifork/agent-loop": "workspace:*",
+    "@artifork/agent-loop-testkit": "workspace:*",
+    "@artifork/llm": "workspace:*",
+    "@artifork/llm-deepseek": "workspace:*",
+    "@artifork/llm-deepseek-api-key": "workspace:*",
+    "@artifork/llm-mock-server": "workspace:*",
+    "@artifork/session": "workspace:*",
+    "@artifork/session-projection": "workspace:*",
+    "@artifork/session-persistence-jsonl": "workspace:*",
+    "@artifork/system-prompt": "workspace:*",
+    "@artifork/timeout": "workspace:*",
+    "@artifork/tool-executor-native": "workspace:*",
+    "@artifork/tool-testkit": "workspace:*",
+    "@artifork/tools": "workspace:*",
+    "@artifork/cordis": "workspace:~"
   }
 }

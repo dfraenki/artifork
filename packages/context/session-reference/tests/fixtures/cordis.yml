@@ -1,20 +1,20 @@
-- name: '@deepseek-ai/dsh-session'
-- name: '@deepseek-ai/dsh-system-prompt'
-- name: '@deepseek-ai/dsh-tools'
-- name: '@deepseek-ai/dsh-tool-executor-native'
-- name: '@deepseek-ai/dsh-fs-local'
-- name: '@deepseek-ai/dsh-session-projection'
-- name: '@deepseek-ai/dsh-working-directory'
-- name: '@deepseek-ai/dsh-tool-fs'
-- name: '@deepseek-ai/dsh-session-query-sqlite'
+- name: '@artifork/session'
+- name: '@artifork/system-prompt'
+- name: '@artifork/tools'
+- name: '@artifork/tool-executor-native'
+- name: '@artifork/fs-local'
+- name: '@artifork/session-projection'
+- name: '@artifork/working-directory'
+- name: '@artifork/tool-fs'
+- name: '@artifork/session-query-sqlite'
   config:
     path: ':memory:'
     openAt: never
-- name: '@deepseek-ai/dsh-session-reference'
+- name: '@artifork/session-reference'
   config:
     maxReferenceBytes: 360
 - name: './source-session.ts'
-- name: '@deepseek-ai/dsh-spill-local'
+- name: '@artifork/spill-local'
   config:
     root: '{{spillRoot}}'
     cleanupPeriodDays: 0

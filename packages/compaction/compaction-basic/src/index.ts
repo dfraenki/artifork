@@ -1,21 +1,21 @@
 /**
  * Basic replay-aware compaction backend.
  *
- * @module @deepseek-ai/dsh-compaction-basic
+ * @module @artifork/compaction-basic
  */
 
-import { Context } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
-import { CompactionEngine, ManualCompactionError } from '@deepseek-ai/dsh-compaction'
-import type { CompactionResult, CompactionTrigger } from '@deepseek-ai/dsh-compaction'
-import type { EpochHeader, Session, SessionSeq } from '@deepseek-ai/dsh-session'
-import { CONTEXT_WINDOW_EXCEEDED_CODE, LlmError } from '@deepseek-ai/dsh-llm'
-import type { LlmCallConfig } from '@deepseek-ai/dsh-llm'
-import { assertNever } from '@deepseek-ai/dsh-util-values'
-import type { Agent, PreStepDecision } from '@deepseek-ai/dsh-agent'
-import type { CommandId } from '@deepseek-ai/dsh-commands/brand'
+import { Context } from '@artifork/cordis'
+import z from '@artifork/schemastery'
+import { CompactionEngine, ManualCompactionError } from '@artifork/compaction'
+import type { CompactionResult, CompactionTrigger } from '@artifork/compaction'
+import type { EpochHeader, Session, SessionSeq } from '@artifork/session'
+import { CONTEXT_WINDOW_EXCEEDED_CODE, LlmError } from '@artifork/llm'
+import type { LlmCallConfig } from '@artifork/llm'
+import { assertNever } from '@artifork/util-values'
+import type { Agent, PreStepDecision } from '@artifork/agent'
+import type { CommandId } from '@artifork/commands/brand'
 // Type-only: makes the optional sibling service available to `ctx.get()`.
-import type {} from '@deepseek-ai/dsh-compaction-tool-result-pruner'
+import type {} from '@artifork/compaction-tool-result-pruner'
 import {
   resolveCompactSpec,
   resolveConfig,

@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-compaction",
+  "name": "@artifork/compaction",
   "description": "Abstract compaction service seam (ctx.compaction) for the DeepSeek Harness",
   "version": "0.2.2-alpha.2",
   "publishConfig": {
@@ -36,17 +36,17 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh-commands": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~"
+    "@artifork/brand": "workspace:*",
+    "@artifork/commands": "workspace:*",
+    "@artifork/llm": "workspace:*",
+    "@artifork/session": "workspace:*",
+    "@artifork/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh-commands": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~"
+    "@artifork/brand": "workspace:*",
+    "@artifork/commands": "workspace:*",
+    "@artifork/llm": "workspace:*",
+    "@artifork/session": "workspace:*",
+    "@artifork/cordis": "workspace:~"
   }
 }

@@ -131,9 +131,9 @@ describe('catalog and local closure', () => {
     }
     expect(selection.workspaceNames).toEqual(expect.arrayContaining(selection.members.map(member => member.name)))
     // A vendor package keeps its own version line, so a run must not assume one shared version.
-    expect(packages.get('@deepseek-ai/cordis')?.manifest.version)
-      .not.toBe(packages.get('@deepseek-ai/dsh-brand')?.manifest.version)
-    expect(selection.foreignTargets).toEqual(process.platform === 'darwin' ? [] : ['@deepseek-ai/dsh-experimental-cua-macos'])
+    expect(packages.get('@artifork/cordis')?.manifest.version)
+      .not.toBe(packages.get('@artifork/brand')?.manifest.version)
+    expect(selection.foreignTargets).toEqual(process.platform === 'darwin' ? [] : ['@artifork/experimental-cua-macos'])
   })
 
   it('follows install, optional, and required peer edges but not optional peers', () => {
@@ -353,14 +353,14 @@ describe('registry HTTP', () => {
     const destination = temporaryDirectory('dsh-local-registry-miss-')
     const { artifact } = fabricate({ destination, name: '@scope/local', version: '1.0.0', source: 'export default 1\n' })
     const url = await servingRun({
-      destination, artifacts: [artifact], workspaceNames: ['@scope/local', '@deepseek-ai/dsh-private-thing'],
+      destination, artifacts: [artifact], workspaceNames: ['@scope/local', '@artifork/private-thing'],
     })
-    const owned = await fetch(`${url}@deepseek-ai%2fdsh-private-thing`)
+    const owned = await fetch(`${url}@artifork%2fprivate-thing`)
     expect(owned.status).toBe(404)
     const refusal = await owned.json() as { reason?: string }
     expect(refusal.reason ?? '').toContain('repository-owned')
     // A repository-owned name that is not even in the closure must never reach npm.
-    expect((await fetch(`${url}@deepseek-ai%2fdsh-private-thing/1.0.0`)).status).toBe(404)
+    expect((await fetch(`${url}@artifork%2fprivate-thing/1.0.0`)).status).toBe(404)
 
     const external = await fetch(`${url}@anthropic-ai%2fclaude-agent-sdk`, { redirect: 'manual' })
     expect(external.status).toBe(302)

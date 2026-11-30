@@ -5,51 +5,51 @@
 /:
   en: 0960aa113255a3a8
   zh: 48e5173172a55a91
-/deepseek-ai-dsh-client-ui-sidebar-right:
-  en: 0b446bc3fbd57fad
-  zh: e0b6491a6c43bee1
-/deepseek-ai-dsh-client-ui-sidebar-right/summary:
+/artifork-client-ui-sidebar-right:
+  en: bc6cb4a64c41ef69
+  zh: e6829a2d69acda12
+/artifork-client-ui-sidebar-right/summary:
   en: 8aafe5400014fdac
   zh: b2d7d0e8dc4f1291
-/deepseek-ai-dsh-client-ui-sidebar-right/table-of-contents:
+/artifork-client-ui-sidebar-right/table-of-contents:
   en: ff17f27d8c5557d1
   zh: 6efe4b3d4902a441
-/deepseek-ai-dsh-client-ui-sidebar-right/what-lives-here-and-what-does-not:
-  en: 3b007cc4d2d89c60
-  zh: 74d9795c6392ad74
-/deepseek-ai-dsh-client-ui-sidebar-right/presentations:
+/artifork-client-ui-sidebar-right/what-lives-here-and-what-does-not:
+  en: 5d7741ca9cab5547
+  zh: 51a1bf80f3481cb4
+/artifork-client-ui-sidebar-right/presentations:
   en: 5024c4e5fe5dfd2e
   zh: 535a7f585e1bcd97
-/deepseek-ai-dsh-client-ui-sidebar-right/the-expand-button:
+/artifork-client-ui-sidebar-right/the-expand-button:
   en: ca7a1966ad9cef31
   zh: b9a7a967a14f067e
-/deepseek-ai-dsh-client-ui-sidebar-right/state:
+/artifork-client-ui-sidebar-right/state:
   en: 98597ce087c48075
   zh: c5466bf7955ea7b0
-/deepseek-ai-dsh-client-ui-sidebar-right/extension-seats:
-  en: 9533f5af50898daf
-  zh: 78d3b77c25962145
-/deepseek-ai-dsh-client-ui-sidebar-right/ctx-sidebarright:
+/artifork-client-ui-sidebar-right/extension-seats:
+  en: 2a338c558a980d8e
+  zh: 8849ca8953c1fd25
+/artifork-client-ui-sidebar-right/ctx-sidebarright:
   en: ce5622d6d18ed8d1
   zh: 292932d8edb6e1c3
-/deepseek-ai-dsh-client-ui-sidebar-right/the-tab-domain:
+/artifork-client-ui-sidebar-right/the-tab-domain:
   en: 717b86e05b44ebdd
   zh: 0f4f694d0ea1d7f8
-/deepseek-ai-dsh-client-ui-sidebar-right/the-guide:
+/artifork-client-ui-sidebar-right/the-guide:
   en: 68fd575ef382223e
   zh: 1ab1653ee20c64e9
-/deepseek-ai-dsh-client-ui-sidebar-right/copy:
+/artifork-client-ui-sidebar-right/copy:
   en: 67386560b71672a4
   zh: 35cf8cb7ddf618ce
-/deepseek-ai-dsh-client-ui-sidebar-right/model-experience:
+/artifork-client-ui-sidebar-right/model-experience:
   en: 3120df665299c634
   zh: 242f3d68e8267e55
-/deepseek-ai-dsh-client-ui-sidebar-right/model-experience/kv-cache-effect:
+/artifork-client-ui-sidebar-right/model-experience/kv-cache-effect:
   en: ca75c51c89c2c9b0
   zh: f57cc48a1b5cbfa9
-/deepseek-ai-dsh-client-ui-sidebar-right/known-limitations-and-deferred-work:
+/artifork-client-ui-sidebar-right/known-limitations-and-deferred-work:
   en: 76a763b4dd71babd
   zh: fdc966dd427a82fb
-/deepseek-ai-dsh-client-ui-sidebar-right/known-limitations-and-deferred-work/dev-note:
+/artifork-client-ui-sidebar-right/known-limitations-and-deferred-work/dev-note:
   en: e67f633dc6fe7773
   zh: e88aeb617ffb74ea

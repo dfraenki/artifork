@@ -1,6 +1,6 @@
 /** Loader resolves configuration imports in their project when Node internals are unavailable. */
-import { Context } from '@deepseek-ai/cordis'
-import Loader from '@deepseek-ai/cordis-plugin-loader'
+import { Context } from '@artifork/cordis'
+import Loader from '@artifork/cordis-plugin-loader'
 import { existsSync } from 'node:fs'
 import * as fs from 'node:fs/promises'
 import { tmpdir } from 'node:os'

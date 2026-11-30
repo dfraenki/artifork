@@ -4,14 +4,14 @@
  * spawned application) and `GET /factory/console.json` (the same view as
  * JSON), plus three POST actions the console form submits: send the clone a
  * message, pause or resume its loop, and write a file inside its checkout.
- * @module @deepseek-ai/dsh-experimental-factory-link/web
+ * @module @artifork/experimental-factory-link/web
  */
 
 import type { IncomingMessage } from 'node:http'
 import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises'
 import { dirname, join, relative, resolve } from 'node:path'
-import type { Context } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-host-webserver'
+import type { Context } from '@artifork/cordis'
+import type {} from '@artifork/host-webserver'
 import {
   GOAL_FILE_NAME,
   MUTATION_HOME_NAME,
@@ -20,7 +20,7 @@ import {
   loadLoopState,
   parseGoal,
   readSpawnRecord,
-} from '@deepseek-ai/dsh-experimental-factory'
+} from '@artifork/experimental-factory'
 import { appendLinkMessage, readLinkMessages, type LinkMessage } from './link.ts'
 
 /** The HTML console page path. */

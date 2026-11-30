@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-action-cards",
+  "name": "@artifork/action-cards",
   "description": "Optional action cards below answers: one shared proposal tool, card state, user actions and status notices",
   "version": "0.2.2-alpha.2",
   "publishConfig": {
@@ -36,28 +36,28 @@
   },
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-typert-protocol": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-tools": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*"
+    "@artifork/cordis": "workspace:~",
+    "@artifork/typert-protocol": "workspace:*",
+    "@artifork/llm": "workspace:*",
+    "@artifork/tools": "workspace:*",
+    "@artifork/session": "workspace:*"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-typert-protocol": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-tools": "workspace:*",
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-agent-loop": "workspace:*",
-    "@deepseek-ai/dsh-agent-loop-testkit": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-projection": "workspace:*",
-    "@deepseek-ai/dsh-api-remote-access": "workspace:*",
-    "@deepseek-ai/dsh-sandbox-policy": "workspace:*",
-    "@deepseek-ai/dsh-skill": "workspace:*",
-    "@deepseek-ai/dsh-tool-skill": "workspace:*",
-    "@deepseek-ai/dsh-tool-testkit": "workspace:*",
-    "@deepseek-ai/dsh-util-values": "workspace:*"
+    "@artifork/cordis": "workspace:~",
+    "@artifork/typert-protocol": "workspace:*",
+    "@artifork/llm": "workspace:*",
+    "@artifork/tools": "workspace:*",
+    "@artifork/agent": "workspace:*",
+    "@artifork/agent-loop": "workspace:*",
+    "@artifork/agent-loop-testkit": "workspace:*",
+    "@artifork/session": "workspace:*",
+    "@artifork/session-projection": "workspace:*",
+    "@artifork/api-remote-access": "workspace:*",
+    "@artifork/sandbox-policy": "workspace:*",
+    "@artifork/skill": "workspace:*",
+    "@artifork/tool-skill": "workspace:*",
+    "@artifork/tool-testkit": "workspace:*",
+    "@artifork/util-values": "workspace:*"
   },
   "dependencies": {
     "zod": "4.4.3"

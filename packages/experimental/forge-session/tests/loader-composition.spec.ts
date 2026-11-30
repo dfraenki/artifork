@@ -5,30 +5,30 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import Loader from '@deepseek-ai/cordis-plugin-loader'
-import Include from '@deepseek-ai/cordis-plugin-include'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import LocalBashExecutor from '@deepseek-ai/dsh-bash-local'
-import ForgeService from '@deepseek-ai/dsh-experimental-forge'
-import * as ForgeGitHub from '@deepseek-ai/dsh-experimental-forge-github'
-import LocalFileSystem from '@deepseek-ai/dsh-fs-local'
-import LlmRuntime, { createUserMessage, LlmAdapter, ToolCallId } from '@deepseek-ai/dsh-llm'
-import type { GenerateOptions, LlmResolvedModelInfo, StreamChunk } from '@deepseek-ai/dsh-llm'
-import SessionStore, { pluginRecordOf, SessionId } from '@deepseek-ai/dsh-session'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import * as ShellEnv from '@deepseek-ai/dsh-shell-env'
-import LocalSubprocessRuntime from '@deepseek-ai/dsh-subprocess-local'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import * as ToolBash from '@deepseek-ai/dsh-tool-bash'
-import * as NativeToolExecutor from '@deepseek-ai/dsh-tool-executor-native'
-import ToolRuntime from '@deepseek-ai/dsh-tools'
-import WorkingDirectoryService from '@deepseek-ai/dsh-working-directory'
+import { Context } from '@artifork/cordis'
+import Loader from '@artifork/cordis-plugin-loader'
+import Include from '@artifork/cordis-plugin-include'
+import AgentRegistry from '@artifork/agent'
+import AgentLoop from '@artifork/agent-loop'
+import LocalBashExecutor from '@artifork/bash-local'
+import ForgeService from '@artifork/experimental-forge'
+import * as ForgeGitHub from '@artifork/experimental-forge-github'
+import LocalFileSystem from '@artifork/fs-local'
+import LlmRuntime, { createUserMessage, LlmAdapter, ToolCallId } from '@artifork/llm'
+import type { GenerateOptions, LlmResolvedModelInfo, StreamChunk } from '@artifork/llm'
+import SessionStore, { pluginRecordOf, SessionId } from '@artifork/session'
+import SessionProjectionRegistry from '@artifork/session-projection'
+import * as ShellEnv from '@artifork/shell-env'
+import LocalSubprocessRuntime from '@artifork/subprocess-local'
+import SystemPrompt from '@artifork/system-prompt'
+import * as ToolBash from '@artifork/tool-bash'
+import * as NativeToolExecutor from '@artifork/tool-executor-native'
+import ToolRuntime from '@artifork/tools'
+import WorkingDirectoryService from '@artifork/working-directory'
 import ForgeSessionService from '../src/index.ts'
 import type { SessionChangeRequest, SessionChangeRequestsListener } from '../src/index.ts'
-import type { ShellExecution } from '@deepseek-ai/dsh-shell'
-import type { ToolExecution, ToolExecutionResult, ToolExecutionToken } from '@deepseek-ai/dsh-tools'
+import type { ShellExecution } from '@artifork/shell'
+import type { ToolExecution, ToolExecutionResult, ToolExecutionToken } from '@artifork/tools'
 
 /**
  * GitHub CLI fixture: `pr create` prints PR 8; `pr view` prints PR 9, whose description links PR 6;
@@ -157,31 +157,31 @@ async function load() {
   await chmod(join(bin, 'git'), 0o755)
 
   const modules = new Map<string, unknown>([
-    ['@deepseek-ai/dsh-llm', LlmRuntime],
-    ['@deepseek-ai/dsh-session', SessionStore],
-    ['@deepseek-ai/dsh-session-projection', SessionProjectionRegistry],
-    ['@deepseek-ai/dsh-system-prompt', SystemPrompt],
-    ['@deepseek-ai/dsh-fs-local', LocalFileSystem],
-    ['@deepseek-ai/dsh-working-directory', WorkingDirectoryService],
-    ['@deepseek-ai/dsh-tools', ToolRuntime],
-    ['@deepseek-ai/dsh-tool-executor-native', NativeToolExecutor],
-    ['@deepseek-ai/dsh-agent', AgentRegistry],
-    ['@deepseek-ai/dsh-agent-loop', AgentLoop],
-    ['@deepseek-ai/dsh-subprocess-local', LocalSubprocessRuntime],
-    ['@deepseek-ai/dsh-shell-env', ShellEnv],
-    ['@deepseek-ai/dsh-bash-local', LocalBashExecutor],
-    ['@deepseek-ai/dsh-tool-bash', ToolBash],
-    ['@deepseek-ai/dsh-experimental-forge', ForgeService],
-    ['@deepseek-ai/dsh-experimental-forge-github', ForgeGitHub],
-    ['@deepseek-ai/dsh-experimental-forge-session', ForgeSessionService],
+    ['@artifork/llm', LlmRuntime],
+    ['@artifork/session', SessionStore],
+    ['@artifork/session-projection', SessionProjectionRegistry],
+    ['@artifork/system-prompt', SystemPrompt],
+    ['@artifork/fs-local', LocalFileSystem],
+    ['@artifork/working-directory', WorkingDirectoryService],
+    ['@artifork/tools', ToolRuntime],
+    ['@artifork/tool-executor-native', NativeToolExecutor],
+    ['@artifork/agent', AgentRegistry],
+    ['@artifork/agent-loop', AgentLoop],
+    ['@artifork/subprocess-local', LocalSubprocessRuntime],
+    ['@artifork/shell-env', ShellEnv],
+    ['@artifork/bash-local', LocalBashExecutor],
+    ['@artifork/tool-bash', ToolBash],
+    ['@artifork/experimental-forge', ForgeService],
+    ['@artifork/experimental-forge-github', ForgeGitHub],
+    ['@artifork/experimental-forge-session', ForgeSessionService],
   ])
   const configs: Record<string, readonly string[]> = {
-    '@deepseek-ai/dsh-agent-loop': ['agents: []'],
-    '@deepseek-ai/dsh-shell-env': [`dshHome: ${JSON.stringify(join(root, 'dsh-home'))}`],
-    '@deepseek-ai/dsh-bash-local': ['timeoutMs: 20000'],
-    '@deepseek-ai/dsh-experimental-forge': ['activeIntervalMs: 600000', 'idleIntervalMs: 600000'],
-    '@deepseek-ai/dsh-experimental-forge-github': [`ghCommand: ${JSON.stringify(join(bin, 'gh'))}`],
-    '@deepseek-ai/dsh-experimental-forge-session': ['discoveryTimeoutMs: 20000'],
+    '@artifork/agent-loop': ['agents: []'],
+    '@artifork/shell-env': [`dshHome: ${JSON.stringify(join(root, 'dsh-home'))}`],
+    '@artifork/bash-local': ['timeoutMs: 20000'],
+    '@artifork/experimental-forge': ['activeIntervalMs: 600000', 'idleIntervalMs: 600000'],
+    '@artifork/experimental-forge-github': [`ghCommand: ${JSON.stringify(join(bin, 'gh'))}`],
+    '@artifork/experimental-forge-session': ['discoveryTimeoutMs: 20000'],
   }
   const configPath = join(root, 'cordis.yml')
   await writeFile(configPath, [...modules.keys()].flatMap(name => [
@@ -215,7 +215,7 @@ async function observerFixture() {
     isError: false, content: [{ type: 'text', text: '{"number":9}' }],
     value: { kind: 'foreground', cwd: root, exitCode: 0, signal: null, timedOut: false, aborted: false },
   }
-  const entry = [...ctx.loader.entries()].find(candidate => candidate.options.name === 'cordis:@deepseek-ai/dsh-experimental-forge-session')!
+  const entry = [...ctx.loader.entries()].find(candidate => candidate.options.name === 'cordis:@artifork/experimental-forge-session')!
   const records = () => handle.agent.session.snapshotEvents().flatMap((event) => {
     const record = pluginRecordOf(event)
     return record?.type === 'plugin:forge-session/binding' ? [record.data] : []
@@ -369,7 +369,7 @@ suite('forge-session through a real cordis.yml Loader composition', () => {
       ? [entry.update.snapshot.title, entry.update.snapshot.checksRollup]
       : null)).toEqual([['Change 7', 'pending'], ['Change 8', 'success'], ['Change 9', 'success']]) })
 
-    const entry = [...ctx.loader.entries()].find(candidate => candidate.options.name === 'cordis:@deepseek-ai/dsh-experimental-forge-session')
+    const entry = [...ctx.loader.entries()].find(candidate => candidate.options.name === 'cordis:@artifork/experimental-forge-session')
     await entry?.fiber?.dispose()
     expect(ctx.sessionProjections.checkpoint(agent.session)).not.toHaveProperty('forgeChangeRequests')
   }, 60_000)

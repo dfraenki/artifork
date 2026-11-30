@@ -2,12 +2,12 @@
  * The share dialog's plugin-endpoint tier control and the helpers that read a stored selection back
  * as one tier.
  *
- * @module @deepseek-ai/dsh-experimental-liveshare/src/client/ShareCapabilitiesPicker
+ * @module @artifork/experimental-liveshare/src/client/ShareCapabilitiesPicker
  */
 
 import type { ReactNode } from 'react'
-import { SegmentedControl, type SegmentedControlOption } from '@deepseek-ai/dsh-client-ui-primitives'
-import type { PropsLocale } from '@deepseek-ai/dsh-client-ui-slots'
+import { SegmentedControl, type SegmentedControlOption } from '@artifork/client-ui-primitives'
+import type { PropsLocale } from '@artifork/client-ui-slots'
 import type { NS } from './locales.ts'
 import type { ViewerCapabilityGroup } from './share-types.ts'
 import css from './ShareDialog.module.css'

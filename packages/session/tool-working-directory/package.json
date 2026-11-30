@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-tool-working-directory",
+  "name": "@artifork/tool-working-directory",
   "description": "Read and change the active Session working directory",
   "version": "0.2.2-alpha.2",
   "publishConfig": {
@@ -29,20 +29,20 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-tools": "workspace:*",
-    "@deepseek-ai/dsh-working-directory": "workspace:*"
+    "@artifork/cordis": "workspace:~",
+    "@artifork/tools": "workspace:*",
+    "@artifork/working-directory": "workspace:*"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-tools": "workspace:*",
-    "@deepseek-ai/dsh-working-directory": "workspace:*",
-    "@deepseek-ai/dsh-agent-loop-testkit": "workspace:*",
-    "@deepseek-ai/dsh-fs-local": "workspace:*",
-    "@deepseek-ai/dsh-agent-loop": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-projection": "workspace:*",
-    "@deepseek-ai/dsh-system-prompt": "workspace:*"
+    "@artifork/cordis": "workspace:~",
+    "@artifork/tools": "workspace:*",
+    "@artifork/working-directory": "workspace:*",
+    "@artifork/agent-loop-testkit": "workspace:*",
+    "@artifork/fs-local": "workspace:*",
+    "@artifork/agent-loop": "workspace:*",
+    "@artifork/llm": "workspace:*",
+    "@artifork/session": "workspace:*",
+    "@artifork/session-projection": "workspace:*",
+    "@artifork/system-prompt": "workspace:*"
   }
 }

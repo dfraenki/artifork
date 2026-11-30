@@ -1,7 +1,7 @@
 /** Fork history retains delivery ownership without requiring a source relationship. */
-import { Context } from '@deepseek-ai/cordis'
-import SessionStore, { Session, SessionId, SessionSeq } from '@deepseek-ai/dsh-session'
-import * as JsonlSessionPersistence from '@deepseek-ai/dsh-session-persistence-jsonl'
+import { Context } from '@artifork/cordis'
+import SessionStore, { Session, SessionId, SessionSeq } from '@artifork/session'
+import * as JsonlSessionPersistence from '@artifork/session-persistence-jsonl'
 import { mkdtemp, readFile, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'

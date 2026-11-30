@@ -4,11 +4,11 @@
  * name does, and how an offer that a share selected reaches an already open access snapshot.
  */
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import TypertGatewayService from '@deepseek-ai/dsh-api-gateway'
-import RemoteAccessService, { type RemoteAccessFrame } from '@deepseek-ai/dsh-api-remote-access'
-import { Peer } from '@deepseek-ai/dsh-client-connection'
-import TypertRegistry from '@deepseek-ai/dsh-typert-registry'
+import { Context } from '@artifork/cordis'
+import TypertGatewayService from '@artifork/api-gateway'
+import RemoteAccessService, { type RemoteAccessFrame } from '@artifork/api-remote-access'
+import { Peer } from '@artifork/client-connection'
+import TypertRegistry from '@artifork/typert-registry'
 import { createViewerAccessPolicy, type ViewerAccessFacts } from '../src/host/viewer-access-policy.ts'
 import {
   VIEWER_DECLARATIONS_SERVICE,

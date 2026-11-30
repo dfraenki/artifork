@@ -4,16 +4,16 @@
  * reaching the `share-viewer` policy that decides each viewer call. The last case covers boot order: the
  * surface exists before the share host's connection, so a plugin that loads first still offers.
  */
-import { Context } from '@deepseek-ai/cordis'
+import { Context } from '@artifork/cordis'
 import { randomUUID } from 'node:crypto'
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
-import RemoteAccessService, { type RemoteAccessAction, type RemoteAccessGrant } from '@deepseek-ai/dsh-api-remote-access'
-import TypertRegistry from '@deepseek-ai/dsh-typert-registry'
-import type { TunnelRegistrationToken, TunnelWorkerEvent } from '@deepseek-ai/dsh-experimental-liveshare-protocol'
-import { identityKeyOf } from '@deepseek-ai/dsh-experimental-liveshare-protocol'
+import RemoteAccessService, { type RemoteAccessAction, type RemoteAccessGrant } from '@artifork/api-remote-access'
+import TypertRegistry from '@artifork/typert-registry'
+import type { TunnelRegistrationToken, TunnelWorkerEvent } from '@artifork/experimental-liveshare-protocol'
+import { identityKeyOf } from '@artifork/experimental-liveshare-protocol'
 import { apply, type Config } from '../src/host/share-host.ts'
 import type {} from '../src/index.ts'
 import * as Bundle from '../src/index.ts'

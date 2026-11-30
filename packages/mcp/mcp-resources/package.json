@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-mcp-resources",
+  "name": "@artifork/mcp-resources",
   "description": "Scoped MCP resource discovery and reading through shared model tools",
   "version": "0.2.2-alpha.2",
   "publishConfig": {
@@ -29,29 +29,29 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-scope": "workspace:*",
-    "@deepseek-ai/dsh-system-prompt": "workspace:*",
-    "@deepseek-ai/dsh-tools": "workspace:*"
+    "@artifork/cordis": "workspace:~",
+    "@artifork/llm": "workspace:*",
+    "@artifork/scope": "workspace:*",
+    "@artifork/system-prompt": "workspace:*",
+    "@artifork/tools": "workspace:*"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-ptc-runtime": "workspace:*",
-    "@deepseek-ai/dsh-scope": "workspace:*",
-    "@deepseek-ai/dsh-tool-executor-native": "workspace:*",
-    "@deepseek-ai/dsh-tool-executor-ptc": "workspace:*",
-    "@deepseek-ai/dsh-tool-testkit": "workspace:*",
-    "@deepseek-ai/dsh-tools": "workspace:*",
-    "@deepseek-ai/dsh-system-prompt": "workspace:*",
-    "@deepseek-ai/dsh-agent": "workspace:*"
+    "@artifork/cordis": "workspace:~",
+    "@artifork/llm": "workspace:*",
+    "@artifork/ptc-runtime": "workspace:*",
+    "@artifork/scope": "workspace:*",
+    "@artifork/tool-executor-native": "workspace:*",
+    "@artifork/tool-executor-ptc": "workspace:*",
+    "@artifork/tool-testkit": "workspace:*",
+    "@artifork/tools": "workspace:*",
+    "@artifork/system-prompt": "workspace:*",
+    "@artifork/agent": "workspace:*"
   },
   "dependencies": {
-    "@deepseek-ai/dsh-util-values": "workspace:*"
+    "@artifork/util-values": "workspace:*"
   },
   "peerDependenciesMeta": {
-    "@deepseek-ai/dsh-system-prompt": {
+    "@artifork/system-prompt": {
       "optional": true
     }
   }

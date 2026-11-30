@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-experimental-factory-bundle",
+  "name": "@artifork/experimental-factory-bundle",
   "description": "The Artifork software factory: isolated self-replicating clones with the autonomous mutation loop, coaching observers, live preview, and the catalog with publish decisions",
   "version": "0.2.2-alpha.2",
   "icon": "./icon.svg",
@@ -33,22 +33,22 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "@deepseek-ai/dsh-experimental-factory": "workspace:*",
-    "@deepseek-ai/dsh-experimental-factory-catalog": "workspace:*",
-    "@deepseek-ai/dsh-experimental-factory-cloudflare": "workspace:*",
-    "@deepseek-ai/dsh-experimental-factory-github": "workspace:*",
-    "@deepseek-ai/dsh-experimental-factory-link": "workspace:*",
-    "@deepseek-ai/dsh-experimental-factory-mcp": "workspace:*",
-    "@deepseek-ai/dsh-experimental-factory-metrics": "workspace:*",
-    "@deepseek-ai/dsh-experimental-factory-verify-live": "workspace:*",
-    "@deepseek-ai/dsh-experimental-factory-observers": "workspace:*",
-    "@deepseek-ai/dsh-experimental-factory-preview": "workspace:*"
+    "@artifork/experimental-factory": "workspace:*",
+    "@artifork/experimental-factory-catalog": "workspace:*",
+    "@artifork/experimental-factory-cloudflare": "workspace:*",
+    "@artifork/experimental-factory-github": "workspace:*",
+    "@artifork/experimental-factory-link": "workspace:*",
+    "@artifork/experimental-factory-mcp": "workspace:*",
+    "@artifork/experimental-factory-metrics": "workspace:*",
+    "@artifork/experimental-factory-verify-live": "workspace:*",
+    "@artifork/experimental-factory-observers": "workspace:*",
+    "@artifork/experimental-factory-preview": "workspace:*"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~"
+    "@artifork/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~"
+    "@artifork/cordis": "workspace:~"
   },
   "dsh": {
     "bundle": {

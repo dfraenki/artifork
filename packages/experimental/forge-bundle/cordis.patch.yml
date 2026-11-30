@@ -1,10 +1,10 @@
 - insert:
     - id: forge
-      name: '@deepseek-ai/dsh-experimental-forge'
+      name: '@artifork/experimental-forge'
     - id: forge-github
-      name: '@deepseek-ai/dsh-experimental-forge-github'
+      name: '@artifork/experimental-forge-github'
     - id: forge-session
-      name: '@deepseek-ai/dsh-experimental-forge-session'
+      name: '@artifork/experimental-forge-session'
     - id: optional-forge-panel
       name: cordis:group
       group: true
@@ -12,6 +12,6 @@
         worktrees: true
       config:
         - id: forge-worktree
-          name: '@deepseek-ai/dsh-experimental-worktree'
+          name: '@artifork/experimental-worktree'
         - id: forge-panel
-          name: '@deepseek-ai/dsh-experimental-client-ui-forge'
+          name: '@artifork/experimental-client-ui-forge'

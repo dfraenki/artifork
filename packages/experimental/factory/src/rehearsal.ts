@@ -3,7 +3,7 @@
  * spawning, record every attempt with real gate evidence, distill only green
  * approaches into skill candidates, and demand per-milestone coverage at the
  * spawn gate. Deterministic file operations; the expert decides, files carry.
- * @module @deepseek-ai/dsh-experimental-factory/rehearsal
+ * @module @artifork/experimental-factory/rehearsal
  */
 
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises'

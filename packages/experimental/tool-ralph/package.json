@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-tool-ralph",
+  "name": "@artifork/tool-ralph",
   "description": "Model-facing fresh-agent Ralph loop over the workflow and subagent seams",
   "version": "0.2.2-alpha.2",
   "publishConfig": {
@@ -29,34 +29,34 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-subagent": "workspace:*",
-    "@deepseek-ai/dsh-system-prompt": "workspace:*",
-    "@deepseek-ai/dsh-tools": "workspace:*",
-    "@deepseek-ai/dsh-workflow": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~"
+    "@artifork/agent": "workspace:*",
+    "@artifork/llm": "workspace:*",
+    "@artifork/subagent": "workspace:*",
+    "@artifork/system-prompt": "workspace:*",
+    "@artifork/tools": "workspace:*",
+    "@artifork/workflow": "workspace:*",
+    "@artifork/cordis": "workspace:~"
   },
   "dependencies": {
-    "@deepseek-ai/schemastery": "workspace:~"
+    "@artifork/schemastery": "workspace:~"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis-plugin-loader": "workspace:~",
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-agent-loop": "workspace:*",
-    "@deepseek-ai/dsh-agent-loop-testkit": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-subagent": "workspace:*",
-    "@deepseek-ai/dsh-session-persistence-jsonl": "workspace:*",
-    "@deepseek-ai/dsh-subagent-spawn-in-process": "workspace:*",
-    "@deepseek-ai/dsh-system-prompt": "workspace:*",
-    "@deepseek-ai/dsh-tool-executor-native": "workspace:*",
-    "@deepseek-ai/dsh-tool-testkit": "workspace:*",
-    "@deepseek-ai/dsh-tools": "workspace:*",
-    "@deepseek-ai/dsh-workflow": "workspace:*",
-    "@deepseek-ai/dsh-workflow-ptc": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-session-projection": "workspace:*"
+    "@artifork/cordis-plugin-loader": "workspace:~",
+    "@artifork/agent": "workspace:*",
+    "@artifork/agent-loop": "workspace:*",
+    "@artifork/agent-loop-testkit": "workspace:*",
+    "@artifork/llm": "workspace:*",
+    "@artifork/session": "workspace:*",
+    "@artifork/subagent": "workspace:*",
+    "@artifork/session-persistence-jsonl": "workspace:*",
+    "@artifork/subagent-spawn-in-process": "workspace:*",
+    "@artifork/system-prompt": "workspace:*",
+    "@artifork/tool-executor-native": "workspace:*",
+    "@artifork/tool-testkit": "workspace:*",
+    "@artifork/tools": "workspace:*",
+    "@artifork/workflow": "workspace:*",
+    "@artifork/workflow-ptc": "workspace:*",
+    "@artifork/cordis": "workspace:~",
+    "@artifork/session-projection": "workspace:*"
   }
 }

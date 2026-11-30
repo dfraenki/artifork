@@ -2,12 +2,12 @@
  * The factory-metrics web surface: when the composition runs the web GUI's
  * `webServer`, the plugin serves `GET /factory/metrics.json` straight from
  * the derived telemetry, with the aggregate beside every app's numbers.
- * @module @deepseek-ai/dsh-experimental-factory-metrics/web
+ * @module @artifork/experimental-factory-metrics/web
  */
 
 import type { IncomingMessage } from 'node:http'
-import type { Context } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-host-webserver'
+import type { Context } from '@artifork/cordis'
+import type {} from '@artifork/host-webserver'
 import { aggregate, scanMetrics, type AppMetrics, type MetricsAggregate, type SkippedApp } from './metrics.ts'
 
 /** The JSON metrics path. */

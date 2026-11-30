@@ -3,7 +3,7 @@
  * its own committed files and git history — milestone progress, red-attempt
  * streak, commit count, age, and time-to-green — plus the aggregate over the
  * whole factory. The metrics layer keeps no state of its own.
- * @module @deepseek-ai/dsh-experimental-factory-metrics/metrics
+ * @module @artifork/experimental-factory-metrics/metrics
  */
 
 import type { Dirent } from 'node:fs'
@@ -17,8 +17,8 @@ import {
   runGit,
   type GoalMilestone,
   type ParsedGoal,
-} from '@deepseek-ai/dsh-experimental-factory'
-import { deriveStatus, type AppStatus, type SkippedApp } from '@deepseek-ai/dsh-experimental-factory-catalog'
+} from '@artifork/experimental-factory'
+import { deriveStatus, type AppStatus, type SkippedApp } from '@artifork/experimental-factory-catalog'
 
 export type { AppStatus, SkippedApp }
 

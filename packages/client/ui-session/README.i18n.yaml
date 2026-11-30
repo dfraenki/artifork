@@ -5,27 +5,27 @@
 /:
   en: af287bddb3c67f95
   zh: 162d447352ac8366
-/deepseek-ai-dsh-client-ui-session:
-  en: 22464c74746de6c2
-  zh: 171a244a493a277e
-/deepseek-ai-dsh-client-ui-session/summary:
+/artifork-client-ui-session:
+  en: 9e39e1dd6561693e
+  zh: 18dd750964308507
+/artifork-client-ui-session/summary:
   en: 75428e0474a073a4
   zh: 18f1db4b4c5302e5
-/deepseek-ai-dsh-client-ui-session/table-of-contents:
+/artifork-client-ui-session/table-of-contents:
   en: 12e1ffc25a2d6695
   zh: 321156dea1356e55
-/deepseek-ai-dsh-client-ui-session/access-hooks:
+/artifork-client-ui-session/access-hooks:
   en: 7bf4bca5607248fa
   zh: 665d5c4e9cd29f68
-/deepseek-ai-dsh-client-ui-session/model-experience:
+/artifork-client-ui-session/model-experience:
   en: cb2d4451e8bf8520
   zh: 6d3adbb930d90c59
-/deepseek-ai-dsh-client-ui-session/model-experience/kv-cache-effect:
+/artifork-client-ui-session/model-experience/kv-cache-effect:
   en: 209b4471032b0f9d
   zh: 6c2e39ac1dedf71c
-/deepseek-ai-dsh-client-ui-session/known-limitations-and-deferred-work:
+/artifork-client-ui-session/known-limitations-and-deferred-work:
   en: 61ef65087e3d4ac8
   zh: 01b38db2957f9096
-/deepseek-ai-dsh-client-ui-session/known-limitations-and-deferred-work/dev-note:
+/artifork-client-ui-session/known-limitations-and-deferred-work/dev-note:
   en: e67f633dc6fe7773
   zh: e88aeb617ffb74ea

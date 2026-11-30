@@ -1,9 +1,9 @@
 /** Loader-mounted Remote methods and interactions for authenticated transport tests. */
-import { Context } from '@deepseek-ai/cordis'
-import { Remote, TypertRemoteService, type PeerScope } from '@deepseek-ai/dsh-typert-protocol'
-import type { TypertRemoteEventDispatch, TypertRemoteEventOutcome } from '@deepseek-ai/dsh-api-gateway'
-import type {} from '@deepseek-ai/dsh-client-connection'
-import type {} from '@deepseek-ai/dsh-typert-registry'
+import { Context } from '@artifork/cordis'
+import { Remote, TypertRemoteService, type PeerScope } from '@artifork/typert-protocol'
+import type { TypertRemoteEventDispatch, TypertRemoteEventOutcome } from '@artifork/api-gateway'
+import type {} from '@artifork/client-connection'
+import type {} from '@artifork/typert-registry'
 
 interface CallObservation {
   readonly peer: PeerScope
@@ -11,7 +11,7 @@ interface CallObservation {
   finished: boolean
 }
 
-declare module '@deepseek-ai/cordis' {
+declare module '@artifork/cordis' {
   interface Context {
     operatorConnectFixture: OperatorConnectFixture
   }

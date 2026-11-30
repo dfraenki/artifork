@@ -1,27 +1,27 @@
-import { executeToolFixture } from '@deepseek-ai/dsh-tool-testkit'
-import * as NativeToolExecutor from '@deepseek-ai/dsh-tool-executor-native'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
+import { executeToolFixture } from '@artifork/tool-testkit'
+import * as NativeToolExecutor from '@artifork/tool-executor-native'
+import SessionProjectionRegistry from '@artifork/session-projection'
 import { afterEach, describe, expect, it } from 'vitest'
-import { unsupportedModel, provideWorkingDirectoryFixture, unsupportedInbox } from '@deepseek-ai/dsh-agent-loop-testkit'
+import { unsupportedModel, provideWorkingDirectoryFixture, unsupportedInbox } from '@artifork/agent-loop-testkit'
 import { mkdir, rm, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
-import { Context } from '@deepseek-ai/cordis'
-import { createUserMessage, ToolCallId, type Message } from '@deepseek-ai/dsh-llm'
-import type { ContextFormed, MessageSource } from '@deepseek-ai/dsh-llm'
-import { createScope, type Scope } from '@deepseek-ai/dsh-scope'
+import { Context } from '@artifork/cordis'
+import { createUserMessage, ToolCallId, type Message } from '@artifork/llm'
+import type { ContextFormed, MessageSource } from '@artifork/llm'
+import { createScope, type Scope } from '@artifork/scope'
 import {
   SESSION_FORMAT_VERSION, Session, SessionId, type SessionEvent, type UserMessage,
-} from '@deepseek-ai/dsh-session'
-import SystemPrompt, { renderPrompt } from '@deepseek-ai/dsh-system-prompt'
-import ToolRuntime from '@deepseek-ai/dsh-tools'
-import { defineContentToolFixture } from '@deepseek-ai/dsh-tool-testkit'
-import AgentRegistry, { agentEvents, type Agent, type PreStepDecision } from '@deepseek-ai/dsh-agent'
-import SkillRegistry from '@deepseek-ai/dsh-skill'
-import * as SkillFileSystem from '@deepseek-ai/dsh-skill-filesystem'
-import * as toolSkill from '@deepseek-ai/dsh-tool-skill'
+} from '@artifork/session'
+import SystemPrompt, { renderPrompt } from '@artifork/system-prompt'
+import ToolRuntime from '@artifork/tools'
+import { defineContentToolFixture } from '@artifork/tool-testkit'
+import AgentRegistry, { agentEvents, type Agent, type PreStepDecision } from '@artifork/agent'
+import SkillRegistry from '@artifork/skill'
+import * as SkillFileSystem from '@artifork/skill-filesystem'
+import * as toolSkill from '@artifork/tool-skill'
 
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@artifork/llm' {
   interface MessageSourceMap {
     'dsh-tool-skill': { kind: 'dsh-tool-skill' } & ContextFormed
     'later-contribution': { kind: 'later-contribution' } & ContextFormed

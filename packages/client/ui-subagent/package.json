@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-client-ui-subagent",
+  "name": "@artifork/client-ui-subagent",
   "description": "Subagent conversation catalog, continuation routing UI, and '@' reference source",
   "version": "0.2.2-alpha.2",
   "publishConfig": {
@@ -29,15 +29,15 @@
   "dsh": {
     "client": {
       "inject": [
-        "@deepseek-ai/dsh-api-session-controller",
-        "@deepseek-ai/dsh-client-locale",
-        "@deepseek-ai/dsh-client-resources",
-        "@deepseek-ai/dsh-client-ui-chat",
-        "@deepseek-ai/dsh-client-ui-conversation",
-        "@deepseek-ai/dsh-client-ui-primitives",
-        "@deepseek-ai/dsh-client-ui-sidebar-right",
-        "@deepseek-ai/dsh-client-ui-input-trigger",
-        "@deepseek-ai/dsh-client-ui-workspace"
+        "@artifork/api-session-controller",
+        "@artifork/client-locale",
+        "@artifork/client-resources",
+        "@artifork/client-ui-chat",
+        "@artifork/client-ui-conversation",
+        "@artifork/client-ui-primitives",
+        "@artifork/client-ui-sidebar-right",
+        "@artifork/client-ui-input-trigger",
+        "@artifork/client-ui-workspace"
       ],
       "platform": "web"
     }
@@ -48,29 +48,29 @@
   },
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~"
+    "@artifork/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-client-locale": "workspace:*",
-    "@deepseek-ai/dsh-client-resources": "workspace:*",
-    "@deepseek-ai/dsh-client-test-runtime": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-chat": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-conversation": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-input-trigger": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-primitives": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-slots": "workspace:*",
-    "@deepseek-ai/dsh-subagent": "workspace:*",
-    "@deepseek-ai/dsh-token-meter": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~",
+    "@artifork/client-locale": "workspace:*",
+    "@artifork/client-resources": "workspace:*",
+    "@artifork/client-test-runtime": "workspace:*",
+    "@artifork/client-ui-chat": "workspace:*",
+    "@artifork/client-ui-conversation": "workspace:*",
+    "@artifork/client-ui-input-trigger": "workspace:*",
+    "@artifork/client-ui-primitives": "workspace:*",
+    "@artifork/client-ui-slots": "workspace:*",
+    "@artifork/subagent": "workspace:*",
+    "@artifork/token-meter": "workspace:*",
+    "@artifork/cordis": "workspace:~",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
-    "@deepseek-ai/dsh-api-session-controller": "workspace:*",
-    "@deepseek-ai/dsh-client-connection": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-renderer": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-sidebar-right": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-session": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-workspace": "workspace:*"
+    "@artifork/api-session-controller": "workspace:*",
+    "@artifork/client-connection": "workspace:*",
+    "@artifork/session": "workspace:*",
+    "@artifork/client-ui-renderer": "workspace:*",
+    "@artifork/client-ui-sidebar-right": "workspace:*",
+    "@artifork/client-ui-session": "workspace:*",
+    "@artifork/client-ui-workspace": "workspace:*"
   },
   "files": [
     "locale/*.json",

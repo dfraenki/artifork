@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-web-deepseek-api",
+  "name": "@artifork/web-deepseek-api",
   "description": "DeepSeek Search and Fetch API providers for the DeepSeek Harness web capability seam (ctx.web)",
   "version": "0.2.2-alpha.2",
   "publishConfig": {
@@ -29,31 +29,31 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-credentials": "workspace:*",
-    "@deepseek-ai/dsh-deepseek-account": "workspace:*",
-    "@deepseek-ai/dsh-launch-environment": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-web": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~"
+    "@artifork/agent": "workspace:*",
+    "@artifork/credentials": "workspace:*",
+    "@artifork/deepseek-account": "workspace:*",
+    "@artifork/launch-environment": "workspace:*",
+    "@artifork/session": "workspace:*",
+    "@artifork/web": "workspace:*",
+    "@artifork/cordis": "workspace:~"
   },
   "dependencies": {
-    "@deepseek-ai/schemastery": "workspace:~"
+    "@artifork/schemastery": "workspace:~"
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-credentials": "workspace:*",
-    "@deepseek-ai/dsh-credentials-local": "workspace:*",
-    "@deepseek-ai/dsh-deepseek-account": "workspace:*",
-    "@deepseek-ai/dsh-launch-environment": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-projection": "workspace:*",
-    "@deepseek-ai/dsh-web": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-http-proxy": "workspace:*"
+    "@artifork/agent": "workspace:*",
+    "@artifork/credentials": "workspace:*",
+    "@artifork/credentials-local": "workspace:*",
+    "@artifork/deepseek-account": "workspace:*",
+    "@artifork/launch-environment": "workspace:*",
+    "@artifork/session": "workspace:*",
+    "@artifork/session-projection": "workspace:*",
+    "@artifork/web": "workspace:*",
+    "@artifork/cordis": "workspace:~",
+    "@artifork/http-proxy": "workspace:*"
   },
   "peerDependenciesMeta": {
-    "@deepseek-ai/dsh-deepseek-account": {
+    "@artifork/deepseek-account": {
       "optional": true
     }
   }

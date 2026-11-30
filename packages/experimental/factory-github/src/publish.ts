@@ -3,12 +3,12 @@
  * checkout is pushed to its own private GitHub repository through the
  * authenticated `gh` CLI of the host environment. No token is ever stored,
  * echoed, or committed: the connection is the environment's own.
- * @module @deepseek-ai/dsh-experimental-factory-github/publish
+ * @module @artifork/experimental-factory-github/publish
  */
 
 import { execFile } from 'node:child_process'
 import { basename } from 'node:path'
-import { SPAWN_RECORD_NAME, readSpawnRecord, requireCleanCheckout } from '@deepseek-ai/dsh-experimental-factory'
+import { SPAWN_RECORD_NAME, readSpawnRecord, requireCleanCheckout } from '@artifork/experimental-factory'
 
 /** The result of one external command run. */
 export interface CommandResult {

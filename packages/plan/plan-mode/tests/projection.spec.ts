@@ -1,18 +1,18 @@
 /** Plan projection behavior. */
 
-import * as NativeToolExecutor from '@deepseek-ai/dsh-tool-executor-native'
+import * as NativeToolExecutor from '@artifork/tool-executor-native'
 import { describe, expect, it } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import SessionStore from '@deepseek-ai/dsh-session'
-import type { Session } from '@deepseek-ai/dsh-session'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import ToolRuntime from '@deepseek-ai/dsh-tools'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import UserQuestionService from '@deepseek-ai/dsh-user-questions'
-import { CommandId } from '@deepseek-ai/dsh-commands/brand'
-import PlanModeController from '@deepseek-ai/dsh-plan-mode'
+import { Context } from '@artifork/cordis'
+import AgentRegistry from '@artifork/agent'
+import type { Agent } from '@artifork/agent'
+import SessionStore from '@artifork/session'
+import type { Session } from '@artifork/session'
+import SystemPrompt from '@artifork/system-prompt'
+import ToolRuntime from '@artifork/tools'
+import SessionProjectionRegistry from '@artifork/session-projection'
+import UserQuestionService from '@artifork/user-questions'
+import { CommandId } from '@artifork/commands/brand'
+import PlanModeController from '@artifork/plan-mode'
 
 interface Bench {
   ctx: Context

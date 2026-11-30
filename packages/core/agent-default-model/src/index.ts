@@ -1,19 +1,19 @@
 /**
  * Default model selection for an Agent without a session-specific selection.
  *
- * @module @deepseek-ai/dsh-agent-default-model
+ * @module @artifork/agent-default-model
  */
-import type {} from '@deepseek-ai/dsh-settings'
+import type {} from '@artifork/settings'
 
-import type { Volatile } from '@deepseek-ai/cordis'
+import type { Volatile } from '@artifork/cordis'
 
-import { Context, Service } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
-import type { ModelSelection } from '@deepseek-ai/dsh-agent'
-import { ReasoningEffortId } from '@deepseek-ai/dsh-llm'
-import type {} from '@deepseek-ai/dsh-config-editor'
+import { Context, Service } from '@artifork/cordis'
+import z from '@artifork/schemastery'
+import type { ModelSelection } from '@artifork/agent'
+import { ReasoningEffortId } from '@artifork/llm'
+import type {} from '@artifork/config-editor'
 
-declare module '@deepseek-ai/cordis' {
+declare module '@artifork/cordis' {
   interface Context {
     /** Default model selection for Agents created without an explicit model. */
     agentDefaultModel: AgentDefaultModelConfig

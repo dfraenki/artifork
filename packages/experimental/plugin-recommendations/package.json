@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-plugin-recommendations",
+  "name": "@artifork/plugin-recommendations",
   "description": "Official plugin suggestions with explicit user activation and persistent conversation decisions",
   "version": "0.2.2-alpha.2",
   "publishConfig": {
@@ -37,27 +37,27 @@
   },
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-typert-protocol": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-skill": "workspace:*"
+    "@artifork/cordis": "workspace:~",
+    "@artifork/typert-protocol": "workspace:*",
+    "@artifork/llm": "workspace:*",
+    "@artifork/skill": "workspace:*"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-typert-protocol": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-plugin-manager": "workspace:*",
-    "@deepseek-ai/dsh-package-manifest": "workspace:*",
-    "@deepseek-ai/dsh-api-remote-access": "workspace:*",
-    "@deepseek-ai/dsh-skill": "workspace:*"
+    "@artifork/cordis": "workspace:~",
+    "@artifork/typert-protocol": "workspace:*",
+    "@artifork/llm": "workspace:*",
+    "@artifork/agent": "workspace:*",
+    "@artifork/session": "workspace:*",
+    "@artifork/plugin-manager": "workspace:*",
+    "@artifork/package-manifest": "workspace:*",
+    "@artifork/api-remote-access": "workspace:*",
+    "@artifork/skill": "workspace:*"
   },
   "dependencies": {
     "zod": "4.4.3",
-    "@deepseek-ai/dsh-client-ui-plugin-recommendations": "workspace:*",
-    "@deepseek-ai/dsh-action-cards": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-action-cards": "workspace:*"
+    "@artifork/client-ui-plugin-recommendations": "workspace:*",
+    "@artifork/action-cards": "workspace:*",
+    "@artifork/client-ui-action-cards": "workspace:*"
   },
   "files": [
     "icon.svg",

@@ -2,24 +2,24 @@
  * Shared service mounting, real AgentLoop drivers, and structural Agent stubs
  * for agent-loop tests. Callers retain ownership of their contexts, adapters,
  * optional plugins, agents, and teardown.
- * @module @deepseek-ai/dsh-agent-loop-testkit
+ * @module @artifork/agent-loop-testkit
  */
 
-import type { Context } from '@deepseek-ai/cordis'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import type { Agent, AgentOptions, Inbox, InboxTarget } from '@deepseek-ai/dsh-agent'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import LlmRuntime from '@deepseek-ai/dsh-llm'
-import SessionStore from '@deepseek-ai/dsh-session'
-import type { SessionHeader, SessionId, UserMessage } from '@deepseek-ai/dsh-session'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import type { Config as SystemPromptConfig } from '@deepseek-ai/dsh-system-prompt'
-import ToolRuntime from '@deepseek-ai/dsh-tools'
-import * as NativeToolExecutor from '@deepseek-ai/dsh-tool-executor-native'
-import * as PtcToolExecutor from '@deepseek-ai/dsh-tool-executor-ptc'
-import FsLocal from '@deepseek-ai/dsh-fs-local'
-import WorkingDirectory from '@deepseek-ai/dsh-working-directory'
+import type { Context } from '@artifork/cordis'
+import AgentRegistry from '@artifork/agent'
+import type { Agent, AgentOptions, Inbox, InboxTarget } from '@artifork/agent'
+import AgentLoop from '@artifork/agent-loop'
+import LlmRuntime from '@artifork/llm'
+import SessionStore from '@artifork/session'
+import type { SessionHeader, SessionId, UserMessage } from '@artifork/session'
+import SessionProjectionRegistry from '@artifork/session-projection'
+import SystemPrompt from '@artifork/system-prompt'
+import type { Config as SystemPromptConfig } from '@artifork/system-prompt'
+import ToolRuntime from '@artifork/tools'
+import * as NativeToolExecutor from '@artifork/tool-executor-native'
+import * as PtcToolExecutor from '@artifork/tool-executor-ptc'
+import FsLocal from '@artifork/fs-local'
+import WorkingDirectory from '@artifork/working-directory'
 
 export { createInboxStub, unsupportedInbox } from './inbox.ts'
 export { unsupportedModel } from './model.ts'

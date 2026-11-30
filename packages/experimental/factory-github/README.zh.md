@@ -3,7 +3,7 @@ description: "工厂的原生 GitHub 发布：通过环境自身已认证的 gh 
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-experimental-factory-github
+# @artifork/experimental-factory-github
 
 [English](README.md) | 中文
 

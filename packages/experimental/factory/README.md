@@ -3,7 +3,7 @@ description: "The model-facing spawn_and_mutate and mutation_checkpoint tools: r
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-experimental-factory
+# @artifork/experimental-factory
 
 English | [中文](README.zh.md)
 

@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-client-ui-attachment",
+  "name": "@artifork/client-ui-attachment",
   "description": "Dynamic attachment presentation plugin for conversation input, message-image, and trajectory image slots",
   "version": "0.2.2-alpha.2",
   "publishConfig": {
@@ -29,14 +29,14 @@
   "dsh": {
     "client": {
       "inject": [
-        "@deepseek-ai/dsh-client-locale",
-        "@deepseek-ai/dsh-client-ui-chat",
-        "@deepseek-ai/dsh-client-ui-conversation",
-        "@deepseek-ai/dsh-client-ui-renderer",
-        "@deepseek-ai/dsh-client-ui-trajectory",
-        "@deepseek-ai/dsh-client-ui-tool",
-        "@deepseek-ai/dsh-client-ui-file-drag",
-        "@deepseek-ai/dsh-client-ui-context-menu"
+        "@artifork/client-locale",
+        "@artifork/client-ui-chat",
+        "@artifork/client-ui-conversation",
+        "@artifork/client-ui-renderer",
+        "@artifork/client-ui-trajectory",
+        "@artifork/client-ui-tool",
+        "@artifork/client-ui-file-drag",
+        "@artifork/client-ui-context-menu"
       ],
       "platform": "web"
     }
@@ -47,22 +47,22 @@
   },
   "license": "MIT",
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-client-locale": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-chat": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-conversation": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-trajectory": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-renderer": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-primitives": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-slots": "workspace:*",
+    "@artifork/cordis": "workspace:~",
+    "@artifork/client-locale": "workspace:*",
+    "@artifork/client-ui-chat": "workspace:*",
+    "@artifork/client-ui-conversation": "workspace:*",
+    "@artifork/client-ui-trajectory": "workspace:*",
+    "@artifork/client-ui-renderer": "workspace:*",
+    "@artifork/client-ui-primitives": "workspace:*",
+    "@artifork/client-ui-slots": "workspace:*",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
-    "@deepseek-ai/dsh-attachment": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-tool": "workspace:*",
+    "@artifork/attachment": "workspace:*",
+    "@artifork/client-ui-tool": "workspace:*",
     "clsx": "^2.0.0",
-    "@deepseek-ai/dsh-client-ui-file-drag": "workspace:*",
-    "@deepseek-ai/dsh-util-file-drag": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-context-menu": "workspace:*"
+    "@artifork/client-ui-file-drag": "workspace:*",
+    "@artifork/util-file-drag": "workspace:*",
+    "@artifork/client-ui-context-menu": "workspace:*"
   },
   "files": [
     "locale/*.json",
@@ -71,6 +71,6 @@
     "lib/types/**/*.d.ts"
   ],
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~"
+    "@artifork/cordis": "workspace:~"
   }
 }

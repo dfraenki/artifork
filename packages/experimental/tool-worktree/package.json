@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-experimental-tool-worktree",
+  "name": "@artifork/experimental-tool-worktree",
   "description": "Model tool that creates and enters a new Git worktree",
   "version": "0.2.2-alpha.2",
   "publishConfig": {
@@ -33,31 +33,31 @@
     "directory": "packages/experimental/tool-worktree"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-tools": "workspace:*",
-    "@deepseek-ai/dsh-experimental-worktree": "workspace:*"
+    "@artifork/cordis": "workspace:~",
+    "@artifork/tools": "workspace:*",
+    "@artifork/experimental-worktree": "workspace:*"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/cordis-plugin-include": "workspace:~",
-    "@deepseek-ai/cordis-plugin-loader": "workspace:~",
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-agent-loop-testkit": "workspace:*",
-    "@deepseek-ai/dsh-fs-local": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-sandbox": "workspace:*",
-    "@deepseek-ai/dsh-sandbox-local": "workspace:*",
-    "@deepseek-ai/dsh-sandbox-policy": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-projection": "workspace:*",
-    "@deepseek-ai/dsh-subprocess-local": "workspace:*",
-    "@deepseek-ai/dsh-system-prompt": "workspace:*",
-    "@deepseek-ai/dsh-tool-executor-native": "workspace:*",
-    "@deepseek-ai/dsh-tool-testkit": "workspace:*",
-    "@deepseek-ai/dsh-tools": "workspace:*",
-    "@deepseek-ai/dsh-working-directory": "workspace:*",
-    "@deepseek-ai/dsh-experimental-worktree": "workspace:*",
-    "@deepseek-ai/dsh-agent-loop": "workspace:*"
+    "@artifork/cordis": "workspace:~",
+    "@artifork/cordis-plugin-include": "workspace:~",
+    "@artifork/cordis-plugin-loader": "workspace:~",
+    "@artifork/agent": "workspace:*",
+    "@artifork/agent-loop-testkit": "workspace:*",
+    "@artifork/fs-local": "workspace:*",
+    "@artifork/llm": "workspace:*",
+    "@artifork/sandbox": "workspace:*",
+    "@artifork/sandbox-local": "workspace:*",
+    "@artifork/sandbox-policy": "workspace:*",
+    "@artifork/session": "workspace:*",
+    "@artifork/session-projection": "workspace:*",
+    "@artifork/subprocess-local": "workspace:*",
+    "@artifork/system-prompt": "workspace:*",
+    "@artifork/tool-executor-native": "workspace:*",
+    "@artifork/tool-testkit": "workspace:*",
+    "@artifork/tools": "workspace:*",
+    "@artifork/working-directory": "workspace:*",
+    "@artifork/experimental-worktree": "workspace:*",
+    "@artifork/agent-loop": "workspace:*"
   },
   "icon": "./icon.svg",
   "dsh": {
@@ -66,6 +66,6 @@
     }
   },
   "dependencies": {
-    "@deepseek-ai/dsh-experimental-worktree": "workspace:*"
+    "@artifork/experimental-worktree": "workspace:*"
   }
 }

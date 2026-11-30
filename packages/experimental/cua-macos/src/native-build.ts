@@ -2,8 +2,8 @@
 import { constants } from 'node:fs'
 import { access, mkdir, readFile } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
-import { withFileLock } from '@deepseek-ai/dsh-atomic-write'
-import type { SubprocessOutcome, SubprocessRuntime } from '@deepseek-ai/dsh-subprocess'
+import { withFileLock } from '@artifork/atomic-write'
+import type { SubprocessOutcome, SubprocessRuntime } from '@artifork/subprocess'
 import { z } from 'zod'
 
 const NativeApplication = z.object({ bundle: z.string().regex(/^[a-f0-9]{64}$/) }).strict()
@@ -56,7 +56,7 @@ export async function isSourcePackage(packageRoot: string): Promise<boolean> {
   if (join(root, 'packages/experimental/cua-macos') !== packageRoot) return false
   try {
     const manifest: unknown = JSON.parse(await readFile(join(root, 'package.json'), 'utf8'))
-    return typeof manifest === 'object' && manifest !== null && 'name' in manifest && manifest.name === '@deepseek-ai/dsh-root'
+    return typeof manifest === 'object' && manifest !== null && 'name' in manifest && manifest.name === '@artifork/root'
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code === 'ENOENT') return false
     throw error

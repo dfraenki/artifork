@@ -5,20 +5,20 @@
  * Under the `ask` approval policy a reviewer denial asks the user; under
  * `never` it is final.
  *
- * @module @deepseek-ai/dsh-experimental-auto-review
+ * @module @artifork/experimental-auto-review
  */
 
-declare module '@deepseek-ai/dsh-llm/types' {
+declare module '@artifork/llm/types' {
   interface LlmRequestPurposeMap {
     'auto-review': true
   }
 }
 
-import type {} from '@deepseek-ai/dsh-tool-executor-ptc/types'
-import type {} from '@deepseek-ai/dsh-working-directory'
-import { FiberState, type Context } from '@deepseek-ai/cordis'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import type {} from '@deepseek-ai/dsh-agent-instructions'
+import type {} from '@artifork/tool-executor-ptc/types'
+import type {} from '@artifork/working-directory'
+import { FiberState, type Context } from '@artifork/cordis'
+import type { Agent } from '@artifork/agent'
+import type {} from '@artifork/agent-instructions'
 import {
   BlockAssembler,
   type ContentBlock,
@@ -28,17 +28,17 @@ import {
   type StreamChunk,
   type ToolCallId,
   type ToolSchema,
-} from '@deepseek-ai/dsh-llm'
-import { deepFreeze } from '@deepseek-ai/dsh-util-values'
-import { AUTO_PRESET } from '@deepseek-ai/dsh-permission-presets'
-import type { Session, SessionEvent } from '@deepseek-ai/dsh-session'
-import type {} from '@deepseek-ai/dsh-subagent'
-import type {} from '@deepseek-ai/dsh-user-approval'
+} from '@artifork/llm'
+import { deepFreeze } from '@artifork/util-values'
+import { AUTO_PRESET } from '@artifork/permission-presets'
+import type { Session, SessionEvent } from '@artifork/session'
+import type {} from '@artifork/subagent'
+import type {} from '@artifork/user-approval'
 import {
   RUN_CODE_NAME,
   type PreToolDecision,
   type ToolExecution,
-} from '@deepseek-ai/dsh-tools'
+} from '@artifork/tools'
 import { deniedDisplayReason } from './locales.ts'
 
 /** Structured error name persisted for every final reviewer denial. */

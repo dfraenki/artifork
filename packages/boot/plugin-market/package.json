@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-plugin-market",
+  "name": "@artifork/plugin-market",
   "description": "Configured plugin market indexes for the Web Discover page and the plugin_market agent tool",
   "version": "0.2.2-alpha.2",
   "publishConfig": {
@@ -51,15 +51,15 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "@deepseek-ai/dsh-app-boot": "workspace:*",
-    "@deepseek-ai/dsh-atomic-write": "workspace:*",
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh-package-manifest": "workspace:*",
-    "@deepseek-ai/dsh-plugin-detail": "workspace:*",
-    "@deepseek-ai/dsh-plugin-market-index": "workspace:*",
-    "@deepseek-ai/dsh-timeout": "workspace:*",
-    "@deepseek-ai/dsh-util-values": "workspace:*",
-    "@deepseek-ai/schemastery": "workspace:~",
+    "@artifork/app-boot": "workspace:*",
+    "@artifork/atomic-write": "workspace:*",
+    "@artifork/brand": "workspace:*",
+    "@artifork/package-manifest": "workspace:*",
+    "@artifork/plugin-detail": "workspace:*",
+    "@artifork/plugin-market-index": "workspace:*",
+    "@artifork/timeout": "workspace:*",
+    "@artifork/util-values": "workspace:*",
+    "@artifork/schemastery": "workspace:~",
     "execa": "^10.0.1",
     "hosted-git-info": "^9.0.3",
     "minisearch": "^7.2.0",
@@ -67,35 +67,35 @@
     "zod": "^4.4.3"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/cordis-plugin-loader": "workspace:~",
-    "@deepseek-ai/dsh-plugin-manager": "workspace:*",
-    "@deepseek-ai/dsh-settings": "workspace:*",
-    "@deepseek-ai/dsh-subprocess": "workspace:*",
-    "@deepseek-ai/dsh-tools": "workspace:*",
-    "@deepseek-ai/dsh-typert-protocol": "workspace:*"
+    "@artifork/cordis": "workspace:~",
+    "@artifork/cordis-plugin-loader": "workspace:~",
+    "@artifork/plugin-manager": "workspace:*",
+    "@artifork/settings": "workspace:*",
+    "@artifork/subprocess": "workspace:*",
+    "@artifork/tools": "workspace:*",
+    "@artifork/typert-protocol": "workspace:*"
   },
   "peerDependenciesMeta": {
-    "@deepseek-ai/dsh-settings": {
+    "@artifork/settings": {
       "optional": true
     }
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/cordis-plugin-loader": "workspace:~",
-    "@deepseek-ai/cosmokit": "workspace:~",
-    "@deepseek-ai/dsh-app-boot": "workspace:*",
-    "@deepseek-ai/dsh-client-connection": "workspace:*",
-    "@deepseek-ai/dsh-config-editor": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-plugin-manager": "workspace:*",
-    "@deepseek-ai/dsh-settings": "workspace:*",
-    "@deepseek-ai/dsh-subprocess": "workspace:*",
-    "@deepseek-ai/dsh-system-prompt": "workspace:*",
-    "@deepseek-ai/dsh-tool-executor-native": "workspace:*",
-    "@deepseek-ai/dsh-tool-testkit": "workspace:*",
-    "@deepseek-ai/dsh-tools": "workspace:*",
-    "@deepseek-ai/dsh-typert-protocol": "workspace:*",
+    "@artifork/cordis": "workspace:~",
+    "@artifork/cordis-plugin-loader": "workspace:~",
+    "@artifork/cosmokit": "workspace:~",
+    "@artifork/app-boot": "workspace:*",
+    "@artifork/client-connection": "workspace:*",
+    "@artifork/config-editor": "workspace:*",
+    "@artifork/llm": "workspace:*",
+    "@artifork/plugin-manager": "workspace:*",
+    "@artifork/settings": "workspace:*",
+    "@artifork/subprocess": "workspace:*",
+    "@artifork/system-prompt": "workspace:*",
+    "@artifork/tool-executor-native": "workspace:*",
+    "@artifork/tool-testkit": "workspace:*",
+    "@artifork/tools": "workspace:*",
+    "@artifork/typert-protocol": "workspace:*",
     "@types/hosted-git-info": "^3.0.5",
     "@types/semver": "^7.8.0"
   }

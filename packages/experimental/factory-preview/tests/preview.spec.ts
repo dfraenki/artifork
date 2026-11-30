@@ -2,7 +2,7 @@ import { spawnSync } from 'node:child_process'
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { MUTATION_HOME_NAME, resolveFreePort, writeSpawnRecord, type SpawnRecord } from '@deepseek-ai/dsh-experimental-factory'
+import { MUTATION_HOME_NAME, resolveFreePort, writeSpawnRecord, type SpawnRecord } from '@artifork/experimental-factory'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import {
   LOG_TAIL_CHARS,

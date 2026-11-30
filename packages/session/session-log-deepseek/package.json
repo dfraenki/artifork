@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-session-log-deepseek",
+  "name": "@artifork/session-log-deepseek",
   "description": "Incremental lossless session-log request extension for the official DeepSeek LLM API",
   "version": "0.2.2-alpha.2",
   "publishConfig": {
@@ -34,27 +34,27 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh-util-values": "workspace:*",
-    "@deepseek-ai/schemastery": "workspace:~"
+    "@artifork/brand": "workspace:*",
+    "@artifork/util-values": "workspace:*",
+    "@artifork/schemastery": "workspace:~"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-deepseek-llm-api-extensions": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*"
+    "@artifork/cordis": "workspace:~",
+    "@artifork/deepseek-llm-api-extensions": "workspace:*",
+    "@artifork/session": "workspace:*"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/cordis-plugin-include": "workspace:~",
-    "@deepseek-ai/cordis-plugin-loader": "workspace:~",
-    "@deepseek-ai/dsh-command-feedback": "workspace:*",
-    "@deepseek-ai/dsh-deepseek-llm-api-extensions": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-llm-deepseek": "workspace:*",
-    "@deepseek-ai/dsh-llm-deepseek-api-key": "workspace:*",
-    "@deepseek-ai/dsh-llm-mock-server": "workspace:*",
-    "@deepseek-ai/dsh-message-feedback": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-persistence-jsonl": "workspace:*"
+    "@artifork/cordis": "workspace:~",
+    "@artifork/cordis-plugin-include": "workspace:~",
+    "@artifork/cordis-plugin-loader": "workspace:~",
+    "@artifork/command-feedback": "workspace:*",
+    "@artifork/deepseek-llm-api-extensions": "workspace:*",
+    "@artifork/llm": "workspace:*",
+    "@artifork/llm-deepseek": "workspace:*",
+    "@artifork/llm-deepseek-api-key": "workspace:*",
+    "@artifork/llm-mock-server": "workspace:*",
+    "@artifork/message-feedback": "workspace:*",
+    "@artifork/session": "workspace:*",
+    "@artifork/session-persistence-jsonl": "workspace:*"
   }
 }

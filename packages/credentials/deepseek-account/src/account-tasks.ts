@@ -1,7 +1,7 @@
 /** Account sign-out policy over the latest logged request route. */
-import type { Context } from '@deepseek-ai/cordis'
-import { LlmError } from '@deepseek-ai/dsh-llm'
-import type { Agent } from '@deepseek-ai/dsh-agent'
+import type { Context } from '@artifork/cordis'
+import { LlmError } from '@artifork/llm'
+import type { Agent } from '@artifork/agent'
 import type {} from './index.ts'
 
 /**

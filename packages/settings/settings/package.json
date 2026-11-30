@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-settings",
+  "name": "@artifork/settings",
   "description": "Abstract user-settings seam (ctx.settings) for the DeepSeek Harness",
   "version": "0.2.2-alpha.2",
   "publishConfig": {
@@ -34,27 +34,27 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/schemastery": "workspace:~"
+    "@artifork/cordis": "workspace:~",
+    "@artifork/brand": "workspace:*",
+    "@artifork/session": "workspace:*",
+    "@artifork/schemastery": "workspace:~"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/schemastery": "workspace:~",
-    "@deepseek-ai/cordis-plugin-timer": "workspace:~",
-    "@deepseek-ai/dsh-app-boot": "workspace:*",
-    "@deepseek-ai/dsh-hmr": "workspace:*",
-    "@deepseek-ai/dsh-agent-default-model": "workspace:*",
+    "@artifork/cordis": "workspace:~",
+    "@artifork/brand": "workspace:*",
+    "@artifork/session": "workspace:*",
+    "@artifork/schemastery": "workspace:~",
+    "@artifork/cordis-plugin-timer": "workspace:~",
+    "@artifork/app-boot": "workspace:*",
+    "@artifork/hmr": "workspace:*",
+    "@artifork/agent-default-model": "workspace:*",
     "yaml": "^2.8.1"
   },
   "dependencies": {
-    "@deepseek-ai/dsh-util-values": "workspace:*",
-    "@deepseek-ai/dsh-config-editor": "workspace:*",
-    "@deepseek-ai/cordis-plugin-loader": "workspace:~",
-    "@deepseek-ai/cosmokit": "workspace:~",
+    "@artifork/util-values": "workspace:*",
+    "@artifork/config-editor": "workspace:*",
+    "@artifork/cordis-plugin-loader": "workspace:~",
+    "@artifork/cosmokit": "workspace:~",
     "yaml": "^2.8.1"
   }
 }

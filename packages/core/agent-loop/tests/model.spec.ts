@@ -1,12 +1,12 @@
 /** Per-Agent model instances share the loop's projection registration and teardown. */
-import { Context } from '@deepseek-ai/cordis'
-import AgentRegistry, { AgentModel, modelSelectionProjectionDefinition } from '@deepseek-ai/dsh-agent'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import LlmRuntime from '@deepseek-ai/dsh-llm'
-import SessionStore, { SessionId } from '@deepseek-ai/dsh-session'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import ToolRuntime from '@deepseek-ai/dsh-tools'
+import { Context } from '@artifork/cordis'
+import AgentRegistry, { AgentModel, modelSelectionProjectionDefinition } from '@artifork/agent'
+import AgentLoop from '@artifork/agent-loop'
+import LlmRuntime from '@artifork/llm'
+import SessionStore, { SessionId } from '@artifork/session'
+import SessionProjectionRegistry from '@artifork/session-projection'
+import SystemPrompt from '@artifork/system-prompt'
+import ToolRuntime from '@artifork/tools'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
 
 async function dependencies() {

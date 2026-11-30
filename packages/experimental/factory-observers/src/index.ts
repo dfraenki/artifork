@@ -3,13 +3,13 @@
  * intent, skills) that submit evidence-cited directives into a deterministic
  * channel, a governed directive section composed fresh at every prompt
  * assembly, and the skill master's boundary powers (pause and resume).
- * @module @deepseek-ai/dsh-experimental-factory-observers
+ * @module @artifork/experimental-factory-observers
  */
 
-import type { Context } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
-import type { ContentBlock } from '@deepseek-ai/dsh-llm'
-import { defineTool } from '@deepseek-ai/dsh-tools'
+import type { Context } from '@artifork/cordis'
+import z from '@artifork/schemastery'
+import type { ContentBlock } from '@artifork/llm'
+import { defineTool } from '@artifork/tools'
 import {
   DEFAULT_MAX_SECTION_CHARS,
   type CoachProposal,

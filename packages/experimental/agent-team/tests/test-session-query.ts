@@ -1,9 +1,9 @@
 /** Minimal concrete Session query for Agent Team continuation tests. */
 
-import { SessionLogOffset } from '@deepseek-ai/dsh-session'
-import type { SessionEvent, SessionHeader, SessionId } from '@deepseek-ai/dsh-session'
-import SessionQueryEngine from '@deepseek-ai/dsh-session-query'
-import type { SessionObservation, SessionObservationOptions } from '@deepseek-ai/dsh-session-query'
+import { SessionLogOffset } from '@artifork/session'
+import type { SessionEvent, SessionHeader, SessionId } from '@artifork/session'
+import SessionQueryEngine from '@artifork/session-query'
+import type { SessionObservation, SessionObservationOptions } from '@artifork/session-query'
 
 /** Undisposable immutable cut over one session's header and events. */
 function cut(

@@ -5,42 +5,42 @@
 /:
   en: d0825db7a1a9d8ee
   zh: d0825db7a1a9d8ee
-/deepseek-ai-dsh-llm-deepseek-api-key:
-  en: b6871195e386cc64
-  zh: 742b05a3ca80883c
-/deepseek-ai-dsh-llm-deepseek-api-key/summary:
+/artifork-llm-deepseek-api-key:
+  en: fcc076d5abf24e1d
+  zh: f14a2ca34d33f1e7
+/artifork-llm-deepseek-api-key/summary:
   en: f937052cf8ff4812
   zh: 899d61f5021136d6
-/deepseek-ai-dsh-llm-deepseek-api-key/table-of-contents:
+/artifork-llm-deepseek-api-key/table-of-contents:
   en: 23386452a66b2fbd
   zh: 4cf93c4bf17b3da2
-/deepseek-ai-dsh-llm-deepseek-api-key/use-this-package:
+/artifork-llm-deepseek-api-key/use-this-package:
   en: 007427bed9bd469b
   zh: 5089b5781746357f
-/deepseek-ai-dsh-llm-deepseek-api-key/understand-the-implementation:
+/artifork-llm-deepseek-api-key/understand-the-implementation:
   en: d614c1ea3a9eb382
   zh: 5ca070349bb22d56
-/deepseek-ai-dsh-llm-deepseek-api-key/further-exploration:
+/artifork-llm-deepseek-api-key/further-exploration:
   en: 347659458510940c
   zh: ccfb03e18b356a39
-/deepseek-ai-dsh-llm-deepseek-api-key/model-experience:
+/artifork-llm-deepseek-api-key/model-experience:
   en: 215e7ba838619b7b
   zh: a311da3843709f90
-/deepseek-ai-dsh-llm-deepseek-api-key/model-experience/authenticated-model-requests:
+/artifork-llm-deepseek-api-key/model-experience/authenticated-model-requests:
   en: 5cf024f0d3370159
   zh: ed480db8f348a42f
-/deepseek-ai-dsh-llm-deepseek-api-key/model-experience/authenticated-model-requests/what-the-model-sees:
+/artifork-llm-deepseek-api-key/model-experience/authenticated-model-requests/what-the-model-sees:
   en: e5624a2c7bb26e90
   zh: 44da0286a548f24a
-/deepseek-ai-dsh-llm-deepseek-api-key/model-experience/authenticated-model-requests/token-effect:
+/artifork-llm-deepseek-api-key/model-experience/authenticated-model-requests/token-effect:
   en: 9dd6430752202069
   zh: 53068bf7f828156f
-/deepseek-ai-dsh-llm-deepseek-api-key/model-experience/authenticated-model-requests/kv-cache-effect:
+/artifork-llm-deepseek-api-key/model-experience/authenticated-model-requests/kv-cache-effect:
   en: 8226f9d956013ad9
   zh: bace9524b7acc1fa
-/deepseek-ai-dsh-llm-deepseek-api-key/known-limitations-and-deferred-work:
+/artifork-llm-deepseek-api-key/known-limitations-and-deferred-work:
   en: e0a41598c126c187
   zh: 857ab65c27f41612
-/deepseek-ai-dsh-llm-deepseek-api-key/known-limitations-and-deferred-work/dev-note:
+/artifork-llm-deepseek-api-key/known-limitations-and-deferred-work/dev-note:
   en: 0525041e573e96b6
   zh: b05ed8d852498e6b

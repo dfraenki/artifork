@@ -5,16 +5,16 @@
  * file inside the clone's checkout (uncommitted; the clone's next green
  * checkpoint commits it as its own work). Factory-side only: a clone never
  * drives the link with tools — its loop drains the inbox every round.
- * @module @deepseek-ai/dsh-experimental-factory-link
+ * @module @artifork/experimental-factory-link
  */
 
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
-import type { Context } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
-import type { ContentBlock } from '@deepseek-ai/dsh-llm'
-import { defineTool } from '@deepseek-ai/dsh-tools'
-import { SPAWN_RECORD_NAME } from '@deepseek-ai/dsh-experimental-factory'
+import type { Context } from '@artifork/cordis'
+import z from '@artifork/schemastery'
+import type { ContentBlock } from '@artifork/llm'
+import { defineTool } from '@artifork/tools'
+import { SPAWN_RECORD_NAME } from '@artifork/experimental-factory'
 import { appendLinkMessage, clearOutbox, readLinkMessages, type LinkMessage } from './link.ts'
 import { assertSafeAppName, registerConsoleWeb, writeCloneFile } from './web.ts'
 

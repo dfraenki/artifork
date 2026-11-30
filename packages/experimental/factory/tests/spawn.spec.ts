@@ -168,8 +168,8 @@ describe('prepareCloneProfile', () => {
     expect(manifest.private).toBe(true)
     expect(manifest.dependencies).toEqual({})
     expect(manifest.dsh.profile.bundles).toEqual([
-      '@deepseek-ai/dsh-base',
-      '@deepseek-ai/dsh-web-app',
+      '@artifork/base',
+      '@artifork/web-app',
       FACTORY_BUNDLE_NAME,
     ])
     await expect(readFile(join(home, MUTATION_HOME_NAME, 'profiles', CLONE_PROFILE_NAME, 'cordis.patch.yml'), 'utf8')).resolves.toBe('[]\n')

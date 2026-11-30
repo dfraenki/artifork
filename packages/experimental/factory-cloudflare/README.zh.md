@@ -3,7 +3,7 @@ description: "工厂的原生 Cloudflare 集成：保存在 harness home 中的�
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-experimental-factory-cloudflare
+# @artifork/experimental-factory-cloudflare
 
 [English](README.md) | 中文
 

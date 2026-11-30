@@ -1,11 +1,11 @@
 /** Recovery facts survive JSON checkpoints while positional prices are rebuilt independently. */
-import { Context } from '@deepseek-ai/cordis'
-import { createAssistantMessage, createUserMessage } from '@deepseek-ai/dsh-llm'
-import SessionStore, { Session, SessionId, SessionLogOffset } from '@deepseek-ai/dsh-session'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import type { SessionEvent } from '@deepseek-ai/dsh-session'
-import type { ProjectionCheckpoint } from '@deepseek-ai/dsh-session-projection'
-import TokenMeter from '@deepseek-ai/dsh-token-meter'
+import { Context } from '@artifork/cordis'
+import { createAssistantMessage, createUserMessage } from '@artifork/llm'
+import SessionStore, { Session, SessionId, SessionLogOffset } from '@artifork/session'
+import SessionProjectionRegistry from '@artifork/session-projection'
+import type { SessionEvent } from '@artifork/session'
+import type { ProjectionCheckpoint } from '@artifork/session-projection'
+import TokenMeter from '@artifork/token-meter'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
 import { measurementProjectionDefinition } from '../src/measurement-projection.ts'
 

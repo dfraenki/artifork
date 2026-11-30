@@ -4,7 +4,7 @@
  * `202 Accepted`, and anything else is refused. No sessions, no SSE — every
  * call is self-contained, which keeps the endpoint stateless behind the web
  * server's connection fence.
- * @module @deepseek-ai/dsh-experimental-factory-mcp/protocol
+ * @module @artifork/experimental-factory-mcp/protocol
  */
 
 import type { McpRegistry, McpTool } from './mcp.ts'

@@ -3,12 +3,12 @@
  * mother stores in the harness home — never inside a checkout, so no clone,
  * commit, or publish record can ever carry the secret — and verifies against
  * the Cloudflare API v4 before any deployment runs.
- * @module @deepseek-ai/dsh-experimental-factory-cloudflare/connect
+ * @module @artifork/experimental-factory-cloudflare/connect
  */
 
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
-import { resolveDshHome } from '@deepseek-ai/dsh-home-paths'
+import { resolveDshHome } from '@artifork/home-paths'
 
 /** Directory inside the harness home that holds factory-level state. */
 export const CONNECTION_DIR = 'factory'

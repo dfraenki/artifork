@@ -3,7 +3,7 @@ description: "The factory's live verification: real HTTP probes of a clone's run
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-experimental-factory-verify-live
+# @artifork/experimental-factory-verify-live
 
 English | [中文](README.zh.md)
 

@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-host-plugin-inventory",
+  "name": "@artifork/host-plugin-inventory",
   "description": "Read-only Remote projection of current Cordis Loader plugin state",
   "version": "0.2.2-alpha.2",
   "publishConfig": {
@@ -49,24 +49,24 @@
     "zod": "4.4.3"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis-plugin-loader": "workspace:~",
-    "@deepseek-ai/dsh-agent-preset-registry": "workspace:*",
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh-typert-protocol": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~"
+    "@artifork/cordis-plugin-loader": "workspace:~",
+    "@artifork/agent-preset-registry": "workspace:*",
+    "@artifork/brand": "workspace:*",
+    "@artifork/typert-protocol": "workspace:*",
+    "@artifork/cordis": "workspace:~"
   },
   "peerDependenciesMeta": {
-    "@deepseek-ai/dsh-agent-preset-registry": {
+    "@artifork/agent-preset-registry": {
       "optional": true
     }
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-app-boot": "workspace:*",
-    "@deepseek-ai/dsh-package-manifest": "workspace:*",
-    "@deepseek-ai/cordis-plugin-loader": "workspace:~",
-    "@deepseek-ai/dsh-agent-preset-registry": "workspace:*",
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh-typert-protocol": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~"
+    "@artifork/app-boot": "workspace:*",
+    "@artifork/package-manifest": "workspace:*",
+    "@artifork/cordis-plugin-loader": "workspace:~",
+    "@artifork/agent-preset-registry": "workspace:*",
+    "@artifork/brand": "workspace:*",
+    "@artifork/typert-protocol": "workspace:*",
+    "@artifork/cordis": "workspace:~"
   }
 }

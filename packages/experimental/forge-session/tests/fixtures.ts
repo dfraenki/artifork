@@ -1,13 +1,13 @@
-import { Context } from '@deepseek-ai/cordis'
-import ForgeService, { changeRequestKey } from '@deepseek-ai/dsh-experimental-forge'
+import { Context } from '@artifork/cordis'
+import ForgeService, { changeRequestKey } from '@artifork/experimental-forge'
 import type {
   ChangeRequestKey, ChangeRequestRef, ChangeRequestSnapshot, ForgeActionFailure, ForgeFailure, ForgeProvider, ForgeReadiness,
   ForgeRepository,
-} from '@deepseek-ai/dsh-experimental-forge'
-import { createAssistantMessage, createToolResultMessage, ToolCallId } from '@deepseek-ai/dsh-llm'
-import SessionStore from '@deepseek-ai/dsh-session'
-import type { Session } from '@deepseek-ai/dsh-session'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
+} from '@artifork/experimental-forge'
+import { createAssistantMessage, createToolResultMessage, ToolCallId } from '@artifork/llm'
+import SessionStore from '@artifork/session'
+import type { Session } from '@artifork/session'
+import SessionProjectionRegistry from '@artifork/session-projection'
 import ForgeSessionService from '../src/index.ts'
 import type { Config } from '../src/index.ts'
 

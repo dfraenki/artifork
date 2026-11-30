@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-experimental-factory-metrics",
+  "name": "@artifork/experimental-factory-metrics",
   "description": "Experimental factory metrics: per-application loop telemetry and the factory-wide aggregate derived from each app's own files and git history, with a JSON snapshot route",
   "version": "0.2.2-alpha.2",
   "publishConfig": {
@@ -29,21 +29,21 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "@deepseek-ai/schemastery": "workspace:~"
+    "@artifork/schemastery": "workspace:~"
   },
   "peerDependencies": {
-    "@deepseek-ai/dsh-experimental-factory": "workspace:*",
-    "@deepseek-ai/dsh-experimental-factory-catalog": "workspace:*",
-    "@deepseek-ai/dsh-system-prompt": "workspace:*",
-    "@deepseek-ai/dsh-tools": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~"
+    "@artifork/experimental-factory": "workspace:*",
+    "@artifork/experimental-factory-catalog": "workspace:*",
+    "@artifork/system-prompt": "workspace:*",
+    "@artifork/tools": "workspace:*",
+    "@artifork/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-experimental-factory": "workspace:*",
-    "@deepseek-ai/dsh-experimental-factory-catalog": "workspace:*",
-    "@deepseek-ai/dsh-host-webserver": "workspace:*",
-    "@deepseek-ai/dsh-system-prompt": "workspace:*",
-    "@deepseek-ai/dsh-tools": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~"
+    "@artifork/experimental-factory": "workspace:*",
+    "@artifork/experimental-factory-catalog": "workspace:*",
+    "@artifork/host-webserver": "workspace:*",
+    "@artifork/system-prompt": "workspace:*",
+    "@artifork/tools": "workspace:*",
+    "@artifork/cordis": "workspace:~"
   }
 }

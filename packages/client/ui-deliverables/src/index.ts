@@ -4,8 +4,8 @@
  * dsh.client declaration.
  */
 
-import type { Context } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-workspace-changes/types'
+import type { Context } from '@artifork/cordis'
+import type {} from '@artifork/workspace-changes/types'
 import { registerPresentOpen } from './present-open.ts'
 
 /** Services required for change summaries and authenticated native opens. */

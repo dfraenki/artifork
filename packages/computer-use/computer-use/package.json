@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-computer-use",
+  "name": "@artifork/computer-use",
   "description": "Exclusive named computer-use provider registration",
   "version": "0.2.2-alpha.2",
   "publishConfig": {
@@ -34,11 +34,11 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-brand": "workspace:*"
+    "@artifork/cordis": "workspace:~",
+    "@artifork/brand": "workspace:*"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-brand": "workspace:*"
+    "@artifork/cordis": "workspace:~",
+    "@artifork/brand": "workspace:*"
   }
 }

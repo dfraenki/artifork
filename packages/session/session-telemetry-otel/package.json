@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-session-telemetry-otel",
+  "name": "@artifork/session-telemetry-otel",
   "description": "Feedback-authorized Session logs over byte-bounded OpenTelemetry HTTP requests",
   "version": "0.2.2-alpha.2",
   "publishConfig": {
@@ -30,35 +30,35 @@
   "license": "MIT",
   "dependencies": {
     "@opentelemetry/api-logs": "0.222.0",
-    "@deepseek-ai/schemastery": "workspace:~"
+    "@artifork/schemastery": "workspace:~"
   },
   "peerDependencies": {
-    "@deepseek-ai/dsh-command-feedback": "workspace:*",
-    "@deepseek-ai/dsh-message-feedback": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-telemetry": "workspace:*",
-    "@deepseek-ai/dsh-anonymous-user-id": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-otel": "workspace:*"
+    "@artifork/command-feedback": "workspace:*",
+    "@artifork/message-feedback": "workspace:*",
+    "@artifork/llm": "workspace:*",
+    "@artifork/session": "workspace:*",
+    "@artifork/session-telemetry": "workspace:*",
+    "@artifork/anonymous-user-id": "workspace:*",
+    "@artifork/cordis": "workspace:~",
+    "@artifork/otel": "workspace:*"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis-plugin-logger-console": "workspace:~",
-    "@deepseek-ai/cordis-plugin-loader": "workspace:~",
-    "@deepseek-ai/dsh-app-boot": "workspace:*",
-    "@deepseek-ai/dsh-bash-local": "workspace:*",
-    "@deepseek-ai/dsh-command-feedback": "workspace:*",
-    "@deepseek-ai/dsh-message-feedback": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-loader-smoke": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-checkpoint-policy": "workspace:*",
-    "@deepseek-ai/dsh-session-persistence-jsonl": "workspace:*",
-    "@deepseek-ai/dsh-session-telemetry": "workspace:*",
-    "@deepseek-ai/dsh-subprocess-local": "workspace:*",
-    "@deepseek-ai/dsh-anonymous-user-id": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-http-proxy": "workspace:*",
-    "@deepseek-ai/dsh-otel": "workspace:*"
+    "@artifork/cordis-plugin-logger-console": "workspace:~",
+    "@artifork/cordis-plugin-loader": "workspace:~",
+    "@artifork/app-boot": "workspace:*",
+    "@artifork/bash-local": "workspace:*",
+    "@artifork/command-feedback": "workspace:*",
+    "@artifork/message-feedback": "workspace:*",
+    "@artifork/llm": "workspace:*",
+    "@artifork/loader-smoke": "workspace:*",
+    "@artifork/session": "workspace:*",
+    "@artifork/session-checkpoint-policy": "workspace:*",
+    "@artifork/session-persistence-jsonl": "workspace:*",
+    "@artifork/session-telemetry": "workspace:*",
+    "@artifork/subprocess-local": "workspace:*",
+    "@artifork/anonymous-user-id": "workspace:*",
+    "@artifork/cordis": "workspace:~",
+    "@artifork/http-proxy": "workspace:*",
+    "@artifork/otel": "workspace:*"
   }
 }

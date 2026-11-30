@@ -1,5 +1,5 @@
 /**
- * @deepseek-ai/dsh-host-webserver — node:http route registration — node:https
+ * @artifork/host-webserver — node:http route registration — node:https
  * when `tls` names a certificate and key — with optional gzip, index injection
  * for the Peer a page speaks for, and one fallback seat. It serves no files;
  * the composing application owns dist serving. Electron uses file:// plus IPC
@@ -16,9 +16,9 @@ import { createServer as createSecureServer } from 'node:https'
 import { isIP, type AddressInfo } from 'node:net'
 import { resolve } from 'node:path'
 import type { Duplex } from 'node:stream'
-import { Context, Service } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
-import type { PeerScope } from '@deepseek-ai/dsh-typert-protocol'
+import { Context, Service } from '@artifork/cordis'
+import z from '@artifork/schemastery'
+import type { PeerScope } from '@artifork/typert-protocol'
 import compressionMiddleware from 'compression'
 import ipaddr from 'ipaddr.js'
 import Negotiator from 'negotiator'
@@ -27,7 +27,7 @@ import { renderIndexInjections, type IndexInjection } from './injections.ts'
 export { renderIndexInjections } from './injections.ts'
 export type { IndexInjection, IndexInjectionPlacement } from './injections.ts'
 
-declare module '@deepseek-ai/cordis' {
+declare module '@artifork/cordis' {
   interface Context {
     webServer: WebServer
   }

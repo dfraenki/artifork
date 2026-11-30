@@ -4,7 +4,7 @@
  * `.mutation-home/preview/`, and expose idempotent start, status, stop, and
  * HTTP probe operations. One instance, two observers: the user watches this
  * origin from the mother's UI and the agent probes the same one.
- * @module @deepseek-ai/dsh-experimental-factory-preview/preview
+ * @module @artifork/experimental-factory-preview/preview
  */
 
 import { spawn, type ChildProcess } from 'node:child_process'
@@ -15,7 +15,7 @@ import {
   SPAWN_RECORD_NAME,
   readSpawnRecord,
   type SpawnRecord,
-} from '@deepseek-ai/dsh-experimental-factory'
+} from '@artifork/experimental-factory'
 
 /** Clone-relative preview state directory, inside the git-excluded home. */
 export const PREVIEW_DIR_NAME = join(MUTATION_HOME_NAME, 'preview')

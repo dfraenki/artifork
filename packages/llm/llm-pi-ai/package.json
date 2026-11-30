@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-llm-pi-ai",
+  "name": "@artifork/llm-pi-ai",
   "description": "pi-ai-backed DeepSeek adapter for the DeepSeek Harness LLM seam (design-verification twin of dsh-llm-deepseek)",
   "version": "0.2.2-alpha.2",
   "publishConfig": {
@@ -29,43 +29,43 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/cordis-plugin-loader": "workspace:~",
-    "@deepseek-ai/dsh-attachment": "workspace:*",
-    "@deepseek-ai/dsh-authorization": "workspace:*",
-    "@deepseek-ai/dsh-credentials": "workspace:*",
-    "@deepseek-ai/dsh-fs": "workspace:*",
-    "@deepseek-ai/dsh-launch-environment": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-timeout": "workspace:*"
+    "@artifork/cordis": "workspace:~",
+    "@artifork/cordis-plugin-loader": "workspace:~",
+    "@artifork/attachment": "workspace:*",
+    "@artifork/authorization": "workspace:*",
+    "@artifork/credentials": "workspace:*",
+    "@artifork/fs": "workspace:*",
+    "@artifork/launch-environment": "workspace:*",
+    "@artifork/llm": "workspace:*",
+    "@artifork/timeout": "workspace:*"
   },
   "dependencies": {
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh-util-values": "workspace:*",
-    "@deepseek-ai/schemastery": "workspace:~",
+    "@artifork/brand": "workspace:*",
+    "@artifork/util-values": "workspace:*",
+    "@artifork/schemastery": "workspace:~",
     "@earendil-works/pi-ai": "^1.3.0"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/cordis-plugin-loader": "workspace:~",
-    "@deepseek-ai/dsh-agent-loop-testkit": "workspace:*",
-    "@deepseek-ai/dsh-attachment": "workspace:*",
-    "@deepseek-ai/dsh-authorization": "workspace:*",
-    "@deepseek-ai/dsh-credentials": "workspace:*",
-    "@deepseek-ai/dsh-fs": "workspace:*",
-    "@deepseek-ai/dsh-http-proxy": "workspace:*",
-    "@deepseek-ai/dsh-launch-environment": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-llm-deepseek": "workspace:*",
-    "@deepseek-ai/dsh-llm-deepseek-api-key": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-settings": "workspace:*",
-    "@deepseek-ai/dsh-timeout": "workspace:*",
-    "@deepseek-ai/dsh-tool-testkit": "workspace:*",
-    "@deepseek-ai/dsh-tools": "workspace:*"
+    "@artifork/cordis": "workspace:~",
+    "@artifork/cordis-plugin-loader": "workspace:~",
+    "@artifork/agent-loop-testkit": "workspace:*",
+    "@artifork/attachment": "workspace:*",
+    "@artifork/authorization": "workspace:*",
+    "@artifork/credentials": "workspace:*",
+    "@artifork/fs": "workspace:*",
+    "@artifork/http-proxy": "workspace:*",
+    "@artifork/launch-environment": "workspace:*",
+    "@artifork/llm": "workspace:*",
+    "@artifork/llm-deepseek": "workspace:*",
+    "@artifork/llm-deepseek-api-key": "workspace:*",
+    "@artifork/session": "workspace:*",
+    "@artifork/settings": "workspace:*",
+    "@artifork/timeout": "workspace:*",
+    "@artifork/tool-testkit": "workspace:*",
+    "@artifork/tools": "workspace:*"
   },
   "peerDependenciesMeta": {
-    "@deepseek-ai/cordis-plugin-loader": {
+    "@artifork/cordis-plugin-loader": {
       "optional": true
     }
   }

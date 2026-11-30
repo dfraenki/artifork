@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-creation-recommendations",
+  "name": "@artifork/creation-recommendations",
   "description": "Create persistent removable interface plugins from explicit conversation needs",
   "version": "0.2.2-alpha.2",
   "publishConfig": {
@@ -30,34 +30,34 @@
   },
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-tools": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-skill": "workspace:*"
+    "@artifork/cordis": "workspace:~",
+    "@artifork/llm": "workspace:*",
+    "@artifork/tools": "workspace:*",
+    "@artifork/session": "workspace:*",
+    "@artifork/skill": "workspace:*"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-tools": "workspace:*",
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-projection": "workspace:*",
-    "@deepseek-ai/dsh-plugin-manager": "workspace:*",
-    "@deepseek-ai/dsh-api-remote-access": "workspace:*",
-    "@deepseek-ai/dsh-subagent": "workspace:*",
-    "@deepseek-ai/dsh-app-boot": "workspace:*",
-    "@deepseek-ai/dsh-skill": "workspace:*",
-    "@deepseek-ai/dsh-sandbox-policy": "workspace:*",
-    "@deepseek-ai/dsh-tool-testkit": "workspace:*"
+    "@artifork/cordis": "workspace:~",
+    "@artifork/llm": "workspace:*",
+    "@artifork/tools": "workspace:*",
+    "@artifork/agent": "workspace:*",
+    "@artifork/session": "workspace:*",
+    "@artifork/session-projection": "workspace:*",
+    "@artifork/plugin-manager": "workspace:*",
+    "@artifork/api-remote-access": "workspace:*",
+    "@artifork/subagent": "workspace:*",
+    "@artifork/app-boot": "workspace:*",
+    "@artifork/skill": "workspace:*",
+    "@artifork/sandbox-policy": "workspace:*",
+    "@artifork/tool-testkit": "workspace:*"
   },
   "dependencies": {
     "yaml": "^2.9.0",
     "resolve.exports": "^2.0.3",
     "zod": "4.4.3",
-    "@deepseek-ai/dsh-client-ui-creation-recommendations": "workspace:*",
-    "@deepseek-ai/dsh-action-cards": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-action-cards": "workspace:*"
+    "@artifork/client-ui-creation-recommendations": "workspace:*",
+    "@artifork/action-cards": "workspace:*",
+    "@artifork/client-ui-action-cards": "workspace:*"
   },
   "files": [
     "icon.svg",

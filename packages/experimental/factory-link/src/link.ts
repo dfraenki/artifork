@@ -5,12 +5,12 @@
  * at each round boundary and appends its bounded reports to the outbox. Plain
  * file IO on one machine — the channel works even while the clone's web
  * server is down, and survives restarts of both sides.
- * @module @deepseek-ai/dsh-experimental-factory-link/link
+ * @module @artifork/experimental-factory-link/link
  */
 
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
-import { MUTATION_HOME_NAME } from '@deepseek-ai/dsh-experimental-factory'
+import { MUTATION_HOME_NAME } from '@artifork/experimental-factory'
 
 /** Clone-relative link directory, inside the git-excluded mutation home. */
 export const LINK_DIR_NAME = join(MUTATION_HOME_NAME, 'link')

@@ -1,6 +1,6 @@
 /** Account cancellation follows logged routes and the owning plugin lifetime. */
-import { Context } from '@deepseek-ai/cordis'
-import { LlmError } from '@deepseek-ai/dsh-llm'
+import { Context } from '@artifork/cordis'
+import { LlmError } from '@artifork/llm'
 import { expect, it, vi } from 'vitest'
 import { installAccountTaskCancellation } from '../src/account-tasks.ts'
 

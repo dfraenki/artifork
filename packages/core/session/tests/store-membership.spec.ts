@@ -1,16 +1,16 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import { deepFreeze } from '@deepseek-ai/dsh-util-values'
+import { Context } from '@artifork/cordis'
+import { deepFreeze } from '@artifork/util-values'
 import SessionStore, {
   appendPluginRecord,
   Session,
   SessionId,
   SessionLogOffset,
   SessionSeq,
-} from '@deepseek-ai/dsh-session'
-import type { SessionEvent } from '@deepseek-ai/dsh-session'
+} from '@artifork/session'
+import type { SessionEvent } from '@artifork/session'
 
-declare module '@deepseek-ai/dsh-session/types' {
+declare module '@artifork/session/types' {
   interface PluginRecordMap {
     'plugin:test/store-membership': { value: number }
   }

@@ -1,29 +1,29 @@
 /** Real Loader composition preserves retrievable source text outside the bounded preview. */
-import { executeToolFixture } from '@deepseek-ai/dsh-tool-testkit'
+import { executeToolFixture } from '@artifork/tool-testkit'
 
-import * as NativeToolExecutor from '@deepseek-ai/dsh-tool-executor-native'
+import * as NativeToolExecutor from '@artifork/tool-executor-native'
 import { mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { afterEach, describe, expect, it } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import Loader from '@deepseek-ai/cordis-plugin-loader'
-import Include from '@deepseek-ai/cordis-plugin-include'
-import { agentEvents, type Agent } from '@deepseek-ai/dsh-agent'
-import { createUserMessage, ToolCallId } from '@deepseek-ai/dsh-llm'
-import * as systemPromptPlugin from '@deepseek-ai/dsh-system-prompt'
-import * as toolsPlugin from '@deepseek-ai/dsh-tools'
-import * as fsPlugin from '@deepseek-ai/dsh-fs-local'
-import * as toolFsPlugin from '@deepseek-ai/dsh-tool-fs'
-import * as sessionPlugin from '@deepseek-ai/dsh-session'
-import * as sessionProjectionPlugin from '@deepseek-ai/dsh-session-projection'
-import * as workingDirectoryPlugin from '@deepseek-ai/dsh-working-directory'
-import { Session, SessionId } from '@deepseek-ai/dsh-session'
-import * as queryPlugin from '@deepseek-ai/dsh-session-query-sqlite'
-import * as referencePlugin from '@deepseek-ai/dsh-session-reference'
-import * as spillPlugin from '@deepseek-ai/dsh-spill-local'
-import { sessionDir } from '@deepseek-ai/dsh-spill-local'
+import { Context } from '@artifork/cordis'
+import Loader from '@artifork/cordis-plugin-loader'
+import Include from '@artifork/cordis-plugin-include'
+import { agentEvents, type Agent } from '@artifork/agent'
+import { createUserMessage, ToolCallId } from '@artifork/llm'
+import * as systemPromptPlugin from '@artifork/system-prompt'
+import * as toolsPlugin from '@artifork/tools'
+import * as fsPlugin from '@artifork/fs-local'
+import * as toolFsPlugin from '@artifork/tool-fs'
+import * as sessionPlugin from '@artifork/session'
+import * as sessionProjectionPlugin from '@artifork/session-projection'
+import * as workingDirectoryPlugin from '@artifork/working-directory'
+import { Session, SessionId } from '@artifork/session'
+import * as queryPlugin from '@artifork/session-query-sqlite'
+import * as referencePlugin from '@artifork/session-reference'
+import * as spillPlugin from '@artifork/spill-local'
+import { sessionDir } from '@artifork/spill-local'
 import * as sourcePlugin from './fixtures/source-session.ts'
 
 let context: Context | undefined
@@ -48,17 +48,17 @@ describe('session-reference real Loader composition', () => {
     await ctx.plugin(Loader)
     ctx.loader.builtins.include = Include
     const modules = new Map<string, unknown>([
-      ['@deepseek-ai/dsh-session', sessionPlugin],
-      ['@deepseek-ai/dsh-session-projection', sessionProjectionPlugin],
-      ['@deepseek-ai/dsh-working-directory', workingDirectoryPlugin],
-      ['@deepseek-ai/dsh-system-prompt', systemPromptPlugin],
-      ['@deepseek-ai/dsh-tools', toolsPlugin],
-      ['@deepseek-ai/dsh-tool-executor-native', NativeToolExecutor],
-      ['@deepseek-ai/dsh-fs-local', fsPlugin],
-      ['@deepseek-ai/dsh-tool-fs', toolFsPlugin],
-      ['@deepseek-ai/dsh-session-query-sqlite', queryPlugin],
-      ['@deepseek-ai/dsh-session-reference', referencePlugin],
-      ['@deepseek-ai/dsh-spill-local', spillPlugin],
+      ['@artifork/session', sessionPlugin],
+      ['@artifork/session-projection', sessionProjectionPlugin],
+      ['@artifork/working-directory', workingDirectoryPlugin],
+      ['@artifork/system-prompt', systemPromptPlugin],
+      ['@artifork/tools', toolsPlugin],
+      ['@artifork/tool-executor-native', NativeToolExecutor],
+      ['@artifork/fs-local', fsPlugin],
+      ['@artifork/tool-fs', toolFsPlugin],
+      ['@artifork/session-query-sqlite', queryPlugin],
+      ['@artifork/session-reference', referencePlugin],
+      ['@artifork/spill-local', spillPlugin],
       ['./source-session.ts', sourcePlugin],
     ])
     ctx.loader.internal = {

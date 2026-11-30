@@ -1,7 +1,7 @@
 import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import type { Context } from '@deepseek-ai/cordis'
+import type { Context } from '@artifork/cordis'
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 import * as observers from '../src/index.ts'
 import { saveProposal } from '../src/channel.ts'

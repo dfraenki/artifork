@@ -3,7 +3,7 @@ description: "工厂的循环遥测：每个应用的里程碑进度、尝试连
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-experimental-factory-metrics
+# @artifork/experimental-factory-metrics
 
 [English](README.md) | 中文
 

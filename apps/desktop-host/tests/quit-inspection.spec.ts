@@ -1,8 +1,8 @@
-import { Context } from '@deepseek-ai/cordis'
-import { JobId, JobRegistry } from '@deepseek-ai/dsh-jobs'
-import type { JobStatus, JobView } from '@deepseek-ai/dsh-jobs'
-import { SessionId } from '@deepseek-ai/dsh-session/types'
-import type { SessionActivity } from '@deepseek-ai/dsh-workspace'
+import { Context } from '@artifork/cordis'
+import { JobId, JobRegistry } from '@artifork/jobs'
+import type { JobStatus, JobView } from '@artifork/jobs'
+import { SessionId } from '@artifork/session/types'
+import type { SessionActivity } from '@artifork/workspace'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { installDesktopQuitInspection } from '../src/quit-inspection.ts'
 

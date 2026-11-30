@@ -1,14 +1,14 @@
 import { describe, expect, it } from 'vitest'
-import { CommandDefinitionId, type CommandDescriptor } from '@deepseek-ai/dsh-commands'
+import { CommandDefinitionId, type CommandDescriptor } from '@artifork/commands'
 import { queryCommand } from '../src/query-input.ts'
 
 const commands: readonly CommandDescriptor[] = [
-  { name: 'compact', definitionId: CommandDefinitionId('@deepseek-ai/dsh-command-compact'), description: 'Compact' },
-  { name: 'plan', definitionId: CommandDefinitionId('@deepseek-ai/dsh-plan-mode'), description: 'Plan', input: { hint: 'Task' } },
-  { name: 'goal', definitionId: CommandDefinitionId('@deepseek-ai/dsh-command-goal'), description: 'Goal', input: { hint: 'Goal' } },
-  { name: 'permission', definitionId: CommandDefinitionId('@deepseek-ai/dsh-permission-presets'), description: 'Permission', input: { hint: 'Preset' } },
-  { name: 'feedback', definitionId: CommandDefinitionId('@deepseek-ai/dsh-command-feedback'), description: 'Feedback', input: { hint: 'Feedback' } },
-  { name: 'export', definitionId: CommandDefinitionId('@deepseek-ai/dsh-session-log-export'), description: 'Export' },
+  { name: 'compact', definitionId: CommandDefinitionId('@artifork/command-compact'), description: 'Compact' },
+  { name: 'plan', definitionId: CommandDefinitionId('@artifork/plan-mode'), description: 'Plan', input: { hint: 'Task' } },
+  { name: 'goal', definitionId: CommandDefinitionId('@artifork/command-goal'), description: 'Goal', input: { hint: 'Goal' } },
+  { name: 'permission', definitionId: CommandDefinitionId('@artifork/permission-presets'), description: 'Permission', input: { hint: 'Preset' } },
+  { name: 'feedback', definitionId: CommandDefinitionId('@artifork/command-feedback'), description: 'Feedback', input: { hint: 'Feedback' } },
+  { name: 'export', definitionId: CommandDefinitionId('@artifork/session-log-export'), description: 'Export' },
 ]
 
 describe('SDK query text recognition', () => {
@@ -64,11 +64,11 @@ describe('SDK query text recognition', () => {
     expect(queryCommand('/compact', [])).toBeUndefined()
     expect(queryCommand('/export', [])).toBeUndefined()
     expect(queryCommand('/permission read-only', [])).toBeUndefined()
-    expect(queryCommand('/压缩', [{ name: 'prune', definitionId: CommandDefinitionId('@deepseek-ai/dsh-command-compact'), description: 'Renamed command' }]))
+    expect(queryCommand('/压缩', [{ name: 'prune', definitionId: CommandDefinitionId('@artifork/command-compact'), description: 'Renamed command' }]))
       .toBe('/prune')
-    expect(queryCommand('/权限 read-only', [{ name: 'access', definitionId: CommandDefinitionId('@deepseek-ai/dsh-permission-presets'), description: 'Renamed permission' }]))
+    expect(queryCommand('/权限 read-only', [{ name: 'access', definitionId: CommandDefinitionId('@artifork/permission-presets'), description: 'Renamed permission' }]))
       .toBe('/access read-only')
-    expect(queryCommand('/计划', [{ name: 'planning', definitionId: CommandDefinitionId('@deepseek-ai/dsh-plan-mode'), description: 'Renamed plan' }]))
+    expect(queryCommand('/计划', [{ name: 'planning', definitionId: CommandDefinitionId('@artifork/plan-mode'), description: 'Renamed plan' }]))
       .toBe('/planning')
     expect(queryCommand('/目标', [{ name: 'goal', description: 'Scoped goal' }])).toBeUndefined()
   })

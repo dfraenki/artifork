@@ -1,9 +1,9 @@
 /** One query projection for the permission page and activation guidance. */
-import type { Context } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-api-remotes/client'
-import type {} from '@deepseek-ai/dsh-cua/remote'
-import type { RemoteResult } from '@deepseek-ai/dsh-typert-protocol'
-import { createSnapshotStore, type SnapshotStore } from '@deepseek-ai/dsh-client-store'
+import type { Context } from '@artifork/cordis'
+import type {} from '@artifork/api-remotes/client'
+import type {} from '@artifork/cua/remote'
+import type { RemoteResult } from '@artifork/typert-protocol'
+import { createSnapshotStore, type SnapshotStore } from '@artifork/client-store'
 import type { CuaApplicationId, CuaApplicationState, CuaSystemPermission, CuaSystemPermissionState } from '../access-types.ts'
 
 interface PermissionData {

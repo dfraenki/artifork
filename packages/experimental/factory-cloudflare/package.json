@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-experimental-factory-cloudflare",
+  "name": "@artifork/experimental-factory-cloudflare",
   "description": "Experimental native Cloudflare integration for the factory: a harness-home-stored connection, native deployments of completed applications through wrangler, and the serverless Workers remix",
   "version": "0.2.2-alpha.2",
   "publishConfig": {
@@ -29,21 +29,21 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "@deepseek-ai/dsh-home-paths": "workspace:*",
-    "@deepseek-ai/schemastery": "workspace:~"
+    "@artifork/home-paths": "workspace:*",
+    "@artifork/schemastery": "workspace:~"
   },
   "peerDependencies": {
-    "@deepseek-ai/dsh-experimental-factory": "workspace:*",
-    "@deepseek-ai/dsh-experimental-factory-catalog": "workspace:*",
-    "@deepseek-ai/dsh-system-prompt": "workspace:*",
-    "@deepseek-ai/dsh-tools": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~"
+    "@artifork/experimental-factory": "workspace:*",
+    "@artifork/experimental-factory-catalog": "workspace:*",
+    "@artifork/system-prompt": "workspace:*",
+    "@artifork/tools": "workspace:*",
+    "@artifork/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-experimental-factory": "workspace:*",
-    "@deepseek-ai/dsh-experimental-factory-catalog": "workspace:*",
-    "@deepseek-ai/dsh-system-prompt": "workspace:*",
-    "@deepseek-ai/dsh-tools": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~"
+    "@artifork/experimental-factory": "workspace:*",
+    "@artifork/experimental-factory-catalog": "workspace:*",
+    "@artifork/system-prompt": "workspace:*",
+    "@artifork/tools": "workspace:*",
+    "@artifork/cordis": "workspace:~"
   }
 }

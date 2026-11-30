@@ -9,7 +9,7 @@ Everything the mutation loop builds is a plugin, in the clone exactly as in the 
 
 ## Package anatomy
 
-- **Location and naming**: packages live under a domain group directory (`packages/<group>/<package>/`); npm scope `@deepseek-ai/dsh-` plus the package name; ESM, TypeScript strict; `tsconfig.json` extending the group's shared config.
+- **Location and naming**: packages live under a domain group directory (`packages/<group>/<package>/`); npm scope `@artifork/` plus the package name; ESM, TypeScript strict; `tsconfig.json` extending the group's shared config.
 - **Two faces, one package** (when both are needed): the tool face registers agent-callable capabilities through composition effects; the client face registers UI into existing slots and holes. Both faces are mounted by the same package's composition entry, so a feature's agent tooling and its UI cannot drift apart.
 - **Model-visible means logged**: anything the model can observe goes through the existing logging vocabulary, never bare `console` calls.
 - **Locale keys**: user-visible strings live in the package's `locale/` files for every supported language; no hard-coded copy in components. Copy follows the locale-owned rule (see [dsh-client-ui-ux](../dsh-client-ui-ux/SKILL.md)).

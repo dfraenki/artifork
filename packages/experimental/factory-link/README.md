@@ -3,7 +3,7 @@ description: "The model-facing factory_message_clone, factory_clone_messages, an
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-experimental-factory-link
+# @artifork/experimental-factory-link
 
 English | [中文](README.zh.md)
 

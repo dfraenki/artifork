@@ -6,15 +6,15 @@
  * receives all of them; a project- or app-scoped endpoint only exposes that
  * slice. Factory-side only: a clone never serves the factory's own MCP
  * endpoint.
- * @module @deepseek-ai/dsh-experimental-factory-mcp
+ * @module @artifork/experimental-factory-mcp
  */
 
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
-import type { Context } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
-import { SPAWN_RECORD_NAME } from '@deepseek-ai/dsh-experimental-factory'
-import { assertSafeAppName } from '@deepseek-ai/dsh-experimental-factory-link'
+import type { Context } from '@artifork/cordis'
+import z from '@artifork/schemastery'
+import { SPAWN_RECORD_NAME } from '@artifork/experimental-factory'
+import { assertSafeAppName } from '@artifork/experimental-factory-link'
 import { MCP_ROUTE_PATH, handleMcpRequest } from './protocol.ts'
 import { buildRegistry, type McpRegistry, type McpScope } from './mcp.ts'
 

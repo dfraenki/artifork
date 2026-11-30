@@ -5,9 +5,9 @@ import {
   Session,
   SessionId,
   SessionLogOffset,
-} from '@deepseek-ai/dsh-session'
-import type { SessionEvent, SessionHeader } from '@deepseek-ai/dsh-session'
-import type { SessionFormatArtifact, SessionFormatHeader } from '@deepseek-ai/dsh-session-format'
+} from '@artifork/session'
+import type { SessionEvent, SessionHeader } from '@artifork/session'
+import type { SessionFormatArtifact, SessionFormatHeader } from '@artifork/session-format'
 import { currentSessionMessageProjections } from './message-projections.ts'
 
 /**

@@ -1,6 +1,6 @@
-import { Context } from '@deepseek-ai/cordis'
-import { RemoteError, TestRemote } from '@deepseek-ai/dsh-client-test-runtime'
-import type { BundleDetail } from '@deepseek-ai/dsh-api-remotes/client'
+import { Context } from '@artifork/cordis'
+import { RemoteError, TestRemote } from '@artifork/client-test-runtime'
+import type { BundleDetail } from '@artifork/api-remotes/client'
 import { expect, it, onTestFinished, vi } from 'vitest'
 import { BundleDetailController, bundleDetailKey } from '../src/client/detail-store.ts'
 

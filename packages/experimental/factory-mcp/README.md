@@ -3,7 +3,7 @@ description: "The factory MCP endpoint: expose Artifork itself and every spawned
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-experimental-factory-mcp
+# @artifork/experimental-factory-mcp
 
 English | [中文](README.zh.md)
 

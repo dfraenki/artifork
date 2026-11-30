@@ -1,8 +1,8 @@
-import * as NativeToolExecutor from '@deepseek-ai/dsh-tool-executor-native'
-import { Context } from '@deepseek-ai/cordis'
-import { CordisInspectRegistryService } from '@deepseek-ai/dsh-cordis-host-runner'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import ToolRegistry from '@deepseek-ai/dsh-tools'
+import * as NativeToolExecutor from '@artifork/tool-executor-native'
+import { Context } from '@artifork/cordis'
+import { CordisInspectRegistryService } from '@artifork/cordis-host-runner'
+import SystemPrompt from '@artifork/system-prompt'
+import ToolRegistry from '@artifork/tools'
 import { describe, expect, it } from 'vitest'
 import * as CordisInspectProviders from '../src/host.ts'
 

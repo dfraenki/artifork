@@ -1,9 +1,9 @@
-import * as NativeToolExecutor from '@deepseek-ai/dsh-tool-executor-native'
-import { Context } from '@deepseek-ai/cordis'
+import * as NativeToolExecutor from '@artifork/tool-executor-native'
+import { Context } from '@artifork/cordis'
 import { afterEach, describe, expect, it } from 'vitest'
-import ToolRuntime from '@deepseek-ai/dsh-tools'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import UserQuestionService from '@deepseek-ai/dsh-user-questions'
+import ToolRuntime from '@artifork/tools'
+import SystemPrompt from '@artifork/system-prompt'
+import UserQuestionService from '@artifork/user-questions'
 import { apply } from '../src/index.ts'
 
 let ctx: Context | undefined

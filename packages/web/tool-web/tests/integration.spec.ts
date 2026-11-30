@@ -5,24 +5,24 @@
  * nothing bypasses the tool registry. Fetch verifies world effects against loopback HTTP; search uses the real Exa provider
  * with only its network boundary stubbed.
  */
-import { executeToolFixture } from '@deepseek-ai/dsh-tool-testkit'
+import { executeToolFixture } from '@artifork/tool-testkit'
 
-import * as NativeToolExecutor from '@deepseek-ai/dsh-tool-executor-native'
+import * as NativeToolExecutor from '@artifork/tool-executor-native'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from 'node:http'
 import { AddressInfo } from 'node:net'
-import { Context } from '@deepseek-ai/cordis'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import { ToolCallId } from '@deepseek-ai/dsh-llm'
-import { createScope } from '@deepseek-ai/dsh-scope'
-import { SessionId } from '@deepseek-ai/dsh-session'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import ToolRuntime, { type ToolExecutionResult } from '@deepseek-ai/dsh-tools'
-import WebRuntime from '@deepseek-ai/dsh-web'
-import * as WebFetchLocal from '@deepseek-ai/dsh-web-fetch-http'
-import * as WebSearchExa from '@deepseek-ai/dsh-web-search-exa'
-import * as ToolWeb from '@deepseek-ai/dsh-tool-web'
-import * as TimeoutPolicy from '@deepseek-ai/dsh-tool-call-timeout-policy'
+import { Context } from '@artifork/cordis'
+import type { Agent } from '@artifork/agent'
+import { ToolCallId } from '@artifork/llm'
+import { createScope } from '@artifork/scope'
+import { SessionId } from '@artifork/session'
+import SystemPrompt from '@artifork/system-prompt'
+import ToolRuntime, { type ToolExecutionResult } from '@artifork/tools'
+import WebRuntime from '@artifork/web'
+import * as WebFetchLocal from '@artifork/web-fetch-http'
+import * as WebSearchExa from '@artifork/web-search-exa'
+import * as ToolWeb from '@artifork/tool-web'
+import * as TimeoutPolicy from '@artifork/tool-call-timeout-policy'
 
 const testToolSignal = new AbortController().signal
 

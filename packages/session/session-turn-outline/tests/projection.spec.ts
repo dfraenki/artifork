@@ -10,17 +10,17 @@
  */
 
 import { describe, expect, expectTypeOf, it } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import { createAssistantMessage, createUserMessage } from '@deepseek-ai/dsh-llm'
-import type { ContextFormed } from '@deepseek-ai/dsh-llm'
-import SessionStore, { SessionId, SessionLogOffset, SessionSeq } from '@deepseek-ai/dsh-session'
-import type { Session, SessionEvent } from '@deepseek-ai/dsh-session'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import * as SessionTurnOutlinePlugin from '@deepseek-ai/dsh-session-turn-outline'
-import { turnOutlineProjectionDefinition } from '@deepseek-ai/dsh-session-turn-outline/src/projection.ts'
-import type { TurnOutlineEntry, TurnOutlineState } from '@deepseek-ai/dsh-session-turn-outline/types'
+import { Context } from '@artifork/cordis'
+import { createAssistantMessage, createUserMessage } from '@artifork/llm'
+import type { ContextFormed } from '@artifork/llm'
+import SessionStore, { SessionId, SessionLogOffset, SessionSeq } from '@artifork/session'
+import type { Session, SessionEvent } from '@artifork/session'
+import SessionProjectionRegistry from '@artifork/session-projection'
+import * as SessionTurnOutlinePlugin from '@artifork/session-turn-outline'
+import { turnOutlineProjectionDefinition } from '@artifork/session-turn-outline/src/projection.ts'
+import type { TurnOutlineEntry, TurnOutlineState } from '@artifork/session-turn-outline/types'
 
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@artifork/llm' {
   interface MessageSourceMap {
     'test-injector': { kind: 'test-injector' } & ContextFormed
   }

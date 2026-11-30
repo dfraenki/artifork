@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-command-feedback",
+  "name": "@artifork/command-feedback",
   "description": "Log-only session feedback: the record event, the sessionFeedback Host Remote, and the human-facing slash command",
   "version": "0.2.2-alpha.2",
   "publishConfig": {
@@ -46,25 +46,25 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/dsh-commands": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-anonymous-user-id": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-typert-protocol": "workspace:*"
+    "@artifork/commands": "workspace:*",
+    "@artifork/session": "workspace:*",
+    "@artifork/anonymous-user-id": "workspace:*",
+    "@artifork/cordis": "workspace:~",
+    "@artifork/typert-protocol": "workspace:*"
   },
   "dependencies": {
     "zod": "4.4.3"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis-plugin-include": "workspace:~",
-    "@deepseek-ai/cordis-plugin-loader": "workspace:~",
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-agent-loop-testkit": "workspace:*",
-    "@deepseek-ai/dsh-commands": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-anonymous-user-id": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-typert-protocol": "workspace:*"
+    "@artifork/cordis-plugin-include": "workspace:~",
+    "@artifork/cordis-plugin-loader": "workspace:~",
+    "@artifork/agent": "workspace:*",
+    "@artifork/agent-loop-testkit": "workspace:*",
+    "@artifork/commands": "workspace:*",
+    "@artifork/llm": "workspace:*",
+    "@artifork/session": "workspace:*",
+    "@artifork/anonymous-user-id": "workspace:*",
+    "@artifork/cordis": "workspace:~",
+    "@artifork/typert-protocol": "workspace:*"
   }
 }

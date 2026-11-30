@@ -17,7 +17,7 @@ import {
   expandHomePath,
   resolveAgentsHome,
   resolveDshHome,
-} from '@deepseek-ai/dsh-home-paths'
+} from '@artifork/home-paths'
 
 afterEach(() => {
   vi.unstubAllEnvs()

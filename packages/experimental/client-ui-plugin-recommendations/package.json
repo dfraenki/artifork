@@ -7,7 +7,7 @@
   "main": "lib/index.js",
   "types": "lib/types/index.d.ts",
   "license": "MIT",
-  "name": "@deepseek-ai/dsh-client-ui-plugin-recommendations",
+  "name": "@artifork/client-ui-plugin-recommendations",
   "description": "Official plugin card body with catalog text and enabling",
   "repository": {
     "type": "git",
@@ -31,34 +31,34 @@
     "client": {
       "platform": "web",
       "inject": [
-        "@deepseek-ai/dsh-api-remotes",
-        "@deepseek-ai/dsh-client-locale",
-        "@deepseek-ai/dsh-client-ui-plugin-manager",
-        "@deepseek-ai/dsh-client-ui-action-cards"
+        "@artifork/api-remotes",
+        "@artifork/client-locale",
+        "@artifork/client-ui-plugin-manager",
+        "@artifork/client-ui-action-cards"
       ]
     }
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~"
+    "@artifork/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-api-remotes": "workspace:*",
-    "@deepseek-ai/dsh-client-locale": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-slots": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-primitives": "workspace:*",
+    "@artifork/cordis": "workspace:~",
+    "@artifork/llm": "workspace:*",
+    "@artifork/session": "workspace:*",
+    "@artifork/api-remotes": "workspace:*",
+    "@artifork/client-locale": "workspace:*",
+    "@artifork/client-ui-slots": "workspace:*",
+    "@artifork/client-ui-primitives": "workspace:*",
     "react": "^18.2.0",
-    "@deepseek-ai/dsh-plugin-recommendations": "workspace:*",
-    "@deepseek-ai/dsh-client-store": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-plugin-manager": "workspace:*",
-    "@deepseek-ai/dsh-typert-protocol": "workspace:*",
-    "@deepseek-ai/dsh-package-manifest": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-action-cards": "workspace:*",
-    "@deepseek-ai/dsh-action-cards": "workspace:*",
+    "@artifork/plugin-recommendations": "workspace:*",
+    "@artifork/client-store": "workspace:*",
+    "@artifork/client-ui-plugin-manager": "workspace:*",
+    "@artifork/typert-protocol": "workspace:*",
+    "@artifork/package-manifest": "workspace:*",
+    "@artifork/client-ui-action-cards": "workspace:*",
+    "@artifork/action-cards": "workspace:*",
     "zod": "4.4.3",
-    "@deepseek-ai/dsh-client-test-runtime": "workspace:*"
+    "@artifork/client-test-runtime": "workspace:*"
   },
   "files": [
     "locale/*.json",

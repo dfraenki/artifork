@@ -1,7 +1,7 @@
 import { writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import type { Context } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-subagent'
+import type { Context } from '@artifork/cordis'
+import type {} from '@artifork/subagent'
 
 export const name = 'subagent-settlement-marker'
 

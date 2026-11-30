@@ -7,14 +7,14 @@
  * `sidebar.settings` registrant's (ui-settings), followed by optional footer
  * actions in `sidebar.footer.action`.
  */
-import type { InjectFace, PropsLocale, PropsRenderSlots, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots'
-import type { ObservableSnapshot } from '@deepseek-ai/dsh-client-store'
-import type { WorkspaceId } from '@deepseek-ai/dsh-api-workspace-controller/client'
-import type { ShortcutCatalogEntry } from '@deepseek-ai/dsh-client-shortcuts/client'
-import type { MainPanelId } from '@deepseek-ai/dsh-client-ui-layout/client'
-import type { ProductEventMap } from '@deepseek-ai/dsh-client-product-analytics/client'
+import type { InjectFace, PropsLocale, PropsRenderSlots, PropsRuntime } from '@artifork/client-ui-slots'
+import type { ObservableSnapshot } from '@artifork/client-store'
+import type { WorkspaceId } from '@artifork/api-workspace-controller/client'
+import type { ShortcutCatalogEntry } from '@artifork/client-shortcuts/client'
+import type { MainPanelId } from '@artifork/client-ui-layout/client'
+import type { ProductEventMap } from '@artifork/client-product-analytics/client'
 
-declare module '@deepseek-ai/dsh-client-ui-slots' {
+declare module '@artifork/client-ui-slots' {
   interface SlotMap {
     /** Non-interactive notification inside the collapsed sidebar expand button. */
     'sidebar.toggle.badge': { kind: 'single'; scope: 'root'; owner: Record<never, never> }

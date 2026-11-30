@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-client-ui-trajectory",
+  "name": "@artifork/client-ui-trajectory",
   "description": "Trajectory event ledger and timing overview with live tool-result inspection",
   "version": "0.2.2-alpha.2",
   "publishConfig": {
@@ -40,11 +40,11 @@
   "dsh": {
     "client": {
       "inject": [
-        "@deepseek-ai/dsh-api-session-controller",
-        "@deepseek-ai/dsh-client-locale",
-        "@deepseek-ai/dsh-client-ui-conversation",
-        "@deepseek-ai/dsh-client-ui-renderer",
-        "@deepseek-ai/dsh-client-ui-session"
+        "@artifork/api-session-controller",
+        "@artifork/client-locale",
+        "@artifork/client-ui-conversation",
+        "@artifork/client-ui-renderer",
+        "@artifork/client-ui-session"
       ],
       "platform": "web"
     }
@@ -55,33 +55,33 @@
   },
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~"
+    "@artifork/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-client-locale": "workspace:*",
-    "@deepseek-ai/dsh-client-test-runtime": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-primitives": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-conversation": "workspace:*",
-    "@deepseek-ai/dsh-tool-executor-ptc": "workspace:*",
-    "@deepseek-ai/dsh-util-values": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-slots": "workspace:*",
-    "@deepseek-ai/dsh-compaction": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~",
+    "@artifork/agent": "workspace:*",
+    "@artifork/client-locale": "workspace:*",
+    "@artifork/client-test-runtime": "workspace:*",
+    "@artifork/client-ui-primitives": "workspace:*",
+    "@artifork/client-ui-conversation": "workspace:*",
+    "@artifork/tool-executor-ptc": "workspace:*",
+    "@artifork/util-values": "workspace:*",
+    "@artifork/client-ui-slots": "workspace:*",
+    "@artifork/compaction": "workspace:*",
+    "@artifork/cordis": "workspace:~",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
-    "@deepseek-ai/dsh-client-store": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-chat": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-api-session-controller": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-renderer": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-session": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-attachment": "workspace:*",
+    "@artifork/client-store": "workspace:*",
+    "@artifork/client-ui-chat": "workspace:*",
+    "@artifork/session": "workspace:*",
+    "@artifork/api-session-controller": "workspace:*",
+    "@artifork/client-ui-renderer": "workspace:*",
+    "@artifork/client-ui-session": "workspace:*",
+    "@artifork/llm": "workspace:*",
+    "@artifork/attachment": "workspace:*",
     "@tanstack/react-virtual": "3.14.10",
     "diff": "^9.0.0",
-    "@deepseek-ai/dsh-api-gateway": "workspace:*",
-    "@deepseek-ai/dsh-tools": "workspace:*"
+    "@artifork/api-gateway": "workspace:*",
+    "@artifork/tools": "workspace:*"
   },
   "files": [
     "locale/*.json",
@@ -94,8 +94,8 @@
     "lib/typert.remote-client.d.ts"
   ],
   "dependencies": {
-    "@deepseek-ai/dsh-typert-protocol": "workspace:*",
+    "@artifork/typert-protocol": "workspace:*",
     "zod": "4.4.3",
-    "@deepseek-ai/schemastery": "workspace:~"
+    "@artifork/schemastery": "workspace:~"
   }
 }

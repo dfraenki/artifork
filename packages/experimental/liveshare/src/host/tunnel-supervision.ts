@@ -4,15 +4,15 @@
  * The gateway worker process carries every share this host publishes, so this module owns its
  * lifetime: the commands sent over IPC, the settlements that resolve a pending registration, the
  * timers that re-register or remove a share, and the credential state each registration presents.
- * @module @deepseek-ai/dsh-experimental-liveshare/src/host/tunnel-supervision
+ * @module @artifork/experimental-liveshare/src/host/tunnel-supervision
  */
 
 import { randomBytes } from 'node:crypto'
 import { base64Url } from './base64-url.ts'
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
-import type { Context } from '@deepseek-ai/cordis'
-import type { IdentityActor, TunnelShareSpec, TunnelWorkerEvent } from '@deepseek-ai/dsh-experimental-liveshare-protocol'
+import type { Context } from '@artifork/cordis'
+import type { IdentityActor, TunnelShareSpec, TunnelWorkerEvent } from '@artifork/experimental-liveshare-protocol'
 import type {
   ClaimOutcome,
   OwnerIdentityStatus,
@@ -32,7 +32,7 @@ import {
 import type { OwnerShare } from './owner-types.ts'
 import type { RelayAuthority } from './relay-authority.ts'
 import { normalizeRelayUrl } from './relay-url.ts'
-import type { ShareRpcActor } from '@deepseek-ai/dsh-experimental-liveshare-protocol'
+import type { ShareRpcActor } from '@artifork/experimental-liveshare-protocol'
 import type { ViewerReadService } from './viewer-read.ts'
 import { TunnelWorker, type TunnelWorkerInput } from './tunnel-worker.ts'
 import { isRecord } from './wire-json.ts'

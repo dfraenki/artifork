@@ -6,7 +6,7 @@ import { join } from 'node:path'
 import { promisify } from 'node:util'
 import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/client'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
-import { readLinkMessages } from '@deepseek-ai/dsh-experimental-factory-link'
+import { readLinkMessages } from '@artifork/experimental-factory-link'
 import { buildRegistry } from '../src/mcp.ts'
 import { handleMcpRequest } from '../src/protocol.ts'
 

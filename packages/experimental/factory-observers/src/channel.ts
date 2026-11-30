@@ -3,7 +3,7 @@
  * mutation agent: evidence-validated proposals under `.coaches/proposals/`,
  * newest-wins supersede per topic, one size-capped governed section, and the
  * skill master's pause flag. Pure mechanics — no model judgment here.
- * @module @deepseek-ai/dsh-experimental-factory-observers/channel
+ * @module @artifork/experimental-factory-observers/channel
  */
 
 import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises'

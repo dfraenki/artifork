@@ -2,7 +2,7 @@
  * Isolated self-replication: clone this checkout into a fresh directory, wire
  * its own home, port, and goal, and commit the mutation baseline. The mother
  * checkout is read-only input; every write lands inside the clone.
- * @module @deepseek-ai/dsh-experimental-factory/spawn
+ * @module @artifork/experimental-factory/spawn
  */
 
 import { createHash } from 'node:crypto'
@@ -11,7 +11,7 @@ import { access, appendFile, constants, cp, mkdir, readFile, readdir, writeFile 
 import { createServer } from 'node:net'
 import { basename, join } from 'node:path'
 import { promisify } from 'node:util'
-import { PROFILE_TEMPLATES } from '@deepseek-ai/dsh-official-bundles'
+import { PROFILE_TEMPLATES } from '@artifork/official-bundles'
 
 const execFileP = promisify(execFile)
 
@@ -28,7 +28,7 @@ export const MUTATION_HOME_NAME = '.mutation-home'
 export const CLONE_PROFILE_NAME = 'web'
 
 /** The optional bundle the clone's profile selects so its first boot carries the factory. */
-export const FACTORY_BUNDLE_NAME = '@deepseek-ai/dsh-experimental-factory-bundle'
+export const FACTORY_BUNDLE_NAME = '@artifork/experimental-factory-bundle'
 
 /** Checkout-local home directory for rehearsal records and distilled skill candidates. */
 export const REHEARSAL_HOME_NAME = '.rehearsal-home'

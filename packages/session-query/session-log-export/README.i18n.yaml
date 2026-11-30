@@ -5,78 +5,78 @@
 /:
   en: 2ed4e25828621cc5
   zh: e9aa38b58d716093
-/deepseek-ai-dsh-session-log-export:
-  en: eea87f5da57ff494
-  zh: db388203522b840f
-/deepseek-ai-dsh-session-log-export/summary:
+/artifork-session-log-export:
+  en: d88e1ef95e36d0ab
+  zh: 50066ace546add2e
+/artifork-session-log-export/summary:
   en: ee7d348dd7fe684f
   zh: 6cd6d5d644176355
-/deepseek-ai-dsh-session-log-export/table-of-contents:
+/artifork-session-log-export/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
-/deepseek-ai-dsh-session-log-export/use-this-package:
+/artifork-session-log-export/use-this-package:
   en: bb12bdeafa8571b5
   zh: e7df75c03478f7ed
-/deepseek-ai-dsh-session-log-export/use-this-package/copy-session-as-markdown:
+/artifork-session-log-export/use-this-package/copy-session-as-markdown:
   en: 55c163a4ae5b8d5d
   zh: c1dac154ed1fa56d
-/deepseek-ai-dsh-session-log-export/use-this-package/when-to-choose-it:
+/artifork-session-log-export/use-this-package/when-to-choose-it:
   en: 4011f686afd24f09
   zh: 2710b9995c80ba1f
-/deepseek-ai-dsh-session-log-export/use-this-package/backend-conversion:
+/artifork-session-log-export/use-this-package/backend-conversion:
   en: 252bc78a7850557a
   zh: e695658a94c8c2bf
-/deepseek-ai-dsh-session-log-export/use-this-package/composition:
+/artifork-session-log-export/use-this-package/composition:
   en: 4168a2d3e653ab73
   zh: 8bf955cfab7b08e2
-/deepseek-ai-dsh-session-log-export/use-this-package/configuration:
+/artifork-session-log-export/use-this-package/configuration:
   en: 377a0d8860c46f63
   zh: 9eb7698f813b2fa3
-/deepseek-ai-dsh-session-log-export/use-this-package/command-contract:
+/artifork-session-log-export/use-this-package/command-contract:
   en: 26329688b9a924a7
   zh: 94e21c10fdcfc1ac
-/deepseek-ai-dsh-session-log-export/use-this-package/what-to-expect:
+/artifork-session-log-export/use-this-package/what-to-expect:
   en: 44be1f1d1903d12a
   zh: c8f1eb5b92b71a30
-/deepseek-ai-dsh-session-log-export/use-this-package/failures:
+/artifork-session-log-export/use-this-package/failures:
   en: e92a382bebfe99e3
   zh: 671178b06808bfb9
-/deepseek-ai-dsh-session-log-export/understand-the-implementation:
+/artifork-session-log-export/understand-the-implementation:
   en: 7cb82a6851405f95
   zh: b8c525170d19dc6c
-/deepseek-ai-dsh-session-log-export/understand-the-implementation/design-split:
+/artifork-session-log-export/understand-the-implementation/design-split:
   en: 3bb8e18b107c353f
   zh: 3cc45ce2b5699066
-/deepseek-ai-dsh-session-log-export/understand-the-implementation/download-flow:
+/artifork-session-log-export/understand-the-implementation/download-flow:
   en: bd46d2fa1273a6a4
   zh: 4d3eb2cf0a9bf12b
-/deepseek-ai-dsh-session-log-export/understand-the-implementation/markdown-copy-flow:
+/artifork-session-log-export/understand-the-implementation/markdown-copy-flow:
   en: d4e02b56ffb8ee8a
   zh: 0a329039788a13ee
-/deepseek-ai-dsh-session-log-export/further-exploration:
+/artifork-session-log-export/further-exploration:
   en: 8eef7e6c58c9f962
   zh: 6c720c91c7f26299
-/deepseek-ai-dsh-session-log-export/model-experience:
+/artifork-session-log-export/model-experience:
   en: 215e7ba838619b7b
   zh: a311da3843709f90
-/deepseek-ai-dsh-session-log-export/model-experience/human-export-and-copy-controls:
+/artifork-session-log-export/model-experience/human-export-and-copy-controls:
   en: fc738fb50c699115
   zh: d9184c11b904d36c
-/deepseek-ai-dsh-session-log-export/model-experience/human-export-and-copy-controls/what-the-model-sees:
+/artifork-session-log-export/model-experience/human-export-and-copy-controls/what-the-model-sees:
   en: e7784b93213942e5
   zh: 598c2ce6af076d2f
-/deepseek-ai-dsh-session-log-export/model-experience/human-export-and-copy-controls/token-effect:
+/artifork-session-log-export/model-experience/human-export-and-copy-controls/token-effect:
   en: 312b2def8b2cd7d4
   zh: 9af5e3a7cd12ce65
-/deepseek-ai-dsh-session-log-export/model-experience/human-export-and-copy-controls/kv-cache-effect:
+/artifork-session-log-export/model-experience/human-export-and-copy-controls/kv-cache-effect:
   en: 61e7dbf79010d071
   zh: 29294355598c0476
-/deepseek-ai-dsh-session-log-export/known-limitations-and-deferred-work:
+/artifork-session-log-export/known-limitations-and-deferred-work:
   en: 961c206403204080
   zh: c0cea2c965cc0b1b
-/deepseek-ai-dsh-session-log-export/known-limitations-and-deferred-work/dev-note:
+/artifork-session-log-export/known-limitations-and-deferred-work/dev-note:
   en: 4ee4d24c26c127bf
   zh: 1facdfbfa3ccefbc
-/deepseek-ai-dsh-session-log-export/known-limitations-and-deferred-work/dev-note/future-export-destinations-beyond-the-browser:
+/artifork-session-log-export/known-limitations-and-deferred-work/dev-note/future-export-destinations-beyond-the-browser:
   en: 820a5a5f2c5471cd
   zh: 59d5852372a1f3ed

@@ -3,7 +3,7 @@ description: "The model-facing preview_start, preview_status, preview_stop, and 
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-experimental-factory-preview
+# @artifork/experimental-factory-preview
 
 English | [中文](README.zh.md)
 

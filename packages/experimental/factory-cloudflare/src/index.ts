@@ -5,16 +5,16 @@
  * manifest of a completed application, and `factory_remix` restructures a
  * completed application into a proper Cloudflare Workers project. Factory
  * side only: a clone never connects, deploys, or remixes itself.
- * @module @deepseek-ai/dsh-experimental-factory-cloudflare
+ * @module @artifork/experimental-factory-cloudflare
  */
 
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
-import type { Context } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
-import type { ContentBlock } from '@deepseek-ai/dsh-llm'
-import { defineTool } from '@deepseek-ai/dsh-tools'
-import { SPAWN_RECORD_NAME } from '@deepseek-ai/dsh-experimental-factory'
+import type { Context } from '@artifork/cordis'
+import z from '@artifork/schemastery'
+import type { ContentBlock } from '@artifork/llm'
+import { defineTool } from '@artifork/tools'
+import { SPAWN_RECORD_NAME } from '@artifork/experimental-factory'
 import type { CloudflareAccount, CloudflareApiOptions } from './connect.ts'
 import type { CommandRunner } from './deploy.ts'
 import { loadConnection, resolveConnectionHome, saveConnection, verifyConnection } from './connect.ts'

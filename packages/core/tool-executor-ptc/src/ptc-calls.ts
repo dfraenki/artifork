@@ -1,7 +1,7 @@
 /** Cancellation and settlement of complete PTC calls, including nested tools. */
-import type { Context } from '@deepseek-ai/cordis'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import type { SandboxMode } from '@deepseek-ai/dsh-sandbox'
+import type { Context } from '@artifork/cordis'
+import type { SessionId } from '@artifork/session'
+import type { SandboxMode } from '@artifork/sandbox'
 
 interface Call {
   mode: SandboxMode

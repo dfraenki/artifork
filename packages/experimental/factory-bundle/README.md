@@ -3,7 +3,7 @@ description: "Enable the Artifork software factory from the Plugins page: isolat
 kind: "package-bundle"
 ---
 
-# @deepseek-ai/dsh-experimental-factory-bundle
+# @artifork/experimental-factory-bundle
 
 English | [中文](README.zh.md)
 

@@ -1,17 +1,17 @@
 /** Reference observation through Cordis services without a platform shell or CLI process. */
 
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import type { Context } from '@deepseek-ai/cordis'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import LlmRuntime, { ToolCallId } from '@deepseek-ai/dsh-llm'
-import { pluginRecordOf, SessionId } from '@deepseek-ai/dsh-session'
-import ShellExecutor from '@deepseek-ai/dsh-shell'
-import type { ShellExecRequest, ShellExecSpec, ShellExecution, ShellRunResult } from '@deepseek-ai/dsh-shell'
-import * as ShellEnv from '@deepseek-ai/dsh-shell-env'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import ToolRuntime from '@deepseek-ai/dsh-tools'
-import type { ToolExecution, ToolExecutionResult, ToolExecutionToken } from '@deepseek-ai/dsh-tools'
+import type { Context } from '@artifork/cordis'
+import AgentRegistry from '@artifork/agent'
+import AgentLoop from '@artifork/agent-loop'
+import LlmRuntime, { ToolCallId } from '@artifork/llm'
+import { pluginRecordOf, SessionId } from '@artifork/session'
+import ShellExecutor from '@artifork/shell'
+import type { ShellExecRequest, ShellExecSpec, ShellExecution, ShellRunResult } from '@artifork/shell'
+import * as ShellEnv from '@artifork/shell-env'
+import SystemPrompt from '@artifork/system-prompt'
+import ToolRuntime from '@artifork/tools'
+import type { ToolExecution, ToolExecutionResult, ToolExecutionToken } from '@artifork/tools'
 import { bench, pullUrl } from './fixtures.ts'
 
 const contexts: Context[] = []

@@ -4,13 +4,13 @@
  * `preview_status` and `preview_probe` verify the shared instance the user
  * watches, and `preview_stop` ends it. The user and the agent always see one
  * origin, so verification evidence and user experience cannot diverge.
- * @module @deepseek-ai/dsh-experimental-factory-preview
+ * @module @artifork/experimental-factory-preview
  */
 
-import type { Context } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
-import type { ContentBlock } from '@deepseek-ai/dsh-llm'
-import { defineTool } from '@deepseek-ai/dsh-tools'
+import type { Context } from '@artifork/cordis'
+import z from '@artifork/schemastery'
+import type { ContentBlock } from '@artifork/llm'
+import { defineTool } from '@artifork/tools'
 import {
   type ProbeReport,
   type StartReport,

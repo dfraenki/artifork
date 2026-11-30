@@ -2,7 +2,7 @@
  * The Artifork catalog: every spawned application reports its own state from
  * its own files and git history, and each completed app carries its publish
  * decision as a committed record. The catalog keeps no state of its own.
- * @module @deepseek-ai/dsh-experimental-factory-catalog/catalog
+ * @module @artifork/experimental-factory-catalog/catalog
  */
 
 import type { Dirent } from 'node:fs'
@@ -20,7 +20,7 @@ import {
   runGit,
   type GoalMilestone,
   type ParsedGoal,
-} from '@deepseek-ai/dsh-experimental-factory'
+} from '@artifork/experimental-factory'
 
 /** The publish record every completed app carries once a decision is made. */
 export const PUBLISH_RECORD_NAME = 'PUBLISH_RECORD.json'
@@ -213,7 +213,7 @@ export function renderManifest(app: string, target: PublishTarget, surface: 'web
     lines.push(
       '```sh',
       'pnpm install --frozen-lockfile',
-      'pnpm --filter @deepseek-ai/dsh-web run build',
+      'pnpm --filter @artifork/web run build',
       'npx wrangler pages deploy apps/web/dist',
       '```',
     )
@@ -221,7 +221,7 @@ export function renderManifest(app: string, target: PublishTarget, surface: 'web
     lines.push(
       '```sh',
       'pnpm install --frozen-lockfile',
-      'pnpm --filter @deepseek-ai/dsh-web run build',
+      'pnpm --filter @artifork/web run build',
       '# upload the built output and the node runtime to the VPS, then:',
       'node node_modules/.bin/dsh web --port 8080',
       '```',

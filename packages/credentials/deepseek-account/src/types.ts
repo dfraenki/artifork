@@ -1,7 +1,7 @@
 /** Client-supplied request identity and client-safe account state; credentials never cross this projection. */
-import type {} from '@deepseek-ai/cordis'
-import type { Branded } from '@deepseek-ai/dsh-brand'
-import type { JsonValue } from '@deepseek-ai/dsh-util-values'
+import type {} from '@artifork/cordis'
+import type { Branded } from '@artifork/brand'
+import type { JsonValue } from '@artifork/util-values'
 
 /** Identity of the requesting UI for one account operation; the Host derives Platform request headers from it. */
 export interface AccountClientMetadata {
@@ -85,7 +85,7 @@ export interface AccountBonusBatch {
   readonly bonuses: readonly AccountBonusNotification[]
 }
 
-declare module '@deepseek-ai/cordis' {
+declare module '@artifork/cordis' {
   interface Events {
     /** Server rejection removed the current account credential; this notification is not replayed.
      * @mode emit

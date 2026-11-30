@@ -1,18 +1,18 @@
-import { executeToolFixture } from '@deepseek-ai/dsh-tool-testkit'
+import { executeToolFixture } from '@artifork/tool-testkit'
 import { describe, expect, it } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import { createUserMessage, ToolCallId  } from '@deepseek-ai/dsh-llm'
-import type { ContextFormed } from '@deepseek-ai/dsh-llm'
-import { SessionId, type SessionEvent } from '@deepseek-ai/dsh-session'
-import { defineContentToolFixture } from '@deepseek-ai/dsh-tool-testkit'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import { mountAgentLoopTestDependencies } from '@deepseek-ai/dsh-agent-loop-testkit'
-import * as RepeatToolGuard from '@deepseek-ai/dsh-repeat-tool-reminder'
-import type { Config } from '@deepseek-ai/dsh-repeat-tool-reminder'
+import { Context } from '@artifork/cordis'
+import { createUserMessage, ToolCallId  } from '@artifork/llm'
+import type { ContextFormed } from '@artifork/llm'
+import { SessionId, type SessionEvent } from '@artifork/session'
+import { defineContentToolFixture } from '@artifork/tool-testkit'
+import type { Agent } from '@artifork/agent'
+import AgentLoop from '@artifork/agent-loop'
+import { mountAgentLoopTestDependencies } from '@artifork/agent-loop-testkit'
+import * as RepeatToolGuard from '@artifork/repeat-tool-reminder'
+import type { Config } from '@artifork/repeat-tool-reminder'
 import { MockAdapter, textResponse, toolCallResponse } from '../../../core/agent-loop/tests/mock-adapter.ts'
 
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@artifork/llm' {
   interface MessageSourceMap {
     'test': { kind: 'test' } & ContextFormed
   }

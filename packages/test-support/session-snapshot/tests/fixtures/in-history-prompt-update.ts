@@ -1,6 +1,6 @@
-import type { Context } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-system-prompt'
-import type {} from '@deepseek-ai/dsh-tools'
+import type { Context } from '@artifork/cordis'
+import type {} from '@artifork/system-prompt'
+import type {} from '@artifork/tools'
 
 export const name = 'in-history-prompt-update'
 export const inject = ['systemPrompt']

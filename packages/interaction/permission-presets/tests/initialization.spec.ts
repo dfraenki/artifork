@@ -1,10 +1,10 @@
 /** Permission admission must finish before Agent creation completes. */
-import { Context } from '@deepseek-ai/cordis'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import { mountAgentLoopTestDependencies } from '@deepseek-ai/dsh-agent-loop-testkit'
-import PermissionPresetService, { AUTO_PRESET } from '@deepseek-ai/dsh-permission-presets'
-import { Session, SessionId } from '@deepseek-ai/dsh-session'
-import ApprovalService from '@deepseek-ai/dsh-user-approval'
+import { Context } from '@artifork/cordis'
+import AgentLoop from '@artifork/agent-loop'
+import { mountAgentLoopTestDependencies } from '@artifork/agent-loop-testkit'
+import PermissionPresetService, { AUTO_PRESET } from '@artifork/permission-presets'
+import { Session, SessionId } from '@artifork/session'
+import ApprovalService from '@artifork/user-approval'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
 
 async function setup() {

@@ -3,7 +3,7 @@ description: "工厂 MCP 端点：通过 Model Context Protocol 暴露 Artifork 
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-experimental-factory-mcp
+# @artifork/experimental-factory-mcp
 
 [English](README.md) | 中文
 

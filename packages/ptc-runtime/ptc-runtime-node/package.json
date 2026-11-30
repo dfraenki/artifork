@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-ptc-runtime-node",
+  "name": "@artifork/ptc-runtime-node",
   "description": "Node PTC execution with async function, REPL and VM Script evaluators and optional retained state",
   "version": "0.2.2-alpha.2",
   "publishConfig": {
@@ -39,34 +39,34 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-ptc-runtime": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-timeout": "workspace:*",
-    "@deepseek-ai/dsh-fs": "workspace:*",
-    "@deepseek-ai/dsh-subprocess": "workspace:*",
-    "@deepseek-ai/dsh-sandbox": "workspace:*",
-    "@deepseek-ai/dsh-sandbox-policy": "workspace:*"
+    "@artifork/cordis": "workspace:~",
+    "@artifork/ptc-runtime": "workspace:*",
+    "@artifork/session": "workspace:*",
+    "@artifork/timeout": "workspace:*",
+    "@artifork/fs": "workspace:*",
+    "@artifork/subprocess": "workspace:*",
+    "@artifork/sandbox": "workspace:*",
+    "@artifork/sandbox-policy": "workspace:*"
   },
   "dependencies": {
-    "@deepseek-ai/dsh-util-values": "workspace:*",
-    "@deepseek-ai/schemastery": "workspace:~",
+    "@artifork/util-values": "workspace:*",
+    "@artifork/schemastery": "workspace:~",
     "acorn": "^8.18.0",
     "acorn-walk": "^8.3.5",
     "birpc": "4.2.0"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-ptc-runtime": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-timeout": "workspace:*",
-    "@deepseek-ai/dsh-fs": "workspace:*",
-    "@deepseek-ai/dsh-subprocess": "workspace:*",
-    "@deepseek-ai/dsh-sandbox": "workspace:*",
-    "@deepseek-ai/dsh-sandbox-policy": "workspace:*",
-    "@deepseek-ai/dsh-fs-local": "workspace:*",
-    "@deepseek-ai/dsh-subprocess-local": "workspace:*",
-    "@deepseek-ai/dsh-session-projection": "workspace:*",
-    "@deepseek-ai/dsh-sandbox-local": "workspace:*"
+    "@artifork/cordis": "workspace:~",
+    "@artifork/ptc-runtime": "workspace:*",
+    "@artifork/session": "workspace:*",
+    "@artifork/timeout": "workspace:*",
+    "@artifork/fs": "workspace:*",
+    "@artifork/subprocess": "workspace:*",
+    "@artifork/sandbox": "workspace:*",
+    "@artifork/sandbox-policy": "workspace:*",
+    "@artifork/fs-local": "workspace:*",
+    "@artifork/subprocess-local": "workspace:*",
+    "@artifork/session-projection": "workspace:*",
+    "@artifork/sandbox-local": "workspace:*"
   }
 }

@@ -2,28 +2,28 @@
 
 import { Readable } from 'node:stream'
 import { afterEach, describe, expect, it } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
+import { Context } from '@artifork/cordis'
+import { brandString } from '@artifork/brand'
+import AgentRegistry from '@artifork/agent'
 import type {
   Agent,
   AgentHandle,
   AssistantStreamFrame,
   CreateAgentOptions,
   ResumeAgentOptions,
-} from '@deepseek-ai/dsh-agent'
-import AgentDefaultModelConfig from '@deepseek-ai/dsh-agent-default-model'
-import { LlmAttemptId, ReasoningEffortId, ToolCallId, createAssistantMessage, createToolResultMessage, createUserMessage, type MessageId, type StreamChunk } from '@deepseek-ai/dsh-llm'
-import SessionStore, { SessionLogOffset } from '@deepseek-ai/dsh-session'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import SandboxPolicyService from '@deepseek-ai/dsh-sandbox-policy'
-import ApprovalService, { setApprovalPolicy, type ApprovalPolicy } from '@deepseek-ai/dsh-user-approval'
-import type { Session, SessionId, UserMessage } from '@deepseek-ai/dsh-session'
-import { SessionQueryError } from '@deepseek-ai/dsh-session-query'
-import { AgentModel, modelSelectionProjectionDefinition } from '@deepseek-ai/dsh-agent'
-import { createInboxStub, provideWorkingDirectoryFixture } from '@deepseek-ai/dsh-agent-loop-testkit'
+} from '@artifork/agent'
+import AgentDefaultModelConfig from '@artifork/agent-default-model'
+import { LlmAttemptId, ReasoningEffortId, ToolCallId, createAssistantMessage, createToolResultMessage, createUserMessage, type MessageId, type StreamChunk } from '@artifork/llm'
+import SessionStore, { SessionLogOffset } from '@artifork/session'
+import SessionProjectionRegistry from '@artifork/session-projection'
+import SandboxPolicyService from '@artifork/sandbox-policy'
+import ApprovalService, { setApprovalPolicy, type ApprovalPolicy } from '@artifork/user-approval'
+import type { Session, SessionId, UserMessage } from '@artifork/session'
+import { SessionQueryError } from '@artifork/session-query'
+import { AgentModel, modelSelectionProjectionDefinition } from '@artifork/agent'
+import { createInboxStub, provideWorkingDirectoryFixture } from '@artifork/agent-loop-testkit'
 import { apply, Config } from '../src/index.ts'
-import SubagentRuntime from '@deepseek-ai/dsh-subagent'
+import SubagentRuntime from '@artifork/subagent'
 import { internals } from '../src/runner-internals.ts'
 
 const originalInternals = { ...internals }

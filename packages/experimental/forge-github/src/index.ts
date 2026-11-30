@@ -1,9 +1,9 @@
 /** Registers the GitHub provider of `ctx.forge`, which reads pull requests through the GitHub CLI on the host. */
 
-import type { Context } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
-import type {} from '@deepseek-ai/dsh-experimental-forge'
-import { MAX_TIMER_DELAY_MS } from '@deepseek-ai/dsh-timeout'
+import type { Context } from '@artifork/cordis'
+import z from '@artifork/schemastery'
+import type {} from '@artifork/experimental-forge'
+import { MAX_TIMER_DELAY_MS } from '@artifork/timeout'
 import { ghRunner } from './gh.ts'
 import { GitHubProvider } from './provider.ts'
 

@@ -1,11 +1,11 @@
 /** Provider recovery overlapping retry projection registration. */
-import { Context } from '@deepseek-ai/cordis'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import { mountAgentLoopTestDependencies } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { createUserMessage, resolveRetryPolicy } from '@deepseek-ai/dsh-llm'
-import type { ResolvedRetryPolicy } from '@deepseek-ai/dsh-llm'
-import * as retry from '@deepseek-ai/dsh-llm-retry'
-import { SessionId } from '@deepseek-ai/dsh-session'
+import { Context } from '@artifork/cordis'
+import AgentLoop from '@artifork/agent-loop'
+import { mountAgentLoopTestDependencies } from '@artifork/agent-loop-testkit'
+import { createUserMessage, resolveRetryPolicy } from '@artifork/llm'
+import type { ResolvedRetryPolicy } from '@artifork/llm'
+import * as retry from '@artifork/llm-retry'
+import { SessionId } from '@artifork/session'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
 import { MockAdapter, textResponse } from '../../../core/agent-loop/tests/mock-adapter.ts'
 

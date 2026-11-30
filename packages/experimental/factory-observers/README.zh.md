@@ -3,7 +3,7 @@ description: "面向模型的 coach_propose、coach_observe、coach_pause 与 co
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-experimental-factory-observers
+# @artifork/experimental-factory-observers
 
 [English](README.md) | 中文
 

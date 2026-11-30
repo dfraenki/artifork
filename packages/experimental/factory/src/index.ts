@@ -3,16 +3,16 @@
  * checkout into an isolated clone, `mutation_checkpoint` verifies and commits
  * one milestone with git-protected strikes, and `mutation_run` drives those
  * checkpoints back to back until the goal reports complete. Explicit-ask only.
- * @module @deepseek-ai/dsh-experimental-factory
+ * @module @artifork/experimental-factory
  */
 
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
-import type { Context } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
-import type { ContentBlock } from '@deepseek-ai/dsh-llm'
+import type { Context } from '@artifork/cordis'
+import z from '@artifork/schemastery'
+import type { ContentBlock } from '@artifork/llm'
 import type { CheckpointReport } from './autopilot.ts'
-import { defineTool } from '@deepseek-ai/dsh-tools'
+import { defineTool } from '@artifork/tools'
 import { runCheckpoint } from './autopilot.ts'
 import type { RoundsReport } from './driver.ts'
 import { DEFAULT_MAX_ROUNDS, runRounds } from './driver.ts'

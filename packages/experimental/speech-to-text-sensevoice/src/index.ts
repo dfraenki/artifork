@@ -1,9 +1,9 @@
 /** Optional local SenseVoice provider; activation performs no downloads or model loading. */
 import { isAbsolute } from 'node:path'
-import type { Context } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-experimental-speech-to-text'
-import type {} from '@deepseek-ai/dsh-subprocess'
-import type { SpeechProviderId } from '@deepseek-ai/dsh-experimental-speech-to-text/types'
+import type { Context } from '@artifork/cordis'
+import type {} from '@artifork/experimental-speech-to-text'
+import type {} from '@artifork/subprocess'
+import type { SpeechProviderId } from '@artifork/experimental-speech-to-text/types'
 import { Config } from './config.ts'
 import { SenseVoiceWorker } from './recognizer.ts'
 import { languages } from './input.ts'

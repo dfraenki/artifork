@@ -3,7 +3,7 @@ description: "Shared messaging, interruption, and child discovery tools for user
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-tool-subagent-control
+# @artifork/tool-subagent-control
 
 English | [中文](README.zh.md)
 
@@ -32,12 +32,12 @@ Mount this package once per tool scope. It requires `tools`, `subagents`, and `a
 With the required services available, load the subagent service, a backend, the delegation tool, and this package to expose all three control and discovery tools:
 
 ```yaml
-- name: '@deepseek-ai/dsh-subagent'
-- name: '@deepseek-ai/dsh-subagent-spawn-in-process'
-- name: '@deepseek-ai/dsh-tool-subagent'
+- name: '@artifork/subagent'
+- name: '@artifork/subagent-spawn-in-process'
+- name: '@artifork/tool-subagent'
   config:
     provider: spawn
-- name: '@deepseek-ai/dsh-tool-subagent-control'
+- name: '@artifork/tool-subagent-control'
 ```
 
 This package takes no configuration. Its main entry registers `send_message`, `interrupt_agent`, and `list_agents` together; existing tool restrictions can hide individual tools.

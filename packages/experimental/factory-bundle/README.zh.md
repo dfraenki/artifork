@@ -3,7 +3,7 @@ description: "从插件页启用 Artifork 软件工厂：隔离的自复制克�
 kind: "package-bundle"
 ---
 
-# @deepseek-ai/dsh-experimental-factory-bundle
+# @artifork/experimental-factory-bundle
 
 [English](README.md) | 中文
 

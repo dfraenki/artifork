@@ -1,5 +1,5 @@
 /** Program execution failures reported by PTC. @module */
-import { HarnessError } from '@deepseek-ai/dsh-llm'
+import { HarnessError } from '@artifork/llm'
 
 /**
  * Thrown by `run_code` when the program run itself failed — a program

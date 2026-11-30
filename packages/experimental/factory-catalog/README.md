@@ -3,7 +3,7 @@ description: "The model-facing factory_catalog and factory_publish tools: the Ar
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-experimental-factory-catalog
+# @artifork/experimental-factory-catalog
 
 English | [中文](README.zh.md)
 

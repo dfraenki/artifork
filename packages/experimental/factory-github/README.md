@@ -3,7 +3,7 @@ description: "The factory's native GitHub publishing: a complete application's c
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-experimental-factory-github
+# @artifork/experimental-factory-github
 
 English | [中文](README.zh.md)
 

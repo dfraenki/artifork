@@ -1,8 +1,8 @@
-import type { Context } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-agent'
-import { CompactionId, compactCheckpointSource } from '@deepseek-ai/dsh-compaction'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
-import type {} from '@deepseek-ai/dsh-tools'
+import type { Context } from '@artifork/cordis'
+import type {} from '@artifork/agent'
+import { CompactionId, compactCheckpointSource } from '@artifork/compaction'
+import { createUserMessage } from '@artifork/llm'
+import type {} from '@artifork/tools'
 
 export const name = 'workspace-context-compaction'
 

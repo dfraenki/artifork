@@ -3,7 +3,7 @@ description: "The factory's loop telemetry: per-application milestone progress, 
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-experimental-factory-metrics
+# @artifork/experimental-factory-metrics
 
 English | [中文](README.zh.md)
 

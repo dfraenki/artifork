@@ -1,7 +1,7 @@
 /**
  * Machine-readable slices of the immutable mutation goal: the milestone order
  * and the executable acceptance criteria the loop's verifier runs.
- * @module @deepseek-ai/dsh-experimental-factory/goal
+ * @module @artifork/experimental-factory/goal
  */
 
 /** One ordered milestone of the mutation goal. */

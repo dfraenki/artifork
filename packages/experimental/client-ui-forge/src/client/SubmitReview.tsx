@@ -2,8 +2,8 @@
 
 import { useId, useSyncExternalStore, type ReactNode } from 'react'
 import clsx from 'clsx'
-import { Button, Modal } from '@deepseek-ai/dsh-client-ui-primitives'
-import type { PropsLocale } from '@deepseek-ai/dsh-client-ui-slots'
+import { Button, Modal } from '@artifork/client-ui-primitives'
+import type { PropsLocale } from '@artifork/client-ui-slots'
 import type { ReviewQueue } from './review-queue.ts'
 import type { NS } from './locales.ts'
 import css from './SubmitReview.module.css'

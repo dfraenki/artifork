@@ -1,7 +1,7 @@
 /** Assistant reasoning disclosure, independent of Tool-call presentation. */
 import { memo, useMemo } from 'react'
-import { DisclosureRow, IconThinkOutlineRegular, TextShimmer } from '@deepseek-ai/dsh-client-ui-primitives'
-import type { PropsRenderSlots } from '@deepseek-ai/dsh-client-ui-slots'
+import { DisclosureRow, IconThinkOutlineRegular, TextShimmer } from '@artifork/client-ui-primitives'
+import type { PropsRenderSlots } from '@artifork/client-ui-slots'
 import type { ChatViewSlotProps, UseDisclosure, UsePresentation } from '../contract/slots.ts'
 import { reasoningText } from '../reasoning-text.ts'
 import a11yCss from './accessibility.module.css'

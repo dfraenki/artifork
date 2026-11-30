@@ -1,13 +1,13 @@
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
+import AgentRegistry from '@artifork/agent'
+import { createUserMessage } from '@artifork/llm'
 import { afterEach, describe, expect, it } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import LlmRuntime from '@deepseek-ai/dsh-llm'
-import * as LlmDeepSeek from '@deepseek-ai/dsh-llm-deepseek-api-key'
-import SessionStore, { SessionId } from '@deepseek-ai/dsh-session'
-import SessionTitleService from '@deepseek-ai/dsh-session-title'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import * as FirstMessageTitleProvider from '@deepseek-ai/dsh-session-title-first-prompt-llm'
+import { Context } from '@artifork/cordis'
+import LlmRuntime from '@artifork/llm'
+import * as LlmDeepSeek from '@artifork/llm-deepseek-api-key'
+import SessionStore, { SessionId } from '@artifork/session'
+import SessionTitleService from '@artifork/session-title'
+import SessionProjectionRegistry from '@artifork/session-projection'
+import * as FirstMessageTitleProvider from '@artifork/session-title-first-prompt-llm'
 
 const contexts: Context[] = []
 

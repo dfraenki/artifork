@@ -8,12 +8,12 @@
  * clones; an app scope pins it to a single clone. Tools reuse the
  * factory-link channel (inbox, outbox, file writes, pause flag), so external
  * MCP clients drive exactly what the console and the mother's tools drive.
- * @module @deepseek-ai/dsh-experimental-factory-mcp/mcp
+ * @module @artifork/experimental-factory-mcp/mcp
  */
 
 import { readFile, readdir } from 'node:fs/promises'
 import { join } from 'node:path'
-import { GOAL_FILE_NAME, isPaused, readSpawnRecord } from '@deepseek-ai/dsh-experimental-factory'
+import { GOAL_FILE_NAME, isPaused, readSpawnRecord } from '@artifork/experimental-factory'
 import {
   appendLinkMessage,
   assertSafeAppName,
@@ -23,7 +23,7 @@ import {
   setPaused,
   writeCloneFile,
   type LinkMessage,
-} from '@deepseek-ai/dsh-experimental-factory-link'
+} from '@artifork/experimental-factory-link'
 
 /** The clone's workspace root every resource URI nests under. */
 export const RESOURCE_ROOT = 'artifork://apps'

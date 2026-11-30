@@ -3,16 +3,16 @@
  * application's state from its own files, and `factory_publish` records a
  * completed app's publish decision with a ready-to-run hosting manifest.
  * Factory-side only: a clone never catalogs or publishes itself.
- * @module @deepseek-ai/dsh-experimental-factory-catalog
+ * @module @artifork/experimental-factory-catalog
  */
 
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
-import type { Context } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
-import type { ContentBlock } from '@deepseek-ai/dsh-llm'
-import { defineTool } from '@deepseek-ai/dsh-tools'
-import { SPAWN_RECORD_NAME } from '@deepseek-ai/dsh-experimental-factory'
+import type { Context } from '@artifork/cordis'
+import z from '@artifork/schemastery'
+import type { ContentBlock } from '@artifork/llm'
+import { defineTool } from '@artifork/tools'
+import { SPAWN_RECORD_NAME } from '@artifork/experimental-factory'
 import type { AppStatus, CatalogEntry, CatalogReport, PublishRecord, PublishReport, PublishTarget, SkippedApp } from './catalog.ts'
 import {
   PUBLISH_MANIFEST_NAME,

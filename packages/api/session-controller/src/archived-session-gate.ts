@@ -7,10 +7,10 @@
  * through the Workspace registry's archive-admission events.
  */
 
-import type { Context, Plugin } from '@deepseek-ai/cordis'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import type {} from '@deepseek-ai/dsh-workspace'
+import type { Context, Plugin } from '@artifork/cordis'
+import type { Agent } from '@artifork/agent'
+import type { SessionId } from '@artifork/session'
+import type {} from '@artifork/workspace'
 
 /**
  * The gate as a plugin for `ctx.plugin(...)`: it loads once the Agent

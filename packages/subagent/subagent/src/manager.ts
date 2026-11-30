@@ -3,22 +3,22 @@
  * One child lock orders input acceptance and closure; one activation map owns
  * capacity, parent relationships, and resource release across all providers.
  *
- * @module @deepseek-ai/dsh-subagent/manager
+ * @module @artifork/subagent/manager
  */
 
 import { randomUUID } from 'node:crypto'
 import { isAbsolute, resolve } from 'node:path'
-import type {} from '@deepseek-ai/dsh-working-directory'
-import type { Context } from '@deepseek-ai/cordis'
-import type { Agent, AgentOptions, CreateAgentOptions } from '@deepseek-ai/dsh-agent'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { ReasoningEffortId, contentHasImage, createUserMessage, errorChain } from '@deepseek-ai/dsh-llm'
-import type { ContentBlock, MessageId, MessageSource } from '@deepseek-ai/dsh-llm'
-import { SessionLogOffset } from '@deepseek-ai/dsh-session'
-import type { SessionId, SessionEvent, UserMessage } from '@deepseek-ai/dsh-session'
-import type { SessionPersistence } from '@deepseek-ai/dsh-session-persistence'
-import type { SessionObservation, SessionQueryEngine } from '@deepseek-ai/dsh-session-query'
-import type { ObjectJsonSchema } from '@deepseek-ai/dsh-tools'
+import type {} from '@artifork/working-directory'
+import type { Context } from '@artifork/cordis'
+import type { Agent, AgentOptions, CreateAgentOptions } from '@artifork/agent'
+import { brandString } from '@artifork/brand'
+import { ReasoningEffortId, contentHasImage, createUserMessage, errorChain } from '@artifork/llm'
+import type { ContentBlock, MessageId, MessageSource } from '@artifork/llm'
+import { SessionLogOffset } from '@artifork/session'
+import type { SessionId, SessionEvent, UserMessage } from '@artifork/session'
+import type { SessionPersistence } from '@artifork/session-persistence'
+import type { SessionObservation, SessionQueryEngine } from '@artifork/session-query'
+import type { ObjectJsonSchema } from '@artifork/tools'
 import {
   appendDelegatedPolicyOverrides, applyChildComposition, captureDelegatedPolicyOverrides,
   childSessionMeta, resolveChildAgentOptions, resolveChildDepth,
@@ -1492,7 +1492,7 @@ export class SubagentManager {
     const query = this.ctx.get('sessionQuery')
     if (query === undefined) {
       throw new SubagentError(
-        'continuable subagents require session query (load @deepseek-ai/dsh-session-query)',
+        'continuable subagents require session query (load @artifork/session-query)',
         'CONTINUATION_UNAVAILABLE',
       )
     }

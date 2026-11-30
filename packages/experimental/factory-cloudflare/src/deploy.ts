@@ -4,7 +4,7 @@
  * the `wrangler pages deploy` run inside the application checkout with the
  * stored connection injected as environment variables, so no secret is ever
  * written to the checkout or any command line.
- * @module @deepseek-ai/dsh-experimental-factory-cloudflare/deploy
+ * @module @artifork/experimental-factory-cloudflare/deploy
  */
 
 import { execFile } from 'node:child_process'
@@ -16,13 +16,13 @@ import {
   parseGoal,
   readSpawnRecord,
   requireCleanCheckout,
-} from '@deepseek-ai/dsh-experimental-factory'
+} from '@artifork/experimental-factory'
 import {
   PUBLISH_RECORD_NAME,
   deriveStatus,
   detectSurface,
   type PublishRecord,
-} from '@deepseek-ai/dsh-experimental-factory-catalog'
+} from '@artifork/experimental-factory-catalog'
 import type { CloudflareConnection } from './connect.ts'
 import { verifyConnection } from './connect.ts'
 
@@ -149,7 +149,7 @@ export async function deployToCloudflare(options: CloudflareDeployOptions): Prom
   }
   const build = await run('pnpm', ['install', '--frozen-lockfile'], appPath, env)
   if (build.code !== 0) throw new Error(`installing ${app} failed (exit ${build.code}): ${build.stderr.slice(-2000)}`)
-  const bundle = await run('pnpm', ['--filter', '@deepseek-ai/dsh-web', 'run', 'build'], appPath, env)
+  const bundle = await run('pnpm', ['--filter', '@artifork/web', 'run', 'build'], appPath, env)
   if (bundle.code !== 0) throw new Error(`building ${app} failed (exit ${bundle.code}): ${bundle.stderr.slice(-2000)}`)
   const dist = join(appPath, 'apps', 'web', 'dist')
   await access(dist, constants.F_OK).catch(() => {

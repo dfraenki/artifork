@@ -8,14 +8,14 @@
  */
 
 import { describe, expect, it } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import SessionStore from '@deepseek-ai/dsh-session'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import type { Agent, AgentHandle, CreateAgentOptions } from '@deepseek-ai/dsh-agent'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
-import SessionTitleService from '@deepseek-ai/dsh-session-title'
-import type { Session, SessionId } from '@deepseek-ai/dsh-session'
+import { Context } from '@artifork/cordis'
+import SessionStore from '@artifork/session'
+import SessionProjectionRegistry from '@artifork/session-projection'
+import AgentRegistry from '@artifork/agent'
+import type { Agent, AgentHandle, CreateAgentOptions } from '@artifork/agent'
+import { createUserMessage } from '@artifork/llm'
+import SessionTitleService from '@artifork/session-title'
+import type { Session, SessionId } from '@artifork/session'
 import { createSessionTestRemote } from './test-remote.ts'
 
 const sid = (id: string): SessionId => id as SessionId

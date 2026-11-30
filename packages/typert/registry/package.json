@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-typert-registry",
+  "name": "@artifork/typert-registry",
   "description": "Runtime registry for generated package reflection and Zod schemas",
   "version": "0.2.2-alpha.2",
   "publishConfig": {
@@ -56,10 +56,10 @@
     "zod": "4.4.3"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~"
+    "@artifork/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-typert-protocol": "workspace:*"
+    "@artifork/cordis": "workspace:~",
+    "@artifork/typert-protocol": "workspace:*"
   }
 }

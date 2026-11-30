@@ -2,16 +2,16 @@
 
 import { randomUUID } from 'node:crypto'
 import { mkdir } from 'node:fs/promises'
-import type { Context } from '@deepseek-ai/cordis'
-import type { Agent, AgentOptions, AgentSetup } from '@deepseek-ai/dsh-agent'
-import type {} from '@deepseek-ai/dsh-agent-default-model'
-import { installModelSelection } from '@deepseek-ai/dsh-agent'
-import type {} from '@deepseek-ai/dsh-agent-preset-registry'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { Session, SessionId } from '@deepseek-ai/dsh-session'
-import { SessionQueryError, type SessionObservation } from '@deepseek-ai/dsh-session-query'
-import { RemoteError, remoteErrorOf } from '@deepseek-ai/dsh-typert-protocol'
-import type {} from '@deepseek-ai/dsh-typert-registry'
+import type { Context } from '@artifork/cordis'
+import type { Agent, AgentOptions, AgentSetup } from '@artifork/agent'
+import type {} from '@artifork/agent-default-model'
+import { installModelSelection } from '@artifork/agent'
+import type {} from '@artifork/agent-preset-registry'
+import { brandString } from '@artifork/brand'
+import type { Session, SessionId } from '@artifork/session'
+import { SessionQueryError, type SessionObservation } from '@artifork/session-query'
+import { RemoteError, remoteErrorOf } from '@artifork/typert-protocol'
+import type {} from '@artifork/typert-registry'
 
 /** Cold Session identity absent from persistence. */
 export class ApiSessionNotFound extends Error {}

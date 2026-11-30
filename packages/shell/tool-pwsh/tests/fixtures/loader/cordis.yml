@@ -1,39 +1,39 @@
 # Minimal tool-pwsh composition: real app boot path, real pwsh executor, real
 # foreground + background tool calls; driven by the package's loader.spec.ts.
 - id: system-prompt
-  name: '@deepseek-ai/dsh-system-prompt'
+  name: '@artifork/system-prompt'
 
 - id: fs
-  name: '@deepseek-ai/dsh-fs-local'
+  name: '@artifork/fs-local'
 
 - id: session-projections
-  name: '@deepseek-ai/dsh-session-projection'
+  name: '@artifork/session-projection'
 
 - id: working-directory
-  name: '@deepseek-ai/dsh-working-directory'
+  name: '@artifork/working-directory'
 
 - id: tools
-  name: '@deepseek-ai/dsh-tools'
+  name: '@artifork/tools'
 
 - id: tool-executor-native
-  name: '@deepseek-ai/dsh-tool-executor-native'
+  name: '@artifork/tool-executor-native'
 
 - id: subprocess
-  name: '@deepseek-ai/dsh-subprocess-local'
+  name: '@artifork/subprocess-local'
 
 - id: bash
-  name: '@deepseek-ai/dsh-pwsh-local'
+  name: '@artifork/pwsh-local'
   config:
     graceMs: 200
 
 - id: shell-env
-  name: '@deepseek-ai/dsh-shell-env'
+  name: '@artifork/shell-env'
 
 - id: tasks
-  name: '@deepseek-ai/dsh-jobs-local'
+  name: '@artifork/jobs-local'
 
 - id: tool-jobs
-  name: '@deepseek-ai/dsh-tool-jobs'
+  name: '@artifork/tool-jobs'
 
 - id: tool-pwsh
-  name: '@deepseek-ai/dsh-tool-pwsh'
+  name: '@artifork/tool-pwsh'

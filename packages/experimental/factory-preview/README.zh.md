@@ -3,7 +3,7 @@ description: "面向模型的 preview_start、preview_status、preview_stop 和 
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-experimental-factory-preview
+# @artifork/experimental-factory-preview
 
 [English](README.md) | 中文
 

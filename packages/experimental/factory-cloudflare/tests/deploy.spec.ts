@@ -3,8 +3,8 @@ import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { promisify } from 'node:util'
-import { GOAL_FILE_NAME, SPAWN_RECORD_NAME } from '@deepseek-ai/dsh-experimental-factory'
-import { PUBLISH_RECORD_NAME } from '@deepseek-ai/dsh-experimental-factory-catalog'
+import { GOAL_FILE_NAME, SPAWN_RECORD_NAME } from '@artifork/experimental-factory'
+import { PUBLISH_RECORD_NAME } from '@artifork/experimental-factory-catalog'
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 import type { CloudflareConnection } from '../src/connect.ts'
 import { DEFAULT_API_BASE } from '../src/connect.ts'
@@ -121,7 +121,7 @@ describe('deployToCloudflare', () => {
     expect(report).toEqual({ app: 'my-app', project: 'my-app', commit: expect.any(String), url: 'https://my-app.pages.dev' })
     expect(calls.map(call => call.command)).toEqual(['pnpm', 'pnpm', 'npx'])
     expect(calls[0].args).toEqual(['install', '--frozen-lockfile'])
-    expect(calls[1].args).toEqual(['--filter', '@deepseek-ai/dsh-web', 'run', 'build'])
+    expect(calls[1].args).toEqual(['--filter', '@artifork/web', 'run', 'build'])
     expect(calls[2].args).toEqual(['wrangler', 'pages', 'deploy', join('apps', 'web', 'dist'), '--project-name', 'my-app', '--branch', 'main'])
     expect(calls[2].env.CLOUDFLARE_API_TOKEN).toBe('tok-1')
     expect(calls[2].env.CLOUDFLARE_ACCOUNT_ID).toBe('acc-1')

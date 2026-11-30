@@ -3,7 +3,7 @@ import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { promisify } from 'node:util'
-import { appendLinkMessage } from '@deepseek-ai/dsh-experimental-factory-link'
+import { appendLinkMessage } from '@artifork/experimental-factory-link'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { buildRegistry, buildTools, capabilityName, goalDescription, RESOURCE_ROOT, resolveApp, scanClones } from '../src/mcp.ts'
 

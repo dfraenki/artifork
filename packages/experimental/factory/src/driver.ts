@@ -2,7 +2,7 @@
  * The mutation loop's rounds driver: call the checkpoint back to back until
  * the goal reports complete, a coach pause flag appears, or the round budget
  * runs out. Pure sequencing on top of the deterministic autopilot.
- * @module @deepseek-ai/dsh-experimental-factory/driver
+ * @module @artifork/experimental-factory/driver
  */
 
 import { access, constants } from 'node:fs/promises'

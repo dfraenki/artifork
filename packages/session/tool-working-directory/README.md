@@ -3,7 +3,7 @@ description: "Read the Session’s current directory or enter an existing direct
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-tool-working-directory
+# @artifork/tool-working-directory
 
 English | [中文](README.zh.md)
 
@@ -28,7 +28,7 @@ Read the Session’s current directory or enter an existing directory with the s
 Mount alongside `tools` and `workingDirectory`. Call `working_directory({})` to read or `working_directory({ cd: "src" })` to change directory. The tool has no configuration fields.
 
 ```yaml
-- name: '@deepseek-ai/dsh-tool-working-directory'
+- name: '@artifork/tool-working-directory'
 ```
 
 -----

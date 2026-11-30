@@ -4,16 +4,16 @@
  * streak, commit count, age, time-to-green — and the factory-wide aggregate,
  * plus a `/factory/metrics.json` snapshot when the web server runs. Factory
  * side only: a clone never reports its own telemetry to itself.
- * @module @deepseek-ai/dsh-experimental-factory-metrics
+ * @module @artifork/experimental-factory-metrics
  */
 
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
-import type { Context } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
-import type { ContentBlock } from '@deepseek-ai/dsh-llm'
-import { defineTool } from '@deepseek-ai/dsh-tools'
-import { SPAWN_RECORD_NAME } from '@deepseek-ai/dsh-experimental-factory'
+import type { Context } from '@artifork/cordis'
+import z from '@artifork/schemastery'
+import type { ContentBlock } from '@artifork/llm'
+import { defineTool } from '@artifork/tools'
+import { SPAWN_RECORD_NAME } from '@artifork/experimental-factory'
 import type { AppMetrics, MetricsReport } from './metrics.ts'
 import { aggregate, scanMetrics } from './metrics.ts'
 import { registerMetricsWeb } from './web.ts'

@@ -5,16 +5,16 @@
  * — creating the repository when needed — so every factory product has a
  * versioned home outside the factory checkout. Factory side only: a clone
  * never pushes itself anywhere.
- * @module @deepseek-ai/dsh-experimental-factory-github
+ * @module @artifork/experimental-factory-github
  */
 
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
-import type { Context } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
-import type { ContentBlock } from '@deepseek-ai/dsh-llm'
-import { defineTool } from '@deepseek-ai/dsh-tools'
-import { SPAWN_RECORD_NAME } from '@deepseek-ai/dsh-experimental-factory'
+import type { Context } from '@artifork/cordis'
+import z from '@artifork/schemastery'
+import type { ContentBlock } from '@artifork/llm'
+import { defineTool } from '@artifork/tools'
+import { SPAWN_RECORD_NAME } from '@artifork/experimental-factory'
 import type { CommandRunner, GithubPushOptions, GithubPushReport } from './publish.ts'
 import { githubPush } from './publish.ts'
 

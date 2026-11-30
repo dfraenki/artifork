@@ -1,11 +1,11 @@
 /** Host registry-response probing for the plugin installation dialog. */
 
-import type { Context } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
-import { MAX_TIMER_DELAY_MS } from '@deepseek-ai/dsh-timeout'
-import { Remote, TypertRemoteService } from '@deepseek-ai/dsh-typert-protocol'
+import type { Context } from '@artifork/cordis'
+import z from '@artifork/schemastery'
+import { MAX_TIMER_DELAY_MS } from '@artifork/timeout'
+import { Remote, TypertRemoteService } from '@artifork/typert-protocol'
 
-declare module '@deepseek-ai/cordis' {
+declare module '@artifork/cordis' {
   interface Context {
     pluginRegistryProbe: PluginRegistryProbe
   }

@@ -4,12 +4,12 @@
  * the surface answers green, records the evidence as a committed document in
  * the app's checkout. "Green" stops meaning "compiles" and starts meaning
  * "serves".
- * @module @deepseek-ai/dsh-experimental-factory-verify-live/verify
+ * @module @artifork/experimental-factory-verify-live/verify
  */
 
 import { readFile, writeFile } from 'node:fs/promises'
 import { basename, join } from 'node:path'
-import { SPAWN_RECORD_NAME, commitAll, readSpawnRecord } from '@deepseek-ai/dsh-experimental-factory'
+import { SPAWN_RECORD_NAME, commitAll, readSpawnRecord } from '@artifork/experimental-factory'
 
 /** Name of the committed evidence document a green verification leaves behind. */
 export const VERIFICATION_RECORD_NAME = 'LIVE_VERIFICATION.json'

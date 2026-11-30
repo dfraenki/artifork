@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-experimental-factory-mcp",
+  "name": "@artifork/experimental-factory-mcp",
   "description": "Experimental factory MCP: expose Artifork and every spawned application over the Model Context Protocol, so external clients can list apps, talk to clones, read their state, write into their checkouts, and pause or resume their loops",
   "version": "0.2.2-alpha.2",
   "publishConfig": {
@@ -29,18 +29,18 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "@deepseek-ai/schemastery": "workspace:~"
+    "@artifork/schemastery": "workspace:~"
   },
   "peerDependencies": {
-    "@deepseek-ai/dsh-experimental-factory": "workspace:*",
-    "@deepseek-ai/dsh-experimental-factory-link": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~"
+    "@artifork/experimental-factory": "workspace:*",
+    "@artifork/experimental-factory-link": "workspace:*",
+    "@artifork/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-experimental-factory": "workspace:*",
-    "@deepseek-ai/dsh-experimental-factory-link": "workspace:*",
-    "@deepseek-ai/dsh-host-webserver": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~",
+    "@artifork/experimental-factory": "workspace:*",
+    "@artifork/experimental-factory-link": "workspace:*",
+    "@artifork/host-webserver": "workspace:*",
+    "@artifork/cordis": "workspace:~",
     "@modelcontextprotocol/client": "2.2.0"
   }
 }

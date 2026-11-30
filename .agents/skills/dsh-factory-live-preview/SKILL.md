@@ -23,7 +23,7 @@ The clone's web profile runs on its isolated port (assigned at spawn, recorded i
 
 ## The MVP implementation (`factory-preview`)
 
-The clone-side plugin `@deepseek-ai/dsh-experimental-factory-preview` owns the mechanics. It launches the clone's own `dsh web --port <port>` as a child process with `DSH_HOME` pointed at the clone's `.mutation-home`, so the app boots with the clone's home, database, and port, and never collides with the mother. Four tools:
+The clone-side plugin `@artifork/experimental-factory-preview` owns the mechanics. It launches the clone's own `dsh web --port <port>` as a child process with `DSH_HOME` pointed at the clone's `.mutation-home`, so the app boots with the clone's home, database, and port, and never collides with the mother. Four tools:
 
 - `preview_start` — idempotent launch: reads the spawn record for the reserved port, restarts if the recorded pid is dead, polls the origin until it answers HTTP (or the start budget expires), and returns the shared URL.
 - `preview_status` — pid liveness plus a fresh HTTP probe, with the log tail.

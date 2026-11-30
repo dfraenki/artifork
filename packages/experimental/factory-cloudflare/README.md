@@ -3,7 +3,7 @@ description: "The factory's native Cloudflare integration: a harness-home-stored
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-experimental-factory-cloudflare
+# @artifork/experimental-factory-cloudflare
 
 English | [中文](README.zh.md)
 

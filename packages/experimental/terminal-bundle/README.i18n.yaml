@@ -5,33 +5,33 @@
 /:
   en: a7cd372176f1d476
   zh: 07276ed339e7bc02
-/deepseek-ai-dsh-experimental-terminal-bundle:
-  en: cc18693529aee09c
-  zh: fbf1c7d8388eeba8
-/deepseek-ai-dsh-experimental-terminal-bundle/summary:
+/artifork-experimental-terminal-bundle:
+  en: 905b6e678884d8ba
+  zh: 712a8e98396bde34
+/artifork-experimental-terminal-bundle/summary:
   en: 50f2c8029ae3233d
   zh: 00db7cd933a08ef8
-/deepseek-ai-dsh-experimental-terminal-bundle/table-of-contents:
+/artifork-experimental-terminal-bundle/table-of-contents:
   en: d152484eb41ac6b4
   zh: 988e839059414d27
-/deepseek-ai-dsh-experimental-terminal-bundle/use-this-package:
-  en: 8b2d9dd5727d0a27
-  zh: ca6c9b8e3d196a54
-/deepseek-ai-dsh-experimental-terminal-bundle/understand-the-implementation:
+/artifork-experimental-terminal-bundle/use-this-package:
+  en: a367b59e1ce104de
+  zh: 8b3df0c98de50c3a
+/artifork-experimental-terminal-bundle/understand-the-implementation:
   en: 0da35df3f93e3b7f
   zh: 481b786e161616ab
-/deepseek-ai-dsh-experimental-terminal-bundle/further-exploration:
+/artifork-experimental-terminal-bundle/further-exploration:
   en: 9956186ebda37273
   zh: eb622f1391f61ad4
-/deepseek-ai-dsh-experimental-terminal-bundle/model-experience:
+/artifork-experimental-terminal-bundle/model-experience:
   en: 33b928765f080dbf
   zh: a0ed945765c3b62f
-/deepseek-ai-dsh-experimental-terminal-bundle/model-experience/kv-cache-effect:
+/artifork-experimental-terminal-bundle/model-experience/kv-cache-effect:
   en: 25f20eda0e696067
   zh: 378c4a15a5704ba0
-/deepseek-ai-dsh-experimental-terminal-bundle/known-limitations-and-deferred-work:
+/artifork-experimental-terminal-bundle/known-limitations-and-deferred-work:
   en: 733d0915ef050bf3
   zh: 5a063b82230c73a4
-/deepseek-ai-dsh-experimental-terminal-bundle/known-limitations-and-deferred-work/dev-note:
+/artifork-experimental-terminal-bundle/known-limitations-and-deferred-work/dev-note:
   en: 279d01435256cd2a
   zh: 83780964e5de2f54

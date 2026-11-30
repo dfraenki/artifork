@@ -5,13 +5,13 @@
  * its own deploy scripts — committed as one factory commit. The remix is the
  * structure "de la buena": one worker entry, assets served through the
  * platform binding, a JSON API surface, and zero bespoke servers.
- * @module @deepseek-ai/dsh-experimental-factory-cloudflare/remix
+ * @module @artifork/experimental-factory-cloudflare/remix
  */
 
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { basename, join } from 'node:path'
-import { GOAL_FILE_NAME, SPAWN_RECORD_NAME, commitAll, parseGoal, readSpawnRecord } from '@deepseek-ai/dsh-experimental-factory'
-import { deriveStatus, detectSurface } from '@deepseek-ai/dsh-experimental-factory-catalog'
+import { GOAL_FILE_NAME, SPAWN_RECORD_NAME, commitAll, parseGoal, readSpawnRecord } from '@artifork/experimental-factory'
+import { deriveStatus, detectSurface } from '@artifork/experimental-factory-catalog'
 import { sanitizeProjectName } from './deploy.ts'
 
 /** The directory the remix writes the Workers project into. */

@@ -3,13 +3,13 @@
  * `webServer`, the plugin serves `GET /factory/catalog` (an HTML overview)
  * and `GET /factory/catalog.json` (the same facts as JSON) straight from the
  * derived catalog, with each spawned app's preview port beside it.
- * @module @deepseek-ai/dsh-experimental-factory-catalog/web
+ * @module @artifork/experimental-factory-catalog/web
  */
 
 import type { IncomingMessage } from 'node:http'
-import type { Context } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-host-webserver'
-import { readSpawnRecord } from '@deepseek-ai/dsh-experimental-factory'
+import type { Context } from '@artifork/cordis'
+import type {} from '@artifork/host-webserver'
+import { readSpawnRecord } from '@artifork/experimental-factory'
 import { scanApps, type AppStatus, type PublishRecord, type SkippedApp } from './catalog.ts'
 
 /** The HTML catalog overview path. */

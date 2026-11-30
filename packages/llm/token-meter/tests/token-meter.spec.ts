@@ -1,15 +1,15 @@
 import { describe, expect, expectTypeOf, it } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import { AssistantStreamAccumulator, createAssistantMessage, createUserMessage, createSystemMessage, ToolCallId, createMessage } from '@deepseek-ai/dsh-llm'
-import type { ContentBlock, Message, TokenUsage } from '@deepseek-ai/dsh-llm'
-import type { ContextFormed } from '@deepseek-ai/dsh-llm'
-import SessionStore, { Session, SessionId, SessionSeq, canonicalHeader } from '@deepseek-ai/dsh-session'
-import type { EpochHeader, SessionEvent, SessionSeq as SessionSeqType } from '@deepseek-ai/dsh-session'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import TokenMeter from '@deepseek-ai/dsh-token-meter'
-import type { TokenMeasurement, TokenMeterConfig } from '@deepseek-ai/dsh-token-meter'
+import { Context } from '@artifork/cordis'
+import { AssistantStreamAccumulator, createAssistantMessage, createUserMessage, createSystemMessage, ToolCallId, createMessage } from '@artifork/llm'
+import type { ContentBlock, Message, TokenUsage } from '@artifork/llm'
+import type { ContextFormed } from '@artifork/llm'
+import SessionStore, { Session, SessionId, SessionSeq, canonicalHeader } from '@artifork/session'
+import type { EpochHeader, SessionEvent, SessionSeq as SessionSeqType } from '@artifork/session'
+import SessionProjectionRegistry from '@artifork/session-projection'
+import TokenMeter from '@artifork/token-meter'
+import type { TokenMeasurement, TokenMeterConfig } from '@artifork/token-meter'
 
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@artifork/llm' {
   interface MessageSourceMap {
     'test': { kind: 'test' } & ContextFormed
   }

@@ -2,13 +2,13 @@
  * Exa-backed `WebSearchProvider` plugin. It contributes to the `ctx.web`
  * registry without owning the service.
  *
- * @module @deepseek-ai/dsh-web-search-exa
+ * @module @artifork/web-search-exa
  */
 
-import type { Context } from '@deepseek-ai/cordis'
-import { launchEnvironmentOf } from '@deepseek-ai/dsh-launch-environment'
-import z from '@deepseek-ai/schemastery'
-import type {} from '@deepseek-ai/dsh-web'
+import type { Context } from '@artifork/cordis'
+import { launchEnvironmentOf } from '@artifork/launch-environment'
+import z from '@artifork/schemastery'
+import type {} from '@artifork/web'
 import {
   ExaSearchProvider,
   EXA_DEFAULT_BASE_URL,

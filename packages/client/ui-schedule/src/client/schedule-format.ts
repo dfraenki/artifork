@@ -1,8 +1,8 @@
 /** Browser-safe formatting shared by Session and Host reminder catalogs. */
-import type { Translate } from '@deepseek-ai/dsh-client-ui-slots'
-import type { ScheduleRecord } from '@deepseek-ai/dsh-schedule/client'
+import type { Translate } from '@artifork/client-ui-slots'
+import type { ScheduleRecord } from '@artifork/schedule/client'
 import { hostFrequencyKind, ruleFields, taskNextRunAt } from './task-record.ts'
-import { assertNever } from '@deepseek-ai/dsh-util-values'
+import { assertNever } from '@artifork/util-values'
 import type { CronDescriptionKey } from './task-cron.ts'
 import { cronPreview, parseCronExpression } from './task-cron.ts'
 

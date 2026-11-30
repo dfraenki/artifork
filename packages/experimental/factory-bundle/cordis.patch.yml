@@ -7,22 +7,22 @@
 
 - insert:
     - id: factory
-      name: '@deepseek-ai/dsh-experimental-factory'
+      name: '@artifork/experimental-factory'
     - id: factory-preview
-      name: '@deepseek-ai/dsh-experimental-factory-preview'
+      name: '@artifork/experimental-factory-preview'
     - id: factory-observers
-      name: '@deepseek-ai/dsh-experimental-factory-observers'
+      name: '@artifork/experimental-factory-observers'
     - id: factory-catalog
-      name: '@deepseek-ai/dsh-experimental-factory-catalog'
+      name: '@artifork/experimental-factory-catalog'
     - id: factory-link
-      name: '@deepseek-ai/dsh-experimental-factory-link'
+      name: '@artifork/experimental-factory-link'
     - id: factory-mcp
-      name: '@deepseek-ai/dsh-experimental-factory-mcp'
+      name: '@artifork/experimental-factory-mcp'
     - id: factory-cloudflare
-      name: '@deepseek-ai/dsh-experimental-factory-cloudflare'
+      name: '@artifork/experimental-factory-cloudflare'
     - id: factory-metrics
-      name: '@deepseek-ai/dsh-experimental-factory-metrics'
+      name: '@artifork/experimental-factory-metrics'
     - id: factory-verify-live
-      name: '@deepseek-ai/dsh-experimental-factory-verify-live'
+      name: '@artifork/experimental-factory-verify-live'
     - id: factory-github
-      name: '@deepseek-ai/dsh-experimental-factory-github'
+      name: '@artifork/experimental-factory-github'

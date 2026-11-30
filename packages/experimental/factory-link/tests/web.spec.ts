@@ -3,13 +3,13 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { promisify } from 'node:util'
-import type { Context } from '@deepseek-ai/cordis'
+import type { Context } from '@artifork/cordis'
 import {
   GOAL_FILE_NAME,
   MUTATION_HOME_NAME,
   PAUSE_FLAG_NAME,
   SPAWN_RECORD_NAME,
-} from '@deepseek-ai/dsh-experimental-factory'
+} from '@artifork/experimental-factory'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { appendLinkMessage } from '../src/link.ts'
 import {

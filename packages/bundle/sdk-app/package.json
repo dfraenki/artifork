@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-sdk-app",
+  "name": "@artifork/sdk-app",
   "description": "The dsh SDK profile bundle: stdio JSON-RPC serving and process lifecycle over dsh-base",
   "version": "0.2.2-alpha.2",
   "publishConfig": {
@@ -36,28 +36,28 @@
     }
   },
   "dependencies": {
-    "@deepseek-ai/dsh-cmdline": "workspace:*",
-    "@deepseek-ai/dsh-sdk-jsonrpc-server": "workspace:*",
-    "@deepseek-ai/schemastery": "workspace:~",
+    "@artifork/cmdline": "workspace:*",
+    "@artifork/sdk-jsonrpc-server": "workspace:*",
+    "@artifork/schemastery": "workspace:~",
     "commander": "^15.0.0",
-    "@deepseek-ai/dsh-skill-office": "workspace:*",
-    "@deepseek-ai/dsh-tool-workspace-dependencies": "workspace:*",
-    "@deepseek-ai/dsh-client-connection": "workspace:*",
-    "@deepseek-ai/dsh-client-file-upload": "workspace:*",
-    "@deepseek-ai/dsh-workspace": "workspace:*",
-    "@deepseek-ai/dsh-schedule": "workspace:*",
-    "@deepseek-ai/dsh-time-context": "workspace:*",
-    "@deepseek-ai/dsh-tool-schedule": "workspace:*",
-    "@deepseek-ai/dsh-tool-ask-user": "workspace:*",
-    "@deepseek-ai/dsh-tool-present": "workspace:*",
-    "@deepseek-ai/dsh-file-reference-local": "workspace:*",
-    "@deepseek-ai/dsh-deliverable-file-references": "workspace:*"
+    "@artifork/skill-office": "workspace:*",
+    "@artifork/tool-workspace-dependencies": "workspace:*",
+    "@artifork/client-connection": "workspace:*",
+    "@artifork/client-file-upload": "workspace:*",
+    "@artifork/workspace": "workspace:*",
+    "@artifork/schedule": "workspace:*",
+    "@artifork/time-context": "workspace:*",
+    "@artifork/tool-schedule": "workspace:*",
+    "@artifork/tool-ask-user": "workspace:*",
+    "@artifork/tool-present": "workspace:*",
+    "@artifork/file-reference-local": "workspace:*",
+    "@artifork/deliverable-file-references": "workspace:*"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~"
+    "@artifork/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis-plugin-include": "workspace:~",
-    "@deepseek-ai/cordis": "workspace:~"
+    "@artifork/cordis-plugin-include": "workspace:~",
+    "@artifork/cordis": "workspace:~"
   }
 }

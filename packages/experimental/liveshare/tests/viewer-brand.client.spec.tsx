@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 /** The viewer's brand row: what the sidebar's brand seats say about a share, and where they lead. */
 
-import { Context } from '@deepseek-ai/cordis'
-import { LocaleRuntime } from '@deepseek-ai/dsh-client-locale/client'
+import { Context } from '@artifork/cordis'
+import { LocaleRuntime } from '@artifork/client-locale/client'
 import { act, cleanup, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
 import { ViewerBrandMark, ViewerBrandName } from '../src/client/viewer-brand.tsx'

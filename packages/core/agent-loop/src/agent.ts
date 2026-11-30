@@ -17,26 +17,26 @@ import type {
   InboxState,
   PreStepDecision,
   RequestErrorAction,
-} from '@deepseek-ai/dsh-agent'
-import { AgentModel, agentEvents, assembleContextFor } from '@deepseek-ai/dsh-agent'
-import type { GenerateOptions, LlmCallConfig, Message, PreparedLlmCall } from '@deepseek-ai/dsh-llm'
+} from '@artifork/agent'
+import { AgentModel, agentEvents, assembleContextFor } from '@artifork/agent'
+import type { GenerateOptions, LlmCallConfig, Message, PreparedLlmCall } from '@artifork/llm'
 import {
   LlmError,
   createAssistantMessage,
   createDeveloperMessage,
   errorChain,
   markAgentLoopRequest,
-} from '@deepseek-ai/dsh-llm'
-import { assertNever, deepFreeze } from '@deepseek-ai/dsh-util-values'
-import type { Scope } from '@deepseek-ai/dsh-scope'
-import { createScope } from '@deepseek-ai/dsh-scope'
-import type { EpochHeader, RequestContext, Session, SessionId, SessionSeq, TurnEndReason, UserMessage } from '@deepseek-ai/dsh-session'
-import { canonicalHeader, headerEquals, ToolCallRecovery } from '@deepseek-ai/dsh-session'
-import { joinContextSections, renderContextSections, renderPrompt } from '@deepseek-ai/dsh-system-prompt'
-import type { PromptAssembly } from '@deepseek-ai/dsh-system-prompt'
-import { ToolActivationError, ToolBatchExecutionError } from '@deepseek-ai/dsh-tools'
-import type { ResolvedToolSet } from '@deepseek-ai/dsh-tools'
-import type { Context } from '@deepseek-ai/cordis'
+} from '@artifork/llm'
+import { assertNever, deepFreeze } from '@artifork/util-values'
+import type { Scope } from '@artifork/scope'
+import { createScope } from '@artifork/scope'
+import type { EpochHeader, RequestContext, Session, SessionId, SessionSeq, TurnEndReason, UserMessage } from '@artifork/session'
+import { canonicalHeader, headerEquals, ToolCallRecovery } from '@artifork/session'
+import { joinContextSections, renderContextSections, renderPrompt } from '@artifork/system-prompt'
+import type { PromptAssembly } from '@artifork/system-prompt'
+import { ToolActivationError, ToolBatchExecutionError } from '@artifork/tools'
+import type { ResolvedToolSet } from '@artifork/tools'
+import type { Context } from '@artifork/cordis'
 import { ReactLoopInbox } from './inbox.ts'
 import { RuntimeContextProjection } from './runtime-context.ts'
 import { AssistantStreamAttempt } from './assistant-stream.ts'

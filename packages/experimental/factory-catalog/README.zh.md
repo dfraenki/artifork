@@ -3,7 +3,7 @@ description: "面向模型的 factory_catalog 与 factory_publish 工具：从�
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-experimental-factory-catalog
+# @artifork/experimental-factory-catalog
 
 [English](README.md) | 中文
 

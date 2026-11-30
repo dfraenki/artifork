@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-session-log-export",
+  "name": "@artifork/session-log-export",
   "description": "Web Session-log ZIP export and Session Markdown copy",
   "version": "0.2.2-alpha.2",
   "publishConfig": {
@@ -38,48 +38,48 @@
   },
   "license": "MIT",
   "dependencies": {
-    "@deepseek-ai/dsh-session-format": "workspace:*",
-    "@deepseek-ai/schemastery": "workspace:~",
+    "@artifork/session-format": "workspace:*",
+    "@artifork/schemastery": "workspace:~",
     "fflate": "^0.8.2",
-    "@deepseek-ai/dsh-brand": "workspace:*"
+    "@artifork/brand": "workspace:*"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-persistence": "workspace:*"
+    "@artifork/cordis": "workspace:~",
+    "@artifork/session": "workspace:*",
+    "@artifork/session-persistence": "workspace:*"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/cordis-plugin-loader": "workspace:~",
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-attachment": "workspace:*",
-    "@deepseek-ai/dsh-client-connection": "workspace:*",
-    "@deepseek-ai/dsh-client-locale": "workspace:*",
-    "@deepseek-ai/dsh-client-store": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-commands": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-conversation": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-layout": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-message-feedback": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-primitives": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-renderer": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-session": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-slots": "workspace:*",
-    "@deepseek-ai/dsh-commands": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-persistence": "workspace:*",
-    "@deepseek-ai/dsh-session-query": "workspace:*",
-    "@deepseek-ai/dsh-session-title": "workspace:*",
+    "@artifork/cordis": "workspace:~",
+    "@artifork/cordis-plugin-loader": "workspace:~",
+    "@artifork/agent": "workspace:*",
+    "@artifork/attachment": "workspace:*",
+    "@artifork/client-connection": "workspace:*",
+    "@artifork/client-locale": "workspace:*",
+    "@artifork/client-store": "workspace:*",
+    "@artifork/client-ui-commands": "workspace:*",
+    "@artifork/client-ui-conversation": "workspace:*",
+    "@artifork/client-ui-layout": "workspace:*",
+    "@artifork/client-ui-message-feedback": "workspace:*",
+    "@artifork/client-ui-primitives": "workspace:*",
+    "@artifork/client-ui-renderer": "workspace:*",
+    "@artifork/client-ui-session": "workspace:*",
+    "@artifork/client-ui-slots": "workspace:*",
+    "@artifork/commands": "workspace:*",
+    "@artifork/session": "workspace:*",
+    "@artifork/session-persistence": "workspace:*",
+    "@artifork/session-query": "workspace:*",
+    "@artifork/session-title": "workspace:*",
     "react": "^18.2.0"
   },
   "dsh": {
     "client": {
       "inject": [
-        "@deepseek-ai/dsh-client-locale",
-        "@deepseek-ai/dsh-client-ui-commands",
-        "@deepseek-ai/dsh-client-ui-conversation",
-        "@deepseek-ai/dsh-client-ui-layout",
-        "@deepseek-ai/dsh-client-ui-renderer",
-        "@deepseek-ai/dsh-client-ui-session"
+        "@artifork/client-locale",
+        "@artifork/client-ui-commands",
+        "@artifork/client-ui-conversation",
+        "@artifork/client-ui-layout",
+        "@artifork/client-ui-renderer",
+        "@artifork/client-ui-session"
       ],
       "platform": "web"
     }

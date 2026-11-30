@@ -7,12 +7,12 @@
  * Beside it live pure reads shared by the face and the drawings: path keys,
  * where a tab's file sits in the listed tree, and the navigator's geometry.
  */
-import { defineStore, type EngineStoreHandle } from '@deepseek-ai/dsh-client-store'
-import type { RemoteFailure } from '@deepseek-ai/dsh-api-remotes/client'
-import type { PaneId } from '@deepseek-ai/dsh-client-ui-dockkit'
-import type { WorkspaceDirectoryEntry } from '@deepseek-ai/dsh-api-workspace-files/types'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import { isAbsoluteWorkspacePath, parseFileAddress } from '@deepseek-ai/dsh-util-workspace-path'
+import { defineStore, type EngineStoreHandle } from '@artifork/client-store'
+import type { RemoteFailure } from '@artifork/api-remotes/client'
+import type { PaneId } from '@artifork/client-ui-dockkit'
+import type { WorkspaceDirectoryEntry } from '@artifork/api-workspace-files/types'
+import type { SessionId } from '@artifork/session/types'
+import { isAbsoluteWorkspacePath, parseFileAddress } from '@artifork/util-workspace-path'
 
 /** The navigator's width before a pane has a preference, in CSS pixels. */
 export const DEFAULT_NAVIGATOR_WIDTH = 260

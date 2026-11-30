@@ -1,10 +1,10 @@
 /** Reject one scheduler preparation to exercise the terminal internal-failure path. */
 export const inject = ['tools', 'loader']
 
-/** @param {import('@deepseek-ai/cordis').Context} ctx - Scenario-owned runtime. */
+/** @param {import('@artifork/cordis').Context} ctx - Scenario-owned runtime. */
 export async function apply(ctx) {
   // Resolve through the running profile so packaged runs share the bundled error classes.
-  const { NativeToolExecutor } = await ctx.loader.import('@deepseek-ai/dsh-tool-executor-native')
+  const { NativeToolExecutor } = await ctx.loader.import('@artifork/tool-executor-native')
   ctx.on('agent/created', ({ agent }) => {
     const executor = new NativeToolExecutor(agent.ctx)
     const scheduler = executor.pipeline

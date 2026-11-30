@@ -3,7 +3,7 @@
  * executable acceptance gates inside the clone, commit on green, count
  * consecutive red attempts, and roll back to the last green commit on the
  * third strike. Every decision is evidence-backed and recorded.
- * @module @deepseek-ai/dsh-experimental-factory/autopilot
+ * @module @artifork/experimental-factory/autopilot
  */
 
 import { appendFile, mkdir, readFile, writeFile } from 'node:fs/promises'
