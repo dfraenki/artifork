@@ -10034,6 +10034,9 @@ importers:
       '@deepseek-ai/dsh-experimental-factory-link':
         specifier: workspace:*
         version: link:../factory-link
+      '@deepseek-ai/dsh-experimental-factory-mcp':
+        specifier: workspace:*
+        version: link:../factory-mcp
       '@deepseek-ai/dsh-experimental-factory-metrics':
         specifier: workspace:*
         version: link:../factory-metrics
@@ -10138,6 +10141,28 @@ importers:
       '@deepseek-ai/dsh-tools':
         specifier: workspace:*
         version: link:../../core/tools
+
+  packages/experimental/factory-mcp:
+    dependencies:
+      '@deepseek-ai/schemastery':
+        specifier: link:../../../vendor/schemastery
+        version: link:../../../vendor/schemastery
+    devDependencies:
+      '@deepseek-ai/cordis':
+        specifier: workspace:~
+        version: link:../../../vendor/cordis
+      '@deepseek-ai/dsh-experimental-factory':
+        specifier: workspace:*
+        version: link:../factory
+      '@deepseek-ai/dsh-experimental-factory-link':
+        specifier: workspace:*
+        version: link:../factory-link
+      '@deepseek-ai/dsh-host-webserver':
+        specifier: workspace:*
+        version: link:../../host/webserver
+      '@modelcontextprotocol/client':
+        specifier: 2.2.0
+        version: 2.2.0
 
   packages/experimental/factory-metrics:
     dependencies:

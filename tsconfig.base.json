@@ -589,6 +589,7 @@
       "@deepseek-ai/dsh-experimental-factory-cloudflare": ["./packages/experimental/factory-cloudflare/src"],
       "@deepseek-ai/dsh-experimental-factory-github": ["./packages/experimental/factory-github/src"],
       "@deepseek-ai/dsh-experimental-factory-link": ["./packages/experimental/factory-link/src"],
+      "@deepseek-ai/dsh-experimental-factory-mcp": ["./packages/experimental/factory-mcp/src"],
       "@deepseek-ai/dsh-experimental-factory-metrics": ["./packages/experimental/factory-metrics/src"],
       "@deepseek-ai/dsh-experimental-factory-observers": ["./packages/experimental/factory-observers/src"],
       "@deepseek-ai/dsh-experimental-factory-preview": ["./packages/experimental/factory-preview/src"],

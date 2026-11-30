@@ -16,6 +16,8 @@
       name: '@deepseek-ai/dsh-experimental-factory-catalog'
     - id: factory-link
       name: '@deepseek-ai/dsh-experimental-factory-link'
+    - id: factory-mcp
+      name: '@deepseek-ai/dsh-experimental-factory-mcp'
     - id: factory-cloudflare
       name: '@deepseek-ai/dsh-experimental-factory-cloudflare'
     - id: factory-metrics
