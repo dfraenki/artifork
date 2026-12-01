@@ -7,7 +7,7 @@
  */
 
 import { existsSync } from 'node:fs'
-import { join } from 'node:path'
+import { dirname, join } from 'node:path'
 import type { Context } from '@artifork/cordis'
 import z from '@artifork/schemastery'
 import type { ContentBlock } from '@artifork/llm'
@@ -20,6 +20,25 @@ import { parseGoal } from './goal.ts'
 import type { RehearsalAttemptReport, RehearsalCoverageReport, RehearsalDistillReport } from './rehearsal.ts'
 import { distillRehearsal, runRehearsalAttempt, rehearsalCoverage, uncoveredMilestones } from './rehearsal.ts'
 import { GOAL_FILE_NAME, SPAWN_RECORD_NAME, spawnClone } from './spawn.ts'
+import { drainCloneReplies, drainMotherMessages, inspectSibling, markMessage, sendCloneReply, sendMotherMessage, type RelayMessage, type SiblingReport } from './relay.ts'
+
+export {
+  INBOX_DIR_NAME,
+  MAX_MESSAGE_CHARS,
+  OUTBOX_DIR_NAME,
+  RELAY_DIR_NAME,
+  drainCloneReplies,
+  drainMotherMessages,
+  inspectSibling,
+  markMessage,
+  safeSiblingFilePath,
+  sendCloneReply,
+  sendMotherMessage,
+  validateMessageText,
+  type RelayMessage,
+  type RelaySender,
+  type SiblingReport,
+} from './relay.ts'
 
 export {
   GOAL_FILE_NAME,
@@ -84,22 +103,28 @@ export const inject = ['tools', 'systemPrompt']
 export interface Config {
   /** The mother checkout to replicate; defaults to the process working directory. */
   repositoryPath?: string
+  /** Directory whose subdirectories are spawned tools; relative to repositoryPath. */
+  appsDir?: string
 }
 
 /** Schemastery configuration for the spawn tool. */
 export const Config: z<Config> = z.object({
   repositoryPath: z.string(),
+  appsDir: z.string(),
 })
 
 interface ResolvedConfig {
   readonly repositoryPath: string
+  readonly appsDir: string
 }
 
 /** Validate defaults even when a caller invokes apply() without Loader normalization. */
 export function resolveConfig(config: Config): ResolvedConfig {
   const repositoryPath = config.repositoryPath?.trim() ?? process.cwd()
   if (repositoryPath.length === 0) throw new Error('factory repositoryPath must not be empty')
-  return { repositoryPath }
+  const appsDir = config.appsDir?.trim() ?? 'apps'
+  if (appsDir.length === 0) throw new Error('factory appsDir must not be empty')
+  return { repositoryPath, appsDir: join(repositoryPath, appsDir) }
 }
 
 const DESCRIPTION = [
@@ -539,6 +564,128 @@ export function apply(ctx: Context, config: Config): void {
       } satisfies SpawnToolResult
     },
   }))
+
+  ctx.systemPrompt.section({
+    name: 'tool:relay-mother',
+    order: ctx.systemPrompt.getSectionOrder('TOOL_RELAY_MOTHER'),
+    text: "Every tool chat is a tool's dedicated mother session. Use message_tool to speak into a tool's own loop: the message arrives marked [MOTHER -> CLONE] in the clone's inbox, and the clone answers into its outbox; read_tool_replies consumes and returns those replies. Talk to a tool when its loop needs steering the goal cannot express, when you want a progress report, or when another tool's chat asked you (the mother) to change this tool on its behalf. Never edit a tool's files through the relay; the clone makes its own changes inside its mutation loop.",
+  })
+  ctx.tools.register(defineTool({
+    name: 'message_tool',
+    description: "Send one marked [MOTHER -> CLONE] message into a spawned tool's inbox; the tool's loop reads and consumes it.",
+    parameters: {
+      tool: {
+        type: 'string',
+        required: true,
+        description: "The spawned tool's name (a subdirectory of the configured apps directory).",
+      },
+      text: {
+        type: 'string',
+        required: true,
+        description: 'The message body; at most 8000 characters.',
+      },
+    },
+    output: {
+      schema: {
+        type: 'object',
+        additionalProperties: false,
+        properties: RELAY_SEND_OUTPUT_PROPERTIES,
+      },
+      render: (_args, value) => renderSent(value as unknown as RelayMessage),
+    },
+    async execute(args, exec) {
+      const parsed = parseRelayToolArgs(args)
+      const clonePath = join(resolved.appsDir, parsed.tool)
+      if (!existsSync(join(clonePath, SPAWN_RECORD_NAME))) {
+        throw new Error(`no spawned tool named ${parsed.tool} exists under the apps directory`)
+      }
+      const sent = await sendMotherMessage(clonePath, parsed.text as string, exec.signal)
+      return { seq: sent.seq, from: sent.from, createdAt: sent.createdAt, text: sent.text }
+    },
+  }))
+  ctx.tools.register(defineTool({
+    name: 'read_tool_replies',
+    description: 'Read and consume every [CLONE -> MOTHER] reply a spawned tool left in its outbox, oldest first.',
+    parameters: {
+      tool: {
+        type: 'string',
+        required: true,
+        description: "The spawned tool's name (a subdirectory of the configured apps directory).",
+      },
+    },
+    output: {
+      schema: {
+        type: 'object',
+        additionalProperties: false,
+        properties: RELAY_DRAIN_OUTPUT_PROPERTIES,
+      },
+      render: (_args, value) => renderDrained(value as unknown as { replies?: RelayMessage[] }),
+    },
+    async execute(args, exec) {
+      const parsed = parseRelayToolArgs(args)
+      const clonePath = join(resolved.appsDir, parsed.tool)
+      if (!existsSync(join(clonePath, SPAWN_RECORD_NAME))) {
+        throw new Error(`no spawned tool named ${parsed.tool} exists under the apps directory`)
+      }
+      const replies = await drainCloneReplies(clonePath, exec.signal)
+      return { replies: replies.map(reply => ({ seq: reply.seq, from: reply.from, createdAt: reply.createdAt, text: reply.text })) }
+    },
+  }))
+}
+
+/** Parsed relay tool arguments. */
+interface RelayToolArgs {
+  tool: string
+  text?: string
+}
+
+/** Validate a text-only relay argument (the clone's reply). */
+export function parseMessageText(args: unknown): { text: string } {
+  const parsed = parseRelayToolArgs({ tool: 'x', ...(args === null || typeof args !== 'object' || Array.isArray(args) ? {} : (args as Record<string, unknown>)) })
+  if (parsed.text === undefined) throw new Error('relay reply requires a non-empty text string')
+  return { text: parsed.text }
+}
+
+/** Validate the relay tool arguments: a safe tool name and, when present, a message body. */
+export function parseRelayToolArgs(args: unknown): RelayToolArgs {
+  if (args === null || typeof args !== 'object' || Array.isArray(args)) {
+    throw new Error('relay tool arguments must be an object')
+  }
+  const record = args as Record<string, unknown>
+  const tool = record.tool
+  if (typeof tool !== 'string' || !/^[A-Za-z0-9._-]+$/.test(tool) || tool === '.' || tool === '..') {
+    throw new Error('relay tools require a safe tool name ([A-Za-z0-9._-], not "." or "..")')
+  }
+  const parsed: RelayToolArgs = { tool }
+  if (record.text !== undefined) {
+    if (typeof record.text !== 'string') throw new Error('relay message text must be a string')
+    parsed.text = record.text
+  }
+  return parsed
+}
+
+const RELAY_SEND_OUTPUT_PROPERTIES = {
+  seq: { type: 'number', description: 'Sequence assigned to the message in its direction.' },
+  from: { type: 'string', description: 'Which side sent the message.' },
+  createdAt: { type: 'string', description: 'ISO timestamp of the write.' },
+  text: { type: 'string', description: 'The message body.' },
+} as const
+
+const RELAY_DRAIN_OUTPUT_PROPERTIES = {
+  replies: {
+    type: 'array',
+    description: 'Consumed messages, oldest first; each carries seq, from, createdAt, and text.',
+  },
+} as const
+
+function renderSent(value: RelayMessage): ContentBlock[] {
+  return [{ type: 'text', text: `Delivered ${markMessage(value)}` }]
+}
+
+function renderDrained(value: { readonly replies?: readonly RelayMessage[]; readonly messages?: readonly RelayMessage[] }): ContentBlock[] {
+  const items = value.replies ?? value.messages ?? []
+  if (items.length === 0) return [{ type: 'text', text: 'No messages waiting in the relay.' }]
+  return [{ type: 'text', text: items.map(markMessage).join('\n\n') }]
 }
 
 /** Register the clone-side loop tools: a clone verifies and advances its own goal. */
@@ -595,4 +742,135 @@ function registerCloneTools(ctx: Context, resolved: ResolvedConfig): void {
       })
     },
   }))
+
+  ctx.systemPrompt.section({
+    name: 'tool:relay-clone',
+    order: ctx.systemPrompt.getSectionOrder('TOOL_RELAY_CLONE'),
+    text: "Your mother talks to you through the relay: call read_mother to consume every marked [MOTHER -> CLONE] message she left, before starting a new milestone slice. Answer with reply_mother; her tool chat receives it marked [CLONE -> MOTHER]. When the mother's message asks you to change yourself in a way the frozen goal cannot express, reply asking her to update the plan on her side instead of editing the goal file. inspect_sibling gives you a read-only look at a sibling tool (spawn facts, parsed goal, loop snapshot, one file's text) so your work stays coherent with the project's other tools; never write to a sibling \u2014 to change one, ask the mother through reply_mother and she acts through that sibling's own workshop chat.",
+  })
+  ctx.tools.register(defineTool({
+    name: 'read_mother',
+    description: 'Read and consume every marked [MOTHER -> CLONE] message the mother left in your inbox, oldest first.',
+    parameters: {},
+    output: {
+      schema: {
+        type: 'object',
+        additionalProperties: false,
+        properties: RELAY_DRAIN_CLONE_OUTPUT_PROPERTIES,
+      },
+      render: (_args, value) => renderDrained(value as unknown as { messages?: RelayMessage[] }),
+    },
+    async execute(_args, exec) {
+      const messages = await drainMotherMessages(resolved.repositoryPath, exec.signal)
+      return { messages: messages.map(message => ({ seq: message.seq, from: message.from, createdAt: message.createdAt, text: message.text })) }
+    },
+  }))
+  ctx.tools.register(defineTool({
+    name: 'reply_mother',
+    description: 'Leave one marked [CLONE -> MOTHER] reply in your outbox; the mother\'s tool chat consumes it with read_tool_replies.',
+    parameters: {
+      text: {
+        type: 'string',
+        required: true,
+        description: 'The reply body; at most 8000 characters.',
+      },
+    },
+    output: {
+      schema: {
+        type: 'object',
+        additionalProperties: false,
+        properties: RELAY_SEND_OUTPUT_PROPERTIES,
+      },
+      render: (_args, value) => renderSent(value as unknown as RelayMessage),
+    },
+    async execute(args, exec) {
+      const parsed = parseMessageText(args)
+      const sent = await sendCloneReply(resolved.repositoryPath, parsed.text, exec.signal)
+      return { seq: sent.seq, from: sent.from, createdAt: sent.createdAt, text: sent.text }
+    },
+  }))
+  ctx.tools.register(defineTool({
+    name: 'inspect_sibling',
+    description: 'Read-only look at one sibling spawned tool: spawn facts, parsed mutation goal, loop snapshot, and optionally one file\'s text. Read-only: to change a sibling, ask the mother through reply_mother.',
+    parameters: {
+      tool: {
+        type: 'string',
+        required: true,
+        description: "The sibling spawned tool's name.",
+      },
+      path: {
+        type: 'string',
+        description: 'Optional sibling-relative file path to read as text (size-capped, binary refused, escapes refused).',
+      },
+    },
+    output: {
+      schema: {
+        type: 'object',
+        additionalProperties: false,
+        properties: SIBLING_OUTPUT_PROPERTIES,
+      },
+      render: (_args, value) => renderSibling(value as unknown as SiblingReport),
+    },
+    async execute(args, exec) {
+      const parsed = parseSiblingArgs(args)
+      const report = await inspectSibling(dirname(resolved.repositoryPath), parsed.tool, {
+        ...parsed.path === undefined ? {} : { path: parsed.path },
+        signal: exec.signal,
+      })
+      return JSON.parse(JSON.stringify(report)) as Record<string, unknown>
+    },
+  }))
+}
+
+/** Parsed sibling-inspection arguments. */
+interface SiblingArgs {
+  tool: string
+  path?: string
+}
+
+/** Validate the inspect_sibling arguments: a safe tool name and optional file path. */
+export function parseSiblingArgs(args: unknown): SiblingArgs {
+  const parsed = parseRelayToolArgs(args)
+  const result: SiblingArgs = { tool: parsed.tool }
+  if (parsed.text !== undefined) result.path = parsed.text
+  return result
+}
+
+const RELAY_DRAIN_CLONE_OUTPUT_PROPERTIES = {
+  messages: {
+    type: 'array',
+    description: 'Consumed mother messages, oldest first; each carries seq, from, createdAt, and text.',
+  },
+} as const
+
+const SIBLING_OUTPUT_PROPERTIES = {
+  tool: { type: 'string', description: "The sibling's spawned-application name." },
+  spawned: { type: 'boolean', description: 'Whether the sibling carries a spawn record.' },
+  project: { type: 'string', description: 'Project the sibling belongs to, when declared.' },
+  port: { type: 'number', description: "Reserved preview port from the sibling's spawn record." },
+  goal: { type: 'json', description: "Parsed milestones and acceptance criteria from the sibling's goal file." },
+  loop: { type: 'json', description: "The sibling's current loop-state snapshot." },
+  file: { type: 'json', description: "One requested file's path and text content." },
+} as const
+
+function renderSibling(value: SiblingReport): ContentBlock[] {
+  if (!value.spawned) {
+    return [{ type: 'text', text: `${value.tool} is not a spawned tool (no spawn record); nothing to inspect.` }]
+  }
+  const lines = [
+    `Sibling ${value.tool}${value.project === undefined ? '' : ` (project ${value.project})`}${value.port === undefined ? '' : `, preview port ${String(value.port)}`}:`,
+  ]
+  if (value.goal !== undefined) {
+    lines.push('Goal milestones:')
+    for (const milestone of value.goal.milestones) lines.push(`- M${String(milestone.id)}: ${milestone.title}`)
+    lines.push('Acceptance criteria:')
+    for (const criterion of value.goal.criteria) lines.push(`- M${String(criterion.milestone)}: \`${criterion.command}\` ${criterion.description}`)
+  }
+  if (value.loop !== undefined) {
+    lines.push(`Loop: implementing M${String(value.loop.currentMilestone)}, ${String(value.loop.attempts)} strike(s) on this milestone, last green commit ${value.loop.lastGreenCommit}`)
+  }
+  if (value.file !== undefined) {
+    lines.push(`File ${value.file.path}:`, '', value.file.content)
+  }
+  return [{ type: 'text', text: lines.join('\n') }]
 }

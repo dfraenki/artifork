@@ -13,6 +13,8 @@ const run = promisify(execFile)
 
 const GOAL = '# Mutation goal\n\nBecome a synth plugin suite.\n'
 
+const PARSED_GOAL = '## Milestones\n\n- M1: Engine\n\n## Acceptance criteria\n\n- M1: `echo core > core.ts` builds\n'
+
 async function git(cwd: string, args: string[]): Promise<string> {
   return run('git', args, { cwd }).then(({ stdout }) => stdout.trim())
 }
@@ -26,7 +28,7 @@ interface SetupResult {
 
 function setup(config: factory.Config = {}): SetupResult {
   const section = vi.fn()
-  const getSectionOrder = vi.fn((key: string) => (key === 'TOOL_MUTATION_CHECKPOINT' ? 2660 : key === 'TOOL_MUTATION_RUN' ? 2665 : key === 'TOOL_FACTORY_REHEARSAL' ? 2655 : 2650))
+  const getSectionOrder = vi.fn((key: string) => (key === 'TOOL_MUTATION_CHECKPOINT' ? 2660 : key === 'TOOL_MUTATION_RUN' ? 2665 : key === 'TOOL_FACTORY_REHEARSAL' ? 2655 : key === 'TOOL_RELAY_MOTHER' ? 2687 : key === 'TOOL_RELAY_CLONE' ? 2688 : 2650))
   const register = vi.fn()
   const ctx = {
     systemPrompt: { section, getSectionOrder },
@@ -37,7 +39,7 @@ function setup(config: factory.Config = {}): SetupResult {
 }
 
 function tool(
-  name: 'spawn_and_mutate' | 'mutation_checkpoint' | 'mutation_run' | 'rehearsal_attempt' | 'rehearsal_distill' | 'rehearsal_report' = 'spawn_and_mutate',
+  name: 'spawn_and_mutate' | 'mutation_checkpoint' | 'mutation_run' | 'rehearsal_attempt' | 'rehearsal_distill' | 'rehearsal_report' | 'message_tool' | 'read_tool_replies' | 'read_mother' | 'reply_mother' | 'inspect_sibling' = 'spawn_and_mutate',
   config: factory.Config = {},
 ) {
   const { register } = setup(config)
@@ -82,15 +84,20 @@ afterAll(async () => {
 
 describe('resolveConfig', () => {
   it('defaults to the process working directory', () => {
-    expect(factory.resolveConfig({})).toEqual({ repositoryPath: process.cwd() })
+    expect(factory.resolveConfig({})).toEqual({ repositoryPath: process.cwd(), appsDir: join(process.cwd(), 'apps') })
   })
 
   it('trims a configured repository path', () => {
-    expect(factory.resolveConfig({ repositoryPath: `  ${mother}  ` })).toEqual({ repositoryPath: mother })
+    expect(factory.resolveConfig({ repositoryPath: `  ${mother}  ` })).toEqual({ repositoryPath: mother, appsDir: join(mother, 'apps') })
+  })
+
+  it('resolves a configured apps directory relative to the repository', () => {
+    expect(factory.resolveConfig({ repositoryPath: mother, appsDir: ' tools ' })).toEqual({ repositoryPath: mother, appsDir: join(mother, 'tools') })
   })
 
   it('refuses an empty repository path', () => {
     expect(() => factory.resolveConfig({ repositoryPath: '   ' })).toThrow('must not be empty')
+    expect(() => factory.resolveConfig({ appsDir: '  ' })).toThrow('appsDir must not be empty')
   })
 })
 
@@ -164,18 +171,25 @@ describe('apply', () => {
       order: 2650,
       text: expect.stringContaining('ONLY when the human explicitly asks'),
     }))
-    expect(section).toHaveBeenCalledTimes(2)
+    expect(section).toHaveBeenCalledTimes(3)
     expect(section).toHaveBeenCalledWith(expect.objectContaining({
       name: 'rehearsal:policy',
       order: 2655,
       text: expect.stringContaining('Rehearse before you spawn'),
     }))
-    expect(register).toHaveBeenCalledTimes(4)
+    expect(section).toHaveBeenCalledWith(expect.objectContaining({
+      name: 'tool:relay-mother',
+      order: 2687,
+      text: expect.stringContaining('dedicated mother session'),
+    }))
+    expect(register).toHaveBeenCalledTimes(6)
     expect(tool('spawn_and_mutate').name).toBe('spawn_and_mutate')
     expect(tool('spawn_and_mutate').description).toContain('mutation goal')
     expect(tool('rehearsal_attempt').description).toContain('per-topic budget and strike rule')
     expect(tool('rehearsal_distill').description).toContain('ships into every spawned clone')
     expect(tool('rehearsal_report').description).toContain('stuck topics')
+    expect(tool('message_tool').description).toContain('[MOTHER -> CLONE]')
+    expect(tool('read_tool_replies').description).toContain('[CLONE -> MOTHER]')
   })
 
   it('registers the loop tools and skips the spawn surface in a clone', async () => {
@@ -191,10 +205,18 @@ describe('apply', () => {
       order: 2665,
       text: expect.stringContaining('Never use it outside a spawned clone'),
     }))
-    expect(section).toHaveBeenCalledTimes(2)
-    expect(register).toHaveBeenCalledTimes(2)
+    expect(section).toHaveBeenCalledTimes(3)
+    expect(section).toHaveBeenCalledWith(expect.objectContaining({
+      name: 'tool:relay-clone',
+      order: 2688,
+      text: expect.stringContaining('read_mother'),
+    }))
+    expect(register).toHaveBeenCalledTimes(5)
     expect(tool('mutation_checkpoint', { repositoryPath: clone }).description).toContain('roll back on the third consecutive failure')
     expect(tool('mutation_run', { repositoryPath: clone }).description).toContain('until the goal reports complete')
+    expect(tool('read_mother', { repositoryPath: clone }).description).toContain('[MOTHER -> CLONE]')
+    expect(tool('reply_mother', { repositoryPath: clone }).description).toContain('[CLONE -> MOTHER]')
+    expect(tool('inspect_sibling', { repositoryPath: clone }).description).toContain('Read-only')
     const names = register.mock.calls.map(call => (call[0] as { name: string }).name)
     expect(names).not.toContain('spawn_and_mutate')
     expect(names).not.toContain('rehearsal_attempt')
@@ -504,5 +526,137 @@ describe('rehearsal tools', () => {
     expect(result.rehearsedSkills).toEqual(['artifork-rehearsed-engine'])
     await expect(readFile(join(target, '.agents', 'skills', 'artifork-rehearsed-engine', 'SKILL.md'), 'utf8'))
       .resolves.toContain('# Engine v2')
+  })
+})
+
+describe('parseRelayToolArgs', () => {
+  it('validates the tool name and the optional text', () => {
+    expect(factory.parseRelayToolArgs({ tool: 'widget', text: 'hi' })).toEqual({ tool: 'widget', text: 'hi' })
+    expect(factory.parseRelayToolArgs({ tool: 'widget' })).toEqual({ tool: 'widget' })
+    expect(() => factory.parseRelayToolArgs(null)).toThrow('must be an object')
+    expect(() => factory.parseRelayToolArgs([])).toThrow('must be an object')
+    expect(() => factory.parseRelayToolArgs({ tool: '../escape' })).toThrow('safe tool name')
+    expect(() => factory.parseRelayToolArgs({ tool: '.' })).toThrow('safe tool name')
+    expect(() => factory.parseRelayToolArgs({ tool: '..' })).toThrow('safe tool name')
+    expect(() => factory.parseRelayToolArgs({ tool: 42 })).toThrow('safe tool name')
+    expect(() => factory.parseRelayToolArgs({ tool: 'widget', text: 42 })).toThrow('must be a string')
+  })
+})
+
+describe('parseMessageText', () => {
+  it('validates the text-only reply body', () => {
+    expect(factory.parseMessageText({ text: 'hi' })).toEqual({ text: 'hi' })
+    expect(() => factory.parseMessageText(null)).toThrow('requires a non-empty text')
+    expect(() => factory.parseMessageText('nope')).toThrow('requires a non-empty text')
+    expect(() => factory.parseMessageText({})).toThrow('requires a non-empty text')
+    expect(() => factory.parseMessageText({ text: 42 })).toThrow('must be a string')
+  })
+})
+
+describe('parseSiblingArgs', () => {
+  it('maps the message text onto the file path', () => {
+    expect(factory.parseSiblingArgs({ tool: 'widget', text: 'src/index.ts' })).toEqual({ tool: 'widget', path: 'src/index.ts' })
+    expect(factory.parseSiblingArgs({ tool: 'widget' })).toEqual({ tool: 'widget' })
+    expect(() => factory.parseSiblingArgs(null)).toThrow('must be an object')
+  })
+})
+
+describe('relay tool executes', () => {
+  it('the mother sends a message into a spawned tool inbox and reads its replies', async () => {
+    const clone = join(workspace, 'relayed-tool')
+    await mkdir(join(clone, '.mutation-home'), { recursive: true })
+    await writeFile(join(clone, SPAWN_RECORD_NAME), '{}\n')
+    const config = { repositoryPath: workspace, appsDir: '.' }
+    const send = tool('message_tool', config)
+    const sendResult = await send.execute({ tool: 'relayed-tool', text: 'focus on M2' }, exec())
+    expect(sendResult.seq).toBe(1)
+    expect(sendResult.from).toBe('mother')
+    const renderedSend = send.output.render({}, sendResult) as Array<{ type: string; text: string }>
+    expect(renderedSend[0].text).toContain('[MOTHER')
+    expect(renderedSend[0].text).toContain('focus on M2')
+    const cloneSide = tool('read_mother', { repositoryPath: clone })
+    const inbox = await cloneSide.execute({}, exec())
+    expect((inbox.messages as Array<{ text: string }>)[0]?.text).toBe('focus on M2')
+    const renderedInbox = cloneSide.output.render({}, inbox) as Array<{ type: string; text: string }>
+    expect(renderedInbox[0].text).toContain('[MOTHER')
+    // a second read drains nothing and renders the empty notice
+    const empty = await cloneSide.execute({}, exec())
+    expect((empty.messages as unknown[]).length).toBe(0)
+    const renderedEmpty = cloneSide.output.render({}, empty) as Array<{ type: string; text: string }>
+    expect(renderedEmpty[0].text).toContain('No messages waiting')
+    // the clone replies and the mother consumes the outbox
+    const reply = tool('reply_mother', { repositoryPath: clone })
+    const replyResult = await reply.execute({ text: 'M2 needs a decision' }, exec())
+    expect(replyResult.from).toBe('clone')
+    const repliesTool = tool('read_tool_replies', config)
+    const replies = await repliesTool.execute({ tool: 'relayed-tool' }, exec())
+    expect((replies.replies as Array<{ text: string }>)[0]?.text).toBe('M2 needs a decision')
+    const renderedReplies = repliesTool.output.render({}, replies) as Array<{ type: string; text: string }>
+    expect(renderedReplies[0].text).toContain('[CLONE')
+    const emptyReplies = await repliesTool.execute({ tool: 'relayed-tool' }, exec())
+    const renderedNoReplies = repliesTool.output.render({}, emptyReplies) as Array<{ type: string; text: string }>
+    expect(renderedNoReplies[0].text).toContain('No messages waiting')
+  })
+
+  it('rejects relay messages without text and unknown tools', async () => {
+    const clone = join(workspace, 'relayed-tool')
+    const send = tool('message_tool', { repositoryPath: workspace, appsDir: '.' })
+    await expect(send.execute({ tool: 'relayed-tool' }, exec())).rejects.toThrow('missing required property "text"')
+    await expect(send.execute({ tool: 'ghost-tool', text: 'hi' }, exec())).rejects.toThrow('no spawned tool named ghost-tool')
+    const readReplies = tool('read_tool_replies', { repositoryPath: workspace, appsDir: '.' })
+    await expect(readReplies.execute({ tool: 'ghost-tool' }, exec())).rejects.toThrow('no spawned tool named ghost-tool')
+    const reply = tool('reply_mother', { repositoryPath: clone })
+    await expect(reply.execute({}, exec())).rejects.toThrow('missing required property "text"')
+  })
+
+  it('inspect_sibling reports a spawned sibling and refuses non-tools', async () => {
+    // the clone lives under the same parent as its sibling: workspace/relayed-tool
+    const sibling = join(workspace, 'sibling-tool')
+    await mkdir(join(sibling, '.mutation-home'), { recursive: true })
+    await writeFile(join(sibling, SPAWN_RECORD_NAME), `${JSON.stringify({ version: 1, project: 'suite', port: 34567 })}\n`)
+    await writeFile(join(sibling, GOAL_FILE_NAME), GOAL)
+    await writeFile(join(sibling, '.mutation-home', 'loop-state.json'), `${JSON.stringify({ version: 1, currentMilestone: 2, attempts: 1, lastGreenCommit: 'c'.repeat(40) })}\n`)
+    await writeFile(join(sibling, 'hello.txt'), 'hello from the sibling')
+    await writeFile(join(sibling, GOAL_FILE_NAME), PARSED_GOAL)
+    const inspect = tool('inspect_sibling', { repositoryPath: join(workspace, 'relayed-tool') })
+    const summary = await inspect.execute({ tool: 'sibling-tool' }, exec())
+    expect(summary.tool).toBe('sibling-tool')
+    expect(summary.spawned).toBe(true)
+    expect(summary.project).toBe('suite')
+    const rendered = inspect.output.render({}, summary) as Array<{ type: string; text: string }>
+    expect(rendered[0].text).toContain('Sibling sibling-tool (project suite)')
+    expect(rendered[0].text).toContain('- M1: Engine')
+    expect(rendered[0].text).toContain('`echo core > core.ts` builds')
+    expect(rendered[0].text).toContain('implementing M2')
+    expect(rendered[0].text).toContain('1 strike(s)')
+    const withFile = await inspect.execute({ tool: 'sibling-tool', text: 'hello.txt' }, exec())
+    expect(withFile.file).toEqual({ path: 'hello.txt', content: 'hello from the sibling' })
+    const renderedFile = inspect.output.render({}, withFile) as Array<{ type: string; text: string }>
+    expect(renderedFile[0].text).toContain('hello from the sibling')
+    const notSpawned = await inspect.execute({ tool: 'plain-directory' }, exec())
+    expect(notSpawned.spawned).toBe(false)
+    const renderedNotSpawned = inspect.output.render({}, notSpawned) as Array<{ type: string; text: string }>
+    expect(renderedNotSpawned[0].text).toContain('not a spawned tool')
+  })
+
+  it('renders the bare relay shapes', async () => {
+    // an empty drain of either direction renders the no-messages notice
+    const cloneSide = tool('read_mother', { repositoryPath: join(workspace, 'relayed-tool') })
+    const renderedNothing = cloneSide.output.render({}, {}) as Array<{ type: string; text: string }>
+    expect(renderedNothing[0].text).toContain('No messages waiting')
+    // the reply's sent confirmation renders the marked clone direction
+    const reply = tool('reply_mother', { repositoryPath: join(workspace, 'relayed-tool') })
+    const sent = await reply.execute({ text: 'rendered' }, exec())
+    const renderedSent = reply.output.render({}, sent) as Array<{ type: string; text: string }>
+    expect(renderedSent[0].text).toContain('[CLONE')
+    // a sibling without project, port, goal, or loop renders only the header line
+    const bare = join(workspace, 'bare-tool')
+    await mkdir(join(bare, '.mutation-home'), { recursive: true })
+    await writeFile(join(bare, SPAWN_RECORD_NAME), '{}\n')
+    const inspect = tool('inspect_sibling', { repositoryPath: join(workspace, 'relayed-tool') })
+    const bareReport = await inspect.execute({ tool: 'bare-tool' }, exec())
+    const renderedBare = inspect.output.render({}, bareReport) as Array<{ type: string; text: string }>
+    expect(renderedBare[0].text).toContain('Sibling bare-tool:')
+    expect(renderedBare[0].text).not.toContain('project')
   })
 })
