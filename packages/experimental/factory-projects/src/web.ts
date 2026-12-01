@@ -1,0 +1,561 @@
+/**
+ * The factory-projects web surface: when the composition runs the web GUI's
+ * `webServer`, the plugin serves `GET /factory/projects` (the two-level home:
+ * projects, each grouping its spawned tools with live status), the same facts
+ * as JSON, the per-tool workshop at `GET /factory/tools/<name>` (chat pane on
+ * the left, a Code/Preview toggle on the right), the tool's read-only code
+ * tree and file content, and the human-driven birth form `POST /factory/tools`
+ * that turns the birth question ("what tool shall we build?") into a real
+ * `spawn_and_mutate` clone inside the chosen project.
+ * @module @artifork/experimental-factory-projects/web
+ */
+
+import { readFile, readdir, stat } from 'node:fs/promises'
+import { join, resolve, sep } from 'node:path'
+import type { IncomingMessage } from 'node:http'
+import type { Context } from '@artifork/cordis'
+import type {} from '@artifork/host-webserver'
+import { SPAWN_RECORD_NAME, errorMessage, spawnClone, type SpawnOutcome } from '@artifork/experimental-factory'
+import { existsSync } from 'node:fs'
+import type { AppStatus, PublishRecord, SkippedApp } from '@artifork/experimental-factory-catalog'
+import { projectsView, previewHref, type ProjectView, type ProjectsViewModel, type ToolView } from './projects.ts'
+
+/** The HTML projects home path. */
+export const PROJECTS_PAGE_PATH = '/factory/projects'
+
+/** The JSON projects path. */
+export const PROJECTS_JSON_PATH = '/factory/projects.json'
+
+/** The prefix of every per-tool route (workshop, tree, file). */
+export const WORKSHOP_PREFIX_PATH = '/factory/tools/'
+
+/** The birth form's target: POST turns the birth question into a clone. */
+export const WORKSHOP_NEW_PATH = '/factory/tools'
+
+/**
+ * The spawned-application name pattern shared with the factory's own spawn
+ * validation: tool and project names must be safe directory names.
+ */
+export const SAFE_NAME_PATTERN = /^[A-Za-z0-9._-]+$/
+
+/** Directories the code tree never descends into (heavy or private to the clone). */
+export const TREE_SKIP_NAMES = new Set(['.git', '.mutation-home', '.rehearsal-home', 'node_modules'])
+
+/** Maximum depth the code tree descends to. */
+export const TREE_MAX_DEPTH = 6
+
+/** Maximum entries one code tree returns before truncating. */
+export const TREE_MAX_ENTRIES = 500
+
+/** Maximum bytes one served file may carry; larger files refuse politely. */
+export const FILE_MAX_BYTES = 512 * 1024
+
+/** Escape a value for safe interpolation into HTML text and attribute contexts. */
+export function escapeHtml(value: string): string {
+  return value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;')
+}
+
+/** The status glyph a tool row shows: green, mutating, or paused. */
+export function statusGlyph(status: AppStatus): string {
+  return status === 'complete' ? '\u{1F7E9}' : status === 'paused' ? '\u23F8' : '\u{1F7E6}'
+}
+
+/** One tool row on the projects page: glyph, name, milestones, and buttons. */
+function renderToolRow(tool: ToolView): string {
+  const preview = tool.previewHref === undefined
+    ? ''
+    : ` <a class="btn" href="${escapeHtml(tool.previewHref)}" target="_blank" rel="noopener">\u{1F310} preview</a>`
+  const publish = tool.publish === undefined
+    ? ''
+    : ` <span class="muted">${escapeHtml(tool.publish.decision)} (${escapeHtml(tool.publish.target)})</span>`
+  return [
+    `<li class="tool">`,
+    `${statusGlyph(tool.status)} <a href="${WORKSHOP_PREFIX_PATH}${encodeURIComponent(tool.name)}">\u{1F4AC} <strong>${escapeHtml(tool.name)}</strong></a>`,
+    ` <span class="muted">M${tool.milestone}/${tool.milestonesTotal} \u00b7 green at ${escapeHtml(tool.lastGreenCommit.slice(0, 12))}</span>`,
+    `${publish}${preview}`,
+    '</li>',
+  ].join('')
+}
+
+/** One project section: its name and its tools' rows. */
+function renderProjectSection(project: ProjectView): string {
+  return [
+    '<section class="project">',
+    `<h2>${escapeHtml(project.name)}</h2>`,
+    `<ul>${project.tools.map(renderToolRow).join('')}</ul>`,
+    '</section>',
+  ].join('')
+}
+
+/** The birth form: the "what tool shall we build?" question as fields. */
+export const BIRTH_FORM_HTML = [
+  '<section class="birth">',
+  '<h2>Forge a new tool</h2>',
+  '<p class="muted">Answer the birth question: which project receives it, what the tool is called, and the full mutation goal. Spawning clones the whole factory checkout, so the first response can take minutes.</p>',
+  '<form method="post" action="' + WORKSHOP_NEW_PATH + '">',
+  '<label>Tool name <input name="name" required pattern="[A-Za-z0-9._-]+"></label>',
+  '<label>Project <input name="project" pattern="[A-Za-z0-9._-]+" placeholder="defaults to the tool\'s own project"></label>',
+  '<label>Mutation goal (Markdown, milestones + acceptance criteria) <textarea name="goal" rows="8" required></textarea></label>',
+  '<button type="submit">Spawn tool</button>',
+  '</form>',
+  '</section>',
+].join('')
+
+/** Render the projects view as one self-contained HTML page; every value is escaped. */
+export function renderProjectsPage(view: ProjectsViewModel): string {
+  return [
+    '<!doctype html>',
+    '<html lang="en">',
+    '<head>',
+    '<meta charset="utf-8">',
+    '<meta name="viewport" content="width=device-width, initial-scale=1">',
+    '<title>Artifork projects</title>',
+    '<style>',
+    'body { font-family: system-ui, sans-serif; margin: 2rem auto; max-width: 46rem; padding: 0 1rem; color: inherit; }',
+    'h1 { font-size: 1.4rem; } h2 { font-size: 1.1rem; margin-bottom: 0.2rem; }',
+    '.muted { opacity: 0.65; font-size: 0.9rem; }',
+    'ul { list-style: none; padding: 0; } .tool { padding: 0.45rem 0; border-top: 1px solid color-mix(in srgb, currentColor 20%, transparent); }',
+    '.btn { border: 1px solid currentColor; border-radius: 999px; padding: 0.05rem 0.55rem; font-size: 0.8rem; text-decoration: none; }',
+    '.birth { margin-top: 2rem; border-top: 2px solid color-mix(in srgb, currentColor 30%, transparent); padding-top: 1rem; }',
+    '.birth label { display: block; margin: 0.6rem 0; } .birth input, .birth textarea { width: 100%; box-sizing: border-box; font: inherit; }',
+    '</style>',
+    '</head>',
+    '<body>',
+    '<h1>Artifork projects</h1>',
+    '<p class="muted">Every project is one factory: the tools born inside it. JSON: <a href="' + PROJECTS_JSON_PATH + '">/factory/projects.json</a> \u00b7 catalog: <a href="/factory/catalog">/factory/catalog</a></p>',
+    view.projects.length === 0
+      ? '<p class="muted">No projects yet: spawn the first tool below, or ask the mother for <code>spawn_and_mutate</code>.</p>'
+      : view.projects.map(renderProjectSection).join(''),
+    view.skipped.length === 0 ? '' : `<h2>Skipped</h2><ul>${view.skipped.map(item => `<li><code>${escapeHtml(item.name)}</code> skipped: ${escapeHtml(item.reason)}</li>`).join('')}</ul>`,
+    BIRTH_FORM_HTML,
+    `<p class="muted">Generated ${escapeHtml(view.generatedAt)}</p>`,
+    '</body>',
+    '</html>',
+    '',
+  ].join('\n')
+}
+
+/** One code-tree entry: a directory or a file with its clone-relative path. */
+export interface TreeEntry {
+  /** Entry name within its parent directory. */
+  readonly name: string
+  /** Clone-relative path with `/` separators. */
+  readonly path: string
+  /** `dir` or `file`. */
+  readonly type: 'dir' | 'file'
+}
+
+/** What the code tree endpoint returns: entries, sorted dirs-first, plus truncation. */
+export interface TreeModel {
+  /** The tool's name. */
+  readonly name: string
+  /** The tree entries. */
+  readonly entries: readonly TreeEntry[]
+  /** Whether the tree hit the entry budget and stopped early. */
+  readonly truncated: boolean
+}
+
+/** Collect the clone's code tree read-only, dirs-first, skipping heavy directories. */
+export async function buildTree(clonePath: string, signal?: AbortSignal): Promise<TreeModel> {
+  const entries: TreeEntry[] = []
+  let truncated = false
+  const walk = async (relativeDir: string, depth: number): Promise<void> => {
+    if (truncated || depth > TREE_MAX_DEPTH) return
+    signal?.throwIfAborted()
+    const absolute = join(clonePath, relativeDir)
+    const dirents = await readdir(absolute, { withFileTypes: true }).catch((error: unknown): void => {
+      if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error
+    })
+    if (dirents === undefined) return
+    for (const dirent of dirents.sort((a, b) => a.name.localeCompare(b.name))) {
+      if (entries.length >= TREE_MAX_ENTRIES) {
+        truncated = true
+        return
+      }
+      const path = relativeDir.length === 0 ? dirent.name : `${relativeDir}/${dirent.name}`
+      if (dirent.isDirectory()) {
+        if (TREE_SKIP_NAMES.has(dirent.name)) continue
+        entries.push({ name: dirent.name, path, type: 'dir' })
+        await walk(path, depth + 1)
+      } else if (dirent.isFile()) {
+        entries.push({ name: dirent.name, path, type: 'file' })
+      }
+    }
+  }
+  await walk('', 1)
+  return { name: '', entries, truncated }
+}
+
+/**
+ * Resolve one clone-relative file path safely: rejects absolute paths, `..`
+ * escapes, and anything leaving the clone root. Returns the absolute path or
+ * undefined when the request is unsafe.
+ */
+export function safeToolFilePath(clonePath: string, relativePath: string): string | undefined {
+  if (relativePath.length === 0 || relativePath.startsWith('/') || relativePath.includes('\0')) return undefined
+  const absolute = resolve(clonePath, relativePath)
+  return absolute === clonePath || absolute.startsWith(`${clonePath}${sep}`) ? absolute : undefined
+}
+
+/** What the file endpoint returns for one readable text file. */
+export interface ToolFileModel {
+  /** Clone-relative path with `/` separators. */
+  readonly path: string
+  /** The file's UTF-8 content. */
+  readonly content: string
+}
+
+/** Read one clone file read-only, capped, refusing binary content. */
+export async function readToolFile(clonePath: string, relativePath: string, signal?: AbortSignal): Promise<ToolFileModel> {
+  const absolute = safeToolFilePath(clonePath, relativePath)
+  if (absolute === undefined) throw new Error(`refusing to read ${JSON.stringify(relativePath)} outside the clone`)
+  const info = await stat(absolute)
+  if (!info.isFile()) throw new Error(`not a regular file: ${relativePath}`)
+  if (info.size > FILE_MAX_BYTES) throw new Error(`file ${relativePath} exceeds the ${String(FILE_MAX_BYTES)}-byte read cap`)
+  const content = await readFile(absolute, { encoding: 'utf8', signal })
+  if (content.includes('\0')) throw new Error(`file ${relativePath} looks binary; the code view serves text only`)
+  return { path: relativePath, content }
+}
+
+/** Validate the birth form: a safe tool name, optional safe project, and a non-empty goal. */
+export function validateSpawnForm(form: {
+  readonly name: FormDataEntryValue | null
+  readonly project: FormDataEntryValue | null
+  readonly goal: FormDataEntryValue | null
+}): { name: string; project?: string; goal: string } {
+  const name = form.name
+  if (typeof name !== 'string' || !SAFE_NAME_PATTERN.test(name) || name === '.' || name === '..') {
+    throw new Error('tool name must match [A-Za-z0-9._-] and must not be "." or ".."')
+  }
+  const goal = form.goal
+  if (typeof goal !== 'string' || goal.trim().length === 0) {
+    throw new Error('the mutation goal must be a non-empty Markdown document')
+  }
+  const project = form.project
+  if (typeof project === 'string' && project.trim().length > 0) {
+    if (!SAFE_NAME_PATTERN.test(project) || project === '.' || project === '..') {
+      throw new Error('project must match [A-Za-z0-9._-] and must not be "." or ".."')
+    }
+    return { name, project, goal }
+  }
+  return { name, goal }
+}
+
+/** What a successful birth produced, for the result page. */
+export interface SpawnResultView {
+  /** The tool's name. */
+  readonly name: string
+  /** The project the tool joined. */
+  readonly project: string
+  /** The clone's absolute path. */
+  readonly clonePath: string
+  /** The reserved preview port. */
+  readonly port: number
+}
+
+/** The options the web surface needs: where the factory lives and how clones spawn. */
+export interface ProjectsWebOptions {
+  readonly repositoryPath: string
+  readonly appsDir: string
+  /** Overridable for tests; production always spawns real clones. */
+  readonly spawn?: typeof spawnClone
+}
+
+/** The trust surface consumed here; the browser-side connection package owns the full type. */
+interface ProjectsConnection {
+  requestRejection(request: { readonly headers: IncomingMessage['headers'] }): 401 | 403 | undefined
+}
+
+/** The web server surface consumed here: route registration plus the origin previews link against. */
+interface ProjectsWebServer {
+  getOrigin(): string
+  register(route: { kind: 'exact' | 'prefix'; path: string; resource: (request: Request) => Promise<Response> }): () => void
+}
+
+const HTML_TYPE = { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } as const
+const JSON_TYPE = { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } as const
+
+/** Build one HTML response. */
+export function htmlResponse(body: string, status = 200): Response {
+  return new Response(body, { status, headers: { ...HTML_TYPE } })
+}
+
+/** Build one JSON response. */
+export function jsonResponse(value: unknown, status = 200): Response {
+  return new Response(JSON.stringify(value), { status, headers: { ...JSON_TYPE } })
+}
+
+/**
+ * Resolve one tool's clone directory and prove it is a spawned tool: the name
+ * must be one safe path segment (so the resolved path cannot leave the apps
+ * directory) and the directory must carry a spawn record.
+ */
+export function resolveToolClone(appsDir: string, name: string): string | undefined {
+  if (!SAFE_NAME_PATTERN.test(name) || name === '.' || name === '..') return undefined
+  const clonePath = join(appsDir, name)
+  if (!existsSync(join(clonePath, SPAWN_RECORD_NAME))) return undefined
+  return clonePath
+}
+
+/** Render the birth-result page after a successful spawn. */
+export function renderSpawnResultPage(result: SpawnResultView): string {
+  return [
+    '<!doctype html>',
+    '<html lang="en">',
+    '<head>',
+    '<meta charset="utf-8">',
+    '<title>Tool born</title>',
+    '<style>body { font-family: system-ui, sans-serif; margin: 2rem auto; max-width: 40rem; padding: 0 1rem; }</style>',
+    '</head>',
+    '<body>',
+    `<h1>\u{1F476} ${escapeHtml(result.name)} is born</h1>`,
+    `<p>Project <strong>${escapeHtml(result.project)}</strong> \u00b7 clone at <code>${escapeHtml(result.clonePath)}</code> \u00b7 reserved preview port ${String(result.port)}.</p>`,
+    `<p>The clone's mutation loop starts when a session drives it (<code>mutation_run</code> in the clone, or the mother through the tool's chat). Open the workshop:</p>`,
+    `<p><a href="${WORKSHOP_PREFIX_PATH}${encodeURIComponent(result.name)}">\u{1F4AC} Open ${escapeHtml(result.name)}'s workshop</a></p>`,
+    '</body>',
+    '</html>',
+    '',
+  ].join('\n')
+}
+
+/** Render the tool workshop page: chat pane left, Code/Preview toggle right. */
+export function renderWorkshopPage(tool: ToolView, origin: string | undefined): string {
+  const previewHrefValue = tool.previewHref ?? (tool.previewPort === undefined ? undefined : previewHref(origin, tool.previewPort))
+  return [
+    '<!doctype html>',
+    '<html lang="en">',
+    '<head>',
+    '<meta charset="utf-8">',
+    '<meta name="viewport" content="width=device-width, initial-scale=1">',
+    `<title>${escapeHtml(tool.name)} \u00b7 Artifork workshop</title>`,
+    '<style>',
+    'html, body { height: 100%; margin: 0; font-family: system-ui, sans-serif; color: inherit; }',
+    'header { display: flex; align-items: center; gap: 0.75rem; padding: 0.5rem 1rem; border-bottom: 1px solid color-mix(in srgb, currentColor 20%, transparent); }',
+    'header a { color: inherit; }',
+    'main { display: flex; height: calc(100% - 3.2rem); }',
+    '#chat { flex: 2 1 40%; border: none; border-right: 1px solid color-mix(in srgb, currentColor 20%, transparent); min-width: 18rem; }',
+    '#stage { flex: 3 1 60%; display: flex; flex-direction: column; min-width: 0; }',
+    '#toggle { display: flex; gap: 0.5rem; padding: 0.4rem 0.75rem; }',
+    '#toggle button { font: inherit; padding: 0.2rem 1rem; border-radius: 999px; border: 1px solid currentColor; background: transparent; color: inherit; cursor: pointer; }',
+    '#toggle button[aria-pressed="true"] { background: currentColor; }',
+    '#toggle button[aria-pressed="true"] span { color: canvas; }',
+    '#panes { flex: 1; display: flex; min-height: 0; }',
+    '#code, #preview { flex: 1; display: none; min-width: 0; }',
+    '#code.active, #preview.active { display: flex; }',
+    '#tree { width: 16rem; overflow: auto; border-right: 1px solid color-mix(in srgb, currentColor 20%, transparent); font-size: 0.85rem; }',
+    '#tree div { padding: 0.1rem 0.6rem; cursor: pointer; white-space: nowrap; }',
+    '#tree div[data-type="dir"] { font-weight: 600; }',
+    '#file-pane { flex: 1; display: flex; flex-direction: column; min-width: 0; }',
+    '#file-name { padding: 0.3rem 0.75rem; opacity: 0.65; font-size: 0.8rem; }',
+    '#file-content { flex: 1; overflow: auto; margin: 0; padding: 0.75rem; font-family: ui-monospace, monospace; font-size: 0.8rem; white-space: pre; }',
+    '#preview iframe { flex: 1; border: none; width: 100%; }',
+    '.muted { opacity: 0.65; }',
+    '</style>',
+    '</head>',
+    '<body>',
+    '<header>',
+    `<a href="${PROJECTS_PAGE_PATH}">\u2190 projects</a>`,
+    `<strong>${escapeHtml(tool.name)}</strong>`,
+    `<span>${statusGlyph(tool.status)} ${escapeHtml(tool.status)} \u00b7 project ${escapeHtml(tool.project)} \u00b7 M${String(tool.milestone)}/${String(tool.milestonesTotal)}</span>`,
+    previewHrefValue === undefined ? '' : `<a class="btn" href="${escapeHtml(previewHrefValue)}" target="_blank" rel="noopener">\u{1F310} open preview</a>`,
+    '</header>',
+    '<main>',
+    `<iframe id="chat" src="/" title="Mother chat"></iframe>`,
+    '<section id="stage">',
+    '<nav id="toggle">',
+    '<button id="tab-code" aria-pressed="false" type="button"><span>Code</span></button>',
+    '<button id="tab-preview" aria-pressed="true" type="button"><span>Preview</span></button>',
+    '</nav>',
+    '<div id="panes">',
+    '<div id="code">',
+    '<div id="tree" role="tree" aria-label="Clone files"></div>',
+    '<div id="file-pane"><div id="file-name" class="muted">pick a file from the tree</div><pre id="file-content"></pre></div>',
+    '</div>',
+    '<div id="preview" class="active">',
+    previewHrefValue === undefined
+      ? '<p class="muted" style="padding:1rem">No preview port: the tool\'s spawn record reserves none. Drive the tool\'s web profile to get a live view.</p>'
+      : `<iframe src="${escapeHtml(previewHrefValue)}" title="${escapeHtml(tool.name)} live preview"></iframe>`,
+    '</div>',
+    '</div>',
+    '</section>',
+    '</main>',
+    '<script>',
+    `window.__ARTIFORK_TOOL__ = ${JSON.stringify(tool.name)};`,
+    `window.__ARTIFORK_TREE_PREFIX__ = ${JSON.stringify(`${WORKSHOP_PREFIX_PATH}${encodeURIComponent(tool.name)}/tree`)};`,
+    `window.__ARTIFORK_FILE_PREFIX__ = ${JSON.stringify(`${WORKSHOP_PREFIX_PATH}${encodeURIComponent(tool.name)}/file?path=`)};`,
+    'const tree = document.getElementById("tree");',
+    'const fileName = document.getElementById("file-name");',
+    'const fileContent = document.getElementById("file-content");',
+    'const codeButton = document.getElementById("tab-code");',
+    'const previewButton = document.getElementById("tab-preview");',
+    'function press(which) {',
+    '  const code = which === "code";',
+    '  codeButton.setAttribute("aria-pressed", String(code));',
+    '  previewButton.setAttribute("aria-pressed", String(!code));',
+    '  document.getElementById("code").classList.toggle("active", code);',
+    '  document.getElementById("preview").classList.toggle("active", !code);',
+    '}',
+    'codeButton.onclick = () => press("code");',
+    'previewButton.onclick = () => press("preview");',
+    'async function loadTree() {',
+    '  const res = await fetch(window.__ARTIFORK_TREE_PREFIX__);',
+    '  const model = await res.json();',
+    '  tree.replaceChildren(...model.entries.map(entry => {',
+    '    const row = document.createElement("div");',
+    '    row.textContent = (entry.type === "dir" ? "\\u{1F4C1} " : "\\u{1F4C4} ") + entry.name;',
+    '    row.dataset.type = entry.type;',
+    '    row.dataset.path = entry.path;',
+    '    return row;',
+    '  }));',
+    '  if (model.truncated) {',
+    '    const note = document.createElement("div");',
+    '    note.textContent = "\\u2026 truncated";',
+    '    tree.append(note);',
+    '  }',
+    '}',
+    'tree.onclick = async event => {',
+    '  const row = event.target.closest("div[data-path]");',
+    '  if (row === null || row.dataset.type !== "file") return;',
+    '  const res = await fetch(window.__ARTIFORK_FILE_PREFIX__ + encodeURIComponent(row.dataset.path));',
+    '  if (!res.ok) { fileName.textContent = "could not read " + row.dataset.path; fileContent.textContent = ""; return; }',
+    '  const model = await res.json();',
+    '  fileName.textContent = model.path;',
+    '  fileContent.textContent = model.content;',
+    '};',
+    'press("preview");',
+    'void loadTree();',
+    '</script>',
+    '</body>',
+    '</html>',
+    '',
+  ].join('\n')
+}
+
+/** The collaborators the route handlers need, kept injectable for tests. */
+export interface RouteDeps {
+  readonly repositoryPath: string
+  readonly appsDir: string
+  readonly spawn: typeof spawnClone
+}
+
+/** Serve the JSON projects view after the connection fence. */
+async function serveProjectsJson(deps: RouteDeps, origin: string | undefined, request: Request): Promise<Response> {
+  const view = await projectsView(deps.appsDir, origin, request.signal)
+  return jsonResponse(view)
+}
+
+/** Serve the HTML projects page after the connection fence. */
+async function serveProjectsPage(deps: RouteDeps, origin: string | undefined, request: Request): Promise<Response> {
+  const view = await projectsView(deps.appsDir, origin, request.signal)
+  return htmlResponse(renderProjectsPage(view))
+}
+
+/** Serve the birth form: refuse on a clone checkout, spawn on the mother. */
+export async function handleSpawnPost(deps: RouteDeps, request: Request): Promise<Response> {
+  if (existsSync(join(deps.repositoryPath, SPAWN_RECORD_NAME))) {
+    return htmlResponse('<!doctype html><html lang="en"><body><h1>403</h1><p>Only the mother forges tools; a clone cannot spawn.</p></body></html>', 403)
+  }
+  const form = await request.formData()
+  let parsed: ReturnType<typeof validateSpawnForm>
+  try {
+    parsed = validateSpawnForm({ name: form.get('name'), project: form.get('project'), goal: form.get('goal') })
+  } catch (error) {
+    return htmlResponse(`<!doctype html><html lang="en"><body><h1>400</h1><p>${escapeHtml(errorMessage(error))}</p><p><a href="${PROJECTS_PAGE_PATH}">back to projects</a></p></body></html>`, 400)
+  }
+  let outcome: SpawnOutcome
+  try {
+    outcome = await deps.spawn({
+      repositoryPath: deps.repositoryPath,
+      targetPath: join(deps.appsDir, parsed.name),
+      goalMarkdown: parsed.goal,
+      ...(parsed.project === undefined ? {} : { project: parsed.project }),
+      signal: request.signal,
+    })
+  } catch (error) {
+    return htmlResponse(`<!doctype html><html lang="en"><body><h1>500</h1><p>${escapeHtml(errorMessage(error))}</p><p><a href="${PROJECTS_PAGE_PATH}">back to projects</a></p></body></html>`, 500)
+  }
+  return htmlResponse(renderSpawnResultPage({
+    name: parsed.name,
+    project: parsed.project ?? parsed.name,
+    clonePath: join(deps.appsDir, parsed.name),
+    port: outcome.record.port,
+  }))
+}
+
+/** Serve the workshop page for one spawned tool. */
+async function serveWorkshop(deps: RouteDeps, name: string, origin: string | undefined, request: Request): Promise<Response> {
+  const clonePath = resolveToolClone(deps.appsDir, name)
+  if (clonePath === undefined) return htmlResponse('<!doctype html><html lang="en"><body><h1>404</h1><p>No spawned tool with that name.</p></body></html>', 404)
+  const view = await projectsView(deps.appsDir, origin, request.signal)
+  const tool = view.projects.flatMap(project => project.tools).find(candidate => candidate.name === name)
+  if (tool === undefined) return htmlResponse('<!doctype html><html lang="en"><body><h1>404</h1><p>The tool exists but its state could not be derived.</p></body></html>', 404)
+  return htmlResponse(renderWorkshopPage(tool, origin))
+}
+
+/** Serve one tool's code tree. */
+async function serveTree(deps: RouteDeps, name: string, request: Request): Promise<Response> {
+  const clonePath = resolveToolClone(deps.appsDir, name)
+  if (clonePath === undefined) return jsonResponse({ error: 'no spawned tool with that name' }, 404)
+  const tree = await buildTree(clonePath, request.signal)
+  return jsonResponse({ ...tree, name })
+}
+
+/** Serve one clone file's text content. */
+async function serveFile(deps: RouteDeps, name: string, request: Request): Promise<Response> {
+  const clonePath = resolveToolClone(deps.appsDir, name)
+  if (clonePath === undefined) return jsonResponse({ error: 'no spawned tool with that name' }, 404)
+  const relativePath = new URL(request.url).searchParams.get('path') ?? ''
+  try {
+    return jsonResponse(await readToolFile(clonePath, relativePath, request.signal))
+  } catch (error) {
+    return jsonResponse({ error: errorMessage(error) }, 400)
+  }
+}
+
+/** Dispatch one request under the per-tool prefix to its handler. */
+async function serveWorkshopPrefix(deps: RouteDeps, origin: string | undefined, request: Request): Promise<Response> {
+  const rest = new URL(request.url).pathname.slice(WORKSHOP_PREFIX_PATH.length)
+  const slash = rest.indexOf('/')
+  const name = slash === -1 ? rest : rest.slice(0, slash)
+  const action = slash === -1 ? undefined : rest.slice(slash + 1)
+  if (action === 'tree') return serveTree(deps, name, request)
+  if (action === 'file') return serveFile(deps, name, request)
+  if (action === undefined) return serveWorkshop(deps, name, origin, request)
+  return jsonResponse({ error: 'unknown tool action' }, 404)
+}
+
+/**
+ * Register every projects-surface route with the composition's connection
+ * fence in front of them, and return the combined disposer.
+ */
+export function registerProjectsWeb(ctx: Context, options: ProjectsWebOptions): () => void {
+  const webServer = Reflect.get(ctx, 'webServer') as ProjectsWebServer
+  const connection = Reflect.get(ctx, 'connection') as ProjectsConnection
+  const origin = webServer.getOrigin()
+  const deps: RouteDeps = { repositoryPath: options.repositoryPath, appsDir: options.appsDir, spawn: options.spawn ?? spawnClone }
+  const admitted = (request: Request): Response | undefined => {
+    const rejection = connection.requestRejection({ headers: Object.fromEntries(request.headers) })
+    return rejection === undefined ? undefined : new Response(null, { status: rejection })
+  }
+  const guarded = (resource: (request: Request) => Promise<Response>): ((request: Request) => Promise<Response>) =>
+    async request => {
+      const rejected = admitted(request)
+      return rejected ?? resource(request)
+    }
+  const disposers = [
+    webServer.register({ kind: 'exact', path: PROJECTS_JSON_PATH, resource: guarded(request => serveProjectsJson(deps, origin, request)) }),
+    webServer.register({ kind: 'exact', path: PROJECTS_PAGE_PATH, resource: guarded(request => serveProjectsPage(deps, origin, request)) }),
+    webServer.register({
+      kind: 'exact',
+      path: WORKSHOP_NEW_PATH,
+      resource: guarded(async request => request.method === 'POST' ? handleSpawnPost(deps, request) : htmlResponse('<!doctype html><html lang="en"><body><h1>405</h1><p>POST the birth form here.</p></body></html>', 405)),
+    }),
+    webServer.register({ kind: 'prefix', path: WORKSHOP_PREFIX_PATH, resource: guarded(request => serveWorkshopPrefix(deps, origin, request)) }),
+  ]
+  return () => {
+    for (const dispose of disposers) dispose()
+  }
+}
+
+/** Re-export the view types the surface renders, for composition consumers. */
+export type { ProjectView, ProjectsViewModel, ToolView, AppStatus, PublishRecord, SkippedApp }

@@ -565,6 +565,7 @@
     { "path": "./packages/experimental/factory-mcp" },
     { "path": "./packages/experimental/factory-metrics" },
     { "path": "./packages/experimental/factory-observers" },
+    { "path": "./packages/experimental/factory-projects" },
     { "path": "./packages/experimental/factory-preview" },
     { "path": "./packages/experimental/factory-verify-live" },
     { "path": "./packages/experimental/tool-ralph" },

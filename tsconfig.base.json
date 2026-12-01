@@ -593,6 +593,7 @@
       "@artifork/experimental-factory-metrics": ["./packages/experimental/factory-metrics/src"],
       "@artifork/experimental-factory-observers": ["./packages/experimental/factory-observers/src"],
       "@artifork/experimental-factory-preview": ["./packages/experimental/factory-preview/src"],
+      "@artifork/experimental-factory-projects": ["./packages/experimental/factory-projects/src"],
       "@artifork/experimental-factory-verify-live": ["./packages/experimental/factory-verify-live/src"],
       "@artifork/tool-ralph": ["./packages/experimental/tool-ralph/src"],
       "@artifork/tool-schedule": ["./packages/schedule/tool-schedule/src"],

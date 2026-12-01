@@ -42,6 +42,7 @@
     "@artifork/experimental-factory-metrics": "workspace:*",
     "@artifork/experimental-factory-verify-live": "workspace:*",
     "@artifork/experimental-factory-observers": "workspace:*",
+    "@artifork/experimental-factory-projects": "workspace:*",
     "@artifork/experimental-factory-preview": "workspace:*"
   },
   "peerDependencies": {

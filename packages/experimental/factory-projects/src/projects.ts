@@ -1,0 +1,97 @@
+/**
+ * The Artifork projects model: the human-facing two-level view over the
+ * factory. Level one is loose chats (the mother); level two is projects —
+ * each project groups the spawned tools (clones) created inside it, and a
+ * clone whose spawn record carries no project is its own single-clone
+ * project. Like the catalog, this layer keeps no state of its own: every
+ * fact derives from the clones' own files and spawn records.
+ * @module @artifork/experimental-factory-projects/projects
+ */
+
+import { readSpawnRecord } from '@artifork/experimental-factory'
+import { scanApps, type AppStatus, type PublishRecord, type SkippedApp } from '@artifork/experimental-factory-catalog'
+
+/** One spawned tool (a clone) as a project page renders it. */
+export interface ToolView {
+  /** The tool's directory name. */
+  readonly name: string
+  /** The project (factory) the tool belongs to. */
+  readonly project: string
+  /** Derived lifecycle status. */
+  readonly status: AppStatus
+  /** Milestone the loop sits on (or finished at). */
+  readonly milestone: number
+  /** Total milestones the goal defines. */
+  readonly milestonesTotal: number
+  /** Commit the loop last verified green. */
+  readonly lastGreenCommit: string
+  /** The tool's committed publish decision, when one exists. */
+  readonly publish?: PublishRecord
+  /** The clone's reserved preview port, when its spawn record carries one. */
+  readonly previewPort?: number
+  /** Absolute preview URL on the web server's own host, when the origin is known. */
+  readonly previewHref?: string
+}
+
+/** One project (one factory): the tools created inside it, sorted by name. */
+export interface ProjectView {
+  /** The project's name; a lone clone uses its own tool name. */
+  readonly name: string
+  /** The tools inside the project, sorted by name. */
+  readonly tools: readonly ToolView[]
+}
+
+/** Everything one projects page render needs. */
+export interface ProjectsViewModel {
+  /** Projects with at least one spawned tool, sorted by name. */
+  readonly projects: readonly ProjectView[]
+  /** App directories that could not be read, with reasons. */
+  readonly skipped: readonly SkippedApp[]
+  /** ISO timestamp of the scan. */
+  readonly generatedAt: string
+}
+
+/** A ToolView under construction. */
+type MutableTool = { -readonly [K in keyof ToolView]: ToolView[K] }
+
+/** Derive the renderable projects view: one scan plus each tool's spawn record. */
+export async function projectsView(appsDir: string, origin?: string, signal?: AbortSignal): Promise<ProjectsViewModel> {
+  const report = await scanApps(appsDir, signal)
+  const groups = new Map<string, ToolView[]>()
+  for (const entry of report.entries) {
+    const record = await readSpawnRecord(entry.appPath, signal)
+    const project = record?.project ?? entry.name
+    const port = record?.port
+    const href = port === undefined ? undefined : previewHref(origin, port)
+    const tool: MutableTool = {
+      name: entry.name,
+      project,
+      status: entry.status,
+      milestone: entry.milestone,
+      milestonesTotal: entry.milestonesTotal,
+      lastGreenCommit: entry.lastGreenCommit,
+    }
+    if (entry.publish !== undefined) tool.publish = { ...entry.publish }
+    if (port !== undefined) tool.previewPort = port
+    if (href !== undefined) tool.previewHref = href
+    const members = groups.get(project)
+    if (members === undefined) groups.set(project, [tool])
+    else members.push(tool)
+  }
+  const projects = [...groups.entries()]
+    .map(([name, tools]) => ({ name, tools: [...tools].sort((a, b) => a.name.localeCompare(b.name)) }))
+    .sort((a, b) => a.name.localeCompare(b.name))
+  return { projects, skipped: report.skipped, generatedAt: new Date().toISOString() }
+}
+
+/** Absolute preview URL on the web server's own host; undefined when unparseable. */
+export function previewHref(origin: string | undefined, port: number): string | undefined {
+  if (origin === undefined) return undefined
+  try {
+    const url = new URL(origin)
+    url.port = String(port)
+    return url.origin
+  } catch {
+    return undefined
+  }
+}

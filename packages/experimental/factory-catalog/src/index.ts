@@ -24,7 +24,7 @@ import {
   scanApps,
 } from './catalog.ts'
 
-export { PUBLISH_MANIFEST_NAME, PUBLISH_RECORD_NAME, PUBLISH_TARGETS, deriveStatus, detectSurface }
+export { PUBLISH_MANIFEST_NAME, PUBLISH_RECORD_NAME, PUBLISH_TARGETS, deriveStatus, detectSurface, scanApps }
 export type { AppStatus, CatalogEntry, PublishRecord, SkippedApp }
 import { registerCatalogWeb } from './web.ts'
 

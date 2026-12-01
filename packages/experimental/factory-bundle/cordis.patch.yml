@@ -14,6 +14,8 @@
       name: '@artifork/experimental-factory-observers'
     - id: factory-catalog
       name: '@artifork/experimental-factory-catalog'
+    - id: factory-projects
+      name: '@artifork/experimental-factory-projects'
     - id: factory-link
       name: '@artifork/experimental-factory-link'
     - id: factory-mcp

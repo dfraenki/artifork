@@ -1,0 +1,506 @@
+import { execFile } from 'node:child_process'
+import { chmod, mkdir, mkdtemp, rm, symlink, writeFile } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { promisify } from 'node:util'
+import type { Context } from '@artifork/cordis'
+import { GOAL_FILE_NAME, SPAWN_RECORD_NAME } from '@artifork/experimental-factory'
+import { afterAll, beforeAll, describe, expect, it } from 'vitest'
+import type { ToolView } from '../src/projects.ts'
+import {
+  FILE_MAX_BYTES,
+  PROJECTS_JSON_PATH,
+  PROJECTS_PAGE_PATH,
+  TREE_MAX_ENTRIES,
+  WORKSHOP_NEW_PATH,
+  WORKSHOP_PREFIX_PATH,
+  buildTree,
+  escapeHtml,
+  handleSpawnPost,
+  htmlResponse,
+  jsonResponse,
+  readToolFile,
+  renderProjectsPage,
+  renderSpawnResultPage,
+  renderWorkshopPage,
+  resolveToolClone,
+  safeToolFilePath,
+  statusGlyph,
+  validateSpawnForm,
+} from '../src/web.ts'
+import { registerProjectsWeb } from '../src/web.ts'
+
+const run = promisify(execFile)
+
+const GOAL = '## Milestones\n\n- M1: Engine\n\n## Acceptance criteria\n\n- M1: `echo core > core.ts` builds\n'
+
+let workspace: string
+
+beforeAll(async () => {
+  workspace = await mkdtemp(join(tmpdir(), 'artifork-factory-projects-web-'))
+  // One shared spawned-tool fixture: the served workshop/tree/file tests all read it.
+  const tool = await toolFixture(join(workspace, 'served-apps'), 'served-tool', 'suite')
+  await writeFile(join(tool, 'hello.txt'), 'hello world')
+  await git(tool, ['add', '-A'])
+  await git(tool, ['commit', '-m', 'hello'])
+})
+
+afterAll(async () => {
+  await rm(workspace, { recursive: true, force: true })
+})
+
+async function git(cwd: string, args: string[]): Promise<string> {
+  return run('git', args, { cwd }).then(({ stdout }) => stdout.trim())
+}
+
+/** Create a spawned-tool fixture with the goal committed as the spawn baseline. */
+async function toolFixture(root: string, name: string, project?: string): Promise<string> {
+  const app = join(root, name)
+  await mkdir(app, { recursive: true })
+  const record = {
+    version: 1,
+    sourceCommit: 'a'.repeat(40),
+    createdAt: '2026-01-01T00:00:00.000Z',
+    goalSha256: 'b'.repeat(64),
+    homePath: '.mutation-home',
+    port: 34567,
+    ...(project === undefined ? {} : { project }),
+  }
+  await writeFile(join(app, SPAWN_RECORD_NAME), `${JSON.stringify(record, null, 2)}\n`)
+  await writeFile(join(app, GOAL_FILE_NAME), GOAL)
+  await git(app, ['init'])
+  await git(app, ['config', 'user.name', 'Fixture'])
+  await git(app, ['config', 'user.email', 'fixture@example.test'])
+  await git(app, ['add', '-A'])
+  await git(app, ['commit', '-m', 'Spawn mutation baseline'])
+  return app
+}
+
+function toolView(overrides: Partial<ToolView> = {}): ToolView {
+  return {
+    name: 'widget',
+    project: 'widget',
+    status: 'in-progress',
+    milestone: 1,
+    milestonesTotal: 3,
+    lastGreenCommit: 'a'.repeat(40),
+    ...overrides,
+  }
+}
+
+describe('escapeHtml', () => {
+  it('escapes every HTML-significant character', () => {
+    expect(escapeHtml('<script>"x"&amp;</script>')).toBe('&lt;script&gt;&quot;x&quot;&amp;amp;&lt;/script&gt;')
+  })
+})
+
+describe('statusGlyph', () => {
+  it('maps each lifecycle status to its glyph', () => {
+    expect(statusGlyph('complete')).toBe('\u{1F7E9}')
+    expect(statusGlyph('in-progress')).toBe('\u{1F7E6}')
+    expect(statusGlyph('paused')).toBe('\u23F8')
+  })
+})
+
+describe('buildTree', () => {
+  it('returns an empty tree for a missing root', async () => {
+    const tree = await buildTree(join(workspace, 'missing-root'))
+    expect(tree.entries).toEqual([])
+    expect(tree.truncated).toBe(false)
+  })
+
+  it('lists files and directories dirs-first, skipping heavy and private directories', async () => {
+    const root = join(workspace, 'tree-fixture')
+    await mkdir(join(root, 'src/inner'), { recursive: true })
+    await mkdir(join(root, 'node_modules/pkg'), { recursive: true })
+    await mkdir(join(root, '.git'), { recursive: true })
+    await mkdir(join(root, '.mutation-home'), { recursive: true })
+    await mkdir(join(root, '.rehearsal-home'), { recursive: true })
+    await writeFile(join(root, 'b.txt'), 'b')
+    await writeFile(join(root, 'a.txt'), 'a')
+    await writeFile(join(root, 'src/inner/deep.ts'), 'deep')
+    await writeFile(join(root, 'node_modules/pkg/index.js'), 'hidden')
+    const tree = await buildTree(root)
+    expect(tree.truncated).toBe(false)
+    expect(tree.entries.map(entry => entry.path)).toEqual([
+      'a.txt',
+      'b.txt',
+      'src',
+      'src/inner',
+      'src/inner/deep.ts',
+    ])
+    expect(tree.entries.find(entry => entry.path === 'src')).toMatchObject({ type: 'dir' })
+    expect(tree.entries.find(entry => entry.path === 'a.txt')).toMatchObject({ type: 'file' })
+  })
+
+  it('truncates at the entry budget', async () => {
+    const root = join(workspace, 'tree-wide')
+    await mkdir(root, { recursive: true })
+    for (let index = 0; index <= TREE_MAX_ENTRIES; index += 1) {
+      await writeFile(join(root, `file-${String(index).padStart(4, '0')}.txt`), 'x')
+    }
+    const tree = await buildTree(root)
+    expect(tree.entries.length).toBe(TREE_MAX_ENTRIES)
+    expect(tree.truncated).toBe(true)
+  })
+
+  it('skips entries that are neither directories nor regular files', async () => {
+    const root = join(workspace, 'tree-link')
+    await mkdir(root, { recursive: true })
+    await writeFile(join(root, 'real.txt'), 'x')
+    await symlink('nowhere', join(root, 'dangling'))
+    const tree = await buildTree(root)
+    expect(tree.entries.map(entry => entry.path)).toEqual(['real.txt'])
+  })
+
+  it('fails loud when a directory cannot be read at all', async () => {
+    const root = join(workspace, 'tree-sealed')
+    await mkdir(join(root, 'sealed'), { recursive: true })
+    await writeFile(join(root, 'sealed/inner.txt'), 'x')
+    await chmod(join(root, 'sealed'), 0o000)
+    try {
+      await expect(buildTree(root)).rejects.toThrow()
+    } finally {
+      await chmod(join(root, 'sealed'), 0o755)
+    }
+  })
+
+  it('stops descending past the depth budget', async () => {
+    let deep = join(workspace, 'tree-deep')
+    for (let level = 0; level < 9; level += 1) deep = join(deep, `level-${String(level)}`)
+    await mkdir(deep, { recursive: true })
+    await writeFile(join(deep, 'bottom.txt'), 'x')
+    const tree = await buildTree(join(workspace, 'tree-deep'))
+    expect(tree.truncated).toBe(false)
+    expect(tree.entries.some(entry => entry.path.endsWith('bottom.txt'))).toBe(false)
+  })
+})
+
+describe('safeToolFilePath', () => {
+  it('accepts clone-relative paths inside the clone and refuses every escape', () => {
+    const clonePath = join(workspace, 'path-guard')
+    expect(safeToolFilePath(clonePath, 'src/index.ts')).toBe(join(clonePath, 'src/index.ts'))
+    expect(safeToolFilePath(clonePath, '.')).toBe(clonePath)
+    expect(safeToolFilePath(clonePath, '')).toBeUndefined()
+    expect(safeToolFilePath(clonePath, '/etc/passwd')).toBeUndefined()
+    expect(safeToolFilePath(clonePath, 'ok\0bad')).toBeUndefined()
+    expect(safeToolFilePath(clonePath, '../../escape')).toBeUndefined()
+  })
+})
+
+describe('readToolFile', () => {
+  it('reads a capped text file', async () => {
+    const root = join(workspace, 'file-fixture')
+    await mkdir(root, { recursive: true })
+    await writeFile(join(root, 'hello.txt'), 'hello world')
+    expect(await readToolFile(root, 'hello.txt')).toEqual({ path: 'hello.txt', content: 'hello world' })
+  })
+
+  it('refuses escapes, directories, oversized files, and binary content', async () => {
+    const root = join(workspace, 'file-fixture')
+    await mkdir(join(root, 'dir'), { recursive: true })
+    await writeFile(join(root, 'big.txt'), 'x'.repeat(FILE_MAX_BYTES + 1))
+    await writeFile(join(root, 'bin.dat'), Buffer.from([0x61, 0x00, 0x62]))
+    await expect(readToolFile(root, '../escape')).rejects.toThrow('outside the clone')
+    await expect(readToolFile(root, 'dir')).rejects.toThrow('not a regular file')
+    await expect(readToolFile(root, 'big.txt')).rejects.toThrow('read cap')
+    await expect(readToolFile(root, 'bin.dat')).rejects.toThrow('binary')
+  })
+})
+
+describe('validateSpawnForm', () => {
+  it('accepts a safe name, optional project, and non-empty goal', () => {
+    expect(validateSpawnForm({ name: 'widget', project: 'suite', goal: '# Goal' })).toEqual({ name: 'widget', project: 'suite', goal: '# Goal' })
+    expect(validateSpawnForm({ name: 'widget', project: '  ', goal: '# Goal' })).toEqual({ name: 'widget', goal: '# Goal' })
+  })
+
+  it('rejects unsafe names, empty goals, and unsafe projects', () => {
+    expect(() => validateSpawnForm({ name: '../escape', project: null, goal: 'x' })).toThrow('tool name')
+    expect(() => validateSpawnForm({ name: '.', project: null, goal: 'x' })).toThrow('tool name')
+    expect(() => validateSpawnForm({ name: 'widget', project: null, goal: '   ' })).toThrow('goal')
+    expect(() => validateSpawnForm({ name: 'widget', project: '../escape', goal: 'x' })).toThrow('project')
+    expect(() => validateSpawnForm({ name: 'widget', project: '..', goal: 'x' })).toThrow('project')
+  })
+})
+
+describe('response helpers', () => {
+  it('build HTML and JSON responses with the right types and statuses', async () => {
+    const html = htmlResponse('<p>hi</p>')
+    expect(html.status).toBe(200)
+    expect(html.headers.get('content-type')).toBe('text/html; charset=utf-8')
+    expect(jsonResponse({ a: 1 }, 404).status).toBe(404)
+    expect((await jsonResponse({ a: 1 }).json())).toEqual({ a: 1 })
+  })
+})
+
+describe('resolveToolClone', () => {
+  it('accepts a spawned tool and refuses unsafe names and non-spawned directories', async () => {
+    const apps = join(workspace, 'resolve-apps')
+    await mkdir(apps, { recursive: true })
+    await toolFixture(apps, 'real-tool')
+    expect(resolveToolClone(apps, 'real-tool')).toBe(join(apps, 'real-tool'))
+    expect(resolveToolClone(apps, '../escape')).toBeUndefined()
+    expect(resolveToolClone(apps, '.')).toBeUndefined()
+    expect(resolveToolClone(apps, 'ghost-tool')).toBeUndefined()
+    await mkdir(join(apps, 'unspawned'), { recursive: true })
+    expect(resolveToolClone(apps, 'unspawned')).toBeUndefined()
+  })
+})
+
+describe('renderProjectsPage', () => {
+  it('renders an explicit empty state and the birth form', () => {
+    const page = renderProjectsPage({ projects: [], skipped: [], generatedAt: '2026-01-01T00:00:00.000Z' })
+    expect(page).toContain('No projects yet')
+    expect(page).toContain('Forge a new tool')
+    expect(page).toContain(`action="${WORKSHOP_NEW_PATH}"`)
+  })
+
+  it('renders escaped project sections with status, publish, and preview links', () => {
+    const page = renderProjectsPage({
+      projects: [{
+        name: 'suite',
+        tools: [
+          toolView({
+            name: '<script>alert(1)</script>',
+            status: 'complete',
+            publish: { version: 1, app: 'x', decision: 'manifest-ready', target: 'cloudflare', surface: 'web', commit: 'a'.repeat(40), createdAt: '2026-01-01T00:00:00.000Z' },
+            previewHref: 'http://localhost:34567',
+          }),
+          toolView({ name: 'draft', status: 'in-progress' }),
+          toolView({ name: 'halted', status: 'paused' }),
+        ],
+      }],
+      skipped: [{ name: 'sealed', reason: 'EACCES: sealed' }],
+      generatedAt: '2026-01-01T00:00:00.000Z',
+    })
+    expect(page).not.toContain('<script>alert')
+    expect(page).toContain('&lt;script&gt;')
+    expect(page).toContain('manifest-ready (cloudflare)')
+    expect(page).toContain(`href="http://localhost:34567"`)
+    expect(page).toContain(`href="${WORKSHOP_PREFIX_PATH}draft"`)
+    expect(page).toContain('skipped:')
+    expect(page).toContain('sealed')
+  })
+})
+
+describe('renderSpawnResultPage', () => {
+  it('renders the birth result with the workshop link', () => {
+    const page = renderSpawnResultPage({ name: 'widget', project: 'suite', clonePath: '/tmp/widget', port: 34567 })
+    expect(page).toContain('widget is born')
+    expect(page).toContain('suite')
+    expect(page).toContain('34567')
+    expect(page).toContain(`href="${WORKSHOP_PREFIX_PATH}widget"`)
+  })
+})
+
+describe('renderWorkshopPage', () => {
+  it('renders the chat pane, the toggle, and the preview iframe when a port exists', () => {
+    const page = renderWorkshopPage(toolView({ previewPort: 34567, previewHref: 'http://localhost:34567' }), 'http://localhost:8080')
+    expect(page).toContain('<iframe id="chat" src="/" title="Mother chat"></iframe>')
+    expect(page).toContain('id="tab-code"')
+    expect(page).toContain('id="tab-preview"')
+    expect(page).toContain('src="http://localhost:34567"')
+    expect(page).toContain(`${WORKSHOP_PREFIX_PATH}${encodeURIComponent('widget')}/tree`)
+  })
+
+  it('derives the preview link from the port when the record carries no href', () => {
+    const page = renderWorkshopPage(toolView({ previewPort: 34567 }), 'http://localhost:8080')
+    expect(page).toContain('src="http://localhost:34567"')
+  })
+
+  it('explains the missing preview without a port and ignores an unparseable origin', () => {
+    const page = renderWorkshopPage(toolView(), 'http://localhost:8080')
+    expect(page).toContain('No preview port')
+    const odd = renderWorkshopPage(toolView({ previewPort: 34567 }), '::::')
+    expect(odd).toContain('No preview port')
+  })
+})
+
+describe('handleSpawnPost', () => {
+  it('refuses to spawn from a clone checkout', async () => {
+    const cloneRoot = join(workspace, 'clone-checkout')
+    await mkdir(cloneRoot, { recursive: true })
+    await writeFile(join(cloneRoot, SPAWN_RECORD_NAME), '{}\n')
+    const deps = { repositoryPath: cloneRoot, appsDir: join(cloneRoot, 'apps'), spawn: async () => ({ record: { version: 1, sourceCommit: '', createdAt: '', goalSha256: '', homePath: '', port: 1 }, rehearsedSkills: [] }) }
+    const response = await handleSpawnPost(deps, new Request('http://localhost/factory/tools', { method: 'POST', body: new FormData() }))
+    expect(response.status).toBe(403)
+    expect(await response.text()).toContain('Only the mother')
+  })
+
+  it('answers 400 with the validation message for an invalid form', async () => {
+    const deps = { repositoryPath: workspace, appsDir: join(workspace, 'apps-birth'), spawn: async () => { throw new Error('never') } }
+    const form = new FormData()
+    form.set('name', '../escape')
+    form.set('goal', 'x')
+    const response = await handleSpawnPost(deps, new Request('http://localhost/factory/tools', { method: 'POST', body: form }))
+    expect(response.status).toBe(400)
+    expect(await response.text()).toContain('tool name')
+  })
+
+  it('answers 500 with the spawn failure message', async () => {
+    const deps = { repositoryPath: workspace, appsDir: join(workspace, 'apps-birth'), spawn: async () => { throw new Error('checkout is dirty') } }
+    const form = new FormData()
+    form.set('name', 'widget')
+    form.set('goal', '# Goal')
+    const response = await handleSpawnPost(deps, new Request('http://localhost/factory/tools', { method: 'POST', body: form }))
+    expect(response.status).toBe(500)
+    expect(await response.text()).toContain('checkout is dirty')
+  })
+
+  it('spawns with and without a project and renders the result page', async () => {
+    const apps = join(workspace, 'apps-birth')
+    const seen: { name?: string; project?: string; target?: string }[] = []
+    const deps = {
+      repositoryPath: workspace,
+      appsDir: apps,
+      spawn: async (options: { targetPath: string; project?: string }) => {
+        seen.push({ project: options.project, target: options.targetPath })
+        return { record: { version: 1, sourceCommit: 'a'.repeat(40), createdAt: '', goalSha256: 'b'.repeat(64), homePath: '', port: 40001 }, rehearsedSkills: [] }
+      },
+    }
+    const withProject = new FormData()
+    withProject.set('name', 'widget')
+    withProject.set('project', 'suite')
+    withProject.set('goal', '# Goal')
+    const first = await handleSpawnPost(deps, new Request('http://localhost/factory/tools', { method: 'POST', body: withProject }))
+    expect(first.status).toBe(200)
+    expect(await first.text()).toContain('widget is born')
+    const withoutProject = new FormData()
+    withoutProject.set('name', 'lone')
+    withoutProject.set('goal', '# Goal')
+    const second = await handleSpawnPost(deps, new Request('http://localhost/factory/tools', { method: 'POST', body: withoutProject }))
+    expect(second.status).toBe(200)
+    expect(seen[0]).toEqual({ project: 'suite', target: join(apps, 'widget') })
+    expect(seen[1]).toEqual({ target: join(apps, 'lone') })
+  })
+})
+
+interface RegisteredRoute {
+  kind: 'exact' | 'prefix'
+  path: string
+  resource: (request: Request) => Promise<Response>
+}
+
+interface FakeWeb {
+  origin: string
+  routes: Map<string, RegisteredRoute>
+  disposed: number
+}
+
+function fakeWebServer(origin = 'http://localhost:8080'): { web: FakeWeb; service: unknown } {
+  const web: FakeWeb = { origin, routes: new Map(), disposed: 0 }
+  const service = {
+    getOrigin: () => web.origin,
+    register: (route: RegisteredRoute) => {
+      web.routes.set(route.path, route)
+      return () => {
+        web.disposed += 1
+        web.routes.delete(route.path)
+      }
+    },
+  }
+  return { web, service }
+}
+
+function fakeCtx(service: unknown): Context {
+  return { webServer: service, connection: { requestRejection: () => undefined } } as unknown as Context
+}
+
+describe('registerProjectsWeb', () => {
+  it('registers the four routes and disposes them together', async () => {
+    const apps = join(workspace, 'served-apps')
+    const { web, service } = fakeWebServer()
+    const dispose = registerProjectsWeb(fakeCtx(service), { repositoryPath: workspace, appsDir: apps })
+    expect([...web.routes.keys()]).toEqual([PROJECTS_JSON_PATH, PROJECTS_PAGE_PATH, WORKSHOP_NEW_PATH, WORKSHOP_PREFIX_PATH])
+
+    const json = await web.routes.get(PROJECTS_JSON_PATH)!.resource(new Request(`http://localhost${PROJECTS_JSON_PATH}`))
+    expect(json.status).toBe(200)
+    expect(json.headers.get('content-type')).toBe('application/json; charset=utf-8')
+    const body = await json.json() as { projects: { name: string; tools: { name: string; previewHref?: string }[] }[] }
+    expect(body.projects.find(project => project.name === 'suite')?.tools[0]?.previewHref).toBe('http://localhost:34567')
+
+    const page = await web.routes.get(PROJECTS_PAGE_PATH)!.resource(new Request(`http://localhost${PROJECTS_PAGE_PATH}`))
+    expect(page.headers.get('content-type')).toBe('text/html; charset=utf-8')
+    expect(await page.text()).toContain('Artifork projects')
+
+    dispose()
+    expect(web.disposed).toBe(4)
+    expect(web.routes.size).toBe(0)
+  })
+
+  it('refuses rejected requests before any scan runs, on every route', async () => {
+    const { web, service } = fakeWebServer()
+    const ctx = { webServer: service, connection: { requestRejection: () => 403 } } as unknown as Context
+    registerProjectsWeb(ctx, { repositoryPath: workspace, appsDir: join(workspace, 'never-read') })
+    for (const path of [PROJECTS_JSON_PATH, PROJECTS_PAGE_PATH, WORKSHOP_PREFIX_PATH]) {
+      const response = await web.routes.get(path)!.resource(new Request(`http://localhost${path}`))
+      expect(response.status).toBe(403)
+    }
+  })
+
+  it('serves the workshop, the tree, and files over the prefix route', async () => {
+    const apps = join(workspace, 'served-apps')
+    const { web, service } = fakeWebServer()
+    registerProjectsWeb(fakeCtx(service), { repositoryPath: workspace, appsDir: apps })
+
+    const workshop = await web.routes.get(WORKSHOP_PREFIX_PATH)!.resource(new Request(`http://localhost${WORKSHOP_PREFIX_PATH}served-tool`))
+    expect(workshop.status).toBe(200)
+    expect(await workshop.text()).toContain('served-tool')
+
+    const tree = await web.routes.get(WORKSHOP_PREFIX_PATH)!.resource(new Request(`http://localhost${WORKSHOP_PREFIX_PATH}served-tool/tree`))
+    expect(tree.status).toBe(200)
+    const treeBody = await tree.json() as { name: string; entries: { path: string }[] }
+    expect(treeBody.name).toBe('served-tool')
+    expect(treeBody.entries.map(entry => entry.path)).toContain('hello.txt')
+
+    const file = await web.routes.get(WORKSHOP_PREFIX_PATH)!.resource(new Request(`http://localhost${WORKSHOP_PREFIX_PATH}served-tool/file?path=${encodeURIComponent('hello.txt')}`))
+    expect(file.status).toBe(200)
+    expect((await file.json() as { content: string }).content).toBe('hello world')
+
+    const refused = await web.routes.get(WORKSHOP_PREFIX_PATH)!.resource(new Request(`http://localhost${WORKSHOP_PREFIX_PATH}served-tool/file?path=${encodeURIComponent('../escape')}`))
+    expect(refused.status).toBe(400)
+
+    const missing = await web.routes.get(WORKSHOP_PREFIX_PATH)!.resource(new Request(`http://localhost${WORKSHOP_PREFIX_PATH}served-tool/file`))
+    expect(missing.status).toBe(400)
+
+    const unknown = await web.routes.get(WORKSHOP_PREFIX_PATH)!.resource(new Request(`http://localhost${WORKSHOP_PREFIX_PATH}served-tool/vibes`))
+    expect(unknown.status).toBe(404)
+  })
+
+  it('serves the birth form through the registered exact route on POST', async () => {
+    const apps = join(workspace, 'birth-route-apps')
+    await mkdir(apps, { recursive: true })
+    const { web, service } = fakeWebServer()
+    registerProjectsWeb(fakeCtx(service), { repositoryPath: workspace, appsDir: apps, spawn: async () => ({ record: { version: 1, sourceCommit: 'a'.repeat(40), createdAt: '', goalSha256: 'b'.repeat(64), homePath: '', port: 40002 }, rehearsedSkills: [] }) })
+    const form = new FormData()
+    form.set('name', 'born-here')
+    form.set('goal', '# Goal')
+    const response = await web.routes.get(WORKSHOP_NEW_PATH)!.resource(new Request(`http://localhost${WORKSHOP_NEW_PATH}`, { method: 'POST', body: form }))
+    expect(response.status).toBe(200)
+    expect(await response.text()).toContain('born-here is born')
+  })
+
+  it('answers 404 for unknown tools on every tool route and 405 for GET on the birth form', async () => {
+    const { web, service } = fakeWebServer()
+    registerProjectsWeb(fakeCtx(service), { repositoryPath: workspace, appsDir: join(workspace, 'never-read') })
+    const workshop = await web.routes.get(WORKSHOP_PREFIX_PATH)!.resource(new Request(`http://localhost${WORKSHOP_PREFIX_PATH}ghost`))
+    const tree = await web.routes.get(WORKSHOP_PREFIX_PATH)!.resource(new Request(`http://localhost${WORKSHOP_PREFIX_PATH}ghost/tree`))
+    const file = await web.routes.get(WORKSHOP_PREFIX_PATH)!.resource(new Request(`http://localhost${WORKSHOP_PREFIX_PATH}ghost/file?path=x`))
+    const birth = await web.routes.get(WORKSHOP_NEW_PATH)!.resource(new Request(`http://localhost${WORKSHOP_NEW_PATH}`))
+    expect(workshop.status).toBe(404)
+    expect(tree.status).toBe(404)
+    expect(file.status).toBe(404)
+    expect(birth.status).toBe(405)
+  })
+
+  it('answers 404 when a named tool exists but its state cannot be derived', async () => {
+    const apps = join(workspace, 'sealed-apps')
+    await mkdir(join(apps, 'sealed-tool'), { recursive: true })
+    await writeFile(join(apps, 'sealed-tool', SPAWN_RECORD_NAME), '{}\n')
+    const { web, service } = fakeWebServer()
+    registerProjectsWeb(fakeCtx(service), { repositoryPath: workspace, appsDir: apps })
+    const workshop = await web.routes.get(WORKSHOP_PREFIX_PATH)!.resource(new Request(`http://localhost${WORKSHOP_PREFIX_PATH}sealed-tool`))
+    expect(workshop.status).toBe(404)
+    expect(await workshop.text()).toContain('could not be derived')
+  })
+})

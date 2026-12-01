@@ -10046,6 +10046,9 @@ importers:
       '@artifork/experimental-factory-preview':
         specifier: workspace:*
         version: link:../factory-preview
+      '@artifork/experimental-factory-projects':
+        specifier: workspace:*
+        version: link:../factory-projects
       '@artifork/experimental-factory-verify-live':
         specifier: workspace:*
         version: link:../factory-verify-live
@@ -10223,6 +10226,28 @@ importers:
       '@artifork/tools':
         specifier: workspace:*
         version: link:../../core/tools
+
+  packages/experimental/factory-projects:
+    dependencies:
+      '@artifork/schemastery':
+        specifier: link:../../../vendor/schemastery
+        version: link:../../../vendor/schemastery
+    devDependencies:
+      '@artifork/cordis':
+        specifier: workspace:~
+        version: link:../../../vendor/cordis
+      '@artifork/experimental-factory':
+        specifier: workspace:*
+        version: link:../factory
+      '@artifork/experimental-factory-catalog':
+        specifier: workspace:*
+        version: link:../factory-catalog
+      '@artifork/host-webserver':
+        specifier: workspace:*
+        version: link:../../host/webserver
+      '@artifork/system-prompt':
+        specifier: workspace:*
+        version: link:../../core/system-prompt
 
   packages/experimental/factory-verify-live:
     dependencies:

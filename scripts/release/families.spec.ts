@@ -85,6 +85,7 @@ describe('release families', () => {
       '@artifork/experimental-factory-metrics',
       '@artifork/experimental-factory-observers',
       '@artifork/experimental-factory-preview',
+      '@artifork/experimental-factory-projects',
       '@artifork/experimental-factory-verify-live',
       '@artifork/experimental-factory',
       '@artifork/experimental-forge-bundle',
