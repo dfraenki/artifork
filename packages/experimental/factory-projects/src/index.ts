@@ -54,9 +54,14 @@ export function apply(ctx: Context, config: Config): void {
   ctx.systemPrompt.section({
     name: 'factory:projects',
     order: ctx.systemPrompt.getSectionOrder('TOOL_SPAWN') + 1,
-    text: 'The human-facing projects surface lives at /factory/projects on the web GUI origin: every project (factory) groups the tools (clones) born inside it, each tool opens a workshop with a chat pane and a Code/Preview stage, and the birth form POSTs to /factory/tools. When the human asks where to see or open the tools, point there instead of describing paths.',
+    text: 'The human-facing projects surface lives at /factory/projects on the web GUI origin: every project (factory) groups the tools (clones) born inside it, each tool opens a workshop whose chat is that tool\'s dedicated mother session beside a Code/Preview stage, and the birth form POSTs to /factory/tools. When the human asks where to see or open the tools, point there instead of describing paths.',
   })
   ctx.inject(['webServer', 'connection'], () => {
-    registerProjectsWeb(ctx, { repositoryPath: resolved.repositoryPath, appsDir: resolved.appsDir })
+    const sessions = Reflect.get(ctx, 'sessionController') as Parameters<typeof registerProjectsWeb>[1]['sessions']
+    registerProjectsWeb(ctx, {
+      repositoryPath: resolved.repositoryPath,
+      appsDir: resolved.appsDir,
+      ...(sessions === undefined ? {} : { sessions }),
+    })
   })
 }

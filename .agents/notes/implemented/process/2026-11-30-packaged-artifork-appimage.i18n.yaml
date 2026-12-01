@@ -1,0 +1,16 @@
+# Bilingual-pair consistency record for 2026-11-30-packaged-artifork-appimage.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write .agents/notes/implemented/process/2026-11-30-packaged-artifork-appimage.md
+/packaged-the-artifork-appimage-from-the-renamed-tree:
+  en: 4752ad7411392cc4
+  zh: d60a816e22dad5f0
+/packaged-the-artifork-appimage-from-the-renamed-tree/what:
+  en: e4d376d8eb77fb69
+  zh: d0e9f9d268acfd9a
+/packaged-the-artifork-appimage-from-the-renamed-tree/pipeline-fixes-that-made-it-build:
+  en: 35385491aec19677
+  zh: 0c52e51ec4eb9337
+/packaged-the-artifork-appimage-from-the-renamed-tree/constrained-build-invocation:
+  en: dd8cf73b1764f33e
+  zh: 04d108012e93ec22

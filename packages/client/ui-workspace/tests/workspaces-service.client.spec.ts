@@ -19,7 +19,7 @@ import type { MainPanelId } from '@artifork/client-ui-layout/client'
 import { LocaleRuntime } from '@artifork/client-locale/client'
 import type { DraftInitializationOptions, SessionInputResolver } from '@artifork/client-ui-conversation/client'
 import type { RowToast } from '../src/client/contract/slots.ts'
-import { DirectoryBrowseError, UiWorkspaceService } from '../src/client/navigation.ts'
+import { DirectoryBrowseError, linkedSessionId, UiWorkspaceService } from '../src/client/navigation.ts'
 import { en, zh } from '../src/client/locales.ts'
 import { createWorkspaceViewStore, FLAT_SESSION_ORDER_KEY } from '../src/client/stores.ts'
 import { UNGROUPED_KEY } from '../src/client/tree.ts'
@@ -1064,6 +1064,37 @@ describe('UiWorkspaceService', () => {
     })
     expect(b.sessions.retain).toHaveBeenCalledExactlyOnceWith(sid('saved'), { source: 'mainView' })
     expect(b.sessions.create).not.toHaveBeenCalled()
+  })
+
+  it('pins the ?session= boot link before the saved selection', () => {
+    vi.stubGlobal('location', new URL(`http://localhost/?session=${sid('linked')}`))
+    persistSelection({ sessionId: sid('saved') })
+    const b = bench({
+      sessions: sessionState([summary('linked'), summary('saved')]),
+      workspaces: workspaceState(),
+    })
+    expect(b.sessions.retain).toHaveBeenCalledExactlyOnceWith(sid('linked'), { source: 'mainView' })
+  })
+
+  it('falls through to the saved selection when the ?session= id is not listed', () => {
+    vi.stubGlobal('location', new URL(`http://localhost/?session=${sid('ghost')}`))
+    persistSelection({ sessionId: sid('saved') })
+    const b = bench({
+      sessions: sessionState([summary('saved')]),
+      workspaces: workspaceState(),
+    })
+    expect(b.sessions.retain).toHaveBeenCalledExactlyOnceWith(sid('saved'), { source: 'mainView' })
+  })
+
+  it('ignores a blank or missing ?session= parameter', () => {
+    vi.stubGlobal('location', new URL('http://localhost/?session='))
+    expect(linkedSessionId(sessionState([summary('saved')]))).toBeUndefined()
+    vi.stubGlobal('location', new URL('http://localhost/'))
+    expect(linkedSessionId(sessionState([summary('saved')]))).toBeUndefined()
+  })
+
+  it('reads no boot link without a location global', () => {
+    expect(linkedSessionId(sessionState([summary('saved')]))).toBeUndefined()
   })
 
   it('reclaims the saved blank before opening history, even when another blank is listed first', async () => {

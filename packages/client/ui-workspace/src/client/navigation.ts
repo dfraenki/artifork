@@ -18,7 +18,7 @@ import type { SubagentAddress } from '@artifork/subagent/client'
 import type {
   IWorkspaces, WorkspaceId, WorkspaceSnapshot, WorkspaceView,
 } from '@artifork/api-workspace-controller/client'
-import type { SessionId } from '@artifork/session/types'
+import { SessionId } from '@artifork/session/types'
 import type {} from '@artifork/client-ui-layout/client'
 import type { DraftInitializationOptions } from '@artifork/client-ui-conversation/client'
 import type { RowToast } from './contract/slots.ts'
@@ -163,6 +163,21 @@ export class DirectoryBrowseError extends Error {
 }
 
 /** Implements Workspace archive and directory UI operations. */
+
+/**
+ * The Session a `?session=<id>` boot URL pins, when that Session is listed.
+ * Embedded surfaces (for example a factory tool's workshop pane) boot the GUI
+ * with this parameter to land on one specific Session instead of the last
+ * selection; an unknown id falls through to the ordinary restoration flow.
+ */
+export function linkedSessionId(sessions: SessionListState): SessionId | undefined {
+  const search = typeof globalThis.location === 'undefined' ? undefined : globalThis.location.search
+  if (search === undefined || search.length === 0) return undefined
+  const id = new URLSearchParams(search).get('session')
+  if (id === null || id.length === 0) return undefined
+  return sessions.byId[SessionId(id)] === undefined ? undefined : SessionId(id)
+}
+
 class UiWorkspaceService extends Service implements UiWorkspace {
   /** The latest in-flight connection per Workspace; a request joins it only when both name the same preset. */
   private readonly connecting = new Map<WorkspaceId, {
@@ -463,6 +478,11 @@ class UiWorkspaceService extends Service implements UiWorkspace {
   }
 
   private async restoreSelection(workspaces: WorkspaceSnapshot, sessions: SessionListState): Promise<void> {
+    const linked = linkedSessionId(sessions)
+    if (linked !== undefined) {
+      this.replaceMain(linked, this.lifetime.signal, 'preserve')
+      return
+    }
     const saved = this.selection.getSnapshot()
     if (saved.subagentAddress !== undefined) {
       this.replaceMain(saved.subagentAddress, this.lifetime.signal, 'preserve')

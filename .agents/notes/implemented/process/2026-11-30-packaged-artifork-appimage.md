@@ -1,5 +1,9 @@
 # Packaged the Artifork AppImage from the renamed tree
 
+Status: implemented
+
+English | [中文](2026-11-30-packaged-artifork-appimage.zh.md)
+
 Date: 2026-11-30
 
 ## What

@@ -19,6 +19,7 @@ import { SPAWN_RECORD_NAME, errorMessage, spawnClone, type SpawnOutcome } from '
 import { existsSync } from 'node:fs'
 import type { AppStatus, PublishRecord, SkippedApp } from '@artifork/experimental-factory-catalog'
 import { projectsView, previewHref, type ProjectView, type ProjectsViewModel, type ToolView } from './projects.ts'
+import { ensureToolSession, type SessionsController } from './sessions.ts'
 
 /** The HTML projects home path. */
 export const PROJECTS_PAGE_PATH = '/factory/projects'
@@ -259,6 +260,8 @@ export interface ProjectsWebOptions {
   readonly appsDir: string
   /** Overridable for tests; production always spawns real clones. */
   readonly spawn?: typeof spawnClone
+  /** The host session controller, present when the composition serves sessions. */
+  readonly sessions?: SessionsController
 }
 
 /** The trust surface consumed here; the browser-side connection package owns the full type. */
@@ -318,8 +321,9 @@ export function renderSpawnResultPage(result: SpawnResultView): string {
   ].join('\n')
 }
 
-/** Render the tool workshop page: chat pane left, Code/Preview toggle right. */
-export function renderWorkshopPage(tool: ToolView, origin: string | undefined): string {
+/** Render the tool workshop page: the tool's dedicated mother session left, Code/Preview right. */
+export function renderWorkshopPage(tool: ToolView, origin: string | undefined, sessionId?: string): string {
+  const chatSrc = sessionId === undefined ? '/' : `/?session=${encodeURIComponent(sessionId)}`
   const previewHrefValue = tool.previewHref ?? (tool.previewPort === undefined ? undefined : previewHref(origin, tool.previewPort))
   return [
     '<!doctype html>',
@@ -360,7 +364,7 @@ export function renderWorkshopPage(tool: ToolView, origin: string | undefined): 
     previewHrefValue === undefined ? '' : `<a class="btn" href="${escapeHtml(previewHrefValue)}" target="_blank" rel="noopener">\u{1F310} open preview</a>`,
     '</header>',
     '<main>',
-    `<iframe id="chat" src="/" title="Mother chat"></iframe>`,
+    `<iframe id="chat" src="${escapeHtml(chatSrc)}" title="Mother chat"></iframe>`,
     '<section id="stage">',
     '<nav id="toggle">',
     '<button id="tab-code" aria-pressed="false" type="button"><span>Code</span></button>',
@@ -436,6 +440,8 @@ export interface RouteDeps {
   readonly repositoryPath: string
   readonly appsDir: string
   readonly spawn: typeof spawnClone
+  /** The host session controller, present when the composition serves sessions. */
+  readonly sessions?: SessionsController
 }
 
 /** Serve the JSON projects view after the connection fence. */
@@ -482,14 +488,21 @@ export async function handleSpawnPost(deps: RouteDeps, request: Request): Promis
   }))
 }
 
-/** Serve the workshop page for one spawned tool. */
+/** Serve the workshop page for one spawned tool, on its dedicated mother session. */
 async function serveWorkshop(deps: RouteDeps, name: string, origin: string | undefined, request: Request): Promise<Response> {
   const clonePath = resolveToolClone(deps.appsDir, name)
   if (clonePath === undefined) return htmlResponse('<!doctype html><html lang="en"><body><h1>404</h1><p>No spawned tool with that name.</p></body></html>', 404)
   const view = await projectsView(deps.appsDir, origin, request.signal)
   const tool = view.projects.flatMap(project => project.tools).find(candidate => candidate.name === name)
   if (tool === undefined) return htmlResponse('<!doctype html><html lang="en"><body><h1>404</h1><p>The tool exists but its state could not be derived.</p></body></html>', 404)
-  return htmlResponse(renderWorkshopPage(tool, origin))
+  const session = await ensureToolSession({
+    clonePath,
+    name,
+    cwd: deps.repositoryPath,
+    ...(deps.sessions === undefined ? {} : { sessions: deps.sessions }),
+    signal: request.signal,
+  })
+  return htmlResponse(renderWorkshopPage(tool, origin, session?.sessionId))
 }
 
 /** Serve one tool's code tree. */
@@ -532,7 +545,12 @@ export function registerProjectsWeb(ctx: Context, options: ProjectsWebOptions): 
   const webServer = Reflect.get(ctx, 'webServer') as ProjectsWebServer
   const connection = Reflect.get(ctx, 'connection') as ProjectsConnection
   const origin = webServer.getOrigin()
-  const deps: RouteDeps = { repositoryPath: options.repositoryPath, appsDir: options.appsDir, spawn: options.spawn ?? spawnClone }
+  const deps: RouteDeps = {
+    repositoryPath: options.repositoryPath,
+    appsDir: options.appsDir,
+    spawn: options.spawn ?? spawnClone,
+    ...(options.sessions === undefined ? {} : { sessions: options.sessions }),
+  }
   const admitted = (request: Request): Response | undefined => {
     const rejection = connection.requestRejection({ headers: Object.fromEntries(request.headers) })
     return rejection === undefined ? undefined : new Response(null, { status: rejection })

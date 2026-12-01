@@ -1,10 +1,10 @@
 import { execFile } from 'node:child_process'
-import { chmod, mkdir, mkdtemp, rm, symlink, writeFile } from 'node:fs/promises'
+import { chmod, mkdir, mkdtemp, readFile, rm, symlink, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { promisify } from 'node:util'
 import type { Context } from '@artifork/cordis'
-import { GOAL_FILE_NAME, SPAWN_RECORD_NAME } from '@artifork/experimental-factory'
+import { GOAL_FILE_NAME, MUTATION_HOME_NAME, SPAWN_RECORD_NAME } from '@artifork/experimental-factory'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import type { ToolView } from '../src/projects.ts'
 import {
@@ -29,6 +29,7 @@ import {
   validateSpawnForm,
 } from '../src/web.ts'
 import { registerProjectsWeb } from '../src/web.ts'
+import { TOOL_SESSION_NAME } from '../src/sessions.ts'
 
 const run = promisify(execFile)
 
@@ -56,7 +57,7 @@ async function git(cwd: string, args: string[]): Promise<string> {
 /** Create a spawned-tool fixture with the goal committed as the spawn baseline. */
 async function toolFixture(root: string, name: string, project?: string): Promise<string> {
   const app = join(root, name)
-  await mkdir(app, { recursive: true })
+  await mkdir(join(app, MUTATION_HOME_NAME), { recursive: true })
   const record = {
     version: 1,
     sourceCommit: 'a'.repeat(40),
@@ -308,6 +309,11 @@ describe('renderWorkshopPage', () => {
     expect(page).toContain('src="http://localhost:34567"')
   })
 
+  it('deep-links the chat pane to the dedicated session', () => {
+    const page = renderWorkshopPage(toolView(), 'http://localhost:8080', 'sess-42')
+    expect(page).toContain('src="/?session=sess-42"')
+  })
+
   it('explains the missing preview without a port and ignores an unparseable origin', () => {
     const page = renderWorkshopPage(toolView(), 'http://localhost:8080')
     expect(page).toContain('No preview port')
@@ -465,6 +471,29 @@ describe('registerProjectsWeb', () => {
 
     const unknown = await web.routes.get(WORKSHOP_PREFIX_PATH)!.resource(new Request(`http://localhost${WORKSHOP_PREFIX_PATH}served-tool/vibes`))
     expect(unknown.status).toBe(404)
+  })
+
+  it('serves the workshop on the dedicated session, created once', async () => {
+    const apps = join(workspace, 'served-apps')
+    const created: string[] = []
+    const sessions = {
+      create: async () => {
+        const id = `sess-${String(created.length + 1)}`
+        created.push(id)
+        return { sessionId: id }
+      },
+      rename: async () => undefined,
+    }
+    const { web, service } = fakeWebServer()
+    registerProjectsWeb(fakeCtx(service), { repositoryPath: workspace, appsDir: apps, sessions })
+    const first = await web.routes.get(WORKSHOP_PREFIX_PATH)!.resource(new Request(`http://localhost${WORKSHOP_PREFIX_PATH}served-tool`))
+    expect(first.status).toBe(200)
+    expect(await first.text()).toContain('src="/?session=sess-1"')
+    const second = await web.routes.get(WORKSHOP_PREFIX_PATH)!.resource(new Request(`http://localhost${WORKSHOP_PREFIX_PATH}served-tool`))
+    expect(await second.text()).toContain('src="/?session=sess-1"')
+    expect(created).toEqual(['sess-1'])
+    const mapping = JSON.parse(await readFile(join(apps, 'served-tool', MUTATION_HOME_NAME, TOOL_SESSION_NAME), 'utf8')) as { sessionId: string }
+    expect(mapping.sessionId).toBe('sess-1')
   })
 
   it('serves the birth form through the registered exact route on POST', async () => {

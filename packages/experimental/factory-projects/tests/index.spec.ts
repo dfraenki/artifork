@@ -1,10 +1,17 @@
-import { mkdir, mkdtemp, rm } from 'node:fs/promises'
+import { execFile } from 'node:child_process'
+import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { promisify } from 'node:util'
 import type { Context } from '@artifork/cordis'
+import { GOAL_FILE_NAME, MUTATION_HOME_NAME, SPAWN_RECORD_NAME } from '@artifork/experimental-factory'
 import { PROJECTS_JSON_PATH, PROJECTS_PAGE_PATH, WORKSHOP_NEW_PATH, WORKSHOP_PREFIX_PATH } from '../src/web.ts'
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 import * as plugin from '../src/index.ts'
+
+const run = promisify(execFile)
+
+const GOAL = '## Milestones\n\n- M1: Engine\n\n## Acceptance criteria\n\n- M1: `echo core > core.ts` builds\n'
 
 let workspace: string
 
@@ -56,6 +63,45 @@ describe('resolveConfig', () => {
   it('refuses empty keys', () => {
     expect(() => plugin.resolveConfig({ repositoryPath: '  ' })).toThrow('repositoryPath')
     expect(() => plugin.resolveConfig({ appsDir: '  ' })).toThrow('appsDir')
+  })
+})
+
+describe('apply with a session controller', () => {
+  it('hands the host session controller to the web surface', async () => {
+    const apps = join(workspace, 'session-apps')
+    const { routes, service } = fakeWebServer()
+    const ctx = {
+      systemPrompt: { section: vi.fn(), getSectionOrder: () => 2650 },
+      inject: (_services: string[], callback: () => void) => {
+        callback()
+        return () => undefined
+      },
+      webServer: service,
+      connection: { requestRejection: () => undefined },
+      sessionController: {
+        create: async () => ({ sessionId: 'sess-apply' }),
+        rename: async () => undefined,
+      },
+    } as unknown as Context
+    await mkdir(join(apps, 'served-tool', MUTATION_HOME_NAME), { recursive: true })
+    await writeFile(join(apps, 'served-tool', SPAWN_RECORD_NAME), `${JSON.stringify({
+      version: 1,
+      sourceCommit: 'a'.repeat(40),
+      createdAt: '2026-01-01T00:00:00.000Z',
+      goalSha256: 'b'.repeat(64),
+      homePath: MUTATION_HOME_NAME,
+      port: 34567,
+      project: 'served-tool',
+    }, null, 2)}\n`)
+    await writeFile(join(apps, 'served-tool', GOAL_FILE_NAME), GOAL)
+    await run('git', ['init'], { cwd: join(apps, 'served-tool') })
+    await run('git', ['config', 'user.name', 'Fixture'], { cwd: join(apps, 'served-tool') })
+    await run('git', ['config', 'user.email', 'fixture@example.test'], { cwd: join(apps, 'served-tool') })
+    await run('git', ['add', '-A'], { cwd: join(apps, 'served-tool') })
+    await run('git', ['commit', '-m', 'Spawn mutation baseline'], { cwd: join(apps, 'served-tool') })
+    plugin.apply(ctx, { repositoryPath: workspace, appsDir: 'session-apps' })
+    const workshop = await routes.get(WORKSHOP_PREFIX_PATH)!.resource(new Request(`http://localhost${WORKSHOP_PREFIX_PATH}served-tool`))
+    expect(await workshop.text()).toContain('src="/?session=sess-apply"')
   })
 })
 
