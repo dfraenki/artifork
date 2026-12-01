@@ -1,0 +1,19 @@
+# Bilingual-pair consistency record for 2026-07-29-artifork-source-launch-tsx-esm.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write .agents/notes/implemented/architecture/2026-07-29-artifork-source-launch-tsx-esm.md
+/agent-note-artifork-source-launch-through-the-tsx-esm-hook:
+  en: 9a32f97553ea9b11
+  zh: a00b47e1db116ae3
+/agent-note-artifork-source-launch-through-the-tsx-esm-hook/problem:
+  en: 26a0cfa8c0667d15
+  zh: 7929b5e94fd430ed
+/agent-note-artifork-source-launch-through-the-tsx-esm-hook/decision:
+  en: d1bb6c5a33185a8e
+  zh: 7de9225d0db98ae8
+/agent-note-artifork-source-launch-through-the-tsx-esm-hook/alternatives-considered:
+  en: c6eec3d899a61df1
+  zh: 128edd753d49c0da
+/agent-note-artifork-source-launch-through-the-tsx-esm-hook/consequences:
+  en: 7c8eb105520ccae3
+  zh: 9dc85ecda408de5a

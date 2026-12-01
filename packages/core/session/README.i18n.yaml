@@ -6,32 +6,32 @@
   en: 54dedea99ec5492c
   zh: 23b29cb5d738dadb
 /artifork-session:
-  en: 97ff0e18ca0d8b22
-  zh: e53d02092230ee67
+  en: 9336401e834740a4
+  zh: 6420b85d13903e46
 /artifork-session/summary:
-  en: 311239677afd230a
-  zh: f2c575945baaa2a2
+  en: 05c5db025a087922
+  zh: b9558cb42c6309df
 /artifork-session/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
 /artifork-session/use-this-package:
-  en: 0882d4056c45aa75
-  zh: fcee78e9845b78b3
+  en: 9de68378a07995aa
+  zh: 56bbc22237a40748
 /artifork-session/use-this-package/create-and-inspect-sessions:
   en: 971e583b3d6c1af8
   zh: c7da934ecb8f1e87
 /artifork-session/use-this-package/append-and-derive:
-  en: c9ad40c8a8f2cd0b
-  zh: 0b76ae73f39bbb18
+  en: 2ab76dd019e6c11a
+  zh: 5ab861ce74184d2c
 /artifork-session/use-this-package/read-the-log:
-  en: c4bf3103b9762b6c
-  zh: 369c734bb20de2ea
+  en: b5142a2db05d4696
+  zh: 008d58954067630d
 /artifork-session/use-this-package/write-experimental-plugin-records:
-  en: 2a885f4c5a34ad6a
-  zh: a93b8ce88a4569da
+  en: 9156e27abae1bf73
+  zh: 6ce7bf4498050959
 /artifork-session/use-this-package/fork-a-session:
-  en: 1c40d17a786059d3
-  zh: 81320ce118977c65
+  en: 5fa24ef84178881e
+  zh: f3408ec5dd48cdae
 /artifork-session/use-this-package/flush-durable-state:
   en: 70a7673145c851ad
   zh: 0dd1667d9518993d
@@ -42,17 +42,17 @@
   en: dabbe938e288c55a
   zh: 31c7ac2bee2a2846
 /artifork-session/understand-the-implementation/request-headers:
-  en: bbfb53c50100ab13
-  zh: 303a8ee47f4f656a
+  en: 50f4663f68394642
+  zh: c3b8cc97b1e3456e
 /artifork-session/understand-the-implementation/source-map:
-  en: c596a8f74b4f1b79
-  zh: a29f23c4c1d1ff75
+  en: b3fc9c10c67a9279
+  zh: 24f8e6c19f1c7d29
 /artifork-session/understand-the-implementation/append-validation:
   en: 5c09583bc8e1ffc6
   zh: 3b25552de2d1f9b6
 /artifork-session/understand-the-implementation/shared-recovery:
-  en: 160b35afd9d866e4
-  zh: cd1021e0ef567f87
+  en: 1c0e24271d151c2f
+  zh: a6adea3aa7c2e0cb
 /artifork-session/understand-the-implementation/derived-history:
   en: 4a9861492a8c3869
   zh: e9566de647206230
@@ -60,8 +60,8 @@
   en: 1349f47bea4dab00
   zh: 20cc03f2c87ec492
 /artifork-session/further-exploration:
-  en: e23d6c8b31295044
-  zh: 5105ac9ce8c5d90d
+  en: f7c60bab072a1135
+  zh: 3b41ffea3818d71d
 /artifork-session/model-experience:
   en: 215e7ba838619b7b
   zh: a311da3843709f90
@@ -93,8 +93,8 @@
   en: 5397f067293a55cd
   zh: 1dcc30d0c214f175
 /artifork-session/model-experience/logged-request-header/what-the-model-sees:
-  en: cfb4fd90e1982948
-  zh: fefc01118b2a5c07
+  en: 02f1d127c160035a
+  zh: 04e1b67e46c7d828
 /artifork-session/model-experience/logged-request-header/token-effect:
   en: 310b8f36a86443e5
   zh: 906c4da8d03c5966
@@ -102,8 +102,8 @@
   en: 5eb30cfb410d52c0
   zh: da56365b8ab896da
 /artifork-session/known-limitations-and-deferred-work:
-  en: 45afe96a4e252db9
-  zh: 920bcc011823817b
+  en: 71ab1d5a8544e0f7
+  zh: 381e998ef8361535
 /artifork-session/known-limitations-and-deferred-work/dev-note:
   en: e67f633dc6fe7773
   zh: 3bb0c20c93f16f98

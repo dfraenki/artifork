@@ -2,7 +2,7 @@
 import { expect, it, vi } from 'vitest'
 import { selectCuaHelperArtifact } from './select-artifact.ts'
 
-const repository = 'deepseek-harness/deepseek-harness'
+const repository = 'artifork-harness/artifork-harness'
 const base = `repos/${repository}/actions/runs/123`
 
 function fixture() {

@@ -1,6 +1,6 @@
 /**
  * Generic-job adaptation for pwsh process handles — the shell-agnostic twin
- * of `dsh-tool-bash`'s background adaptation: the terminal
+ * of `artifork-tool-bash`'s background adaptation: the terminal
  * outcome the registry records and the pull sources it pumps.
  *
  * @module @artifork/tool-pwsh/background
@@ -11,7 +11,7 @@ import { escalationHintMarker, sandboxDenialMarker } from '@artifork/sandbox'
 import type { ShellProcess, ShellSandboxInfo } from '@artifork/shell'
 import type { JobChunk, JobHooks, JobOutcome, JobOutputSource } from '@artifork/jobs'
 
-/* jscpd:ignore-start -- deliberate twin of dsh-tool-bash/background.ts (Agent Note). */
+/* jscpd:ignore-start -- deliberate twin of artifork-tool-bash/background.ts (Agent Note). */
 
 /**
  * Sandbox facts worth the terminal detail: a runner that never ran the

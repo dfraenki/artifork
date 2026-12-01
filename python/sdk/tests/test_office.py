@@ -7,18 +7,18 @@ import sys
 from collections.abc import Callable
 from pathlib import Path
 
-import deepseek_harness_runtime
+import artifork_runtime
 import pytest
 
-from deepseek_harness.errors import SdkProtocolError
-from deepseek_harness.office import ConversionResult, OfficeError, OfficeOptions, convert, recalculate, render_images
+from artifork_harness.errors import SdkProtocolError
+from artifork_harness.office import ConversionResult, OfficeError, OfficeOptions, convert, recalculate, render_images
 
 
 @pytest.fixture
 def office_cli(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     receipt = tmp_path / "arguments.json"
     script = Path(__file__).parent / "fixtures" / "office_cli.py"
-    monkeypatch.setattr(deepseek_harness_runtime, "resolve_office_launch_args",
+    monkeypatch.setattr(artifork_runtime, "resolve_office_launch_args",
                         lambda: (sys.executable, str(script), str(receipt)))
     return receipt
 

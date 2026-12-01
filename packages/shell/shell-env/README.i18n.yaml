@@ -3,56 +3,56 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write packages/shell/shell-env/README.md
 /:
-  en: c54342d0151b089c
-  zh: 9ad6284f24c5e3f6
+  en: 93ce404b271c753d
+  zh: 34a8d20830e0be86
 /artifork-shell-env:
-  en: b8ea440413e9d6d8
-  zh: 33c29649248745f0
+  en: e6770f72523c3c9f
+  zh: 16a3c058236ee8e7
 /artifork-shell-env/summary:
-  en: 021be213f32988e1
-  zh: f3ce1ef82377b4f4
+  en: 4838c3100f3571fc
+  zh: f3e1ba6a42c44db6
 /artifork-shell-env/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
 /artifork-shell-env/use-this-package:
-  en: 34d2f05183df200f
-  zh: 7753b97c91743901
+  en: 029ba78cfbb1a1f1
+  zh: 884a94652cd41b65
 /artifork-shell-env/use-this-package/what-every-shell-call-receives:
-  en: eae86664fefc6690
-  zh: 05a4e5946c8d2b87
+  en: 84a9c4a0a0aaac92
+  zh: 11f1c26fb3f37c17
 /artifork-shell-env/use-this-package/adding-your-own-environment-facts:
-  en: 21ef223626e35905
-  zh: 5c468055099b0135
+  en: 1c6af12d726f7396
+  zh: 65c9af353abeb509
 /artifork-shell-env/use-this-package/choosing-the-harness-home:
-  en: 0041438f2b7f7e4f
-  zh: 93fa165b07adcdf4
+  en: cf53c0ff42ea1d0f
+  zh: ee47670ab0d687be
 /artifork-shell-env/use-this-package/what-can-go-wrong:
-  en: 42c75945b581b7e6
-  zh: 6b5c487cfa28b206
+  en: a2059ceac73377b1
+  zh: ed8bed3bf8ef17c3
 /artifork-shell-env/understand-the-implementation:
   en: f782557ca8da3138
   zh: e8f0082b9692cacc
 /artifork-shell-env/understand-the-implementation/design-philosophy:
-  en: 311b66ea29b5702f
-  zh: 3a98c2fb1fcaa519
+  en: 7dd65f33f901bb7a
+  zh: 37618d0199497360
 /artifork-shell-env/understand-the-implementation/source-map:
   en: 72eba3bfadcfa581
   zh: dcd83e02a1910f27
 /artifork-shell-env/understand-the-implementation/collection:
-  en: 0c2d7d5b2131630f
-  zh: b44d4f0ddf89421b
+  en: f93db576c1e121b6
+  zh: af5782414b224cd0
 /artifork-shell-env/further-exploration:
-  en: 6a4175df7b7341c7
-  zh: 7885831274008502
+  en: 722caad661bd732f
+  zh: 790c58ba8568c981
 /artifork-shell-env/model-experience:
-  en: 8acf3cd9aeef5f55
-  zh: 69725e78f73c2f16
+  en: 3d3f6a5b53720d39
+  zh: f4a48b4df40157a8
 /artifork-shell-env/model-experience/kv-cache-effect:
   en: e95e649f0410fa75
   zh: b3d64877420b4c0d
 /artifork-shell-env/known-limitations-and-deferred-work:
-  en: be9888161315f026
-  zh: 97d1d05c1c322596
+  en: 0cd8a4dde335b81b
+  zh: f8f3d58a1a8bb804
 /artifork-shell-env/known-limitations-and-deferred-work/dev-note:
   en: e67f633dc6fe7773
   zh: 3bb0c20c93f16f98

@@ -6,7 +6,7 @@ import { Context } from '@artifork/cordis'
 import SessionStore, { appendPluginRecord, SessionId, type SessionEvent } from '@artifork/session'
 import { ReasoningEffortId, createUserMessage } from '@artifork/llm'
 import type {} from '@artifork/experimental-translator/types'
-import { createProcessDeepSeekHarness } from '../src/api.ts'
+import { createProcessArtifork } from '../src/api.ts'
 
 const expectedPath = fileURLToPath(new URL('./expected/cot-translation-projection.json', import.meta.url))
 const fakeRuntime = fileURLToPath(new URL('./fake-runtime.ts', import.meta.url))
@@ -49,7 +49,7 @@ it('preserves common translation requests and results in SDK events without repl
     await ctx.fiber.dispose()
   }
   expect(records).toEqual(expected.auditEvents)
-  const harness = createProcessDeepSeekHarness({
+  const harness = createProcessArtifork({
     command: process.execPath, args: [fakeRuntime],
     environment: () => ({ ...process.env, FAKE_TEXT: expected.finalResponse, FAKE_SESSION_EVENTS: JSON.stringify(records) }),
     description: 'scripted SDK audit projection', initializeTimeoutMs: 5000,

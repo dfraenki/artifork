@@ -2,7 +2,7 @@
 
 [English](computer-use.md) | 中文
 
-计算机操作让模型通过配置的提供方观察并操作本地桌面。DSH 的共享能力称为 **computer use（计算机操作）**；**Cua Driver** 是上游实现的名称。
+计算机操作让模型通过配置的提供方观察并操作本地桌面。ARTIFORK 的共享能力称为 **computer use（计算机操作）**；**Cua Driver** 是上游实现的名称。
 
 [Computer Use](../../packages/experimental/cua-bundle/README.zh.md) 提供 macOS CUA 及权限设置 的可选实验性开关。
 
@@ -19,7 +19,7 @@ CUA provider 通过 `ctx.cuaAccess` 提供系统权限状态、用户主动申�
 
 ## 选择提供方
 
-在同一组合中挂载 [`dsh-computer-use`](../../packages/computer-use/computer-use/README.zh.md) 和一个提供方。两个 Cua Driver 提供方都是公开发布到 npm 的实验性包，均需显式启用。
+在同一组合中挂载 [`artifork-computer-use`](../../packages/computer-use/computer-use/README.zh.md) 和一个提供方。两个 Cua Driver 提供方都是公开发布到 npm 的实验性包，均需显式启用。
 
 | 提供方 | 运行时 |
 |---|---|
@@ -32,7 +32,7 @@ CUA provider 通过 `ctx.cuaAccess` 提供系统权限状态、用户主动申�
 
 提供方在关闭工具和自有资源期间保留注册。启动失败会释放此次尝试的注册。MCP 提供方在重连期间保留注册。
 
-一个已注册的提供方不会为某个 Session 预留桌面。调用方负责协调跨 Session 和独立 DSH 进程的完整观察、操作和验证流程。取消调用无法撤销桌面已收到的输入。
+一个已注册的提供方不会为某个 Session 预留桌面。调用方负责协调跨 Session 和独立 ARTIFORK 进程的完整观察、操作和验证流程。取消调用无法撤销桌面已收到的输入。
 
 ## 结果和平台要求
 

@@ -1,13 +1,13 @@
 {
   "name": "@artifork/base",
-  "description": "The shared dsh core as a profile bundle: the first patch layer of base-backed profiles, inserting core rows over the empty profile root",
+  "description": "The shared artifork core as a profile bundle: the first patch layer of base-backed profiles, inserting core rows over the empty profile root",
   "version": "0.2.2-alpha.2",
   "publishConfig": {
     "access": "public"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/dfraenki/artifork-harness.git",
     "directory": "packages/bundle/base"
   },
   "type": "module",
@@ -28,7 +28,7 @@
     "lib/types/**/*.d.ts"
   ],
   "license": "MIT",
-  "dsh": {
+  "artifork": {
     "bundle": {
       "patch": "./cordis.patch.yml"
     }

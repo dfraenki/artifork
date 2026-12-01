@@ -1,4 +1,4 @@
-/** Shared top-level-call post-policy selection for search result spill. @module dsh-tool-fs-search/direct-call */
+/** Shared top-level-call post-policy selection for search result spill. @module artifork-tool-fs-search/direct-call */
 
 import type { Context } from '@artifork/cordis'
 import type { PostToolDecision, ToolDefinition, ToolExecution, ToolExecutionResult } from '@artifork/tools'

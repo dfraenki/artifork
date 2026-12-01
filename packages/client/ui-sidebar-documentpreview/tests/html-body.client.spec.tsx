@@ -46,7 +46,7 @@ function props(text = '<p>hello</p>'): HtmlBodyProps {
   const signal = new AbortController().signal
   return {
     useInteractivePreview: select => select(true),
-    resourceAddress: 'dsh-resource://file/session/html/index.html',
+    resourceAddress: 'artifork-resource://file/session/html/index.html',
     content: { kind: 'bytes', data: utf8(text) },
     wrap: false,
     sessionId: 'html' as SessionId,
@@ -139,7 +139,7 @@ describe('HtmlBody', () => {
     const basic = { ...initial, useInteractivePreview: ((select: (enabled: boolean) => unknown) => select(false)) as HtmlBodyProps['useInteractivePreview'] }
     const view = render(<HtmlBody {...basic} />)
     const frame = screen.getByTitle(en.frame)
-    expect(frame.getAttribute('name')).toBe(`dsh-sidebar-html-${TAB_ID}`)
+    expect(frame.getAttribute('name')).toBe(`artifork-sidebar-html-${TAB_ID}`)
     expect(frame.getAttribute('sandbox')).toBe('')
     expect(frame.getAttribute('srcdoc')).toContain("default-src 'none'")
     expect(frame.getAttribute('srcdoc')).not.toContain('<script')
@@ -149,7 +149,7 @@ describe('HtmlBody', () => {
     view.rerender(<HtmlBody {...scripted} />)
     const advanced = await screen.findByTitle(en.frame)
     expect(advanced).not.toBe(frame)
-    expect(advanced.getAttribute('name')).toBe(`dsh-sidebar-html-${TAB_ID}`)
+    expect(advanced.getAttribute('name')).toBe(`artifork-sidebar-html-${TAB_ID}`)
     expect(advanced.getAttribute('sandbox')).toBe('allow-scripts')
     view.rerender(<HtmlBody {...basic} />)
     expect(advanced.isConnected).toBe(false)
@@ -206,7 +206,7 @@ describe('HtmlBody', () => {
     expect(await screen.findByTitle(en.frame)).not.toBe(first)
     expect(first.isConnected).toBe(false)
     expect(revoke).toHaveBeenCalledWith('blob:https://preview.invalid/1')
-    view.rerender(<HtmlBody {...changed} resourceAddress="dsh-resource://file/session/html/other.html" />)
+    view.rerender(<HtmlBody {...changed} resourceAddress="artifork-resource://file/session/html/other.html" />)
     await screen.findByTitle(en.frame)
     expect(revoke).toHaveBeenCalledWith('blob:https://preview.invalid/2')
     view.unmount()

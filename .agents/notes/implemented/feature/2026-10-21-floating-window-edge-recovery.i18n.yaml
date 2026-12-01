@@ -3,14 +3,14 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write .agents/notes/implemented/feature/2026-10-21-floating-window-edge-recovery.md
 /agent-note-spring-based-edge-recovery-for-floating-dock-panels:
-  en: 73438e22c1bef8d3
-  zh: 5f817eb06259f8ef
+  en: c33241187cd51f9a
+  zh: e89c635dac0c4358
 /agent-note-spring-based-edge-recovery-for-floating-dock-panels/problem:
-  en: c3b007f5cce80d8b
-  zh: c08b07f7e71eaa5f
+  en: 319fde86f7425155
+  zh: d1d03759e0a444de
 /agent-note-spring-based-edge-recovery-for-floating-dock-panels/decision:
-  en: f88f165ca80a57b8
-  zh: 98559f2239b03445
+  en: 4fcd806f9480198c
+  zh: 1b5bfdde144dcdc3
 /agent-note-spring-based-edge-recovery-for-floating-dock-panels/decision/legal-region-and-displayed-position:
   en: 6dea90dc406eacf5
   zh: 6ecae0fdad78c855

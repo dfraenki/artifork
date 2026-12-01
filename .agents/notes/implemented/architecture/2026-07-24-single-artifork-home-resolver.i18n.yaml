@@ -1,0 +1,19 @@
+# Bilingual-pair consistency record for 2026-07-24-single-artifork-home-resolver.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write .agents/notes/implemented/architecture/2026-07-24-single-artifork-home-resolver.md
+/agent-note-one-harness-home-resolver:
+  en: d43c0e49fc0a1f5c
+  zh: d9304d6423faa44a
+/agent-note-one-harness-home-resolver/problem:
+  en: 62f7e789f58ef868
+  zh: 08ae494ef8ab6ca3
+/agent-note-one-harness-home-resolver/decision:
+  en: 58272d21ff54a041
+  zh: 9bb521b058b5cded
+/agent-note-one-harness-home-resolver/alternatives-considered:
+  en: 83f8857d4670734b
+  zh: 38be46cc081be747
+/agent-note-one-harness-home-resolver/consequences:
+  en: 3a09cc4530588d1b
+  zh: 5fe60e5783f0d628

@@ -3,17 +3,17 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write .agents/notes/implemented/architecture/2026-09-26-cua-application-consent.md
 /agent-note-application-consent-for-native-computer-use:
-  en: d570ebf4790311f9
-  zh: a6ec87cb3ae3d0f1
+  en: a45c929435f30d70
+  zh: f0b001bc8f93f14f
 /agent-note-application-consent-for-native-computer-use/problem:
   en: b32a7ce6483b9b48
   zh: ec0938ad032b99d8
 /agent-note-application-consent-for-native-computer-use/decision:
-  en: b34d24e39879277e
-  zh: 03363665d4682ddb
+  en: a204ce2e8f1a00a3
+  zh: 0a5f4a951821ac3a
 /agent-note-application-consent-for-native-computer-use/alternatives-considered:
-  en: 18b2c124f1d4e601
-  zh: 621a6c9512d5612b
+  en: 09078032f3e19430
+  zh: 738b04794edff2bb
 /agent-note-application-consent-for-native-computer-use/consequences:
   en: 4bda3366af65250a
   zh: 7c83561b4db07284

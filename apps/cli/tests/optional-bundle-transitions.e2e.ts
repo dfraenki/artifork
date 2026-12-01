@@ -72,13 +72,13 @@ describe.skipIf(!existsSync(join(root, 'apps/cli/lib/bin.js')))('Official option
   let originalEnvironment: Record<string, string | undefined> = {}
 
   beforeAll(async () => {
-    temporary = await mkdtemp(join(tmpdir(), 'dsh-optional-bundles-'))
+    temporary = await mkdtemp(join(tmpdir(), 'artifork-optional-bundles-'))
     workspace = join(temporary, 'workspace')
     await mkdir(workspace)
     const home = join(temporary, 'home')
     const values = {
-      DSH_HOME: home, DSH_AGENTS_HOME: join(temporary, 'agents'), DSH_BUNDLED_SKILL_DIR: join(temporary, 'skills'),
-      DSH_TELEMETRY_DISABLED: '1', TMUX: '', TMUX_PANE: '',
+      ARTIFORK_HOME: home, ARTIFORK_AGENTS_HOME: join(temporary, 'agents'), ARTIFORK_BUNDLED_SKILL_DIR: join(temporary, 'skills'),
+      ARTIFORK_TELEMETRY_DISABLED: '1', TMUX: '', TMUX_PANE: '',
     }
     originalEnvironment = Object.fromEntries(Object.keys(values).map(key => [key, process.env[key]]))
     Object.assign(process.env, values)
@@ -174,7 +174,7 @@ describe.skipIf(!existsSync(join(root, 'apps/cli/lib/bin.js')))('Official option
     expect(names()).toEqual(['working_directory'])
     expect(names(minimal.agent)).toEqual([process.platform === 'win32' ? 'pwsh' : 'bash', 'read_image', 'working_directory'])
     for (const name of ['str_replace_editor', 'session_search', 'terminal_open', 'ralph']) expect(names(standard.agent)).not.toContain(name)
-    expect((await ctx.skills.list({ cwd: workspace, scope: standard.agent })).some(skill => skill.name === 'dsh-badge')).toBe(false)
+    expect((await ctx.skills.list({ cwd: workspace, scope: standard.agent })).some(skill => skill.name === 'artifork-badge')).toBe(false)
   })
 
   it('generates and executes the PTC SDK for the selected search bundle', async () => {
@@ -234,18 +234,18 @@ describe.skipIf(!existsSync(join(root, 'apps/cli/lib/bin.js')))('Official option
   it('loads the actual badge asset only while its bundle is selected', async () => {
     const owner = await agent()
     const load = (callId: string) => executeToolFixture(ctx, {
-      callId: ToolCallId(callId), name: 'skill', arguments: { name: 'dsh-badge' },
+      callId: ToolCallId(callId), name: 'skill', arguments: { name: 'artifork-badge' },
       agent: owner.agent, signal: new AbortController().signal,
     })
     expect((await load('badge-before')).isError).toBe(true)
     await select(bundles.badge, true)
-    await turn(owner.agent, 'Load the dsh badge skill.', [
-      toolCallResponse('badge-on', 'skill', { name: 'dsh-badge' }), textResponse('BADGE_DONE'),
+    await turn(owner.agent, 'Load the artifork badge skill.', [
+      toolCallResponse('badge-on', 'skill', { name: 'artifork-badge' }), textResponse('BADGE_DONE'),
     ])
-    expect(toolResult(owner.agent, 'badge-on')).toContain('powered by dsh')
-    expect(toolResult(owner.agent, 'badge-on')).toContain('dsh-badge.png')
+    expect(toolResult(owner.agent, 'badge-on')).toContain('powered by artifork')
+    expect(toolResult(owner.agent, 'badge-on')).toContain('artifork-badge.png')
     const minimal = await agent('minimal')
-    expect((await ctx.skills.list({ cwd: workspace, scope: minimal.agent })).map(skill => skill.name)).toContain('dsh-badge')
+    expect((await ctx.skills.list({ cwd: workspace, scope: minimal.agent })).map(skill => skill.name)).toContain('artifork-badge')
     expect(names(minimal.agent)).toEqual([process.platform === 'win32' ? 'pwsh' : 'bash', 'read_image', 'working_directory'])
     await select(bundles.badge, false)
     expect((await load('badge-after')).isError).toBe(true)
@@ -265,13 +265,13 @@ describe.skipIf(!existsSync(join(root, 'apps/cli/lib/bin.js')))('Official option
       (request) => {
         terminalId = /started terminal session (pty-\d+)/.exec(JSON.stringify(request.messages))?.[1]
         return toolCallResponse('terminal-set', 'terminal_send', {
-          sessionId: id(), text: process.platform === 'win32' ? "$env:DSH_OPTIONAL = 'TERMINAL_BUNDLE_OK'" : 'export DSH_OPTIONAL=TERMINAL_BUNDLE_OK',
+          sessionId: id(), text: process.platform === 'win32' ? "$env:ARTIFORK_OPTIONAL = 'TERMINAL_BUNDLE_OK'" : 'export ARTIFORK_OPTIONAL=TERMINAL_BUNDLE_OK',
         })
       },
       () => toolCallResponse('terminal-write', 'terminal_send', {
         sessionId: id(), text: process.platform === 'win32'
-          ? `Set-Content -NoNewline -Path '${target.replaceAll("'", "''")}' -Value $env:DSH_OPTIONAL`
-          : `printf '%s' "$DSH_OPTIONAL" > ${JSON.stringify(target)}`,
+          ? `Set-Content -NoNewline -Path '${target.replaceAll("'", "''")}' -Value $env:ARTIFORK_OPTIONAL`
+          : `printf '%s' "$ARTIFORK_OPTIONAL" > ${JSON.stringify(target)}`,
       }),
       () => toolCallResponse('terminal-close', 'terminal_close', { sessionId: id() }),
       textResponse('TERMINAL_DONE'),
@@ -338,12 +338,12 @@ describe.skipIf(!existsSync(join(root, 'apps/cli/lib/bin.js')))('Official option
     if (coded === undefined) throw new Error('the PTC Agent was not created')
     await turn(coded, 'Read this session lineage and load the badge through one program.', [
       toolCallResponse('combined-program', 'run_code', {
-        code: 'console.log(await tools.session_trace({})); console.log(await tools.skill({ name: "dsh-badge" }));',
+        code: 'console.log(await tools.session_trace({})); console.log(await tools.skill({ name: "artifork-badge" }));',
         description: 'Use optional session search and badge together',
       }), textResponse('COMBINED_DONE'),
     ])
     expect(toolResult(coded, 'combined-program')).toContain(coded.session.id)
-    expect(toolResult(coded, 'combined-program')).toContain('dsh-badge')
+    expect(toolResult(coded, 'combined-program')).toContain('artifork-badge')
     expect(names()).toEqual(expect.arrayContaining(['session_search', 'terminal_open', 'ralph', 'working_directory']))
     for (const name of [...Object.values(bundles)].reverse()) await select(name, false)
     expect(names((await agent()).agent)).not.toContain('session_search')

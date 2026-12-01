@@ -3,8 +3,8 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write docs/subsystems/lsp.md
 /lsp-navigation:
-  en: fa02506f51df9966
-  zh: eaa24f7154cccb1a
+  en: e9ca217a42243890
+  zh: 5e9ad2243983c365
 /lsp-navigation/operations-and-coordinates:
   en: 42204b23027154f4
   zh: 20f3db54da245f99
@@ -15,5 +15,5 @@
   en: d260facb7ad22440
   zh: f4868aae5be01eb6
 /lsp-navigation/provider-and-service:
-  en: 754b4f1a0c80e332
-  zh: aaacbc912dd6337b
+  en: d39584a6599210b2
+  zh: fcd3fccb5ae4ac42

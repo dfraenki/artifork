@@ -24,7 +24,7 @@ let stubbornFixture: string
 let quietFixture: string
 
 beforeAll(async () => {
-  workspace = await mkdtemp(join(tmpdir(), 'dsh-preview-'))
+  workspace = await mkdtemp(join(tmpdir(), 'artifork-preview-'))
   const fixtureDir = join(workspace, 'fixture')
   await mkdir(fixtureDir, { recursive: true })
   appFixture = join(fixtureDir, 'app-server.mjs')
@@ -140,7 +140,7 @@ describe('startPreview', () => {
 
   it('diagnoses a missing launcher as missing dependencies', async () => {
     const { clone } = await makeClone('start-missing')
-    const options = { command: join(clone, 'node_modules', '.bin', 'dsh') }
+    const options = { command: join(clone, 'node_modules', '.bin', 'artifork') }
     await expect(startPreview(clone, options)).rejects.toThrow("could not launch the clone's app")
     await expect(startPreview(clone, options)).rejects.toThrow("install the clone's dependencies first")
   })

@@ -11,11 +11,11 @@ import { launchWebScaffold, webSnapshotMode } from './scaffold.ts'
 import { connectFreshWorkspace, newEnglishPage, openSettings } from './support.ts'
 
 it.skipIf(webSnapshotMode() === 'record')('persists the upload switch and omits or resumes session logs on subsequent API requests', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'dsh-upload-browser-'))
+  const root = await mkdtemp(join(tmpdir(), 'artifork-upload-browser-'))
   onTestFinished(() => rm(root, { recursive: true, force: true }))
   const server = await startMockLlmServer({ sequence: ['success', 'success', 'success'], successText: 'UPLOAD_SETTING_DONE' })
   onTestFinished(() => server.close())
-  const key = credentialRef('DSH_UPLOAD_BROWSER_KEY')
+  const key = credentialRef('ARTIFORK_UPLOAD_BROWSER_KEY')
   const overlay = join(root, 'upload.yml')
   await writeFile(overlay, JSON.stringify([
     { id: 'llm-deepseek', config: { baseURL: server.baseURL, apiKeyEnv: key } },
@@ -44,7 +44,7 @@ it.skipIf(webSnapshotMode() === 'record')('persists the upload switch and omits 
     await toggle.click()
     await expect.poll(() => toggle.getAttribute('aria-checked')).toBe(String(enabled))
     await expect.poll(async () => {
-      const patches = yaml.load(await readFile(join(scaffold.harnessHome, 'profiles/scaffold/cordis.patch.yml'), 'utf8')) as { id: string; config?: { enabled?: boolean } }[]
+      const patches = yaml.load(await readFile(join(scaffold.artiforkHome, 'profiles/scaffold/cordis.patch.yml'), 'utf8')) as { id: string; config?: { enabled?: boolean } }[]
       return patches.find(patch => patch.id === 'session-log-deepseek')?.config?.enabled ?? true
     }).toBe(enabled)
     await page.keyboard.press('Escape')
@@ -52,8 +52,8 @@ it.skipIf(webSnapshotMode() === 'record')('persists the upload switch and omits 
 
   const sessionId = await send('upload-enabled-marker')
   expect(server.requests).toHaveLength(1)
-  expect(server.requests[0]!.body).toHaveProperty('dsh_session_log')
-  const first = server.requests[0]!.body as { dsh_session_log: { throughSeq: number } }
+  expect(server.requests[0]!.body).toHaveProperty('artifork_session_log')
+  const first = server.requests[0]!.body as { artifork_session_log: { throughSeq: number } }
   await setUpload(false)
   await page.reload()
   await openSettings(page, 'en')
@@ -61,12 +61,12 @@ it.skipIf(webSnapshotMode() === 'record')('persists the upload switch and omits 
   await page.keyboard.press('Escape')
   expect(await send('upload-disabled-marker')).toBe(sessionId)
   expect(server.requests).toHaveLength(2)
-  expect(server.requests[1]!.body).not.toHaveProperty('dsh_session_log')
+  expect(server.requests[1]!.body).not.toHaveProperty('artifork_session_log')
   await setUpload(true)
   expect(await send('upload-resumed-marker')).toBe(sessionId)
   expect(server.requests).toHaveLength(3)
-  const resumed = server.requests[2]!.body as { dsh_session_log: { events: unknown[] } }
-  expect(resumed).toHaveProperty('dsh_session_log.afterSeq', first.dsh_session_log.throughSeq)
-  expect(JSON.stringify(resumed.dsh_session_log.events)).toContain('"upload-disabled-marker"')
+  const resumed = server.requests[2]!.body as { artifork_session_log: { events: unknown[] } }
+  expect(resumed).toHaveProperty('artifork_session_log.afterSeq', first.artifork_session_log.throughSeq)
+  expect(JSON.stringify(resumed.artifork_session_log.events)).toContain('"upload-disabled-marker"')
   expect(server.requests.map(request => request.outcome)).toEqual(['completed', 'completed', 'completed'])
 })

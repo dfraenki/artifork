@@ -3,11 +3,11 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write packages/client/ui-workspace/README.md
 /:
-  en: 7c0f613105d4008a
-  zh: c36c0cdff7e77576
+  en: f5954cd729ff45be
+  zh: 3543ec7ae00bfa2a
 /artifork-client-ui-workspace:
-  en: 4669ded0977f9732
-  zh: 03353c5b725d04aa
+  en: 10633686cec83b28
+  zh: 7d03ff6857c0dbd7
 /artifork-client-ui-workspace/summary:
   en: 1a76ace6a18e3ab5
   zh: b274d1e98e133851
@@ -27,23 +27,23 @@
   en: 148f2ab562fecc09
   zh: 9ba7c07999705b31
 /artifork-client-ui-workspace/use-this-package/managing-sessions:
-  en: 29b6b357fc6be99a
-  zh: 182996efed35029c
+  en: 857a42d439a3e30c
+  zh: b35db0e0bfd81fe5
 /artifork-client-ui-workspace/use-this-package/pending-interactions:
   en: 9fb88260380bf093
   zh: 3bace2b96ecd4a82
 /artifork-client-ui-workspace/use-this-package/active-schedule-markers:
-  en: cb2dea9fe7e3b060
-  zh: f8d65c3920ff2cff
+  en: 508a39e16c270b96
+  zh: 5051f4578be48002
 /artifork-client-ui-workspace/understand-the-implementation:
-  en: e14859b6f1043860
-  zh: 7cd95796084b2158
+  en: 1a68ee1c7fb7e81f
+  zh: a31ce6fb6cdd785a
 /artifork-client-ui-workspace/understand-the-implementation/the-directory-flow-hole:
   en: 868904dbfb5713f8
   zh: 35d3c285ed770885
 /artifork-client-ui-workspace/understand-the-implementation/session-row-actions:
-  en: 511408e373ff8c70
-  zh: 7ae3b396171821a4
+  en: d8b8a56be6e3e606
+  zh: e4b1bc89783d4186
 /artifork-client-ui-workspace/understand-the-implementation/session-row-actions/packaged-client-plugin:
   en: 36934671b80b11ae
   zh: 8e0aea6162e35e77
@@ -51,14 +51,14 @@
   en: 73cf2cc6a2078329
   zh: e8a6d8afca6b82b8
 /artifork-client-ui-workspace/understand-the-implementation/view-state:
-  en: d6a49581b099985d
-  zh: 7bd58bf5566213de
+  en: 62208530bde456dc
+  zh: 006fb59053c675b9
 /artifork-client-ui-workspace/understand-the-implementation/hover-cards:
   en: 8bcb7bd90d7c5773
   zh: 17663be926a099d2
 /artifork-client-ui-workspace/further-exploration:
-  en: 2abbf27abbd71ba4
-  zh: ace33fa2ea042357
+  en: 2f28861367f410a3
+  zh: e789ce4b9f714a9b
 /artifork-client-ui-workspace/model-experience:
   en: 3120df665299c634
   zh: 1d9f365d091d0d2a

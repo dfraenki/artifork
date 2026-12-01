@@ -3,20 +3,20 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write .agents/notes/implemented/architecture/2026-08-27-outbound-proxy-policy.md
 /agent-note-one-outbound-proxy-policy-installed-before-anything-can-request:
-  en: b19652a0e1cc1826
-  zh: 4d3511e4f0db5b9d
+  en: 1e71faefffbb66b3
+  zh: 51b676703a57a361
 /agent-note-one-outbound-proxy-policy-installed-before-anything-can-request/problem:
-  en: 6379f0a2522f4c46
-  zh: c45ffeb5089be274
+  en: 7d9dea6aaa52128c
+  zh: 3072bb4c7771ac68
 /agent-note-one-outbound-proxy-policy-installed-before-anything-can-request/decision:
-  en: 6435c336ab53ca0f
-  zh: 57070799a7061f85
+  en: 6909e4e2511eb1c0
+  zh: a6cdad0894bccf44
 /agent-note-one-outbound-proxy-policy-installed-before-anything-can-request/alternatives-considered:
-  en: df6c078f239a11f5
-  zh: 914da26836aa373b
+  en: 62efd240dad647ba
+  zh: ab47344dd6cd2bc2
 /agent-note-one-outbound-proxy-policy-installed-before-anything-can-request/consequences:
-  en: ff1898a64e5db79c
-  zh: 0a77d02385fb3506
+  en: 67c3502940f62846
+  zh: bf95a03c09bb0287
 /agent-note-one-outbound-proxy-policy-installed-before-anything-can-request/testing:
   en: fddb0be6abbd809e
   zh: 88843f0f3ea60555

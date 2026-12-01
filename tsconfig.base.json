@@ -401,7 +401,7 @@
       "@artifork/util-values": ["./packages/util/values/src"],
       "@artifork/util-code-language": ["./packages/util/code-language/src"],
       // util/ folders are role-named without the util- prefix their npm names carry,
-      // so these aliases stay hand-written like dsh-util-crypto above.
+      // so these aliases stay hand-written like artifork-util-crypto above.
       "@artifork/util-time": ["./packages/util/time/src"],
       "@artifork/util-file-drag": ["./packages/util/file-drag/src"],
       // session-log-export lives under session-query/, so the generated aliases map only its
@@ -460,7 +460,7 @@
       "@artifork/fs-ssh": ["./packages/ssh/fs-ssh/src"],
       "@artifork/goal": ["./packages/goal/goal/src"],
       "@artifork/goal-round-driver": ["./packages/goal/goal-round-driver/src"],
-      "@artifork/harness-dev-context": ["./packages/context/harness-dev-context/src"],
+      "@artifork/dev-context": ["./packages/context/dev-context/src"],
       "@artifork/headless": ["./packages/bundle/headless/src"],
       "@artifork/home-paths": ["./packages/util/home-paths/src"],
       "@artifork/hook-protocol": ["./packages/experimental/hook-protocol/src"],
@@ -558,7 +558,7 @@
       "@artifork/subagent-acp": ["./packages/subagent/subagent-acp/src"],
       "@artifork/subagent-claude-code": ["./packages/subagent/subagent-claude-code/src"],
       "@artifork/subagent-codex": ["./packages/subagent/subagent-codex/src"],
-      "@artifork/subagent-dsh-sdk": ["./packages/subagent/subagent-dsh-sdk/src"],
+      "@artifork/subagent-sdk": ["./packages/subagent/subagent-sdk/src"],
       "@artifork/subagent-fork-in-process": ["./packages/subagent/subagent-fork-in-process/src"],
       "@artifork/subagent-spawn-in-process": ["./packages/subagent/subagent-spawn-in-process/src"],
       "@artifork/subprocess": ["./packages/subprocess/subprocess/src"],

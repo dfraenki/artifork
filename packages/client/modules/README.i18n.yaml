@@ -6,20 +6,20 @@
   en: 97d39db1617684ea
   zh: de11ba354583a044
 /artifork-client-modules:
-  en: 96b8993f43bbd0b4
-  zh: a209d6b4fd37aad7
+  en: ad12b97e09a188f0
+  zh: 7f0a178f8eb18923
 /artifork-client-modules/summary:
-  en: ab7ece5891dd6289
-  zh: b9b5baab328be517
+  en: 748950e5098be761
+  zh: fc87b532316fcc03
 /artifork-client-modules/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
 /artifork-client-modules/use-this-package:
-  en: 25f536f156ec0bcc
-  zh: a522355b3e0edeae
+  en: abb32e762a206a73
+  zh: ea1e2d66e3c69ba5
 /artifork-client-modules/use-this-package/declaring-a-client-plugin:
-  en: cc0eb2c35a7a0998
-  zh: 0e1df23869410c7a
+  en: 9862909a21c493da
+  zh: 65fd574a19ffb95a
 /artifork-client-modules/use-this-package/package-assets:
   en: 529af1eb8bf1acf2
   zh: 7d891a5dfa90c625
@@ -33,8 +33,8 @@
   en: 5c0aa6f1d8df8e1c
   zh: 34005131c9bdce3b
 /artifork-client-modules/use-this-package/sharing-modules:
-  en: 1778b5a63ecde5e8
-  zh: 537b4f8c755af8ad
+  en: c66e4c08ed72f110
+  zh: 46bc0bce200acbd4
 /artifork-client-modules/use-this-package/build-requirements:
   en: b6a4d3b901c89efe
   zh: 615b5f3eec41f281
@@ -42,14 +42,14 @@
   en: 7ab11d2c2bdc6eaa
   zh: 54c3c9091cf59711
 /artifork-client-modules/understand-the-implementation/design-concept:
-  en: 49dcadc166c2d06e
-  zh: bbf67c6dc47f4ead
+  en: 6ddda1a9eaba1081
+  zh: 0c4064bfe36e1bf0
 /artifork-client-modules/understand-the-implementation/lazy-cjs-model:
   en: 6d16b74acb333e3b
   zh: fcb3a20cc8c39e4a
 /artifork-client-modules/understand-the-implementation/incremental-composition:
-  en: 99483432e6390ca4
-  zh: f92c018273aa07e4
+  en: 40d53ad9fecc3471
+  zh: 2bdcc33fdfaee73d
 /artifork-client-modules/understand-the-implementation/boot-manifest-injection:
   en: 253d9f265cd83ed0
   zh: 9d0f8df84d9d3ac9
@@ -57,11 +57,11 @@
   en: df2994f9ff8872c9
   zh: cd776526ed2b51e6
 /artifork-client-modules/understand-the-implementation/source-map:
-  en: d8b5407a0279a3f9
-  zh: 27af3437fad78672
+  en: 419b381f04003f84
+  zh: 547dac22089d973a
 /artifork-client-modules/further-exploration:
-  en: 7e5b283efe4f1d16
-  zh: 79472b64a0d759fe
+  en: 51206c1f5b6d7d99
+  zh: 9d225cfac75ab4aa
 /artifork-client-modules/model-experience:
   en: abb2fc0416e1482c
   zh: 0e8a913d424a0c28

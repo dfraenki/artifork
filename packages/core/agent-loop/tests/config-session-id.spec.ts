@@ -112,7 +112,7 @@ describe('config-driven session id', () => {
   })
 
   it('rejects duplicate exact ids before asynchronous configured startup', async () => {
-    const root = await mkdtemp(join(tmpdir(), 'dsh-cfg-exact-duplicate-'))
+    const root = await mkdtemp(join(tmpdir(), 'artifork-cfg-exact-duplicate-'))
     dirs.push(root)
     const ctx = await makeCoreContext()
     await ctx.plugin(JsonlSessionPersistence, { root })
@@ -131,7 +131,7 @@ describe('config-driven session id', () => {
   })
 
   it('restores a materialized exact id across an AgentLoop-only reload', async () => {
-    const root = await mkdtemp(join(tmpdir(), 'dsh-cfg-exact-reload-'))
+    const root = await mkdtemp(join(tmpdir(), 'artifork-cfg-exact-reload-'))
     dirs.push(root)
     const ctx = await makeCoreContext()
     await ctx.plugin(JsonlSessionPersistence, { root })
@@ -160,7 +160,7 @@ describe('config-driven session id', () => {
   })
 
   it('waits for a draining exact-id lifecycle during an overlapping reload', async () => {
-    const root = await mkdtemp(join(tmpdir(), 'dsh-cfg-exact-overlap-'))
+    const root = await mkdtemp(join(tmpdir(), 'artifork-cfg-exact-overlap-'))
     dirs.push(root)
     const ctx = await makeCoreContext()
     await ctx.plugin(JsonlSessionPersistence, { root })
@@ -207,7 +207,7 @@ describe('config-driven session id', () => {
   })
 
   it('cancels an exact-id reload while the prior lifecycle is still draining', async () => {
-    const root = await mkdtemp(join(tmpdir(), 'dsh-cfg-exact-cancel-'))
+    const root = await mkdtemp(join(tmpdir(), 'artifork-cfg-exact-cancel-'))
     dirs.push(root)
     const ctx = await makeCoreContext()
     await ctx.plugin(JsonlSessionPersistence, { root })
@@ -263,7 +263,7 @@ describe('config-driven session id', () => {
   })
 
   it('contains an exact-id persistence open failure', async () => {
-    const root = await mkdtemp(join(tmpdir(), 'dsh-cfg-exact-failure-'))
+    const root = await mkdtemp(join(tmpdir(), 'artifork-cfg-exact-failure-'))
     dirs.push(root)
     const ctx = await makeCoreContext()
     await ctx.plugin(JsonlSessionPersistence, { root })
@@ -299,7 +299,7 @@ describe('config-driven session id', () => {
   })
 
   it('contains startup and observer failures whose string coercion throws', async () => {
-    const root = await mkdtemp(join(tmpdir(), 'dsh-cfg-exact-unrenderable-'))
+    const root = await mkdtemp(join(tmpdir(), 'artifork-cfg-exact-unrenderable-'))
     dirs.push(root)
     const ctx = await makeCoreContext()
     await ctx.plugin(JsonlSessionPersistence, { root })
@@ -337,7 +337,7 @@ describe('config-driven session id', () => {
   it.each(['resolve', 'reject'] as const)(
     'abandons an exact-id open that later %ss when AgentLoop disposal starts',
     async (outcome) => {
-      const root = await mkdtemp(join(tmpdir(), 'dsh-cfg-exact-dispose-'))
+      const root = await mkdtemp(join(tmpdir(), 'artifork-cfg-exact-dispose-'))
       dirs.push(root)
       const ctx = await makeCoreContext()
       await ctx.plugin(JsonlSessionPersistence, { root })
@@ -389,7 +389,7 @@ describe('config-driven session id', () => {
   })
 
   it('config-driven create uses a fresh ${id}-session-<uuid> per run (restart-safe)', async () => {
-    const root = await mkdtemp(join(tmpdir(), 'dsh-cfg-session-'))
+    const root = await mkdtemp(join(tmpdir(), 'artifork-cfg-session-'))
     dirs.push(root)
     const idPattern = /^cfg-session-[0-9a-f-]{36}$/
     // Run 1: a config agent persists a turn under a generated session id.
@@ -439,7 +439,7 @@ describe('config-driven session id', () => {
   })
 
   it('config-driven resumeSessionId continues a persisted session', async () => {
-    const root = await mkdtemp(join(tmpdir(), 'dsh-cfg-resume-'))
+    const root = await mkdtemp(join(tmpdir(), 'artifork-cfg-resume-'))
     dirs.push(root)
 
     // Run 1: a programmatically-created agent on a KNOWN session id persists a
@@ -492,7 +492,7 @@ describe('config-driven session id', () => {
     { label: 'applies an explicit configured effort', route: { provider: 'mock', model: 'mock', reasoningEffort: ReasoningEffortId('low') }, expected: { provider: 'mock', model: 'mock', reasoningEffort: 'low' }, appended: 1 },
     { label: 'keeps the recorded choice without a configured route', route: {}, expected: { provider: 'mock', model: 'mock', reasoningEffort: 'high' }, appended: 0 },
   ])('config-driven resume $label', async ({ route, expected, appended }) => {
-    const root = await mkdtemp(join(tmpdir(), 'dsh-cfg-resume-route-'))
+    const root = await mkdtemp(join(tmpdir(), 'artifork-cfg-resume-route-'))
     dirs.push(root)
     const ctx1 = await makeCoreContext()
     await ctx1.plugin(JsonlSessionPersistence, { root })
@@ -516,7 +516,7 @@ describe('config-driven session id', () => {
   })
 
   it('config-driven resume of a missing session is contained: logs a warning, no agent, no crash', async () => {
-    const root = await mkdtemp(join(tmpdir(), 'dsh-cfg-resume-miss-'))
+    const root = await mkdtemp(join(tmpdir(), 'artifork-cfg-resume-miss-'))
     dirs.push(root)
     const ctx = new Context()
     await ctx.plugin(LlmRuntime)
@@ -545,7 +545,7 @@ describe('config-driven session id', () => {
 
 describe('startup reporting after factory teardown', () => {
   it('suppresses the configured-restore failure report once the loop is disposed', async () => {
-    const root = await mkdtemp(join(tmpdir(), 'dsh-cfg-disposed-report-'))
+    const root = await mkdtemp(join(tmpdir(), 'artifork-cfg-disposed-report-'))
     dirs.push(root)
     const ctx = await makeCoreContext()
     await ctx.plugin(JsonlSessionPersistence, { root })

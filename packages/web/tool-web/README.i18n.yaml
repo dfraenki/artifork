@@ -6,11 +6,11 @@
   en: 168a71c4ccff0f74
   zh: ea4a9a476e3a5aec
 /artifork-tool-web:
-  en: cb896b97a88a00d2
-  zh: ec6fa08f74cd24ee
+  en: f9aeaf4db92fce1b
+  zh: 9c4ad589cc3a4c29
 /artifork-tool-web/summary:
-  en: 348972eec4647ede
-  zh: 482c342858fc949e
+  en: e594939acbe026da
+  zh: f3f5d9a0e192abcc
 /artifork-tool-web/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
@@ -21,8 +21,8 @@
   en: b476ed2e08c158e1
   zh: 17ddc6ee8123cbb4
 /artifork-tool-web/use-this-package/minimal-configuration:
-  en: f5b7d13f2e7d8761
-  zh: b237ff4cdb4fb0f8
+  en: e471c1691a96b1cf
+  zh: 10c4e891554b49a7
 /artifork-tool-web/use-this-package/using-web-search:
   en: 6bc6e7c3bdb13862
   zh: e4fc9b4921467368
@@ -33,8 +33,8 @@
   en: d542f546c78c40f5
   zh: 3589d1b27a326a8a
 /artifork-tool-web/use-this-package/search-and-fetch-readiness:
-  en: d6affa753dce742a
-  zh: 74ac25a77f8eb034
+  en: 017e30f3c3788e52
+  zh: f3c9f9b50aa15320
 /artifork-tool-web/use-this-package/failures-and-recovery:
   en: 19581f8f8947611b
   zh: 8eca83f619382659
@@ -60,8 +60,8 @@
   en: 3ecc07b408e6045e
   zh: 19eed773277be7be
 /artifork-tool-web/further-exploration:
-  en: a541bfa8dfb411e4
-  zh: 61da35c319e1408e
+  en: 5193a82dc5a3fd21
+  zh: e8c5c9118e05b031
 /artifork-tool-web/model-experience:
   en: 215e7ba838619b7b
   zh: a311da3843709f90
@@ -90,8 +90,8 @@
   en: 3039bc5e7a796b21
   zh: 6b7a9eaf69c9ea53
 /artifork-tool-web/model-experience/tool-schemas/what-the-model-sees:
-  en: 1d30b997ee27dbcc
-  zh: 6553a79a7c80f69f
+  en: 02fcf8ca4959fbc0
+  zh: ae64abbf943f8225
 /artifork-tool-web/model-experience/tool-schemas/token-effect:
   en: bb21ae48e420c8d8
   zh: 7acd2a1798de0e80
@@ -159,8 +159,8 @@
   en: f5d5f97a153f7c70
   zh: f681f89596f500f5
 /artifork-tool-web/known-limitations-and-deferred-work:
-  en: 7cd86ef1db2f6743
-  zh: b4cf681add3837d6
+  en: 3acf94172b919acd
+  zh: 14cd711b56bd9c89
 /artifork-tool-web/known-limitations-and-deferred-work/dev-note:
   en: 7f775cc79dbce94b
   zh: 12b8f68f9e7c48ca

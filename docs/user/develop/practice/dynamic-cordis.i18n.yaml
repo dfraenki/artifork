@@ -3,8 +3,8 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write docs/user/develop/practice/dynamic-cordis.md
 /configure-persistent-plugins-from-a-prompt:
-  en: d50e336357663f75
-  zh: 4364e91403387e2a
+  en: b82f421ad2d811b7
+  zh: fae21155652c05ee
 /configure-persistent-plugins-from-a-prompt/connect-an-mcp-server:
-  en: 178bdc7c2eb1ff8f
-  zh: 4272e9d54b4b04d1
+  en: 089dbdd51be33dca
+  zh: d013d3c94711d5d7

@@ -80,7 +80,7 @@ it('keeps Discover controls reachable when the toolbar wraps and retains search 
         await page.goto(scaffold.authenticatedUrl, { waitUntil: 'load' })
         await page.getByRole('button', { name: '插件', exact: true }).click()
         await page.getByRole('tab', { name: '发现', exact: true }).click()
-        await page.locator('[data-market-entry="dsh-toolbar-layout-fixture"]').waitFor()
+        await page.locator('[data-market-entry="artifork-toolbar-layout-fixture"]').waitFor()
         await page.getByRole('button', { name: '收起侧边栏', exact: true }).click()
         await page.evaluate(() => document.fonts.ready)
         const toolbar = page.locator('[data-discover-toolbar]')

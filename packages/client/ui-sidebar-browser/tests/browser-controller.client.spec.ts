@@ -10,7 +10,7 @@ import { createSnapshotStore } from '@artifork/client-store'
 import { emptyBrowserFrame, type BrowserFrameState } from '../src/client/browser/BrowserFrame.ts'
 
 const TAB = 'tab' as TabId
-const APP = 'https://dsh.example'
+const APP = 'https://artifork.example'
 const lifetimes = new Set<AbortController>()
 const disposables: { dispose(): Promise<void> }[] = []
 const hosts: HTMLElement[] = []

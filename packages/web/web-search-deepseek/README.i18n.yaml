@@ -6,11 +6,11 @@
   en: d3ed4f8639422b9d
   zh: 35c2ac10b0158bd3
 /artifork-web-search-deepseek:
-  en: 4176561220fc76b0
-  zh: d92bfbe5cb0e1981
+  en: 0aa0083df0fb2b59
+  zh: 06818dcbd8190526
 /artifork-web-search-deepseek/summary:
-  en: 6b1267e732370877
-  zh: 64460aba0564cb44
+  en: 2c571c3611ccb162
+  zh: a92d5ed3de292baf
 /artifork-web-search-deepseek/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
@@ -21,11 +21,11 @@
   en: 0187c8af8d2d98c5
   zh: 1c9607b3a662bcaa
 /artifork-web-search-deepseek/use-this-package/minimal-configuration:
-  en: 0553b6c926c44cf4
-  zh: 5cd3221d3e8eebd9
+  en: 91ad636ec50afbb3
+  zh: d4ec65ea8c723a0b
 /artifork-web-search-deepseek/use-this-package/authentication:
-  en: e9104c20ee90b3be
-  zh: 5fcc71d403976eaa
+  en: 61ed973cbbd139df
+  zh: a4806f466fab1f63
 /artifork-web-search-deepseek/use-this-package/what-a-search-returns:
   en: e30442c90365357b
   zh: 9c9e2f1182963a8a
@@ -48,8 +48,8 @@
   en: d6c3f30b70a5f4b5
   zh: ab7c5b7d6fc3cae6
 /artifork-web-search-deepseek/further-exploration:
-  en: 4c0730d979693c5a
-  zh: 74681ad82b7b45ed
+  en: f7cee46f6cd7f06e
+  zh: 7e90ea289ba7c9e3
 /artifork-web-search-deepseek/model-experience:
   en: 215e7ba838619b7b
   zh: a311da3843709f90
@@ -69,8 +69,8 @@
   en: 666f5753c99783ab
   zh: b44328e99bcc45c9
 /artifork-web-search-deepseek/model-experience/conversation-tool-result-indirectly/what-the-model-sees:
-  en: 0764d19c9b82aa98
-  zh: 88b0ba22ef64225b
+  en: 35f240cdd87a238d
+  zh: 65d002ebf128192f
 /artifork-web-search-deepseek/model-experience/conversation-tool-result-indirectly/token-effect:
   en: 01ec43a9b616139d
   zh: 0a5b7c28fde34bcf
@@ -81,20 +81,20 @@
   en: ddcce72a4a4e0def
   zh: 338aa339f5708d7d
 /artifork-web-search-deepseek/model-experience/conversation-tool-list-indirectly/what-the-model-sees:
-  en: f4630a1af1a7ba32
-  zh: 98b9699676acc8d3
+  en: 242ead13de03e278
+  zh: 5ca284c4e1665cdd
 /artifork-web-search-deepseek/model-experience/conversation-tool-list-indirectly/token-effect:
   en: fc3904d8f90cc055
   zh: 60f82b8a3b894e7a
 /artifork-web-search-deepseek/model-experience/conversation-tool-list-indirectly/kv-cache-effect:
-  en: 1d836a33dfa97fcf
-  zh: 2593ccf2a5716b02
+  en: 7088030ac4d0ade3
+  zh: 0a4e3a0fa8eb67b7
 /artifork-web-search-deepseek/known-limitations-and-deferred-work:
-  en: 1cb15cc5e9b1967d
-  zh: 64f1d93e94bbc9c3
+  en: f893f3ea72d36288
+  zh: afdb1821277b54e8
 /artifork-web-search-deepseek/known-limitations-and-deferred-work/dev-note:
   en: 7f775cc79dbce94b
   zh: 12b8f68f9e7c48ca
 /artifork-web-search-deepseek/known-limitations-and-deferred-work/dev-note/dedicated-retrieval-endpoint:
-  en: 2a0437bd17a5a8a4
-  zh: 4032f3feb2388f6e
+  en: 76a26c4f5b356b32
+  zh: 14e01ec211f03648

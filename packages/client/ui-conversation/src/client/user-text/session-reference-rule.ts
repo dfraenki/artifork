@@ -17,7 +17,7 @@ export const sessionReferenceRule: UserTextRule<'session'> = {
   match(text, from, context) {
     let labels: readonly string[] | undefined
     let readLabels = false
-    const wire = /@\[([^\]\n]+)\]\(dsh-session:[^)\s]+\)/uy
+    const wire = /@\[([^\]\n]+)\]\(artifork-session:[^)\s]+\)/uy
     for (let start = text.indexOf('@', from); start >= 0; start = text.indexOf('@', start + 1)) {
       wire.lastIndex = start
       const explicit = wire.exec(text)

@@ -11,7 +11,7 @@
   "description": "Body of the personalized page card: location choice, creation progress, Keep, Undo and Restore",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/dfraenki/artifork-harness.git",
     "directory": "packages/experimental/client-ui-creation-recommendations"
   },
   "exports": {
@@ -27,7 +27,7 @@
     },
     "./locale/*.json": "./locale/*.json"
   },
-  "dsh": {
+  "artifork": {
     "client": {
       "platform": "web",
       "inject": [

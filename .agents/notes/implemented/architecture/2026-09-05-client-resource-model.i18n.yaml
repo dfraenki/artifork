@@ -3,17 +3,17 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write .agents/notes/implemented/architecture/2026-09-05-client-resource-model.md
 /agent-note-client-resource-model:
-  en: 48276fc837820219
-  zh: 2d99ee9eae22e1e0
+  en: 2ee673c2f8a2592f
+  zh: 29717cff2c0fbaab
 /agent-note-client-resource-model/problem:
   en: 22aec3ac5b197342
   zh: 0cd0b1f8094addb3
 /agent-note-client-resource-model/decision:
-  en: 07eccb66b72327c5
-  zh: 90c1f480e479749c
+  en: 0a621c8d8e9a938d
+  zh: fb9ca53e6ffb645e
 /agent-note-client-resource-model/decision/addresses:
-  en: f369df55e7e0bf77
-  zh: 593d4741326dc536
+  en: aad8de5ca2668933
+  zh: 0e591a855fa4d12c
 /agent-note-client-resource-model/decision/the-service:
   en: f42277e961bb7209
   zh: 9f3f8a50ad55cf4a
@@ -21,14 +21,14 @@
   en: 4f082c4f5a44320a
   zh: eba5449b7a1fd52e
 /agent-note-client-resource-model/decision/frames:
-  en: bc1c4e9a9e8e9b20
-  zh: f80a77ee66943ce4
+  en: ede965c91884055f
+  zh: f33fab83124cc46c
 /agent-note-client-resource-model/decision/lifecycle:
-  en: b67e81a19faa5605
-  zh: 1244213c3fc7ae4e
+  en: f9673eee2b40f691
+  zh: ec5cb18fefad4d76
 /agent-note-client-resource-model/alternatives-considered:
-  en: 288b448e7f1de8af
-  zh: 997e10c66decce34
+  en: b17498411714a4c7
+  zh: 9bd3c0d4ff745c3e
 /agent-note-client-resource-model/consequences:
   en: 3eda54cb5d74ed00
   zh: ce60b6fef04acb9a
@@ -36,5 +36,5 @@
   en: ca2c610e4f0352ac
   zh: fbaa69ee8de7e4c1
 /agent-note-client-resource-model/deferred:
-  en: 312b46f16d88f301
-  zh: a530b3940859079c
+  en: 9dfba34e9efa7ea7
+  zh: 75ffa9680f359d08

@@ -50,7 +50,7 @@ let appFixture: string
 let serverPort: number
 
 beforeAll(async () => {
-  workspace = await mkdtemp(join(tmpdir(), 'dsh-preview-tool-'))
+  workspace = await mkdtemp(join(tmpdir(), 'artifork-preview-tool-'))
   const fixtureDir = join(workspace, 'fixture')
   await mkdir(fixtureDir, { recursive: true })
   appFixture = join(fixtureDir, 'app-server.mjs')

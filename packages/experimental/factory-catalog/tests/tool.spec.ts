@@ -76,7 +76,7 @@ async function completedApp(root: string, name: string, withWeb = false): Promis
 let workspace: string
 
 beforeAll(async () => {
-  workspace = await mkdtemp(join(tmpdir(), 'dsh-factory-catalog-tool-'))
+  workspace = await mkdtemp(join(tmpdir(), 'artifork-factory-catalog-tool-'))
 })
 
 afterAll(async () => {

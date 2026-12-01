@@ -1,13 +1,13 @@
 {
   "name": "@artifork/client-ui-primitives",
-  "description": "Pure React atoms for the dsh web UI: controls, icons, markdown, and JSON inspectors (zero cordis)",
+  "description": "Pure React atoms for the artifork web UI: controls, icons, markdown, and JSON inspectors (zero cordis)",
   "version": "0.2.2-alpha.2",
   "publishConfig": {
     "access": "public"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/dfraenki/artifork-harness.git",
     "directory": "packages/client/ui-primitives"
   },
   "type": "module",

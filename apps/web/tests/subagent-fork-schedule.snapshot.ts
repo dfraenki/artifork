@@ -92,7 +92,7 @@ it.skipIf(MODE === 'record')('replays inherited schedule tools and refusals in a
       expected = redactSessionSnapshotIds(stabilizeFixtureMessageIds(raw.map((log, index) =>
         tokenizeSessionFixtureCwd(scrubSessionSnapshot(stabilizeRefreshLog(
           prepareSessionSnapshotFixtureForComparison(log), expected[index]!, replacements, context,
-        ))).split(scaffold.harnessHome).join('{{harnessHome}}')), expected))
+        ))).split(scaffold.artiforkHome).join('{{artiforkHome}}')), expected))
       await Promise.all(expected.map((log, index) => writeFile(
         recordedSessionFixturePath(paths[index]!, sessions[index]!.header.version), log,
       )))

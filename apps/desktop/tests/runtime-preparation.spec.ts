@@ -52,7 +52,7 @@ beforeEach(() => {
   state.pnpm = '11.7.0'
   state.failure = undefined
   process.argv = [process.execPath, 'prepare-runtime.ts']
-  vi.stubEnv('DSH_DESKTOP_PACKAGING_RUN_DIR', undefined)
+  vi.stubEnv('ARTIFORK_DESKTOP_PACKAGING_RUN_DIR', undefined)
   state.extractElectron.mockImplementation(async () => {
     if (state.failure === 'electron') throw new Error('Electron extraction failed')
   })
@@ -86,7 +86,7 @@ it.each(['mac-arm64', 'mac-x64', 'win-x64'] as const)('prepares %s with one pnpm
   expect(existsSync(join(runtime, 'pnpm'))).toBe(false)
   expect(existsSync(join(runtime, 'primary-runtime', 'dependencies', 'pnpm', 'bin', 'pnpm.mjs'))).toBe(true)
   expect(existsSync(join(runtime, 'bin', 'node'))).toBe(true)
-  expect(existsSync(join(runtime, 'cli', 'bin', windows ? 'dsh.cmd' : 'dsh'))).toBe(true)
+  expect(existsSync(join(runtime, 'cli', 'bin', windows ? 'artifork.cmd' : 'artifork'))).toBe(true)
   expect(readFileSync(join(runtime, 'cli', 'command-manager.js'), 'utf8')).toBe('command manager fixture')
   expect(existsSync(join(runtime, 'cli', 'command-path.ps1'))).toBe(true)
   expect(JSON.parse(readFileSync(join(runtime, 'versions.json'), 'utf8'))).toEqual({

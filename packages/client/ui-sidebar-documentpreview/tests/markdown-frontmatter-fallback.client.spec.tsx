@@ -16,7 +16,7 @@ describe('MarkdownBody frontmatter chunk failure', () => {
   it('keeps the verbatim frontmatter and the body', async () => {
     const text = '---\nname: pdf\n---\n# Body'
     const view = render(<MarkdownBody {...{
-      resourceAddress: 'dsh-resource://file/session/markdown/SKILL.md', wrap: false, t: makeTranslate(en),
+      resourceAddress: 'artifork-resource://file/session/markdown/SKILL.md', wrap: false, t: makeTranslate(en),
       content: { kind: 'text', text, pages: [{ offset: 1, text, lines: 4 }], eof: true },
       useResource: () => ({ status: 'loading', value: undefined, failure: undefined }),
     } as MarkdownBodyProps} />)

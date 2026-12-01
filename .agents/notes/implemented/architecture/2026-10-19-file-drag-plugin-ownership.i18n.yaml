@@ -3,14 +3,14 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write .agents/notes/implemented/architecture/2026-10-19-file-drag-plugin-ownership.md
 /agent-note-file-drag-ownership-outside-the-application-layout:
-  en: 951575b08912a949
-  zh: f33e8e6bcb9240bd
+  en: f1d4ea5e52b05db2
+  zh: 827f21b537e109f0
 /agent-note-file-drag-ownership-outside-the-application-layout/problem:
   en: 557edc1db9bee8d8
   zh: 20f47c78c8b0078b
 /agent-note-file-drag-ownership-outside-the-application-layout/decision:
-  en: 1dfea60901d6e6ae
-  zh: e4fc534dbe01b0d5
+  en: 81905a7326b60872
+  zh: 0fec41f8b7635bf5
 /agent-note-file-drag-ownership-outside-the-application-layout/alternatives-considered:
   en: 571eabab132ce4c1
   zh: b5f8207015aeb3be

@@ -3,26 +3,26 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write docs/postmortem/0003-web-agent-gui-feedback-loop.md
 /post-mortem-0003-web-agent-validated-a-replacement-server-instead-of-its-current-gui:
-  en: 348d9ff129e5494a
-  zh: ac88ae827ead8ec1
+  en: f4747778a15d984e
+  zh: 4a192636e6d7430d
 /post-mortem-0003-web-agent-validated-a-replacement-server-instead-of-its-current-gui/executive-summary:
-  en: 562cbc1e8c6eb15a
-  zh: 0bfbc34b7d2ef54a
+  en: 026c11a41dbd0df8
+  zh: b3aeaf0f9c394b35
 /post-mortem-0003-web-agent-validated-a-replacement-server-instead-of-its-current-gui/summary:
-  en: 4cd79ce01e271fb2
-  zh: d9792ae3754d683a
+  en: 4e9efcf0d6b303b8
+  zh: aa2f82b343ed5f4f
 /post-mortem-0003-web-agent-validated-a-replacement-server-instead-of-its-current-gui/impact:
   en: 48899c487352c865
   zh: 7ba3a7ecb1fde2e7
 /post-mortem-0003-web-agent-validated-a-replacement-server-instead-of-its-current-gui/timeline:
-  en: 83f1a82b09afcaba
-  zh: 9eccf9379a322184
+  en: 82af5bbc094ebbcd
+  zh: 00ce355eb0a72bf5
 /post-mortem-0003-web-agent-validated-a-replacement-server-instead-of-its-current-gui/root-cause:
-  en: 7d18f95cdf38e8ad
-  zh: 69488576b9eca212
+  en: 449b8cee8355f10d
+  zh: 0991017be7fdb915
 /post-mortem-0003-web-agent-validated-a-replacement-server-instead-of-its-current-gui/guardrails-added:
-  en: 8b1a87b2b9d9437d
-  zh: 59d0cf5e753d9f67
+  en: bc477a823da12db1
+  zh: 7c60dd777b3c5d16
 /post-mortem-0003-web-agent-validated-a-replacement-server-instead-of-its-current-gui/lessons:
   en: f7830cb5a4fe0be4
   zh: 8422af4234ac9e40

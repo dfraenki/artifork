@@ -4,8 +4,8 @@
 - id: llm-deepseek
   name: '@artifork/llm-deepseek-api-key'
   config:
-    apiKeyEnv: DSH_SNAPSHOT_API_KEY
-    baseURL: !!js process.env.DSH_SNAPSHOT_BASE_URL
+    apiKeyEnv: ARTIFORK_SNAPSHOT_API_KEY
+    baseURL: !!js process.env.ARTIFORK_SNAPSHOT_BASE_URL
     thinking: disabled
     maxRequestFilesBytes: 92
     imageOffloadByteQuantum: 1
@@ -24,7 +24,7 @@
 - id: session-persistence-jsonl
   name: '@artifork/session-persistence-jsonl'
   config:
-    root: !!js process.env.DSH_SNAPSHOT_SESSIONS_ROOT ?? './.sessions'
+    root: !!js process.env.ARTIFORK_SNAPSHOT_SESSIONS_ROOT ?? './.sessions'
     compression: none
 
 - id: agent-instructions

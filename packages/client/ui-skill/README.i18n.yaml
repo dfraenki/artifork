@@ -3,14 +3,14 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write packages/client/ui-skill/README.md
 /:
-  en: 490d60d7bec05d21
-  zh: 72a1300893d68f31
+  en: b2b35e0ac4f1a65f
+  zh: d56aeb4f020fd5be
 /artifork-client-ui-skill:
-  en: 3bc23b105bd1826c
-  zh: ca64d9772f9bbcb0
+  en: b95c17094b2ed7e7
+  zh: 7f7854e97372ff5e
 /artifork-client-ui-skill/summary:
-  en: fad7bff8d3371dfc
-  zh: c546189c87d6fbf2
+  en: 15432994c0a34c61
+  zh: 01ba233c4122be74
 /artifork-client-ui-skill/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
@@ -30,11 +30,11 @@
   en: e8921ef18728794c
   zh: dabc89ee5186d8c6
 /artifork-client-ui-skill/understand-the-implementation/registration:
-  en: 4b06a66c56d19ff9
-  zh: d9c8d118f73d89bb
+  en: 9e7baf8ff3ed5bba
+  zh: 3d3ca042d35e14b9
 /artifork-client-ui-skill/further-exploration:
-  en: 54198f095d0cc569
-  zh: 4eba4413e159967b
+  en: 948e11f1d04bd33b
+  zh: 2b0733d5cce0edd3
 /artifork-client-ui-skill/model-experience:
   en: 215e7ba838619b7b
   zh: a311da3843709f90
@@ -42,8 +42,8 @@
   en: ae1928252b0ea55c
   zh: 6c78cb51c6805a2d
 /artifork-client-ui-skill/model-experience/user-explicit-skill-invocation/what-the-model-sees:
-  en: 02313760445799a2
-  zh: 46007ed9e9f35b44
+  en: 9e7ed85455a8d235
+  zh: 8d5916c162ebf5b6
 /artifork-client-ui-skill/model-experience/user-explicit-skill-invocation/token-effect:
   en: cb759321f8c62a96
   zh: 6d479501856d9cd6

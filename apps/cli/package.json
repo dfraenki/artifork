@@ -1,18 +1,18 @@
 {
   "name": "@artifork/cli",
-  "description": "dsh CLI: profile launch, plugin management, and configuration inspection",
+  "description": "artifork CLI: profile launch, plugin management, and configuration inspection",
   "version": "0.2.2-alpha.2",
   "publishConfig": {
     "access": "public"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/dfraenki/artifork-harness.git",
     "directory": "apps/cli"
   },
   "type": "module",
   "bin": {
-    "dsh": "lib/bin.js"
+    "artifork": "lib/bin.js"
   },
   "files": [
     "lib/*.js",

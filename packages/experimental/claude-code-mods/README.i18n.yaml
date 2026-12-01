@@ -3,20 +3,20 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write packages/experimental/claude-code-mods/README.md
 /:
-  en: 2330eeb4e52d6577
-  zh: bcd3e315c445acb6
+  en: ec7d24c7d67cbd2a
+  zh: aee97c4a7c2a2841
 /artifork-experimental-claude-code-mods:
-  en: 1c8f6570bf6a4618
-  zh: 76b949826bbef777
+  en: b47b4377f3c9f079
+  zh: b9daac21b9b23bad
 /artifork-experimental-claude-code-mods/summary:
-  en: 2b8cee860a1ada68
-  zh: 185cf00e144270dc
+  en: 5e613304cb4e50a6
+  zh: d248c0c57a70184b
 /artifork-experimental-claude-code-mods/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
 /artifork-experimental-claude-code-mods/use-this-package:
-  en: 47ac0f415bce9013
-  zh: 80c3fc5c0337f1dc
+  en: 3cc5ed2fc79a538b
+  zh: 5aafc88f5c43d279
 /artifork-experimental-claude-code-mods/use-this-package/which-events-your-mod-receives:
   en: d2d735b07524c08a
   zh: 6b90dc578d61ab22
@@ -45,8 +45,8 @@
   en: a141066b146cef7c
   zh: fe91851f05c008c4
 /artifork-experimental-claude-code-mods/further-exploration:
-  en: bf439c5f325ef30a
-  zh: e089b043d9701180
+  en: 38f2941b32d5245f
+  zh: 567ad06caad5c002
 /artifork-experimental-claude-code-mods/model-experience:
   en: 215e7ba838619b7b
   zh: a311da3843709f90
@@ -54,8 +54,8 @@
   en: 2e9d6b50a26a5e10
   zh: d884e62e639cad69
 /artifork-experimental-claude-code-mods/model-experience/prompt-context-and-submitted-prompts/what-the-model-sees:
-  en: e1c5629d5b180116
-  zh: e511bac4e978e640
+  en: 221a4c875f9cdcf0
+  zh: 1307771fbc674043
 /artifork-experimental-claude-code-mods/model-experience/prompt-context-and-submitted-prompts/what-the-model-sees/framing-of-a-prompt-a-mod-submits:
   en: f521d5aba5ab7027
   zh: 5aa721441103f9a7
@@ -78,8 +78,8 @@
   en: ca31263f47f654d9
   zh: 17d55e6641705627
 /artifork-experimental-claude-code-mods/known-limitations-and-deferred-work:
-  en: b4f0ad9500060e3d
-  zh: e24e2789c3d77713
+  en: 33c57b85556867d1
+  zh: 814b836d7cf54ed4
 /artifork-experimental-claude-code-mods/known-limitations-and-deferred-work/dev-note:
   en: 4d1e26f4cc9c3c1c
   zh: d80209b56c56b11c

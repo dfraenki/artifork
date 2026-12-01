@@ -3,23 +3,23 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write packages/client/ui-settings-models/README.md
 /:
-  en: d1bc4d9ef67bfb19
-  zh: d095e4dc76f1c5e0
+  en: efe6d8594421a62c
+  zh: 2f08ffc862b396d5
 /artifork-client-ui-settings-models:
-  en: 3136e0a35455f39b
-  zh: d61e3e92d96362c5
+  en: 097c008a64179149
+  zh: 43156e6f0cc70bdb
 /artifork-client-ui-settings-models/summary:
-  en: 51252c1e9fa6da0a
-  zh: 227b54d7898417fa
+  en: d381c2556b610119
+  zh: 6a9af25b517e940e
 /artifork-client-ui-settings-models/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
 /artifork-client-ui-settings-models/use-this-package:
-  en: db5aaf7f702e1f0c
-  zh: 409a78c14fb2b6e3
+  en: 07269baee300a1b9
+  zh: 28b6b419238d86f5
 /artifork-client-ui-settings-models/use-this-package/api-keys:
-  en: f4817eb2e3537ed9
-  zh: e589c193fa85473f
+  en: f08bacc5d3ee7102
+  zh: c40e4acad527affe
 /artifork-client-ui-settings-models/use-this-package/editing-a-provider:
   en: ce52da7e6065ccc4
   zh: c63690cb5de5ea85
@@ -30,8 +30,8 @@
   en: 589397a35f82244e
   zh: 342fbceee2c173a2
 /artifork-client-ui-settings-models/use-this-package/extension-slots:
-  en: 79f8f80bdaba73cd
-  zh: f4d7496b293fbf81
+  en: 45de535c0da35592
+  zh: 2aea4fc7c6d50e4a
 /artifork-client-ui-settings-models/understand-the-implementation:
   en: a87afbec5e339b36
   zh: 6348c81af7e650e1
@@ -45,8 +45,8 @@
   en: dc515a31212e477a
   zh: 770ba77cd9a69f73
 /artifork-client-ui-settings-models/further-exploration:
-  en: 20abd8b98b6c20e2
-  zh: 6dfda7955ce5f33f
+  en: 459dc54a9bf45670
+  zh: 1118038485f1391d
 /artifork-client-ui-settings-models/model-experience:
   en: 3120df665299c634
   zh: 1d9f365d091d0d2a

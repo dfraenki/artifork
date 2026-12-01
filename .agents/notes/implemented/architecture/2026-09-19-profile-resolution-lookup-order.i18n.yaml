@@ -3,32 +3,32 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write .agents/notes/implemented/architecture/2026-09-19-profile-resolution-lookup-order.md
 /agent-note-resolve-profile-modules-along-the-ancestor-chain-with-an-interception-layer:
-  en: 7754ffbd03cff339
-  zh: cbf34c74b346654a
+  en: ccbe94387b812b2c
+  zh: 82bb3900c381cff6
 /agent-note-resolve-profile-modules-along-the-ancestor-chain-with-an-interception-layer/problem:
-  en: 51374538814c0796
-  zh: ebd74420bec9687a
+  en: 7a040d3f18788253
+  zh: c796f8282c66181b
 /agent-note-resolve-profile-modules-along-the-ancestor-chain-with-an-interception-layer/decision:
-  en: d69f81d4fc545e29
-  zh: 9fc532af8015cb28
+  en: dbd1dfff38722d79
+  zh: a8fb5eb8ec3f5023
 /agent-note-resolve-profile-modules-along-the-ancestor-chain-with-an-interception-layer/decision/part-1-resolution-rules:
   en: de6ea16534218e69
   zh: fd8e1d470a2cf056
 /agent-note-resolve-profile-modules-along-the-ancestor-chain-with-an-interception-layer/decision/part-1-resolution-rules/1-the-ancestor-chain-node-s-ancestor-node-modules-lookup:
-  en: 197a263bc0152b74
-  zh: ab05b5033f0a74e0
-/agent-note-resolve-profile-modules-along-the-ancestor-chain-with-an-interception-layer/decision/part-1-resolution-rules/2-the-interception-layer-the-runtime-resolution-occupies-dsh-home-profiles-node-modules-package:
-  en: 3dcc0dda9149301b
-  zh: 093e84187d85ce66
+  en: 0b42a26d79cc4176
+  zh: fcfe195179db4799
+/agent-note-resolve-profile-modules-along-the-ancestor-chain-with-an-interception-layer/decision/part-1-resolution-rules/2-the-interception-layer-the-runtime-resolution-occupies-artifork-home-profiles-node-modules-package:
+  en: f87c1fa4c135bd2b
+  zh: bf24169695188c5c
 /agent-note-resolve-profile-modules-along-the-ancestor-chain-with-an-interception-layer/decision/part-1-resolution-rules/3-linked-directories-peer-interception-at-each-ancestor-position:
-  en: 8b0ded021ddb87b4
-  zh: 2f4d5c33dadf50e7
+  en: 20cc27385c8f9591
+  zh: e50ca7a78990a1a3
 /agent-note-resolve-profile-modules-along-the-ancestor-chain-with-an-interception-layer/decision/part-1-resolution-rules/4-what-the-interception-layer-holds-the-runtime-resolution-s-scan-contents:
-  en: 261c6d00026a5e97
-  zh: 75f546d02b8bbb63
+  en: dbd639f7031885d8
+  zh: c4ec4cf383c4065a
 /agent-note-resolve-profile-modules-along-the-ancestor-chain-with-an-interception-layer/decision/part-1-resolution-rules/5-hook-coverage:
-  en: 644f6f9a6ff8d6c8
-  zh: 7a81f928551e9041
+  en: bec04bbb48cf2101
+  zh: bde6bce27b27edc8
 /agent-note-resolve-profile-modules-along-the-ancestor-chain-with-an-interception-layer/decision/part-1-resolution-rules/6-package-directories-and-module-files:
   en: c85f82cb1c60360e
   zh: c535f1c0ec58345e
@@ -39,26 +39,26 @@
   en: d15eac1bbbdbada6
   zh: 7d123de0129bb6e5
 /agent-note-resolve-profile-modules-along-the-ancestor-chain-with-an-interception-layer/decision/part-2-walkthroughs/table-2-interception-position-for-the-web-and-desktop-profiles:
-  en: e9dce1779952a066
-  zh: d51cf26a192f3f91
+  en: 46a1340d18b450a8
+  zh: 7afc069bffe0a2ea
 /agent-note-resolve-profile-modules-along-the-ancestor-chain-with-an-interception-layer/decision/part-2-walkthroughs/table-3-ancestor-chain-when-a-plugin-is-linked-outside-the-tree:
-  en: 5c2b9eba1f9146a0
-  zh: a0da544a059a07b9
+  en: 4811e7eacac492fd
+  zh: afede6e8c14eebaf
 /agent-note-resolve-profile-modules-along-the-ancestor-chain-with-an-interception-layer/decision/part-3-developer-integration-guide:
   en: 35f27b53d995d59f
   zh: 58a47c7bfced79a0
 /agent-note-resolve-profile-modules-along-the-ancestor-chain-with-an-interception-layer/decision/part-3-developer-integration-guide/1-normal-installation:
-  en: d0bed60317e6e3a8
-  zh: 5714160678adc049
+  en: 697c7332d4da46b3
+  zh: 378b5b4516b44188
 /agent-note-resolve-profile-modules-along-the-ancestor-chain-with-an-interception-layer/decision/part-3-developer-integration-guide/2-development-mode-the-plugin-repository-is-outside-the-profile-tree:
-  en: cf76a9bc98b4fb43
-  zh: 17f0386196bfb5d2
+  en: 27fb4809743edfce
+  zh: d380c31e335c89d5
 /agent-note-resolve-profile-modules-along-the-ancestor-chain-with-an-interception-layer/alternatives-considered:
-  en: 5466618bb5e3d4d9
-  zh: 7d0b6d727e33d0d1
+  en: c8a40d86b9ec0997
+  zh: f0b588360444a83d
 /agent-note-resolve-profile-modules-along-the-ancestor-chain-with-an-interception-layer/verification:
   en: 328fbaca95eac5ff
   zh: b41fbe45097d3ea9
 /agent-note-resolve-profile-modules-along-the-ancestor-chain-with-an-interception-layer/consequences:
-  en: 4a748267ef8d0480
-  zh: 0ecc79b3c82bf9bb
+  en: ebf58b17672c2179
+  zh: ea58088c57aa1ed8

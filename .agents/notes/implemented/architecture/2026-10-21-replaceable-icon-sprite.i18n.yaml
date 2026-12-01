@@ -3,8 +3,8 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write .agents/notes/implemented/architecture/2026-10-21-replaceable-icon-sprite.md
 /agent-note-replaceable-product-icons-through-an-svg-sprite:
-  en: 2b527e550e071451
-  zh: 7de256912270cae0
+  en: ad0d54a9db844326
+  zh: e66cfdf7667695db
 /agent-note-replaceable-product-icons-through-an-svg-sprite/problem:
   en: d55557fe41ab87c8
   zh: eea3f7d0c82561bf

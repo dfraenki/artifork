@@ -9,7 +9,7 @@ export interface TerminalCloseRequest {
   readonly title: string
 }
 
-const PREFIX = 'dsh.terminal.close.v1.'
+const PREFIX = 'artifork.terminal.close.v1.'
 
 /** Each request has its own storage key, so other browser windows cannot overwrite its cleanup. */
 export class TerminalCloseRequests {

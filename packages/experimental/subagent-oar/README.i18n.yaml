@@ -6,8 +6,8 @@
   en: e2a966cf2f6d7f5f
   zh: e19b979aeef0d29a
 /artifork-experimental-subagent-oar:
-  en: 67cc9b7e19f47fb2
-  zh: 393da71c1cef6ae0
+  en: 593a24940932cf39
+  zh: 46c27ac43135dd31
 /artifork-experimental-subagent-oar/summary:
   en: 75bc60daa998f16a
   zh: 31f09b5ed600232d
@@ -18,20 +18,20 @@
   en: bbff250eba0f1b89
   zh: 0a618f05cc88ee2b
 /artifork-experimental-subagent-oar/use-this-package/compose-a-profile:
-  en: c86cd9c820363489
-  zh: 48f13789881f6ebb
+  en: 0371d3aec8e4dc57
+  zh: 133d710d7e1ba555
 /artifork-experimental-subagent-oar/use-this-package/what-you-get:
-  en: e4b715738e3f238d
-  zh: 0c6d561b99d4b07e
+  en: 712a081be893dc61
+  zh: 141ba5806fa35f21
 /artifork-experimental-subagent-oar/use-this-package/configure-a-runtime-instance:
-  en: cfc28b43567604a6
-  zh: 04ef0d698c3b47f7
+  en: e06e0d3353031fac
+  zh: 7a57c961fcf73f68
 /artifork-experimental-subagent-oar/understand-the-implementation:
-  en: 19b537fd24aa1dfd
-  zh: fee12542bb2fc1a6
+  en: 5a1a0dfc84e89ebb
+  zh: 3f3c028bba1a9eaf
 /artifork-experimental-subagent-oar/further-exploration:
-  en: 089fe63b9b457247
-  zh: 482382e68e5c4e2e
+  en: b0a8c2c0ebbb4e58
+  zh: 513f0fba14a63cbe
 /artifork-experimental-subagent-oar/model-experience:
   en: 215e7ba838619b7b
   zh: a311da3843709f90
@@ -51,17 +51,17 @@
   en: cc55ad2a7e04a064
   zh: e7d3d72a5b1e80e3
 /artifork-experimental-subagent-oar/model-experience/parent-results-indirectly/what-the-model-sees:
-  en: 2d1cdcc92211fdec
-  zh: 016169e5fb65eb86
+  en: acd39edf0458a625
+  zh: a15f3944decd61da
 /artifork-experimental-subagent-oar/model-experience/parent-results-indirectly/token-effect:
   en: 99d04595c61a32fc
   zh: 47f6253729070269
 /artifork-experimental-subagent-oar/model-experience/parent-results-indirectly/kv-cache-effect:
-  en: ba649995f08b9e09
-  zh: a153047f0c25645a
+  en: 0c0e13197f93296e
+  zh: bc1fbfecaf0e48be
 /artifork-experimental-subagent-oar/known-limitations-and-deferred-work:
-  en: 8eec39a3eb58a185
-  zh: 68feb7901d4b50b9
+  en: 9e4af22ab6d4c3d3
+  zh: 5d4556060557b269
 /artifork-experimental-subagent-oar/known-limitations-and-deferred-work/dev-note:
   en: e67f633dc6fe7773
   zh: 8ec3e73528ddb1a6

@@ -18,7 +18,7 @@ it('disables unsupported bundles, shows the Host restriction, and refuses direct
     }
   })
   const name = 'host-platform-only'
-  await writeFile(join(root, 'package.json'), JSON.stringify({ name, version: '1.0.0', dsh: { bundle: {
+  await writeFile(join(root, 'package.json'), JSON.stringify({ name, version: '1.0.0', artifork: { bundle: {
     patch: './cordis.patch.yml', platforms: [process.platform === 'darwin' ? 'win32' : 'darwin'],
   } } }))
   await writeFile(join(root, 'cordis.patch.yml'), '- id: ptc-runtime\n  config:\n    executionMode: persistent-in-memory\n')
@@ -28,14 +28,14 @@ it('disables unsupported bundles, shows the Host restriction, and refuses direct
   await page.goto(scaffold.authenticatedUrl)
   await connectFreshWorkspaceZh(page, scaffold.workspaceCwd)
   await page.getByRole('navigation', { name: '全局面板' }).getByRole('button', { name: '插件', exact: true }).click()
-  const reason = '此插件不支持运行 DSH 的主机操作系统'
+  const reason = '此插件不支持运行 ARTIFORK 的主机操作系统'
   const card = page.locator(`[data-plugin-package="${name}"]`)
   await card.getByText(reason, { exact: true }).waitFor()
   expect(await card.getByRole('switch').isEnabled()).toBe(false)
   expect(await card.getByRole('switch').getAttribute('aria-checked')).toBe('false')
   await compareOrRefreshGolden(fileURLToPath(new URL('./expected/bundle-platform/unsupported-platform.expected.md', import.meta.url)),
     await captureStableAria(page, `[data-plugin-package="${name}"] p[role="status"]`, scaffold.workspaceCwd), webSnapshotMode())
-  const manifest = join(scaffold.harnessHome, 'profiles/scaffold/package.json')
+  const manifest = join(scaffold.artiforkHome, 'profiles/scaffold/package.json')
   const before = await readFile(manifest, 'utf8')
   const runtimeId = () => [...scaffold.ctx.loader.entries()].find(entry => entry.options.id === 'ptc-runtime')?.fiber?.uid
   const beforeRuntime = runtimeId()

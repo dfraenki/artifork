@@ -3,23 +3,23 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write docs/subsystems/shell.md
 /shell-executor:
-  en: c9aba02120c42608
-  zh: f76b6b9745015993
+  en: 68897e791e5aaf82
+  zh: 8a371e0f53924be2
 /shell-executor/managed-shell-environment-namespace:
-  en: f04b6ee0f2ec23d5
-  zh: 8c3104d8ce6c70e6
+  en: 13d3ddf67d49c170
+  zh: 22203ebc585e065a
 /shell-executor/request-vs-spec-the-resolve-split:
-  en: a4f7d0ff18dce0c6
-  zh: d956cc599948fae8
+  en: 3a7ac7281f1561e2
+  zh: 86a253c6141d9465
 /shell-executor/foreground-runs-shellrunresult:
-  en: 471d328907ef0761
-  zh: d6b0b8e66e427394
+  en: 9d00664896579044
+  zh: 38e8c0dc48772ecc
 /shell-executor/file-sandbox-shellsandboxinfo:
-  en: eed99fd63726044f
-  zh: 7dda3d455ab8e25f
+  en: 2d4d664e266b1c6d
+  zh: c3081c494e25d805
 /shell-executor/background-processes-shellprocess:
-  en: e5530a4d2b8f3aa3
-  zh: 72e4fd736c1a6d9d
+  en: 07a5559bf3d35498
+  zh: e40f4df8b7cf92f1
 /shell-executor/the-service:
-  en: b850ffb5f5b75ac6
-  zh: 796e57ae77e0e41f
+  en: 75be7e537043b9be
+  zh: fdd7116ba6350088

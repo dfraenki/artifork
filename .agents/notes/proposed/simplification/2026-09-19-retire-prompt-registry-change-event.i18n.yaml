@@ -3,11 +3,11 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write .agents/notes/proposed/simplification/2026-09-19-retire-prompt-registry-change-event.md
 /agent-note-retire-the-prompt-registry-change-event:
-  en: 081a6a1f8f256c6e
-  zh: c49dd9c0e7e42f24
+  en: 5b408085c6c37d2c
+  zh: ed3cbda2f089dda2
 /agent-note-retire-the-prompt-registry-change-event/problem:
-  en: 53a2f8957e78dc15
-  zh: 75fa547166f1d45a
+  en: b5aa187aa275f3cd
+  zh: a7ecf2f993641659
 /agent-note-retire-the-prompt-registry-change-event/proposal:
   en: dba84cfd3aa5f719
   zh: d3f6eece6f2f8148

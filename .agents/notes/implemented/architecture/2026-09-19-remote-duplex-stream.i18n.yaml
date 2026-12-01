@@ -3,14 +3,14 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write .agents/notes/implemented/architecture/2026-09-19-remote-duplex-stream.md
 /agent-note-remote-duplex-stream-one-kind-of-stream-an-uplink-channel-and-an-invocation-context:
-  en: c52d4b55f470a50f
-  zh: d2d446516b1011bc
+  en: b81fcda0b0e48801
+  zh: 7b9074a7c7ac2c83
 /agent-note-remote-duplex-stream-one-kind-of-stream-an-uplink-channel-and-an-invocation-context/problem:
   en: 70a969dce3283824
   zh: 18c61bf840a6518a
 /agent-note-remote-duplex-stream-one-kind-of-stream-an-uplink-channel-and-an-invocation-context/problem/current-state:
-  en: 2de84c3fc0a3552e
-  zh: da9cd565588bf2dd
+  en: a29bf4db9f7ed8aa
+  zh: 48841f90c8ce8971
 /agent-note-remote-duplex-stream-one-kind-of-stream-an-uplink-channel-and-an-invocation-context/problem/uplink-consumers:
   en: 403103ef08958529
   zh: 2813d9d38c2c55b7
@@ -30,8 +30,8 @@
   en: 943208904785f7eb
   zh: bda1969132a16101
 /agent-note-remote-duplex-stream-one-kind-of-stream-an-uplink-channel-and-an-invocation-context/decision/terms:
-  en: a22cd84756773075
-  zh: 49efa0c5a37d4b57
+  en: e6845ae92f22da98
+  zh: c1858afe07ab7d7d
 /agent-note-remote-duplex-stream-one-kind-of-stream-an-uplink-channel-and-an-invocation-context/decision/type-signatures:
   en: 5f9cd00890b6f4c3
   zh: 600ecba7e60b63f6
@@ -42,8 +42,8 @@
   en: a7180d3c194cf9d9
   zh: 0dd7833e0e5d0a71
 /agent-note-remote-duplex-stream-one-kind-of-stream-an-uplink-channel-and-an-invocation-context/decision/peerscope:
-  en: f8a0ae2e1f6acecb
-  zh: 711a07315a512bdb
+  en: cb2ac61abd6eb13b
+  zh: 3c255a260197121b
 /agent-note-remote-duplex-stream-one-kind-of-stream-an-uplink-channel-and-an-invocation-context/decision/client-face:
   en: 9f10347a73402b8b
   zh: b939c7a254a8e579
@@ -72,8 +72,8 @@
   en: 607a1afd89892d15
   zh: a0aa85124340458c
 /agent-note-remote-duplex-stream-one-kind-of-stream-an-uplink-channel-and-an-invocation-context/decision/security-and-validation:
-  en: 2426665452a6a37b
-  zh: 282572d66e17a237
+  en: 3ad8a7c0097a2b12
+  zh: aea37b5b9c9005f6
 /agent-note-remote-duplex-stream-one-kind-of-stream-an-uplink-channel-and-an-invocation-context/decision/in-process-and-worker-carriers:
   en: df4ae60d8403cdbb
   zh: 70c6024a2a9a1e84
@@ -102,8 +102,8 @@
   en: 26dcd8bebdc8d974
   zh: e74bcef7c549e70c
 /agent-note-remote-duplex-stream-one-kind-of-stream-an-uplink-channel-and-an-invocation-context/placement:
-  en: 40c838816d0941ed
-  zh: 4f5428a040b33b74
+  en: 54c69548f9ce0475
+  zh: d579f98e80c569c9
 /agent-note-remote-duplex-stream-one-kind-of-stream-an-uplink-channel-and-an-invocation-context/key-sequences:
   en: 130e4f9ec7296a10
   zh: 2a5aa1302a8db61a
@@ -126,8 +126,8 @@
   en: b42ab0932f8b31b4
   zh: 7fed8cb5b6e36788
 /agent-note-remote-duplex-stream-one-kind-of-stream-an-uplink-channel-and-an-invocation-context/alternatives-considered:
-  en: b0046c9f7c12a876
-  zh: f3c37b466746b0fd
+  en: 4cf7bfddd0ee99e1
+  zh: 3b96279d7eaa1178
 /agent-note-remote-duplex-stream-one-kind-of-stream-an-uplink-channel-and-an-invocation-context/consequences:
   en: dbc54ce699ef8e71
   zh: 83144f07ae8f8759
@@ -138,5 +138,5 @@
   en: 8368c592f30af97f
   zh: 2ff89acb7b3ed477
 /agent-note-remote-duplex-stream-one-kind-of-stream-an-uplink-channel-and-an-invocation-context/related:
-  en: 475d212ae1f9c1c9
-  zh: 21fe6c6cdb900a6b
+  en: 802b4ac39d750862
+  zh: 9fc6776b5c310389

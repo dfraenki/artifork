@@ -152,7 +152,7 @@ it.each([true, false])('explains cost and background creation without starting w
 })
 
 it('offers cancellation during generation, then waits for cleanup before retrying', async () => {
-  const value = props({ phase: 'creating', data: { slot: 'page', bundleName: '@dsh-local/view-fixture' } })
+  const value = props({ phase: 'creating', data: { slot: 'page', bundleName: '@artifork-local/view-fixture' } })
   const pending = Promise.withResolvers<ActionCardResult | undefined>()
   value.act.mockImplementation(() => pending.promise)
   const { rerender } = render(<PageCardBody {...value} />)
@@ -194,7 +194,7 @@ it('retains installed and kept plugins with an Undo action and the actual applic
 })
 
 it('offers only Restore on a removed card, labels it while pending and explains missing page files', async () => {
-  const value = props({ phase: 'removed', data: { slot: 'page', bundleName: '@dsh-local/view-fixture', application: 'applied' } })
+  const value = props({ phase: 'removed', data: { slot: 'page', bundleName: '@artifork-local/view-fixture', application: 'applied' } })
   const pending = Promise.withResolvers<ActionCardResult | undefined>()
   value.act.mockImplementation(() => pending.promise)
   render(<PageCardBody {...value} />)

@@ -6,26 +6,26 @@
   en: 83e748b077469aac
   zh: f858d23ea8c1c6ba
 /artifork-tool-pwsh:
-  en: c9d18746ee92d3ad
-  zh: bd61365fa30c05f4
+  en: 8b232f9deae64aec
+  zh: bfa8cad27e548a29
 /artifork-tool-pwsh/summary:
-  en: c0470c24b1056b6c
-  zh: 8d9fcd643367e1c9
+  en: 4a9ab0e546589452
+  zh: 6f4d56d1896136f7
 /artifork-tool-pwsh/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
 /artifork-tool-pwsh/use-this-package:
-  en: 873b8b99a2018ed7
-  zh: c4481ffd20168071
+  en: a91fc46e7bbd791f
+  zh: 888910dd11e7bea3
 /artifork-tool-pwsh/use-this-package/when-to-choose-it:
-  en: d274c33ae8a646f8
-  zh: 99e3e64e61735e50
+  en: e84bd70c0622f3fa
+  zh: 41d0c9eec65e7425
 /artifork-tool-pwsh/use-this-package/minimal-configuration:
-  en: addf35c4e607d33c
-  zh: 081f511d6b5a79d6
+  en: 4c7b38166c9b5188
+  zh: 9542b021d58beaa1
 /artifork-tool-pwsh/use-this-package/running-a-command:
-  en: 80195c9b61b29737
-  zh: 0a187f3f52814b90
+  en: b3ccb9de6ce6510a
+  zh: 15d956db31d00efe
 /artifork-tool-pwsh/use-this-package/foreground-commands-as-jobs:
   en: e2ac7a741c287b92
   zh: a9e95c0a84671f45
@@ -39,17 +39,17 @@
   en: 165313776a851b51
   zh: 828f48807036aff0
 /artifork-tool-pwsh/understand-the-implementation/design-philosophy:
-  en: 86a8ad5203f7e239
-  zh: 056c0d6d6ca5f36a
+  en: 64b86d110e30c872
+  zh: 61eb9b16bf6643b9
 /artifork-tool-pwsh/understand-the-implementation/source-map:
   en: aa2adb29a0f27fcd
   zh: 612829167064acd1
 /artifork-tool-pwsh/understand-the-implementation/rendering-and-exit-markers:
-  en: facd01af9a403fec
-  zh: 7a943dac19a01c39
+  en: 788b4c27db5d728e
+  zh: cf2f4dc37029c817
 /artifork-tool-pwsh/further-exploration:
-  en: 8b2f3ab83ada2fe5
-  zh: b7803b21d5373ece
+  en: f8c61806df89d165
+  zh: 599b591af55dbfd1
 /artifork-tool-pwsh/model-experience:
   en: 215e7ba838619b7b
   zh: a311da3843709f90
@@ -72,8 +72,8 @@
   en: 3039bc5e7a796b21
   zh: 6b7a9eaf69c9ea53
 /artifork-tool-pwsh/model-experience/tool-schemas/what-the-model-sees:
-  en: 319b3a4512305a26
-  zh: fed6a1c70bf79a0e
+  en: d904ff114b437a3b
+  zh: 954d0a15854522a3
 /artifork-tool-pwsh/model-experience/tool-schemas/token-effect:
   en: 97cce067584eadff
   zh: 54b1f5cd5899e7f3
@@ -117,8 +117,8 @@
   en: f5d5f97a153f7c70
   zh: 31911b4f3506d6c8
 /artifork-tool-pwsh/known-limitations-and-deferred-work:
-  en: 3164278b4ca909b7
-  zh: a32956e3a413ac4f
+  en: c9868e1627128642
+  zh: 11d42a78df8e1304
 /artifork-tool-pwsh/known-limitations-and-deferred-work/dev-note:
   en: e67f633dc6fe7773
   zh: 3bb0c20c93f16f98

@@ -6,11 +6,11 @@
   en: 1065a4fcafd0430d
   zh: 40bc911b6d01288b
 /artifork-atomic-write:
-  en: b168544cd746a8d1
-  zh: afcbb1e221ec1c7b
+  en: 70875cb0eb499a76
+  zh: b795a9da02a828df
 /artifork-atomic-write/summary:
-  en: d2d40e759179f047
-  zh: c53f56de74b26e5a
+  en: 25840fc8a43d72f3
+  zh: 2b2b9f3c059a2889
 /artifork-atomic-write/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
@@ -33,14 +33,14 @@
   en: aee5320dc8746377
   zh: f35dbbf350f7b5cf
 /artifork-atomic-write/understand-the-implementation/write-path:
-  en: 9b84481fd4a97a49
-  zh: 09e25c77eb5e53fb
+  en: 8fd76f69b76fef28
+  zh: 383b4f1887822499
 /artifork-atomic-write/understand-the-implementation/why-the-swap-stays-safe:
   en: 784e985c1fb3a25e
   zh: 4afda1b9bf5f29cc
 /artifork-atomic-write/further-exploration:
-  en: 16ece9b754f7fff6
-  zh: 2456fe14cc5a658b
+  en: 60d0df6d66aef91f
+  zh: f25cad853413e8b5
 /artifork-atomic-write/model-experience:
   en: 225fc1d94a284905
   zh: 7319a43c3b8a884d

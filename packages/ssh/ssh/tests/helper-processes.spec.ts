@@ -22,7 +22,7 @@ const ordinaryRequest = { argv: ['target'], cwd: '/tmp', graceMs: 20, stdio: { s
 const terminalRequest = { argv: ['target'], cwd: '/tmp', graceMs: 20, terminal: { terminalType: 'dumb', rows: 24, cols: 80 } }
 
 async function harness() {
-  const root = await mkdtemp('/tmp/dsh-ssh-owner-')
+  const root = await mkdtemp('/tmp/artifork-ssh-owner-')
   const ctx = new Context()
   const resolve = vi.fn(async () => ({ targetKey: root, displayPath: root }))
   const spawn = vi.fn<(spec: unknown) => SubprocessHandle>()
@@ -199,7 +199,7 @@ describe.skipIf(process.platform === 'win32')('SSH helper process settlement', (
   })
 
   it('rolls back a listener path that exceeds the operating system socket limit', async () => {
-    const root = await mkdtemp('/tmp/dsh-ssh-long-')
+    const root = await mkdtemp('/tmp/artifork-ssh-long-')
     const longRoot = `${root}/${'x'.repeat(140)}`
     await mkdir(longRoot)
     const owner = new RemoteProcesses(new Context(), longRoot, 1, 5000)

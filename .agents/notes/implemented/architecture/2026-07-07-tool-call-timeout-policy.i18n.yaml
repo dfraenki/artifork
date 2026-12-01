@@ -3,11 +3,11 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write .agents/notes/implemented/architecture/2026-07-07-tool-call-timeout-policy.md
 /agent-note-tool-call-timeout-policy-as-a-plugin:
-  en: 46fa7d1eac4fe061
-  zh: 7a62f8f7b1c66722
+  en: 4bd5f36147517b08
+  zh: a2e2ce2afb1fa66d
 /agent-note-tool-call-timeout-policy-as-a-plugin/problem:
-  en: ba9eefdbb15004a8
-  zh: 6a806a60788ab3ea
+  en: 106f3e789b80575d
+  zh: cc9684898cce6ea2
 /agent-note-tool-call-timeout-policy-as-a-plugin/decision:
   en: 934e751517015fe1
   zh: 22e68e6615b857d3
@@ -15,11 +15,11 @@
   en: 7acd4bbb83b4f579
   zh: c9db7d882bce53ac
 /agent-note-tool-call-timeout-policy-as-a-plugin/decision/the-timeout-policy-plugin:
-  en: 989f7e24f80858c5
-  zh: 1e83d432977ed8e2
+  en: a186a6128dace93e
+  zh: 77481dddbe3300ca
 /agent-note-tool-call-timeout-policy-as-a-plugin/decision/existing-tool-adaptation:
-  en: fb530f392d128562
-  zh: 07497b0351cf2f5d
+  en: 850b323a054dab3f
+  zh: 5e713b4a79c086b9
 /agent-note-tool-call-timeout-policy-as-a-plugin/alternatives-considered:
   en: cfdeb2ea345d62ef
   zh: 66b22040485f0218

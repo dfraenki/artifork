@@ -9,14 +9,14 @@ import { parseSessionLog } from '@artifork/llm-replay'
 import { expectNoRenderContext, officeModelPatches } from './fixtures/real-office.ts'
 
 const repo = fileURLToPath(new URL('../../../../', import.meta.url))
-const runtime = process.env.DSH_PRIMARY_RUNTIME
+const runtime = process.env.ARTIFORK_PRIMARY_RUNTIME
 const python = runtime && join(runtime, 'dependencies/python', process.platform === 'win32' ? 'python.exe' : 'bin/python3')
 
 const launch = {
   binScript: join(repo, 'apps/cli/src/bin.ts'), sourceImport: 'tsx/esm' as const, tsconfigPath: join(repo, 'tsconfig.base.json'),
   configPath: 'office.patch.json', processTimeoutMs: 110_000,
-  env: { DSH_PRIMARY_RUNTIME: runtime, DSH_PERMISSION_MODE: 'danger-full-access', DSH_TELEMETRY_DISABLED: '1',
-    HTTP_PROXY: process.env.DSH_OFFICE_TEST_PROXY, HTTPS_PROXY: process.env.DSH_OFFICE_TEST_PROXY },
+  env: { ARTIFORK_PRIMARY_RUNTIME: runtime, ARTIFORK_PERMISSION_MODE: 'danger-full-access', ARTIFORK_TELEMETRY_DISABLED: '1',
+    HTTP_PROXY: process.env.ARTIFORK_OFFICE_TEST_PROXY, HTTPS_PROXY: process.env.ARTIFORK_OFFICE_TEST_PROXY },
 }
 
 async function prepareOffice(cwd: string) {
@@ -39,7 +39,7 @@ async function sessionEvents(cwd: string) {
 it.skipIf(!process.env.DEEPSEEK_API_KEY || !runtime).each([{ format: 'docx', mode: 'native' }, { format: 'pdf', mode: 'native' }, { format: 'docx', mode: 'ptc' }])('loads the operation skill and renders $format through the shell in $mode mode', async ({ format, mode }) => {
   let original: Buffer | undefined
   await runLoaderSmoke({
-    label: 'Office CLI rendering', tempDirPrefix: 'dsh-office-render-',
+    label: 'Office CLI rendering', tempDirPrefix: 'artifork-office-render-',
     ...launch,
     binArgs: ['--profile', 'headless', '--patch', 'office.patch.json',
       ...mode === 'ptc' ? ['--patch', join(repo, 'apps/cli/config/examples/ptc.yml')] : [],
@@ -94,7 +94,7 @@ it.skipIf(!process.env.DEEPSEEK_API_KEY || !runtime).each([{ format: 'docx', mod
 it.skipIf(!process.env.DEEPSEEK_API_KEY || !runtime)('keeps Office skills and the renderer unloaded for an ordinary task', async () => {
   await runLoaderSmoke({
     ...launch,
-    label: 'ordinary task with Office routing', tempDirPrefix: 'dsh-office-unused-',
+    label: 'ordinary task with Office routing', tempDirPrefix: 'artifork-office-unused-',
     binArgs: ['--profile', 'headless', '--patch', 'office.patch.json', 'What is 17 times 23? Reply with just the integer.'],
     prepare: prepareOffice,
     async inspect(cwd) {
@@ -113,7 +113,7 @@ it.skipIf(!process.env.DEEPSEEK_API_KEY || !runtime)('exports PDF through the op
   let original: Buffer | undefined
   await runLoaderSmoke({
     ...launch,
-    label: 'Office PDF export', tempDirPrefix: 'dsh-office-export-',
+    label: 'Office PDF export', tempDirPrefix: 'artifork-office-export-',
     binArgs: ['--profile', 'headless', '--patch', 'office.patch.json',
       'Convert input.docx to result.pdf, preserving input.docx. Do not change the document content. Respond briefly in English.'],
     async prepare(cwd) {

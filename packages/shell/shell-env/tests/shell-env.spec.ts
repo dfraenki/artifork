@@ -42,183 +42,183 @@ function execution(sessionId?: string): ToolExecution {
 describe('ShellEnvRegistry', () => {
   it('collects unconditional shell facts and the current agent session id', () => {
     const ctx = new Context()
-    const registry = new ShellEnvRegistry(ctx, { dshHome: './test-dsh-home' })
+    const registry = new ShellEnvRegistry(ctx, { artiforkHome: './test-artifork-home' })
 
     expect(registry.collect(execution())).toEqual({
-      DSH_HOME: resolve('./test-dsh-home'),
-      DSH_SHELL: '1',
+      ARTIFORK_HOME: resolve('./test-artifork-home'),
+      ARTIFORK_SHELL: '1',
     })
     expect(registry.collect(execution('session-a'))).toEqual({
-      DSH_HOME: resolve('./test-dsh-home'),
-      DSH_SESSION_ID: 'session-a',
-      DSH_SHELL: '1',
+      ARTIFORK_HOME: resolve('./test-artifork-home'),
+      ARTIFORK_SESSION_ID: 'session-a',
+      ARTIFORK_SHELL: '1',
     })
   })
 
   it('collects the launcher-provided profile name and directory when a profile context exists', () => {
     const ctx = new Context()
     ctx.provide('profileContext', {
-      name: 'web', dir: '/profiles/web', patchPath: '/profiles/web/cordis.patch.yml', installAnchor: '/dsh/package.json',
+      name: 'web', dir: '/profiles/web', patchPath: '/profiles/web/cordis.patch.yml', installAnchor: '/artifork/package.json',
       cwd: '/work', home: '/home', startedBundles: [], overlays: [], telemetryDisabledEnv: undefined,
     })
-    const registry = new ShellEnvRegistry(ctx, { dshHome: './test-dsh-home' })
-    expect(registry.collect(execution())).toMatchObject({ DSH_PROFILE: 'web', DSH_PROFILE_DIR: '/profiles/web' })
+    const registry = new ShellEnvRegistry(ctx, { artiforkHome: './test-artifork-home' })
+    expect(registry.collect(execution())).toMatchObject({ ARTIFORK_PROFILE: 'web', ARTIFORK_PROFILE_DIR: '/profiles/web' })
     expect(() => registry.register({
       name: 'profile-claimer',
-      variables: { DSH_PROFILE: { description: 'Reserved key.' } },
+      variables: { ARTIFORK_PROFILE: { description: 'Reserved key.' } },
       resolve: () => ({}),
-    })).toThrow(/reserved key "DSH_PROFILE"/)
+    })).toThrow(/reserved key "ARTIFORK_PROFILE"/)
   })
 
-  it('resolves DSH_HOME from the ambient override or the user-home default', () => {
-    vi.stubEnv('DSH_HOME', './ambient-dsh-home')
+  it('resolves ARTIFORK_HOME from the ambient override or the user-home default', () => {
+    vi.stubEnv('ARTIFORK_HOME', './ambient-artifork-home')
     const fromEnvironment = new ShellEnvRegistry(new Context())
-    expect(fromEnvironment.collect(execution()).DSH_HOME).toBe(resolve('./ambient-dsh-home'))
+    expect(fromEnvironment.collect(execution()).ARTIFORK_HOME).toBe(resolve('./ambient-artifork-home'))
 
-    vi.stubEnv('DSH_HOME', undefined)
+    vi.stubEnv('ARTIFORK_HOME', undefined)
     const fromDefault = new ShellEnvRegistry(new Context())
-    expect(fromDefault.collect(execution()).DSH_HOME).toBe(join(homedir(), '.dsh'))
+    expect(fromDefault.collect(execution()).ARTIFORK_HOME).toBe(join(homedir(), '.artifork'))
   })
 
   it('collects declared contributor variables and omits unavailable values', () => {
     const ctx = new Context()
-    const registry = new ShellEnvRegistry(ctx, { dshHome: './test-dsh-home' })
+    const registry = new ShellEnvRegistry(ctx, { artiforkHome: './test-artifork-home' })
     registry.register({
       name: 'optional-session-fact',
       variables: {
-        DSH_SESSION_OPTIONAL: { description: 'Optional session-scoped test fact.' },
+        ARTIFORK_SESSION_OPTIONAL: { description: 'Optional session-scoped test fact.' },
       },
-      resolve: exec => exec.agent === undefined ? {} : { DSH_SESSION_OPTIONAL: exec.agent.session.header.id },
+      resolve: exec => exec.agent === undefined ? {} : { ARTIFORK_SESSION_OPTIONAL: exec.agent.session.header.id },
     })
     registry.register({
       name: 'always-available-fact',
       variables: {
-        DSH_ALWAYS_AVAILABLE: { description: 'Always-available test fact.' },
+        ARTIFORK_ALWAYS_AVAILABLE: { description: 'Always-available test fact.' },
       },
-      resolve: () => ({ DSH_ALWAYS_AVAILABLE: 'yes' }),
+      resolve: () => ({ ARTIFORK_ALWAYS_AVAILABLE: 'yes' }),
     })
 
-    expect(registry.collect(execution())).not.toHaveProperty('DSH_SESSION_OPTIONAL')
-    expect(registry.collect(execution()).DSH_ALWAYS_AVAILABLE).toBe('yes')
-    expect(registry.collect(execution('session-b')).DSH_SESSION_OPTIONAL).toBe('session-b')
+    expect(registry.collect(execution())).not.toHaveProperty('ARTIFORK_SESSION_OPTIONAL')
+    expect(registry.collect(execution()).ARTIFORK_ALWAYS_AVAILABLE).toBe('yes')
+    expect(registry.collect(execution('session-b')).ARTIFORK_SESSION_OPTIONAL).toBe('session-b')
     expect(registry.list()).toEqual([
       {
         contributor: 'always-available-fact',
         description: 'Always-available test fact.',
-        key: 'DSH_ALWAYS_AVAILABLE',
+        key: 'ARTIFORK_ALWAYS_AVAILABLE',
       },
       {
         contributor: 'optional-session-fact',
         description: 'Optional session-scoped test fact.',
-        key: 'DSH_SESSION_OPTIONAL',
+        key: 'ARTIFORK_SESSION_OPTIONAL',
       },
     ])
   })
 
   it('rejects duplicate variable ownership at registration time', () => {
     const ctx = new Context()
-    const registry = new ShellEnvRegistry(ctx, { dshHome: './test-dsh-home' })
+    const registry = new ShellEnvRegistry(ctx, { artiforkHome: './test-artifork-home' })
     registry.register({
       name: 'first',
-      variables: { DSH_SHARED: { description: 'First owner.' } },
-      resolve: () => ({ DSH_SHARED: 'first' }),
+      variables: { ARTIFORK_SHARED: { description: 'First owner.' } },
+      resolve: () => ({ ARTIFORK_SHARED: 'first' }),
     })
 
     expect(() => registry.register({
       name: 'second',
-      variables: { DSH_SHARED: { description: 'Second owner.' } },
-      resolve: () => ({ DSH_SHARED: 'second' }),
-    })).toThrow(/DSH_SHARED.*first.*second|DSH_SHARED.*second.*first/)
+      variables: { ARTIFORK_SHARED: { description: 'Second owner.' } },
+      resolve: () => ({ ARTIFORK_SHARED: 'second' }),
+    })).toThrow(/ARTIFORK_SHARED.*first.*second|ARTIFORK_SHARED.*second.*first/)
   })
 
   it('rejects duplicate contributor names and malformed declarations', () => {
-    const registry = new ShellEnvRegistry(new Context(), { dshHome: './test-dsh-home' })
+    const registry = new ShellEnvRegistry(new Context(), { artiforkHome: './test-artifork-home' })
     registry.register({
       name: 'declared',
-      variables: { DSH_DECLARED: { description: 'Declared fact.' } },
+      variables: { ARTIFORK_DECLARED: { description: 'Declared fact.' } },
       resolve: () => ({}),
     })
 
     expect(() => registry.register({
       name: 'declared',
-      variables: { DSH_ANOTHER: { description: 'Another fact.' } },
+      variables: { ARTIFORK_ANOTHER: { description: 'Another fact.' } },
       resolve: () => ({}),
     })).toThrow(/already registered/)
     expect(() => registry.register({
       name: ' ',
-      variables: { DSH_BLANK_NAME: { description: 'Blank owner.' } },
+      variables: { ARTIFORK_BLANK_NAME: { description: 'Blank owner.' } },
       resolve: () => ({}),
     })).toThrow(/name must be non-empty/)
     expect(() => registry.register({
       name: 'invalid-key',
-      variables: { dsh_invalid: { description: 'Invalid key.' } } as unknown as Record<'DSH_INVALID', { description: string }>,
+      variables: { artifork_invalid: { description: 'Invalid key.' } } as unknown as Record<'ARTIFORK_INVALID', { description: string }>,
       resolve: () => ({}),
     })).toThrow(/invalid key/)
     expect(() => registry.register({
       name: 'reserved-key',
-      variables: { DSH_HOME: { description: 'Reserved key.' } },
+      variables: { ARTIFORK_HOME: { description: 'Reserved key.' } },
       resolve: () => ({}),
     })).toThrow(/reserved key/)
     expect(() => registry.register({
       name: 'blank-description',
-      variables: { DSH_BLANK_DESCRIPTION: { description: ' ' } },
+      variables: { ARTIFORK_BLANK_DESCRIPTION: { description: ' ' } },
       resolve: () => ({}),
     })).toThrow(/must describe/)
   })
 
   it('rejects undeclared variables returned by a contributor', () => {
     const ctx = new Context()
-    const registry = new ShellEnvRegistry(ctx, { dshHome: './test-dsh-home' })
+    const registry = new ShellEnvRegistry(ctx, { artiforkHome: './test-artifork-home' })
     registry.register({
       name: 'drifted-provider',
-      variables: { DSH_DECLARED: { description: 'Declared fact.' } },
-      resolve: () => ({ DSH_UNDECLARED: 'bad' }),
+      variables: { ARTIFORK_DECLARED: { description: 'Declared fact.' } },
+      resolve: () => ({ ARTIFORK_UNDECLARED: 'bad' }),
     })
 
-    expect(() => registry.collect(execution())).toThrow(/drifted-provider.*DSH_UNDECLARED/)
+    expect(() => registry.collect(execution())).toThrow(/drifted-provider.*ARTIFORK_UNDECLARED/)
   })
 
   it('rejects non-string values returned by a contributor', () => {
-    const registry = new ShellEnvRegistry(new Context(), { dshHome: './test-dsh-home' })
+    const registry = new ShellEnvRegistry(new Context(), { artiforkHome: './test-artifork-home' })
     registry.register({
       name: 'wrong-value-type',
-      variables: { DSH_STRING: { description: 'String fact.' } },
-      resolve: () => ({ DSH_STRING: 42 }) as unknown as Record<'DSH_STRING', string>,
+      variables: { ARTIFORK_STRING: { description: 'String fact.' } },
+      resolve: () => ({ ARTIFORK_STRING: 42 }) as unknown as Record<'ARTIFORK_STRING', string>,
     })
 
-    expect(() => registry.collect(execution())).toThrow(/wrong-value-type.*non-string.*DSH_STRING/)
+    expect(() => registry.collect(execution())).toThrow(/wrong-value-type.*non-string.*ARTIFORK_STRING/)
   })
 
   it('removes an effect-scoped contributor when its plugin is disposed', async () => {
     const ctx = new Context()
-    const registry = new ShellEnvRegistry(ctx, { dshHome: './test-dsh-home' })
+    const registry = new ShellEnvRegistry(ctx, { artiforkHome: './test-artifork-home' })
     const fiber = await ctx.plugin({
       inject: ['shellEnv'],
       apply(inner: Context) {
         inner.shellEnv.register({
           name: 'temporary',
-          variables: { DSH_TEMPORARY: { description: 'Temporary fact.' } },
-          resolve: () => ({ DSH_TEMPORARY: 'present' }),
+          variables: { ARTIFORK_TEMPORARY: { description: 'Temporary fact.' } },
+          resolve: () => ({ ARTIFORK_TEMPORARY: 'present' }),
         })
       },
     })
 
-    expect(registry.collect(execution()).DSH_TEMPORARY).toBe('present')
+    expect(registry.collect(execution()).ARTIFORK_TEMPORARY).toBe('present')
     await fiber.dispose()
-    expect(registry.collect(execution())).not.toHaveProperty('DSH_TEMPORARY')
+    expect(registry.collect(execution())).not.toHaveProperty('ARTIFORK_TEMPORARY')
   })
 
   it('returns an explicit contributor disposer', () => {
-    const registry = new ShellEnvRegistry(new Context(), { dshHome: './test-dsh-home' })
+    const registry = new ShellEnvRegistry(new Context(), { artiforkHome: './test-artifork-home' })
     const dispose = registry.register({
       name: 'explicit-disposal',
-      variables: { DSH_EXPLICIT_DISPOSAL: { description: 'Explicitly disposed fact.' } },
-      resolve: () => ({ DSH_EXPLICIT_DISPOSAL: 'present' }),
+      variables: { ARTIFORK_EXPLICIT_DISPOSAL: { description: 'Explicitly disposed fact.' } },
+      resolve: () => ({ ARTIFORK_EXPLICIT_DISPOSAL: 'present' }),
     })
 
-    expect(registry.collect(execution()).DSH_EXPLICIT_DISPOSAL).toBe('present')
+    expect(registry.collect(execution()).ARTIFORK_EXPLICIT_DISPOSAL).toBe('present')
     dispose()
-    expect(registry.collect(execution())).not.toHaveProperty('DSH_EXPLICIT_DISPOSAL')
+    expect(registry.collect(execution())).not.toHaveProperty('ARTIFORK_EXPLICIT_DISPOSAL')
   })
 
   it('the plugin registers the service with no contributors on load', async () => {

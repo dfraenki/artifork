@@ -3,11 +3,11 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write packages/client/ui-subagent/README.md
 /:
-  en: ff1b1fbd0d7f629b
-  zh: c68a59640e73c0ce
+  en: 6b94326e53c93129
+  zh: fd06b017c43e36b9
 /artifork-client-ui-subagent:
-  en: 3870d933386eb3db
-  zh: a5b58accdfce2af9
+  en: 9fc6b4040307a5fe
+  zh: 460c4dc64d8ac05d
 /artifork-client-ui-subagent/summary:
   en: 6e0bbf514ad3bef7
   zh: 5a29d88c124d35cc
@@ -15,8 +15,8 @@
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
 /artifork-client-ui-subagent/use-this-package:
-  en: 9aafcfbd6a33173c
-  zh: 6dbd48672f58cd2d
+  en: 349ce85e337cce01
+  zh: 4ca8f7576a4dd327
 /artifork-client-ui-subagent/use-this-package/browsing-the-tree:
   en: 3508631091820123
   zh: ec7da9e5bedb22ba
@@ -27,8 +27,8 @@
   en: 6a5f91b7dfcefafe
   zh: 2d11441952cfea53
 /artifork-client-ui-subagent/understand-the-implementation:
-  en: c158f12dcaed87b7
-  zh: e5d315e7b1fb4fa9
+  en: cc23a380472a0276
+  zh: eaa6fff12d5d4ad2
 /artifork-client-ui-subagent/understand-the-implementation/catalog-derivation:
   en: 5531dcc1fb976cff
   zh: 6fe779f4f1c34266
@@ -36,11 +36,11 @@
   en: b817e9907392f59c
   zh: e42feb97d572a989
 /artifork-client-ui-subagent/understand-the-implementation/composer-election:
-  en: 13c33af89ba0942e
-  zh: 00374c7944728ae2
+  en: b4d8f8e28683f617
+  zh: b6d5d5ac39b6e2da
 /artifork-client-ui-subagent/further-exploration:
-  en: 1766e9012e307178
-  zh: f3ee637f5941aae5
+  en: e7ad78a9e0569f17
+  zh: 8e42e926ea37c676
 /artifork-client-ui-subagent/model-experience:
   en: 215e7ba838619b7b
   zh: a311da3843709f90

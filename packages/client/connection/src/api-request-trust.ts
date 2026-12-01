@@ -42,7 +42,7 @@ function parseAuthority(authority: string, scheme: 'http:' | 'https:' = 'http:')
  * (case aside). Anything parsing would silently rewrite is refused as a typo
  * that must fail the load loudly instead of being ignored until requests 403
  * or quietly changing the grant: URL parts beyond the authority
- * (`harness.internal/path`, `user@harness.internal` — which would authorize
+ * (`artifork.internal/path`, `user@artifork.internal` — which would authorize
  * the embedded hostname), stripped whitespace, a dangling colon or
  * zero-padded port (which would broaden an intended exact-port grant to every
  * port), and non-canonical host spellings (`0x7f.0.0.1`, percent-encoding,

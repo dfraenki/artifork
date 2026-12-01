@@ -3,7 +3,7 @@ import type { ConfinedArgv, SandboxPolicy } from '@artifork/sandbox'
 import { SandboxProvider } from '@artifork/sandbox'
 
 const NOTICE = 'landlock-run: partial enforcement (older Landlock ABI)'
-const MISSING_RUNNER_ENV = 'DSH_SNAPSHOT_MISSING_SANDBOX_RUNNER'
+const MISSING_RUNNER_ENV = 'ARTIFORK_SNAPSHOT_MISSING_SANDBOX_RUNNER'
 
 /**
  * Snapshot-only provider for deterministic runner classification. Its default
@@ -15,7 +15,7 @@ export default class PartialLandlockSandboxProvider extends SandboxProvider {
   async confine(argv: readonly string[], policy: SandboxPolicy): Promise<ConfinedArgv> {
     if (process.env[MISSING_RUNNER_ENV] === '1') {
       return {
-        argv: [join(policy.workspaceRoot, '.dsh-missing-sandbox-runner'), ...argv],
+        argv: [join(policy.workspaceRoot, '.artifork-missing-sandbox-runner'), ...argv],
         enforcement: 'full',
         denialSignatures: ['permission denied'],
         runnerFailureRules: [{ fatalSignatures: ['snapshot-runner: '] }],

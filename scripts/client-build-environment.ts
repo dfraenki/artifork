@@ -11,25 +11,25 @@ import {
 import { dirname, resolve } from 'node:path'
 
 /** Prefix reserved for build-time values that may be embedded in browser artifacts. */
-const CLIENT_BUILD_ENV_PREFIX = 'DSH_CLIENT_'
+const CLIENT_BUILD_ENV_PREFIX = 'ARTIFORK_CLIENT_'
 
 /** Non-public selector used by build orchestration to request a named client profile. */
-export const CLIENT_BUILD_PROFILE_SELECTOR = 'DSH_BUILD_CLIENT_PROFILE'
+export const CLIENT_BUILD_PROFILE_SELECTOR = 'ARTIFORK_BUILD_CLIENT_PROFILE'
 
-/** Public client environment required by official DSH artifacts. */
+/** Public client environment required by official ARTIFORK artifacts. */
 const OFFICIAL_CLIENT_BUILD_ENVIRONMENT = {
-  DSH_CLIENT_BUILD_PROFILE: 'official',
-  DSH_CLIENT_TITLE: 'DeepSeek Harness',
+  ARTIFORK_CLIENT_BUILD_PROFILE: 'official',
+  ARTIFORK_CLIENT_TITLE: 'Artifork',
 } as const
 
 /** Public variable carrying the source commit embedded in client artifacts. */
-const CLIENT_COMMIT_HASH_VARIABLE = 'DSH_CLIENT_COMMIT_HASH'
+const CLIENT_COMMIT_HASH_VARIABLE = 'ARTIFORK_CLIENT_COMMIT_HASH'
 
 /** Public variable carrying the repository package version embedded in client artifacts. */
-const CLIENT_VERSION_VARIABLE = 'DSH_CLIENT_VERSION'
+const CLIENT_VERSION_VARIABLE = 'ARTIFORK_CLIENT_VERSION'
 
 /** Repository-relative path of the complete client build record. */
-export const CLIENT_BUILD_RECORD_PATH = '.dsh-build/client-build-environment.json'
+export const CLIENT_BUILD_RECORD_PATH = '.artifork-build/client-build-environment.json'
 
 const CLIENT_BUILD_RECORD_FORMAT = 1
 const CLIENT_ARTIFACT_PATTERNS = [
@@ -121,15 +121,15 @@ export function repositoryClientBuildEnvironment(
   environment: NodeJS.ProcessEnv = process.env,
 ): ClientBuildEnvironment {
   const inherited = { ...clientBuildEnvironment(environment) }
-  delete inherited.DSH_CLIENT_COMMIT_HASH
-  delete inherited.DSH_CLIENT_GIT_DIRTY
-  delete inherited.DSH_CLIENT_VERSION
+  delete inherited.ARTIFORK_CLIENT_COMMIT_HASH
+  delete inherited.ARTIFORK_CLIENT_GIT_DIRTY
+  delete inherited.ARTIFORK_CLIENT_VERSION
   const dirty = repositoryGitDirty(root)
   return {
     ...inherited,
-    DSH_CLIENT_COMMIT_HASH: repositoryCommitHash(root, environment),
-    ...(dirty === true ? { DSH_CLIENT_GIT_DIRTY: 'true' } : {}),
-    DSH_CLIENT_VERSION: repositoryVersion(root),
+    ARTIFORK_CLIENT_COMMIT_HASH: repositoryCommitHash(root, environment),
+    ...(dirty === true ? { ARTIFORK_CLIENT_GIT_DIRTY: 'true' } : {}),
+    ARTIFORK_CLIENT_VERSION: repositoryVersion(root),
   }
 }
 
@@ -142,10 +142,10 @@ export function repositoryClientBuildEnvironment(
 export function officialClientBuildEnvironment(
   root: string,
   environment: NodeJS.ProcessEnv = process.env,
-): Readonly<Record<`DSH_CLIENT_${string}`, string>> {
+): Readonly<Record<`ARTIFORK_CLIENT_${string}`, string>> {
   return {
-    DSH_CLIENT_COMMIT_HASH: repositoryCommitHash(root, environment),
-    DSH_CLIENT_VERSION: repositoryVersion(root),
+    ARTIFORK_CLIENT_COMMIT_HASH: repositoryCommitHash(root, environment),
+    ARTIFORK_CLIENT_VERSION: repositoryVersion(root),
     ...OFFICIAL_CLIENT_BUILD_ENVIRONMENT,
   }
 }
@@ -171,7 +171,7 @@ export interface ClientBuildRecord {
 /**
  * Collect the public client environment in deterministic key order.
  * @param environment - environment inherited by the build process.
- * @returns defined `DSH_CLIENT_*` values only.
+ * @returns defined `ARTIFORK_CLIENT_*` values only.
  */
 function clientBuildEnvironment(environment: NodeJS.ProcessEnv): ClientBuildEnvironment {
   return Object.fromEntries(Object.entries(environment)
@@ -202,11 +202,11 @@ export function resolveClientBuildEnvironment(
       throw new Error(`${CLIENT_VERSION_VARIABLE} is required for the ${profile} client build profile`)
     }
     return {
-      DSH_CLIENT_COMMIT_HASH: commitHash,
-      DSH_CLIENT_VERSION: version,
+      ARTIFORK_CLIENT_COMMIT_HASH: commitHash,
+      ARTIFORK_CLIENT_VERSION: version,
       ...(profile === 'official' ? OFFICIAL_CLIENT_BUILD_ENVIRONMENT : {
-        DSH_CLIENT_BUILD_PROFILE: 'local',
-        ...(environment.DSH_CLIENT_GIT_DIRTY === 'true' ? { DSH_CLIENT_GIT_DIRTY: 'true' } : {}),
+        ARTIFORK_CLIENT_BUILD_PROFILE: 'local',
+        ...(environment.ARTIFORK_CLIENT_GIT_DIRTY === 'true' ? { ARTIFORK_CLIENT_GIT_DIRTY: 'true' } : {}),
       }),
     }
   }
@@ -243,7 +243,7 @@ export function clientBuildProcessEnvironment(
  */
 export function assertClientBuildEnvironment(
   environment: Readonly<Record<string, string | undefined>>,
-  expected: Readonly<Record<`DSH_CLIENT_${string}`, string>>,
+  expected: Readonly<Record<`ARTIFORK_CLIENT_${string}`, string>>,
 ): void {
   const actual = Object.fromEntries(Object.entries(environment)
     .filter(([name, value]) => name.startsWith(CLIENT_BUILD_ENV_PREFIX) && value !== undefined)
@@ -319,7 +319,7 @@ export function writeClientBuildRecord(
  */
 export function readClientBuildRecord(
   root: string,
-  expected?: Readonly<Record<`DSH_CLIENT_${string}`, string>>,
+  expected?: Readonly<Record<`ARTIFORK_CLIENT_${string}`, string>>,
 ): ClientBuildRecord {
   const path = resolve(root, CLIENT_BUILD_RECORD_PATH)
   if (!existsSync(path)) {

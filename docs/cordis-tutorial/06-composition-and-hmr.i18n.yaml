@@ -3,14 +3,14 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write docs/cordis-tutorial/06-composition-and-hmr.md
 /6-composition-and-hmr:
-  en: 628a6175275ee566
-  zh: 0880eb3d5a90be9e
+  en: 254713525ca95331
+  zh: 68c5d7c1d4b1bd9a
 /6-composition-and-hmr/entries-are-more-than-a-name:
-  en: bdbf57b5166d37e5
-  zh: 9b3b38f52be1dbd9
+  en: 9b5caa7f2ac48745
+  zh: 93ce00a291b1b017
 /6-composition-and-hmr/hot-module-replacement:
-  en: ff67b32ab155e749
-  zh: 0409ba7233a9a802
+  en: 6f21e5f084a0b0f1
+  zh: 020a87411a1d1c66
 /6-composition-and-hmr/diagnosing-a-plugin-that-never-loads:
-  en: 6a19ac0b3af4cce9
-  zh: 7f1bc3acc59eca18
+  en: 835601e7e726c696
+  zh: b68b2719c61b4309

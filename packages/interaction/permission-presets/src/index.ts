@@ -9,7 +9,7 @@
  * side exposes a process catalog plus the current-value-only `permissions`
  * Session projection; the write side ships as the `/permission` command.
  *
- * @module dsh-permission-presets
+ * @module artifork-permission-presets
  */
 import type {} from '@artifork/settings'
 import type {} from '@artifork/agent'

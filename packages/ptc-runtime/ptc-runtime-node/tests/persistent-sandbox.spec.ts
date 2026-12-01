@@ -10,7 +10,7 @@ import { expect, it, onTestFinished, vi } from 'vitest'
 import { mountRuntime } from './setup.ts'
 
 async function setup(mode: 'read-only' | 'workspace-write' = 'read-only', executionMode: 'per-call' | 'persistent-in-memory' = 'persistent-in-memory') {
-  const root = await mkdtemp(join(homedir(), '.dsh-persistent-sandbox-'))
+  const root = await mkdtemp(join(homedir(), '.artifork-persistent-sandbox-'))
   const cwd = join(root, 'workspace')
   await mkdir(cwd)
   const ctx = new Context()

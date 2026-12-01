@@ -207,13 +207,13 @@ function source(value: unknown, path: string): MarketSource {
 
 function engines(value: unknown, path: string): MarketEngines {
   const object = objectAt(value, path)
-  const dsh = optional(object, 'dsh', path, (member, at) => {
+  const artifork = optional(object, 'artifork', path, (member, at) => {
     const range = stringAt(member, at)
     if (range.startsWith('workspace:')) fail(at, 'must not be a workspace: range')
     if (semver.validRange(range) === null) fail(at, 'must be a SemVer range')
     return range
   })
-  return dsh === undefined ? {} : { dsh }
+  return artifork === undefined ? {} : { artifork }
 }
 
 function icon(value: unknown, path: string, indexUrl: URL): string {

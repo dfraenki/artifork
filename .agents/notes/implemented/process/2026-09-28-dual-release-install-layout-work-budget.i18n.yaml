@@ -3,20 +3,20 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write .agents/notes/implemented/process/2026-09-28-dual-release-install-layout-work-budget.md
 /agent-note-dual-release-install-layout-work-budget:
-  en: 808f7c1d11ce15b5
-  zh: 861c63dd2de66452
+  en: c12ce3f8e0aea1e4
+  zh: 0d1e100f2c788020
 /agent-note-dual-release-install-layout-work-budget/problem:
-  en: 46916488210ba493
-  zh: 98107c3805a22b2c
+  en: 63d3c5c86b29328c
+  zh: 8c672c3eaee4d7d3
 /agent-note-dual-release-install-layout-work-budget/decision:
-  en: b900469750b27f81
-  zh: d5380d7751332e9c
+  en: 98aff47df64bf498
+  zh: 9f04c350169e4801
 /agent-note-dual-release-install-layout-work-budget/what-the-resolution-costs:
-  en: cf21ef903a5a9c00
-  zh: d9525cc453cc3ab4
+  en: f582715f76bc66fc
+  zh: 1dd172e1e9e3ccbd
 /agent-note-dual-release-install-layout-work-budget/alternatives-considered:
   en: 29987b7634c84d28
   zh: a1469e4b6aaa46e2
 /agent-note-dual-release-install-layout-work-budget/consequences:
-  en: 4226e2216abe042d
-  zh: db8f308ef40f47e9
+  en: 6c8c6e8742782c77
+  zh: a399026979cd9b0f

@@ -3,20 +3,20 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write docs/user/guide/github-review.md
 /create-review-sessions-from-github-webhooks:
-  en: d7326712d79158d8
-  zh: 02102a8b9e749928
+  en: 606372e26cb6a510
+  zh: 1b0723b66a79325a
 /create-review-sessions-from-github-webhooks/prerequisites:
-  en: 6784d85f90231608
-  zh: 3e62e9cadfdc2c18
-/create-review-sessions-from-github-webhooks/start-dsh:
-  en: 6c2c8394bfaf5d11
-  zh: a863fa2ad6bc48bb
+  en: f84fbb7cb138fdbc
+  zh: bb87cecf912bc568
+/create-review-sessions-from-github-webhooks/start-artifork:
+  en: f25913c05eee34fd
+  zh: aebada6909e978ea
 /create-review-sessions-from-github-webhooks/expose-the-dedicated-endpoint:
   en: f18a2969b3082da9
   zh: 87d3d0e58d25a62f
 /create-review-sessions-from-github-webhooks/rule-behavior:
-  en: 3306087b78170a99
-  zh: 7c7b0baefa1dc303
+  en: 472a1bdbfbfef57c
+  zh: c7c40a7feef34b83
 /create-review-sessions-from-github-webhooks/programmatic-extensions:
   en: d448fc3e440a0ec6
   zh: 18568898933ef054

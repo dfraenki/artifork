@@ -114,7 +114,7 @@ describe.skipIf(MODE === 'record')('web e2e: archiving a running Session stops i
   }
 
   beforeAll(async () => {
-    replayDir = await mkdtemp(join(tmpdir(), 'dsh-session-archive-active-'))
+    replayDir = await mkdtemp(join(tmpdir(), 'artifork-session-archive-active-'))
     const replayOverride = join(replayDir, 'replay.override.json')
     await writeFile(replayOverride, JSON.stringify(script()))
     scaffold = await launchWebScaffold({
@@ -146,7 +146,7 @@ describe.skipIf(MODE === 'record')('web e2e: archiving a running Session stops i
     const input = page.locator('[data-composer-input]').first()
     await input.waitFor({ timeout: 10_000 })
     sessionId = await page.evaluate(() => {
-      const selected = JSON.parse(localStorage.getItem('dsh.sessions.current')!) as { sessionId: string }
+      const selected = JSON.parse(localStorage.getItem('artifork.sessions.current')!) as { sessionId: string }
       return selected.sessionId
     }) as SessionId
     await writeComposerDraft(page, input, PROMPT)

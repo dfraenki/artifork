@@ -6,11 +6,11 @@
   en: 356614b4af1ad375
   zh: f76a068b5f056574
 /artifork-session-telemetry-otel:
-  en: c7be5e36d8f6fdbc
-  zh: ffe9220a9931e28c
+  en: 2bbf18a78b90738e
+  zh: cd93423c2e73683c
 /artifork-session-telemetry-otel/summary:
-  en: 828903209ef34983
-  zh: 8eac63f1e8df15d8
+  en: d66b7d86516c8528
+  zh: 60e68738f534f0ea
 /artifork-session-telemetry-otel/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
@@ -18,14 +18,14 @@
   en: 9b82f2819ddaa3f4
   zh: b6ad90b11e7e0ef7
 /artifork-session-telemetry-otel/use-this-package/modes:
-  en: bc7e598148a7f8c3
-  zh: 0209c6aa258ec134
+  en: 85eab8aa52a9adc2
+  zh: 3d812495af5d5740
 /artifork-session-telemetry-otel/use-this-package/minimal-configuration:
   en: 11845fd50dc0a494
   zh: ee990bfca3621bd3
 /artifork-session-telemetry-otel/use-this-package/what-leaves-the-machine:
-  en: 2a5ddd227e400455
-  zh: 74b7bd9b9161b054
+  en: a65bdbac3c753608
+  zh: 51ec94434deb3eb2
 /artifork-session-telemetry-otel/use-this-package/failures-and-shutdown:
   en: a66831cb9de57e04
   zh: 3ada28bb868e0932
@@ -45,8 +45,8 @@
   en: a42e9e081fb93bee
   zh: b8e817c2455278b9
 /artifork-session-telemetry-otel/further-exploration:
-  en: 155b75490ec65d86
-  zh: 07d37d6e4ac90c89
+  en: a751343c82162674
+  zh: fbd40d641c14730d
 /artifork-session-telemetry-otel/model-experience:
   en: a5a1c890ddacd9a9
   zh: 019c0d113e141853
@@ -54,8 +54,8 @@
   en: 7593cf5d0d2cedd6
   zh: f57cc48a1b5cbfa9
 /artifork-session-telemetry-otel/known-limitations-and-deferred-work:
-  en: 5d0b88f8256bd782
-  zh: 36b8d64645ed6c2e
+  en: aa050f098998c0d4
+  zh: ea2f513f13aff3b4
 /artifork-session-telemetry-otel/known-limitations-and-deferred-work/dev-note:
   en: e67f633dc6fe7773
   zh: 3bb0c20c93f16f98

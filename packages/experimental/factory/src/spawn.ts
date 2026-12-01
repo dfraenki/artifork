@@ -24,7 +24,7 @@ export const SPAWN_RECORD_NAME = 'MUTATION_SPAWN.json'
 /** Clone-local home directory for state, sessions, and credentials. */
 export const MUTATION_HOME_NAME = '.mutation-home'
 
-/** The profile the clone's launcher boots; the preview launches `dsh web`. */
+/** The profile the clone's launcher boots; the preview launches `artifork web`. */
 export const CLONE_PROFILE_NAME = 'web'
 
 /** The optional bundle the clone's profile selects so its first boot carries the factory. */
@@ -205,10 +205,10 @@ export async function prepareCloneProfile(clonePath: string, profileName: string
   const dir = join(clonePath, MUTATION_HOME_NAME, 'profiles', profileName)
   await mkdir(dir, { recursive: true })
   const manifest = {
-    name: `dsh-profile-${profileName}`,
+    name: `artifork-profile-${profileName}`,
     private: true,
     dependencies: {},
-    dsh: { profile: { bundles: [...template.bundles, FACTORY_BUNDLE_NAME] } },
+    artifork: { profile: { bundles: [...template.bundles, FACTORY_BUNDLE_NAME] } },
   }
   await writeFile(join(dir, 'package.json'), `${JSON.stringify(manifest, undefined, 2)}\n`, { encoding: 'utf8', signal })
   await writeFile(join(dir, 'cordis.patch.yml'), '[]\n', { encoding: 'utf8', signal })

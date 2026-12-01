@@ -3,20 +3,20 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write .agents/notes/implemented/process/2026-10-11-lossless-build-speedups.md
 /agent-note-build-speed-ups-that-keep-outputs-unchanged:
-  en: 48682b646b8f993a
-  zh: 4c26cb4aab5cd08c
+  en: 7bd5594785e86f39
+  zh: f7c8c376227c210d
 /agent-note-build-speed-ups-that-keep-outputs-unchanged/problem:
   en: 46551eb7e33c40ca
   zh: f8c1fc063fa77062
 /agent-note-build-speed-ups-that-keep-outputs-unchanged/decision:
-  en: 3948d6fc3fabf32e
-  zh: c3b8dcdfe8168275
+  en: 98036e17977e7b6c
+  zh: dce9a34f96012dc2
 /agent-note-build-speed-ups-that-keep-outputs-unchanged/decision/measurement-conditions:
-  en: 2ab844073ec7c336
-  zh: b25e39f2f80b0d7e
+  en: 7ad6e56cd4a6b484
+  zh: 56a3b9f21285a83a
 /agent-note-build-speed-ups-that-keep-outputs-unchanged/decision/1-only-the-root-manifest-declares-react-type-packages:
-  en: 1101c94d04f9c7e9
-  zh: 413b7b15f98a5f62
+  en: 294684980d6780cc
+  zh: abc3950f6079e772
 /agent-note-build-speed-ups-that-keep-outputs-unchanged/decision/2-typert-selects-packages-by-manifest-first:
   en: 1ae4b65792db0975
   zh: a11c0d90842a3b55
@@ -24,11 +24,11 @@
   en: 0c8ab2d412113914
   zh: 01ba4f5042422d77
 /agent-note-build-speed-ups-that-keep-outputs-unchanged/decision/4-typert-parses-package-tsconfigs-lazily:
-  en: cd6e05c61a7cc495
-  zh: 480d2d85d78d2d7f
+  en: 15a47c2d9f90b81d
+  zh: c2fa49ac99516127
 /agent-note-build-speed-ups-that-keep-outputs-unchanged/decision/5-the-typert-workspace-root-also-requires-packages:
-  en: b2bea05b59abe4b3
-  zh: 1e3304dec8a77146
+  en: e54be2d94305bd81
+  zh: 789c854680760fa9
 /agent-note-build-speed-ups-that-keep-outputs-unchanged/decision/6-typert-generates-in-a-worker-thread:
   en: 0362483a79c07881
   zh: d84a2390b49c4012
@@ -39,8 +39,8 @@
   en: 80c2ddc5fdff0b5f
   zh: f5ce309a2e88ff4f
 /agent-note-build-speed-ups-that-keep-outputs-unchanged/alternatives-considered:
-  en: 8def70ac09c5250c
-  zh: 5385aa58fc4b0b3b
+  en: 20d834980dd145a9
+  zh: 0b00e6980938b1ee
 /agent-note-build-speed-ups-that-keep-outputs-unchanged/consequences:
-  en: 93a96d3ed398f348
-  zh: 93b7c7405be981a6
+  en: 054afd21bbc10e05
+  zh: 0f44fe246ddc0ed4

@@ -6,7 +6,7 @@
     - id: speech-to-text-sensevoice
       name: '@artifork/experimental-speech-to-text-sensevoice'
       config:
-        dataRoot: !!js dshHomePath('speech-to-text', 'sensevoice')
+        dataRoot: !!js artiforkHomePath('speech-to-text', 'sensevoice')
     - id: api-speech-to-text
       name: '@artifork/experimental-api-speech-to-text'
     - id: ui-voice-input

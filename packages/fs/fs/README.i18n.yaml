@@ -6,20 +6,20 @@
   en: a94eb1470c498a2c
   zh: cdd5faa0a8fcb562
 /artifork-fs:
-  en: 06a9114404329ff6
-  zh: ed2acf91db317386
+  en: e79828ebce3cd61f
+  zh: db0699d5c01e969e
 /artifork-fs/summary:
-  en: ac24e6ad53b50d3f
-  zh: b2489c715e5cf711
+  en: 95e73cbd55787fcd
+  zh: 842fdb114b9d6865
 /artifork-fs/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
 /artifork-fs/use-this-package:
-  en: 130aa12ccf7a1752
-  zh: 22d69bb7b5793fc9
+  en: 3e966e2b037c1fa5
+  zh: c4c000f89f1c7583
 /artifork-fs/use-this-package/choosing-and-mounting-a-backend:
-  en: 8e2f904a21ba4dfb
-  zh: 76d9ce7503c84a5c
+  en: 71b633f09f823727
+  zh: 222df189f4b6ac58
 /artifork-fs/use-this-package/what-the-service-lets-you-do:
   en: 637fc69ab6f6d19f
   zh: 0fceafe5b38a06a1
@@ -27,8 +27,8 @@
   en: 7e13d669ecc96d59
   zh: b5fe7ae65812d926
 /artifork-fs/understand-the-implementation/design-philosophy:
-  en: 955232f787df6d64
-  zh: ab572b040ab3554e
+  en: fba2940a2fa3ccc1
+  zh: 7633652da19c2268
 /artifork-fs/understand-the-implementation/source-map:
   en: 9507d7d9259fc89e
   zh: aa500435e02e6de3
@@ -42,17 +42,17 @@
   en: 15b98bc9800b6eae
   zh: 434d9dd05fa1a332
 /artifork-fs/further-exploration:
-  en: faca30b042b7f72d
-  zh: e436ca4c5bbfd3e4
+  en: dca639fd63bd06b3
+  zh: 459a0f9c245656f2
 /artifork-fs/model-experience:
-  en: 8ef3a43a11a7e187
-  zh: 0fee346e68f6e2ac
+  en: eb0991d145d45b8b
+  zh: dffde0cdf4a9c595
 /artifork-fs/model-experience/kv-cache-effect:
   en: 40294c1c31b74824
   zh: 0857e9b4dd363e0a
 /artifork-fs/known-limitations-and-deferred-work:
-  en: 3e0736adfd6f54a5
-  zh: 6b043891432eed82
+  en: 95f50b3ae36a1393
+  zh: a3e3ad819df1583e
 /artifork-fs/known-limitations-and-deferred-work/dev-note:
   en: e67f633dc6fe7773
   zh: 3bb0c20c93f16f98

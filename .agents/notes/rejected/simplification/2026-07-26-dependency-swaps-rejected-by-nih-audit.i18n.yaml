@@ -3,14 +3,14 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write .agents/notes/rejected/simplification/2026-07-26-dependency-swaps-rejected-by-nih-audit.md
 /agent-note-dependency-swaps-rejected-by-the-2026-07-nih-audit:
-  en: 4c5b109a95f79af5
-  zh: f6d451c5d5ddae94
+  en: 712a7b339154d0f5
+  zh: 9bc545af8101ef91
 /agent-note-dependency-swaps-rejected-by-the-2026-07-nih-audit/problem:
-  en: 7b7248fc12313b69
-  zh: a55e2c3376c401a7
+  en: 937ff27875a84ef4
+  zh: e6a83029e491a6d2
 /agent-note-dependency-swaps-rejected-by-the-2026-07-nih-audit/proposal:
-  en: fcd5edbdfefd224c
-  zh: 0172065e20f9b3ee
+  en: 3f0c7e21780aa8da
+  zh: f6a4ae84cba740ea
 /agent-note-dependency-swaps-rejected-by-the-2026-07-nih-audit/alternatives-considered:
   en: 229a0110ca47384e
   zh: 3f86f858d56190c5

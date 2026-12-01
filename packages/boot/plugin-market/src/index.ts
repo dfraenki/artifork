@@ -4,7 +4,7 @@ import { isAbsolute, join, resolve } from 'node:path'
 import type { Context, Volatile } from '@artifork/cordis'
 import z from '@artifork/schemastery'
 import semver from 'semver'
-import { evaluatePluginCompatibility, getDshRuntimeVersion } from '@artifork/app-boot'
+import { evaluatePluginCompatibility, getArtiforkRuntimeVersion } from '@artifork/app-boot'
 import { marketInstallTarget, type MarketIndex, type MarketPlugin, type MarketVersion } from '@artifork/plugin-market-index'
 import type { BundleInfo } from '@artifork/plugin-manager/types'
 import { MAX_TIMER_DELAY_MS } from '@artifork/timeout'
@@ -138,7 +138,7 @@ export default class PluginMarket extends TypertRemoteService {
     const cacheDir = profile === undefined
       ? config.detailCacheDir
       : resolve(profile.dir, config.detailCacheDir ?? join('.plugin-market', 'repositories'))
-    if (cacheDir === undefined || !isAbsolute(cacheDir)) throw new Error('plugin-market: detailCacheDir must be an absolute path when the service runs without a dsh profile')
+    if (cacheDir === undefined || !isAbsolute(cacheDir)) throw new Error('plugin-market: detailCacheDir must be an absolute path when the service runs without a artifork profile')
     const lifetime = this.lifetime.signal
     this.repositories = new RepositoryCache({
       dir: cacheDir, maxRepositoryBytes: config.detailRepositoryMaxBytes, maxCacheBytes: config.detailCacheMaxBytes,
@@ -374,7 +374,7 @@ export default class PluginMarket extends TypertRemoteService {
   /** Annotate plugins with the profile's bundles and exemptions as they are now. */
   private async annotator(): Promise<(plugin: MarketPlugin) => MarketListingEntry> {
     const [bundles, { exemptions }] = [await this.ctx.pluginManager.listBundles(), this.ctx.pluginManager.listVersionExemptions()]
-    const runtimeVersion = getDshRuntimeVersion()
+    const runtimeVersion = getArtiforkRuntimeVersion()
     return plugin => listingOf(plugin, bundles, exemptions, runtimeVersion)
   }
 
@@ -509,7 +509,7 @@ function installationOf(name: string, version: string, bundles: readonly BundleI
 function compatibilityOf(
   name: string, version: MarketVersion, exemptions: Readonly<Record<string, readonly string[]>>, runtimeVersion: string,
 ): MarketCompatibility {
-  const manifest = { name, version: version.version, ...version.engines.dsh === undefined ? {} : { engines: { dsh: version.engines.dsh } } }
+  const manifest = { name, version: version.version, ...version.engines.artifork === undefined ? {} : { engines: { artifork: version.engines.artifork } } }
   const issue = evaluatePluginCompatibility(manifest, exemptions, runtimeVersion)
   if (issue === undefined) return { compatible: true }
   return { compatible: false, runtimeVersion: issue.runtimeVersion, requirements: issue.requirements, exempted: issue.exempted }

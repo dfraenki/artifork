@@ -227,7 +227,7 @@ describe('web e2e: Markdown file links', () => {
     const source = page.getByRole('button', { name: 'Parent file:24–30', exact: true })
     await source.click()
     const column = page.locator('[data-rightbar-col]')
-    const stored = () => page.evaluate(key => localStorage.getItem(key), `dsh.sidebar-right.v1.${id}`)
+    const stored = () => page.evaluate(key => localStorage.getItem(key), `artifork.sidebar-right.v1.${id}`)
     const address = sessionFileAddress(id, path)
     await expect.poll(() => column.locator('[data-textpreview-target="24"]').textContent()).toBe('parent line 24\n')
     await expect.poll(() => column.locator('[data-textpreview-path]').textContent()).toBe(join(scaffold.workspaceCwd, 'parent.txt'))

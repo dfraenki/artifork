@@ -3,14 +3,14 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write .agents/notes/implemented/architecture/2026-10-12-session-projection-registration-handles.md
 /agent-note-asynchronous-projection-registration-and-retained-readers:
-  en: 693349255afbaec8
-  zh: 13bcbf3f40b93b2b
+  en: bc785f6d58fe5fee
+  zh: 0a48534c8f5aba8a
 /agent-note-asynchronous-projection-registration-and-retained-readers/problem:
   en: 47ba548b869be190
   zh: c2e5038a56fe741c
 /agent-note-asynchronous-projection-registration-and-retained-readers/decision:
-  en: be0d17bfbd1b59d4
-  zh: 7a23bccdf95c21ff
+  en: ccb2037131a08e65
+  zh: 51df68a4f978ebc7
 /agent-note-asynchronous-projection-registration-and-retained-readers/alternatives-considered:
   en: e7c66403fab991d2
   zh: 1580ec29116c7d42

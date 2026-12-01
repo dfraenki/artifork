@@ -32,7 +32,7 @@ async function makeClone(name: string): Promise<string> {
 let workspace: string
 
 beforeAll(async () => {
-  workspace = await mkdtemp(join(tmpdir(), 'dsh-factory-driver-'))
+  workspace = await mkdtemp(join(tmpdir(), 'artifork-factory-driver-'))
 })
 
 afterAll(async () => {

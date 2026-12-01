@@ -39,7 +39,7 @@ const MODEL = 'large-image-vision-fixture'
 
 // The external native substitute is a POSIX executable; it never accesses the desktop.
 it.skipIf(process.platform === 'win32')('delivers a valid PNG larger than 4 MiB through disk storage and Node PTC into the next model image request', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'dsh-cua-large-image-'))
+  const root = await mkdtemp(join(tmpdir(), 'artifork-cua-large-image-'))
   const context = new Context()
   const fixture: { close?: () => Promise<void> } = {}
   onTestFinished(async () => {
@@ -73,7 +73,7 @@ it.skipIf(process.platform === 'win32')('delivers a valid PNG larger than 4 MiB 
   }
   const configPath = join(root, 'cordis.yml')
   const configs: Record<string, object> = {
-    attachments: { dshHome: join(root, 'home') }, workingDirectory: { defaultDirectory: root },
+    attachments: { artiforkHome: join(root, 'home') }, workingDirectory: { defaultDirectory: root },
     fs: { cwd: root }, sandboxPolicy: { mode: 'danger-full-access', workspaceRoot: root }, cua: { agentPreset: false, helperPath, allowedApps: [{ 'id': 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', 'name': 'Fixture', 'executablePath': '/fixture/app' }] },
   }
   await writeFile(configPath, Object.keys(modules).flatMap(name => [

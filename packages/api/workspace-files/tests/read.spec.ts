@@ -10,7 +10,7 @@ let workspace: string
 let outside: string
 
 beforeEach(async () => {
-  harness = await openWorkspace('dsh-workspace-files-read-')
+  harness = await openWorkspace('artifork-workspace-files-read-')
   workspace = harness.workspace
   outside = harness.outside
 })

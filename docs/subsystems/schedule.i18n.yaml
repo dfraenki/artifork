@@ -3,17 +3,17 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write docs/subsystems/schedule.md
 /host-wide-schedule:
-  en: d977861519ae2e36
-  zh: 910ba93329cfe56b
+  en: abbb157cdc5accc6
+  zh: 2ecf46afacdbee42
 /host-wide-schedule/durable-tasks:
-  en: 5ddc67179a897c74
-  zh: 47024e886fa70abf
+  en: cc0537b767416bbc
+  zh: c585ae3ca09c9371
 /host-wide-schedule/storage-versioning:
-  en: ad9b7b25eebb91b3
-  zh: 6158c5cc9ef12a7f
+  en: 4d5d2f8f1e1efdda
+  zh: 80b2f4b46b9f2649
 /host-wide-schedule/recurrence-rules:
-  en: f68c0b3ff09ce20e
-  zh: 9fc4470739ff640c
+  en: 5870e6031aad716e
+  zh: cad8035b6f8fdeda
 /host-wide-schedule/absolute-time-input:
   en: a7c1c1b63ffb19cf
   zh: 9b00f818c4774ad8

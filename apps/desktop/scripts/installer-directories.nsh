@@ -1,20 +1,20 @@
 !include "LogicLib.nsh"
 
-Var dshFinalDirectory
-Var dshNewDirectory
-Var dshOldDirectory
-Var dshOldMoved
-Var dshNewMoved
-Var dshDirectoryError
-Var dshDirectorySource
-Var dshDirectoryDestination
-Var dshRestoreError
-Var dshDirectoryLogDirectory
-Var dshRecoveryStopped
+Var artiforkFinalDirectory
+Var artiforkNewDirectory
+Var artiforkOldDirectory
+Var artiforkOldMoved
+Var artiforkNewMoved
+Var artiforkDirectoryError
+Var artiforkDirectorySource
+Var artiforkDirectoryDestination
+Var artiforkRestoreError
+Var artiforkDirectoryLogDirectory
+Var artiforkRecoveryStopped
 
 ; MoveFileEx preserves the destination and exposes the Windows error before rollback changes it.
 ; Open files inside a directory can make its rename return access denied (5).
-!macro dshDirectoryOperation SOURCE DESTINATION RESULT PHASE
+!macro artiforkDirectoryOperation SOURCE DESTINATION RESULT PHASE
   Push $0
   Push $1
   Push $2
@@ -60,28 +60,28 @@ Var dshRecoveryStopped
   Pop $0
 !macroend
 
-!macro dshReportDirectoryFailure
-  ${If} $dshRestoreError != 0
-    StrCpy $dshRecoveryStopped "1"
+!macro artiforkReportDirectoryFailure
+  ${If} $artiforkRestoreError != 0
+    StrCpy $artiforkRecoveryStopped "1"
   ${EndIf}
   !ifmacrodef customInstallerDirectoryFailed
     !insertmacro customInstallerDirectoryFailed
   !else
-    DetailPrint "Directory operation failed ($dshDirectoryError): $dshDirectorySource -> $dshDirectoryDestination; restore error: $dshRestoreError"
+    DetailPrint "Directory operation failed ($artiforkDirectoryError): $artiforkDirectorySource -> $artiforkDirectoryDestination; restore error: $artiforkRestoreError"
   !endif
 !macroend
 
-!macro dshExtractPayload FILE
+!macro artiforkExtractPayload FILE
   !ifmacrodef customInstallerExtract
     !insertmacro customInstallerExtract "${FILE}"
   !else
-    nsExec::ExecToStack '"$PLUGINSDIR\dsh-7za.exe" x -y -bd -bb0 "-o$INSTDIR" "${FILE}"'
+    nsExec::ExecToStack '"$PLUGINSDIR\artifork-7za.exe" x -y -bd -bb0 "-o$INSTDIR" "${FILE}"'
     Pop $R0
     Pop $R1
   !endif
   ${If} $R0 != 0
     DetailPrint $R1
-    Call dshRollbackDirectories
+    Call artiforkRollbackDirectories
     !ifmacrodef customInstallerExtractFailed
       !insertmacro customInstallerExtractFailed "${FILE}"
     !else
@@ -92,133 +92,133 @@ Var dshRecoveryStopped
   ${EndIf}
 !macroend
 
-!macro dshStageApplication
-  !ifdef DSH_INSTALLER_LOG_DIR
+!macro artiforkStageApplication
+  !ifdef ARTIFORK_INSTALLER_LOG_DIR
     ; electron-builder defines the cache name after including our function bodies, before this section expands.
-    StrCpy $dshDirectoryLogDirectory "${DSH_INSTALLER_LOG_DIR}"
+    StrCpy $artiforkDirectoryLogDirectory "${ARTIFORK_INSTALLER_LOG_DIR}"
   !endif
-  StrCpy $dshFinalDirectory $INSTDIR
+  StrCpy $artiforkFinalDirectory $INSTDIR
   System::Call 'ole32::CoCreateGuid(g .r0) i .r1'
   ${If} $1 != 0
     SetErrorLevel 2
     Quit
   ${EndIf}
-  StrCpy $dshNewDirectory "$INSTDIR.new-$0"
-  StrCpy $dshOldDirectory "$INSTDIR.old-$0"
-  StrCpy $dshOldMoved ""
-  StrCpy $dshNewMoved ""
-  StrCpy $dshDirectoryError 0
-  StrCpy $dshRestoreError 0
-  StrCpy $dshRecoveryStopped ""
+  StrCpy $artiforkNewDirectory "$INSTDIR.new-$0"
+  StrCpy $artiforkOldDirectory "$INSTDIR.old-$0"
+  StrCpy $artiforkOldMoved ""
+  StrCpy $artiforkNewMoved ""
+  StrCpy $artiforkDirectoryError 0
+  StrCpy $artiforkRestoreError 0
+  StrCpy $artiforkRecoveryStopped ""
   ClearErrors
-  CreateDirectory $dshNewDirectory
+  CreateDirectory $artiforkNewDirectory
   ${If} ${Errors}
     SetErrorLevel 2
     Quit
   ${EndIf}
-  File /oname=$PLUGINSDIR\dsh-7za.exe "${DSH_SEVENZIP_PATH}"
-  StrCpy $INSTDIR $dshNewDirectory
+  File /oname=$PLUGINSDIR\artifork-7za.exe "${ARTIFORK_SEVENZIP_PATH}"
+  StrCpy $INSTDIR $artiforkNewDirectory
   SetOutPath $INSTDIR
   !insertmacro installApplicationFiles
-  !ifdef DSH_SEVENZIP_LICENSE_DIR
-    File /oname=7zip-installer-LICENSE.txt "${DSH_SEVENZIP_LICENSE_DIR}\LICENSE.txt"
-    File /oname=7zip-installer-COPYING.txt "${DSH_SEVENZIP_LICENSE_DIR}\COPYING"
+  !ifdef ARTIFORK_SEVENZIP_LICENSE_DIR
+    File /oname=7zip-installer-LICENSE.txt "${ARTIFORK_SEVENZIP_LICENSE_DIR}\LICENSE.txt"
+    File /oname=7zip-installer-COPYING.txt "${ARTIFORK_SEVENZIP_LICENSE_DIR}\COPYING"
   !endif
   !ifdef UNINSTALLER_ICON
     File /oname=uninstallerIcon.ico "${UNINSTALLER_ICON}"
   !endif
-  StrCpy $INSTDIR $dshFinalDirectory
+  StrCpy $INSTDIR $artiforkFinalDirectory
   SetOutPath $PLUGINSDIR
 !macroend
 
 Function .onGUIEnd
-  Call dshCleanupDirectories
+  Call artiforkCleanupDirectories
 FunctionEnd
 
-Function dshCleanupDirectories
-  ${If} $dshRecoveryStopped == "1"
+Function artiforkCleanupDirectories
+  ${If} $artiforkRecoveryStopped == "1"
     Return
   ${EndIf}
-  ${If} $dshFinalDirectory != ""
-    Call dshRollbackDirectories
+  ${If} $artiforkFinalDirectory != ""
+    Call artiforkRollbackDirectories
   ${EndIf}
 FunctionEnd
 
 ; Only directories created or renamed by this installer are removed during rollback.
-Function dshRollbackDirectories
+Function artiforkRollbackDirectories
   SetOutPath $PLUGINSDIR
-  ${If} $dshNewMoved == "1"
-    RMDir /r "\\?\$dshFinalDirectory"
-    StrCpy $dshNewMoved ""
+  ${If} $artiforkNewMoved == "1"
+    RMDir /r "\\?\$artiforkFinalDirectory"
+    StrCpy $artiforkNewMoved ""
   ${EndIf}
-  ${If} $dshOldMoved == "1"
-    !insertmacro dshDirectoryOperation "$dshOldDirectory" "$dshFinalDirectory" $dshRestoreError "restore"
-    ${If} $dshRestoreError != 0
+  ${If} $artiforkOldMoved == "1"
+    !insertmacro artiforkDirectoryOperation "$artiforkOldDirectory" "$artiforkFinalDirectory" $artiforkRestoreError "restore"
+    ${If} $artiforkRestoreError != 0
       ; Leave the complete backup in place if another process prevents restoration.
-      DetailPrint $dshOldDirectory
-      RMDir /r "\\?\$dshNewDirectory"
+      DetailPrint $artiforkOldDirectory
+      RMDir /r "\\?\$artiforkNewDirectory"
       Return
     ${EndIf}
-    StrCpy $dshOldMoved ""
+    StrCpy $artiforkOldMoved ""
   ${EndIf}
-  ${If} $dshNewDirectory != ""
-    RMDir /r "\\?\$dshNewDirectory"
+  ${If} $artiforkNewDirectory != ""
+    RMDir /r "\\?\$artiforkNewDirectory"
   ${EndIf}
-  StrCpy $INSTDIR $dshFinalDirectory
+  StrCpy $INSTDIR $artiforkFinalDirectory
 FunctionEnd
 
-Function dshPromoteDirectories
+Function artiforkPromoteDirectories
   !ifmacrodef InstallerPublishStage
     !insertmacro InstallerPublishStage 2
   !endif
   ; SetOutPath opens a directory handle; release it before either rename.
   SetOutPath $PLUGINSDIR
   ClearErrors
-  ${If} ${FileExists} "$dshFinalDirectory\*.*"
-    StrCpy $dshDirectorySource $dshFinalDirectory
-    StrCpy $dshDirectoryDestination $dshOldDirectory
-    !insertmacro dshDirectoryOperation "$dshDirectorySource" "$dshDirectoryDestination" $dshDirectoryError "backup"
-    ${If} $dshDirectoryError != 0
-      Call dshRollbackDirectories
-      !insertmacro dshReportDirectoryFailure
+  ${If} ${FileExists} "$artiforkFinalDirectory\*.*"
+    StrCpy $artiforkDirectorySource $artiforkFinalDirectory
+    StrCpy $artiforkDirectoryDestination $artiforkOldDirectory
+    !insertmacro artiforkDirectoryOperation "$artiforkDirectorySource" "$artiforkDirectoryDestination" $artiforkDirectoryError "backup"
+    ${If} $artiforkDirectoryError != 0
+      Call artiforkRollbackDirectories
+      !insertmacro artiforkReportDirectoryFailure
       SetErrors
       Return
     ${EndIf}
-    StrCpy $dshOldMoved "1"
+    StrCpy $artiforkOldMoved "1"
   ${Else}
     ; NSIS can create the destination before the install section starts.
-    StrCpy $dshDirectorySource $dshFinalDirectory
-    StrCpy $dshDirectoryDestination ""
-    !insertmacro dshDirectoryOperation "$dshDirectorySource" "" $dshDirectoryError "remove-empty"
-    ${If} $dshDirectoryError != 0
-      Call dshRollbackDirectories
-      !insertmacro dshReportDirectoryFailure
+    StrCpy $artiforkDirectorySource $artiforkFinalDirectory
+    StrCpy $artiforkDirectoryDestination ""
+    !insertmacro artiforkDirectoryOperation "$artiforkDirectorySource" "" $artiforkDirectoryError "remove-empty"
+    ${If} $artiforkDirectoryError != 0
+      Call artiforkRollbackDirectories
+      !insertmacro artiforkReportDirectoryFailure
       SetErrors
       Return
     ${EndIf}
   ${EndIf}
   ClearErrors
-  StrCpy $dshDirectorySource $dshNewDirectory
-  StrCpy $dshDirectoryDestination $dshFinalDirectory
-  !insertmacro dshDirectoryOperation "$dshDirectorySource" "$dshDirectoryDestination" $dshDirectoryError "promote"
-  ${If} $dshDirectoryError != 0
-    Call dshRollbackDirectories
-    !insertmacro dshReportDirectoryFailure
+  StrCpy $artiforkDirectorySource $artiforkNewDirectory
+  StrCpy $artiforkDirectoryDestination $artiforkFinalDirectory
+  !insertmacro artiforkDirectoryOperation "$artiforkDirectorySource" "$artiforkDirectoryDestination" $artiforkDirectoryError "promote"
+  ${If} $artiforkDirectoryError != 0
+    Call artiforkRollbackDirectories
+    !insertmacro artiforkReportDirectoryFailure
     SetErrors
     Return
   ${EndIf}
-  StrCpy $dshNewMoved "1"
-  SetOutPath $dshFinalDirectory
+  StrCpy $artiforkNewMoved "1"
+  SetOutPath $artiforkFinalDirectory
   !ifmacrodef InstallerPublishStage
     !insertmacro InstallerPublishStage 3
   !endif
   ClearErrors
 FunctionEnd
 
-!macro dshFinishDirectories
-  StrCpy $dshNewMoved ""
-  ${If} $dshOldMoved == "1"
-    RMDir /r "\\?\$dshOldDirectory"
-    StrCpy $dshOldMoved ""
+!macro artiforkFinishDirectories
+  StrCpy $artiforkNewMoved ""
+  ${If} $artiforkOldMoved == "1"
+    RMDir /r "\\?\$artiforkOldDirectory"
+    StrCpy $artiforkOldMoved ""
   ${EndIf}
 !macroend

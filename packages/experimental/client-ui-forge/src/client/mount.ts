@@ -208,7 +208,7 @@ function registerUi(ctx: Context): void {
       reviewQueue: ({ id, signal }) => {
         let queue = store.reviews.get(signal)
         if (queue === undefined) {
-          const records = new ReviewQueue(`dsh.forge-review.tab.v1.${JSON.stringify([sessionId, id])}`)
+          const records = new ReviewQueue(`artifork.forge-review.tab.v1.${JSON.stringify([sessionId, id])}`)
           queue = records
           store.reviews.set(signal, records)
           const clear = (): void => { if (!records.close()) notices.report('review.saveFailed') }

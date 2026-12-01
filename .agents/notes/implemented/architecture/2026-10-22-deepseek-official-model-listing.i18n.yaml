@@ -3,14 +3,14 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write .agents/notes/implemented/architecture/2026-10-22-deepseek-official-model-listing.md
 /agent-note-the-official-deepseek-route-follows-the-official-model-listing-until-its-catalog-is-customized:
-  en: 20de6c2a1bc643b4
-  zh: 2fe21450cebf7f32
+  en: 7cd84f287a9f240c
+  zh: ff1648004ecb6a24
 /agent-note-the-official-deepseek-route-follows-the-official-model-listing-until-its-catalog-is-customized/problem:
   en: 51a513e6134e6ad9
   zh: e0b19412c9b88e24
 /agent-note-the-official-deepseek-route-follows-the-official-model-listing-until-its-catalog-is-customized/decision:
-  en: ceb2f960085577c3
-  zh: 1bbc833b7cf24070
+  en: e89d6326deab43f4
+  zh: b07fd44bc18e7471
 /agent-note-the-official-deepseek-route-follows-the-official-model-listing-until-its-catalog-is-customized/alternatives-considered:
   en: fa126e4f4e0790b4
   zh: c4f6d266d1ba6753

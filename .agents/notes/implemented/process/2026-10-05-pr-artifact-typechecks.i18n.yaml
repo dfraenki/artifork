@@ -3,17 +3,17 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write .agents/notes/implemented/process/2026-10-05-pr-artifact-typechecks.md
 /agent-note-pr-artifact-builds-and-aggregate-typescript-checks:
-  en: a25e7cdcad03934f
-  zh: 48e31429730e0885
+  en: eeaa0ba800ccca86
+  zh: 630b759ac0156a8e
 /agent-note-pr-artifact-builds-and-aggregate-typescript-checks/problem:
   en: e5c984fa32cc5e69
   zh: 25d5742b2106d830
 /agent-note-pr-artifact-builds-and-aggregate-typescript-checks/decision:
-  en: 2b047b7d8ffaaeb9
-  zh: 035e1a99cb0ffe84
+  en: 9f5def87f2236e2b
+  zh: d616ae8268aaf634
 /agent-note-pr-artifact-builds-and-aggregate-typescript-checks/alternatives-considered:
   en: f61da066f9ddcd62
   zh: 816fd6e0063017cd
 /agent-note-pr-artifact-builds-and-aggregate-typescript-checks/consequences:
-  en: 46c247ab91126d52
-  zh: f1be7561ff402bcc
+  en: 96938f00992b2e2e
+  zh: cc2e00a376d3ab22

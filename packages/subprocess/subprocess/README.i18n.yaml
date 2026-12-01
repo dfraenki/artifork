@@ -6,11 +6,11 @@
   en: 04735af7a998f2ae
   zh: ab6bf3d0f098877a
 /artifork-subprocess:
-  en: 022527a7722cbacb
-  zh: c63a1789d1374a40
+  en: 51f54e5288b98fd4
+  zh: f95be1911128c118
 /artifork-subprocess/summary:
-  en: 4c3e83922d6ba18c
-  zh: d794f5cb99939e6d
+  en: 9f59750dca51e7a2
+  zh: 7c9fea60d4f314b0
 /artifork-subprocess/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
@@ -27,8 +27,8 @@
   en: c02fe7246326c164
   zh: 1d31096e31e1feee
 /artifork-subprocess/use-this-package/using-a-control-pipe:
-  en: 195e47ee11d16615
-  zh: 944ccabe9ed2f73f
+  en: 32636b2629b80526
+  zh: 75884620332880ea
 /artifork-subprocess/use-this-package/managing-process-lifetime:
   en: 83d662d278184411
   zh: 2c4e7fbe76823fa8
@@ -36,8 +36,8 @@
   en: e3631497344c2ebd
   zh: c4ebc7b08f0a316e
 /artifork-subprocess/use-this-package/environment-every-child-starts-from:
-  en: 4d4cbb311575d071
-  zh: 7be2d265adb661bc
+  en: 4b1057326a141b5b
+  zh: a927fa13495f1a12
 /artifork-subprocess/use-this-package/what-can-go-wrong:
   en: 51f2f43087a1ed18
   zh: 6d2ebb099b707df3
@@ -45,11 +45,11 @@
   en: 25cd344c959cfd9e
   zh: 045880776ab82d1e
 /artifork-subprocess/understand-the-implementation/design-concept:
-  en: 07201ec2256c25f6
-  zh: 046109cfa92194f3
+  en: fb594214d1f9d4c1
+  zh: c03717546894108a
 /artifork-subprocess/understand-the-implementation/source-map:
-  en: 85e3d2109f49356d
-  zh: 071ccfef37e8e33f
+  en: 02fed5595dc4d781
+  zh: 10def05f398f5d9d
 /artifork-subprocess/understand-the-implementation/data-model-and-flow:
   en: 9998dc0a990fbcf1
   zh: ba179617f60cb9bc
@@ -57,8 +57,8 @@
   en: a132325eea7cadb4
   zh: 434cbbc61ff9cd0e
 /artifork-subprocess/further-exploration:
-  en: f560a70ff8ad00db
-  zh: 1a51eca4b30055cb
+  en: 519e3d7ab4abec68
+  zh: 10631fe53d5f6d71
 /artifork-subprocess/model-experience:
   en: 36d8f1820f81de29
   zh: da18a4123bdd28b7

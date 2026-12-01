@@ -6,8 +6,8 @@
   en: 4c3172f95eb524e1
   zh: dd92ec1300ad9cbe
 /artifork-compaction-basic:
-  en: 4fa441080976611f
-  zh: 2a212f38db34e39a
+  en: e3912d07e3cd7c9e
+  zh: 376f98a9aa93c827
 /artifork-compaction-basic/summary:
   en: 31202d573182cc31
   zh: e0a0c96f67a9c1ba
@@ -15,8 +15,8 @@
   en: d152484eb41ac6b4
   zh: bda879a892f240f0
 /artifork-compaction-basic/use-this-package:
-  en: b40fa08b8ad55cca
-  zh: f8765a6f199c8c7b
+  en: 0347c0d117c1a6be
+  zh: 636de5ad2bb8a701
 /artifork-compaction-basic/use-this-package/what-you-get:
   en: eb8e340061f72b98
   zh: 327a51037b2d1adf
@@ -24,20 +24,20 @@
   en: 4cb73d7a57908948
   zh: 7ba2ddc4c76e4957
 /artifork-compaction-basic/use-this-package/tuning-when-condensation-starts:
-  en: 3446c54c062d7e34
-  zh: fb502c941e508ae0
+  en: 1822203fb83d8f14
+  zh: cced774aa33e22c6
 /artifork-compaction-basic/use-this-package/what-happens-when-condensation-runs:
   en: c872a8ef069596f0
   zh: b3a48e309ae830d4
 /artifork-compaction-basic/use-this-package/switching-models:
-  en: 48978abc46da1afa
-  zh: 11931af05db7b41f
+  en: 4efa7636934abd14
+  zh: 6e936c22b2081f3b
 /artifork-compaction-basic/use-this-package/on-demand-condensation-with-compact:
-  en: 4c5067e4c57ca708
-  zh: 1c0e70319b9b2112
+  en: c3a78a4f5922e818
+  zh: 4c97029f849e7bc8
 /artifork-compaction-basic/use-this-package/trimming-oversized-tool-outputs:
-  en: 1d6a74c0dc874dc8
-  zh: bcfa95549308c030
+  en: 1086c6c122a27b39
+  zh: fb3db48670f18525
 /artifork-compaction-basic/understand-the-implementation:
   en: deb655b3b1860576
   zh: 79f56e41a9dfe01f
@@ -45,8 +45,8 @@
   en: ed2d43610d4eaa83
   zh: b46a1eaad396cdd7
 /artifork-compaction-basic/understand-the-implementation/automatic-triggers-and-overflow-recovery:
-  en: 9e6e472b0f3977d3
-  zh: fdc0e827c19ba401
+  en: f61eb55c5b89f49a
+  zh: 85e26ba3c1fb3268
 /artifork-compaction-basic/understand-the-implementation/summarization-mechanics:
   en: 967531b71453eb88
   zh: c7919b46e36763e6
@@ -60,8 +60,8 @@
   en: 74de833fdf1b8c13
   zh: 373c37702d2d870b
 /artifork-compaction-basic/further-exploration:
-  en: 84b5b81eb9b5965d
-  zh: 7000af0fa502fcc1
+  en: 09e9f00be188501b
+  zh: 6bedc4a2cb96379f
 /artifork-compaction-basic/model-experience:
   en: 215e7ba838619b7b
   zh: a311da3843709f90

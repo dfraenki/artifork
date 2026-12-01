@@ -24,8 +24,8 @@ try {
   await once(server, 'listening')
   const address = server.address()
   if (address === null || typeof address === 'string') throw new Error('collector has no port')
-  process.env.DSH_APP_VERSION = 'synthetic-release'
-  process.env.DSH_PRODUCT_TELEMETRY_TEST_ENDPOINT = `http://127.0.0.1:${address.port}/v1/logs`
+  process.env.ARTIFORK_APP_VERSION = 'synthetic-release'
+  process.env.ARTIFORK_PRODUCT_TELEMETRY_TEST_ENDPOINT = `http://127.0.0.1:${address.port}/v1/logs`
   const ctx = await bootProductionProfile({ binName: 'product-telemetry-test', profile: 'headless', overlayPaths: [configPath] })
   try {
     const telemetry = ctx.get('productTelemetry')

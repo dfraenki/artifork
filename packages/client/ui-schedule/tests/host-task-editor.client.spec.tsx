@@ -890,7 +890,7 @@ describe('stored timing preservation', () => {
 })
 
 describe('time zone menu', () => {
-  const RECENT = 'dsh.schedule.recent-time-zones.v1'
+  const RECENT = 'artifork.schedule.recent-time-zones.v1'
   beforeEach(() => { localStorage.clear() })
 
   it('lists zones that share a name once and keeps the stored zone when that name is chosen', async () => {

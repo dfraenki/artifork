@@ -3,14 +3,14 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write .agents/notes/implemented/architecture/2026-09-15-guided-plugin-installation.md
 /agent-note-guided-plugin-installation:
-  en: 6b8375e59efb720e
-  zh: d94f130f72639233
+  en: 2ee6f542791ca532
+  zh: 5135f008373296a9
 /agent-note-guided-plugin-installation/problem:
   en: edefff7cd986a509
   zh: a270839fa86976a2
 /agent-note-guided-plugin-installation/decision:
-  en: ca0224ae08a4b383
-  zh: 780603ca24487949
+  en: 7ccce4229dd94f44
+  zh: d1ff0ca450c43756
 /agent-note-guided-plugin-installation/alternatives-considered:
   en: be64b541f4d81e7c
   zh: 8600531c08ab4288

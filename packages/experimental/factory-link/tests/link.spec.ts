@@ -15,7 +15,7 @@ import {
 let workspace: string
 
 beforeAll(async () => {
-  workspace = await mkdtemp(join(tmpdir(), 'dsh-factory-link-'))
+  workspace = await mkdtemp(join(tmpdir(), 'artifork-factory-link-'))
 })
 
 afterAll(async () => {

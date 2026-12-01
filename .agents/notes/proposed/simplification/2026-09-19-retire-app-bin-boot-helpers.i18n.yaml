@@ -3,11 +3,11 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write .agents/notes/proposed/simplification/2026-09-19-retire-app-bin-boot-helpers.md
 /agent-note-retire-app-boot-helpers-used-only-by-fixtures:
-  en: db7c1d105d67279e
-  zh: 299512664ce8a27f
+  en: f5f8c452c90b26da
+  zh: 751ce370403b5295
 /agent-note-retire-app-boot-helpers-used-only-by-fixtures/problem:
-  en: f617e973b4e5c136
-  zh: 90a32c3023bd4bbb
+  en: 07434e191d733dbf
+  zh: 94edb3a5616e0a5e
 /agent-note-retire-app-boot-helpers-used-only-by-fixtures/proposal:
   en: 9887763c3f2362ad
   zh: 00a5fdaf4ea5f438

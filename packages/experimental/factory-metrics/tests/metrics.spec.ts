@@ -36,7 +36,7 @@ async function writeApp(root: string, name: string, options: { spawnAt: string; 
 let workspace: string
 
 beforeAll(async () => {
-  workspace = await mkdtemp(join(tmpdir(), 'dsh-factory-metrics-'))
+  workspace = await mkdtemp(join(tmpdir(), 'artifork-factory-metrics-'))
 })
 
 afterAll(async () => {

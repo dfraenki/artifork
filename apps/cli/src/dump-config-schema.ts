@@ -10,7 +10,7 @@ import { generateConfigSchema, type ConfigSchemaDump } from '@artifork/app-boot'
 import { collectConfigDumpLayers } from './dump-config.ts'
 import { INSTALL_ANCHOR, prepareProfile } from './profile-boot.ts'
 
-const NAME = 'dsh'
+const NAME = 'artifork'
 
 /**
  * Print one JSON Schema document; incomplete collection or projection sets exitCode to 1.

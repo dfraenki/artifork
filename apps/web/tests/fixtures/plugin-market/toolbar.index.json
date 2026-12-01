@@ -1,13 +1,13 @@
 {
   "format": 1,
-  "title": { "en": "Awesome DSH Plugin", "zh": "Awesome DSH Plugin 插件精选" },
+  "title": { "en": "Awesome ARTIFORK Plugin", "zh": "Awesome ARTIFORK Plugin 插件精选" },
   "metadata": {
     "categories": { "tools": { "title": { "en": "Tools", "zh": "工具与能力" } } },
     "labels": { "featured": { "title": { "en": "Featured", "zh": "精选" } } }
   },
   "plugins": [
     {
-      "name": "dsh-toolbar-layout-fixture",
+      "name": "artifork-toolbar-layout-fixture",
       "title": { "en": "Toolbar layout fixture", "zh": "工具栏布局示例" },
       "description": { "en": "A local index for responsive toolbar checks.", "zh": "用于工具栏响应式检查的本地索引" },
       "metadata": { "category": "tools", "labels": ["featured"] },

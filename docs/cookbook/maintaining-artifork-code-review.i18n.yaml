@@ -1,0 +1,22 @@
+# Bilingual-pair consistency record for maintaining-artifork-code-review.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/cookbook/maintaining-artifork-code-review.md
+/maintaining-the-artifork-code-review-skill:
+  en: 5437e933fdf89664
+  zh: 5cbd31ad9ffbc50d
+/maintaining-the-artifork-code-review-skill/what-the-maintainer-receives:
+  en: e0ba9b21a9e397ad
+  zh: 9c4271814d66f25d
+/maintaining-the-artifork-code-review-skill/what-the-operator-does-with-a-candidate-diff:
+  en: 5cb6f47c46c1147a
+  zh: f4fa9e41479b8b3f
+/maintaining-the-artifork-code-review-skill/when-a-run-produces-no-candidate:
+  en: feb6d261939d6c19
+  zh: 044d8238cd6537d3
+/maintaining-the-artifork-code-review-skill/interruptions-and-handoff:
+  en: 9dd27ed306a58c31
+  zh: eaa101873e92b042
+/maintaining-the-artifork-code-review-skill/where-the-operator-s-private-setup-lives:
+  en: ae06145764738c16
+  zh: d527b944db8c52be

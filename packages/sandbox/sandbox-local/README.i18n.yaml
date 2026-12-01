@@ -6,11 +6,11 @@
   en: f172767891b86bf4
   zh: e66e1cc8c96cc259
 /artifork-sandbox-local:
-  en: 1fe9f526d3f0e3be
-  zh: b423cc9bff826e27
+  en: cdfe182eb4fc84df
+  zh: 9bce5d3421286303
 /artifork-sandbox-local/summary:
-  en: e8341fe6e38c08f6
-  zh: e38d6ff18fd2b701
+  en: 8296bb7de7e6ea57
+  zh: 727d3f024aa35334
 /artifork-sandbox-local/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
@@ -21,8 +21,8 @@
   en: 722ad601000b13c7
   zh: d2723f3743fe160b
 /artifork-sandbox-local/use-this-package/minimal-configuration:
-  en: 5d5ac6aaea69b3db
-  zh: 8049d91463b6347d
+  en: 10c9c0d000f26009
+  zh: e29fa0a0bc058ee1
 /artifork-sandbox-local/use-this-package/confined-execution-and-enforcement:
   en: 7282c9ec77fd6f01
   zh: 10e385a9489105e3
@@ -36,8 +36,8 @@
   en: f0c44248c2ca6acc
   zh: 554e9f706671d222
 /artifork-sandbox-local/understand-the-implementation/platform-profiles:
-  en: ecfc7cedb267fad2
-  zh: 74b7c16d20719b48
+  en: 7fff5f061211a418
+  zh: cb247dc33ddca80e
 /artifork-sandbox-local/understand-the-implementation/denial-and-runner-failure-dialects:
   en: 62adfc9229c656cc
   zh: 11b1534b6d61e5de
@@ -45,11 +45,11 @@
   en: 215bb6bac514b8b4
   zh: 41e7777eea10a480
 /artifork-sandbox-local/further-exploration:
-  en: 4f8490b57aa528bc
-  zh: 4b3930cbb4f00303
+  en: 1c377d622cb0e2c9
+  zh: e688d8c8cef67bba
 /artifork-sandbox-local/model-experience:
-  en: 40d918676086c7fe
-  zh: d36023a60b28fd58
+  en: 8ce4b3b64581f5ae
+  zh: bb8d538a043761f5
 /artifork-sandbox-local/model-experience/kv-cache-effect:
   en: e290ccc9b3c92c08
   zh: 469589ac12cdadab

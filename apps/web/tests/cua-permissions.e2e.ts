@@ -17,7 +17,7 @@ const expected = fileURLToPath(new URL('./expected/cua-permissions/missing.expec
 
 // System-permission onboarding belongs to the macOS-only bundle; rendering and policy units remain portable.
 it.skipIf(process.platform !== 'darwin')('keeps system requests pending until fresh observation and persists application revocation', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'dsh-cua-permissions-web-'))
+  const root = await mkdtemp(join(tmpdir(), 'artifork-cua-permissions-web-'))
   const resources: { scaffold?: WebScaffold; browser?: Browser; closeFixture?: () => Promise<void> } = {}
   onTestFinished(async () => {
     try { await resources.browser?.close() } finally {
@@ -29,7 +29,7 @@ it.skipIf(process.platform !== 'darwin')('keeps system requests pending until fr
   const helper = await installNativeFixture(root)
   resources.closeFixture = await startFixtureHost(helper)
   const state = join(root, 'permissions.json'), audit = join(root, 'helper-events.jsonl')
-  const launchApplication = { name: 'DSH Computer Use.app', path: '/Applications/DSH Computer Use.app',
+  const launchApplication = { name: 'ARTIFORK Computer Use.app', path: '/Applications/ARTIFORK Computer Use.app',
     icon: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAACXBIWXMAAAPoAAAD6AG1e1JrAAAADElEQVQImWNgZGIGAAAOAAeCcsnOAAAAAElFTkSuQmCC' }
   await writeFile(state, JSON.stringify({ accessibility: false, screenRecording: false, launchApplication }))
   await writeFile(join(root, 'observe-helper'), '')
@@ -89,10 +89,10 @@ it.skipIf(process.platform !== 'darwin')('keeps system requests pending until fr
   expect(await panel.getByRole('region', { name: 'Manage applications computer use can access', exact: true }).count()).toBe(1)
   await expect.poll(() => panel.locator('li img').evaluate((image: HTMLImageElement) => image.naturalWidth)).toBe(1)
   expect(await panel.getByText('/fixture/app', { exact: true }).count()).toBe(0)
-  expect(await accessibility.getByText('DSH Computer Use.app', { exact: true }).count()).toBe(1)
+  expect(await accessibility.getByText('ARTIFORK Computer Use.app', { exact: true }).count()).toBe(1)
   expect(await accessibility.textContent()).toContain('In System Settings, allow')
   expect(await accessibility.textContent()).toContain('to read interface controls, click, and type.')
-  expect(await panel.getByRole('group', { name: 'Screen Recording', exact: true }).getByText('DSH Computer Use.app', { exact: true }).count()).toBe(1)
+  expect(await panel.getByRole('group', { name: 'Screen Recording', exact: true }).getByText('ARTIFORK Computer Use.app', { exact: true }).count()).toBe(1)
   await expect.poll(() => accessibility.locator('img').evaluate((image: HTMLImageElement) => image.naturalWidth)).toBe(1)
   await expect.poll(() => panel.getAttribute('aria-busy')).toBe('false')
   await compareOrRefreshGolden(expected, await captureStableAria(page, '[data-cua-settings]', scaffold.workspaceCwd), webSnapshotMode())
@@ -142,9 +142,9 @@ it.skipIf(process.platform !== 'darwin')('keeps system requests pending until fr
   await panel.getByRole('heading', { name: 'Applications not allowed', exact: true }).waitFor()
   await panel.getByRole('button', { name: 'Allow asking again', exact: true }).click()
   await panel.getByText('Fixture', { exact: true }).waitFor({ state: 'hidden' })
-  const saved = await readFile(join(scaffold.harnessHome, 'profiles/scaffold/cordis.patch.yml'), 'utf8')
+  const saved = await readFile(join(scaffold.artiforkHome, 'profiles/scaffold/cordis.patch.yml'), 'utf8')
   expect(saved).not.toContain('allowedApps:')
-  const files = await readdir(join(scaffold.workspaceCwd, '.dsh-storages'))
+  const files = await readdir(join(scaffold.workspaceCwd, '.artifork-storages'))
   expect(files.some(file => file.startsWith('cua_permissions_') && file.endsWith('.json'))).toBe(true)
   expect((await scaffold.ctx.cuaAccess.applications()).allowedApps).toEqual([])
   const events = (await readFile(audit, 'utf8')).trim().split('\n').map(line => JSON.parse(line) as { event: string; method: string; params: object })

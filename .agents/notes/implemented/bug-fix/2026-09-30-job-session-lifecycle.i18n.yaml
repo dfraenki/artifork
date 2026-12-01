@@ -3,14 +3,14 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write .agents/notes/implemented/bug-fix/2026-09-30-job-session-lifecycle.md
 /agent-note-persist-owned-job-lifecycle-facts:
-  en: 79d83b765acf6e24
-  zh: afe6ea9af6d96d10
+  en: 947abb1f446de7b1
+  zh: 5d72dcf94efb5f49
 /agent-note-persist-owned-job-lifecycle-facts/problem:
   en: b3d0591cc559e466
   zh: aa4c385e84f7eaa1
 /agent-note-persist-owned-job-lifecycle-facts/decision:
-  en: c982a59cbe5202d3
-  zh: 9315962d2e4b8f0a
+  en: 6ba77216f69de734
+  zh: f59a21a3aa83c861
 /agent-note-persist-owned-job-lifecycle-facts/alternatives-considered:
   en: 140cf7152a35bb27
   zh: 001aa96687836914

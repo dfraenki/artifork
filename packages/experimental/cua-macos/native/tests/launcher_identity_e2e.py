@@ -48,7 +48,7 @@ def main():
         for role, application, name in [("owner", bundle, "Code"), ("nested", nested, "Harness Dev")]:
             with (application / "Contents" / "Info.plist").open("wb") as output:
                 plistlib.dump({"CFBundleExecutable": "launcher",
-                              "CFBundleIdentifier": f"dev.dsh.cua.launcher-fixture.{role}-{identity}",
+                              "CFBundleIdentifier": f"dev.artifork.cua.launcher-fixture.{role}-{identity}",
                               "CFBundleName": name, "CFBundleDisplayName": name, "CFBundlePackageType": "APPL",
                               "LSUIElement": True}, output)
             cleanup.callback(subprocess.run, [register, "-u", str(application)], check=True,

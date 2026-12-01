@@ -58,7 +58,7 @@ class ScreenshotModel extends LlmAdapter {
 }
 
 async function load(mode?: string): Promise<{ ctx: Context; root: string; model: ScreenshotModel }> {
-  const root = await mkdtemp(join(tmpdir(), 'dsh-computer-use-mcp-'))
+  const root = await mkdtemp(join(tmpdir(), 'artifork-computer-use-mcp-'))
   roots.push(root)
   const model = new ScreenshotModel()
   const modules = new Map<string, unknown>([
@@ -87,7 +87,7 @@ async function load(mode?: string): Promise<{ ctx: Context; root: string; model:
         reconnect: { initialDelayMs: 20, maxDelayMs: 40, maxAttempts: 2 },
       }
       : name === '@artifork/attachment-local'
-        ? { dshHome: root }
+        ? { artiforkHome: root }
         : name === '@artifork/agent-loop' ? { agents: [] } : {},
   }))))
   const ctx = new Context()

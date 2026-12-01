@@ -3,14 +3,14 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write packages/experimental/liveshare/README.md
 /:
-  en: 01889c844628a948
-  zh: 94366d9239f1c383
+  en: c586f4b678936815
+  zh: f93b1a2c8de83023
 /artifork-experimental-liveshare:
-  en: 6bbd5170330ab423
-  zh: 8c1972a688a2cae2
+  en: ee1de8da59abe527
+  zh: 27deebd099c266cd
 /artifork-experimental-liveshare/summary:
-  en: 5079cf4c5eb1d15a
-  zh: 96b21dd402dfae5c
+  en: af4377aeb7a77293
+  zh: 6f3f9d52afddec56
 /artifork-experimental-liveshare/table-of-contents:
   en: d152484eb41ac6b4
   zh: 405b30feaf48c087
@@ -18,14 +18,14 @@
   en: bbff250eba0f1b89
   zh: 0a618f05cc88ee2b
 /artifork-experimental-liveshare/use-this-package/profile-and-build-requirements:
-  en: 86aa723d77827dca
-  zh: 3cb8774c8c7b1b8c
+  en: c778a23374bd4575
+  zh: 28bfbe07888e4488
 /artifork-experimental-liveshare/use-this-package/default-visibility-and-enabling:
-  en: 5b1b3d1264c2f661
-  zh: 456012494c722869
+  en: 5dd334e9279c3834
+  zh: afabe74c857d7408
 /artifork-experimental-liveshare/use-this-package/owner-configuration:
-  en: 42b24e06e416eb1d
-  zh: 45f7e2003eb3ae2f
+  en: 6ba6328901917a00
+  zh: 75002c261ebd8848
 /artifork-experimental-liveshare/use-this-package/sign-in-and-manage-shares:
   en: a23d0162e0efa6a4
   zh: 0d01659cfeb94640
@@ -33,11 +33,11 @@
   en: f8d810298790cd3a
   zh: 95fcec905f8d41d5
 /artifork-experimental-liveshare/understand-the-implementation:
-  en: 7620555e5da0a2e9
-  zh: 3c40fc8b97004fda
+  en: 1a41f9ca20855909
+  zh: 1b3fa9417ab17882
 /artifork-experimental-liveshare/further-exploration:
-  en: 0570170704bbe5b6
-  zh: 832f86024b26e5b3
+  en: 068aa509ce4f0896
+  zh: 48007fe5a30ef1a9
 /artifork-experimental-liveshare/model-experience:
   en: 3b248c02220df02d
   zh: 9d752fb049a04e83
@@ -45,8 +45,8 @@
   en: 22a9da7d4b23a015
   zh: 5700901ba5f655c8
 /artifork-experimental-liveshare/known-limitations-and-deferred-work:
-  en: 6c4107962a32a8e7
-  zh: 2f4d7970b1ac90de
+  en: 26eea100de8a1d3a
+  zh: 46844c2316d49daa
 /artifork-experimental-liveshare/known-limitations-and-deferred-work/dev-note:
   en: e67f633dc6fe7773
   zh: 8ec3e73528ddb1a6

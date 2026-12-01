@@ -9,7 +9,7 @@ kind: "package-reference"
 
 ## 摘要
 
-本包将目录层的发布决策变成真实的部署与真实的 serverless 结构。`cloudflare_connect` 把 API token 和账户 ID 存入 harness home —— 即 `$DSH_HOME/factory/cloudflare-connection.json`，权限 0600，绝不落在任何 checkout 里 —— 存储前先通过 Cloudflare API v4 验证 token 处于激活状态且恰好能访问该账户。`cloudflare_deploy` 原生执行 `factory_publish` 为已完成应用记录的托管清单：它重新检查每一条发布前置条件（spawn 记录、完成状态、cloudflare 目标、干净的 checkout、web 表面），验证连接，在应用 checkout 内运行安装与构建，然后用 `wrangler pages deploy` 上传构建产物，凭据只通过进程环境变量传递。`factory_remix` 把已完成的应用重构为规范的 Cloudflare Workers 项目 —— 一个包含 `wrangler.jsonc` 清单、带类型的 modules 格式 fetch handler、面向 web 表面的 ASSETS 静态绑定以及独立 dev/deploy 脚本的 `worker/` 目录 —— 并以一次工厂提交落盘。所有机制都是文件、git、HTTP 与子进程操作；本包不含任何模型判断。
+本包将目录层的发布决策变成真实的部署与真实的 serverless 结构。`cloudflare_connect` 把 API token 和账户 ID 存入 harness home —— 即 `$ARTIFORK_HOME/factory/cloudflare-connection.json`，权限 0600，绝不落在任何 checkout 里 —— 存储前先通过 Cloudflare API v4 验证 token 处于激活状态且恰好能访问该账户。`cloudflare_deploy` 原生执行 `factory_publish` 为已完成应用记录的托管清单：它重新检查每一条发布前置条件（spawn 记录、完成状态、cloudflare 目标、干净的 checkout、web 表面），验证连接，在应用 checkout 内运行安装与构建，然后用 `wrangler pages deploy` 上传构建产物，凭据只通过进程环境变量传递。`factory_remix` 把已完成的应用重构为规范的 Cloudflare Workers 项目 —— 一个包含 `wrangler.jsonc` 清单、带类型的 modules 格式 fetch handler、面向 web 表面的 ASSETS 静态绑定以及独立 dev/deploy 脚本的 `worker/` 目录 —— 并以一次工厂提交落盘。所有机制都是文件、git、HTTP 与子进程操作；本包不含任何模型判断。
 
 ## 目录
 
@@ -26,7 +26,7 @@ kind: "package-reference"
 
 ## 理解实现
 
-连接就是 harness home（由 `resolveDshHome` 解析：先 `$DSH_HOME` 再 `~/.dsh`）中的一个普通 JSON 文档，以仅属主权限原子写入，且任何工具输出都从不回显它。验证遵循 API v4 信封契约：`success: false` 时以 API 自身的错误码失败，非激活 token 在账户查询之前就失败，而账户查询必须返回配置的确切 ID。部署管线复用目录层自身的推导 —— `deriveStatus`、`detectSurface` 与已提交的 `PUBLISH_RECORD.json` —— 因此一次部署与目录层对应用状态的判断永远不会分歧。`wrangler` 调用继承进程环境并附加 `CLOUDFLARE_API_TOKEN` 与 `CLOUDFLARE_ACCOUNT_ID`，因此 token 永远不出现在 argv、文件或日志里。重构生成一个独立的 worker 项目：带净化项目名的 `wrangler.jsonc`、含 `/api/health` JSON 路由且回退到 ASSETS 绑定（headless 应用则为 JSON 404）的 `ExportedHandler<Env>` 入口 `index.ts`、带 `wrangler dev` 与 `wrangler deploy` 脚本的私有 package 清单、严格独立 tsconfig，以及一份简短 README。
+连接就是 harness home（由 `resolveArtiforkHome` 解析：先 `$ARTIFORK_HOME` 再 `~/.artifork`）中的一个普通 JSON 文档，以仅属主权限原子写入，且任何工具输出都从不回显它。验证遵循 API v4 信封契约：`success: false` 时以 API 自身的错误码失败，非激活 token 在账户查询之前就失败，而账户查询必须返回配置的确切 ID。部署管线复用目录层自身的推导 —— `deriveStatus`、`detectSurface` 与已提交的 `PUBLISH_RECORD.json` —— 因此一次部署与目录层对应用状态的判断永远不会分歧。`wrangler` 调用继承进程环境并附加 `CLOUDFLARE_API_TOKEN` 与 `CLOUDFLARE_ACCOUNT_ID`，因此 token 永远不出现在 argv、文件或日志里。重构生成一个独立的 worker 项目：带净化项目名的 `wrangler.jsonc`、含 `/api/health` JSON 路由且回退到 ASSETS 绑定（headless 应用则为 JSON 404）的 `ExportedHandler<Env>` 入口 `index.ts`、带 `wrangler dev` 与 `wrangler deploy` 脚本的私有 package 清单、严格独立 tsconfig，以及一份简短 README。
 
 ## 模型体验
 

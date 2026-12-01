@@ -64,7 +64,7 @@ function standInAgent(id: SessionId, cwd: string): Omit<Agent, 'ctx'> {
 }
 
 beforeEach(async ({ onTestFinished }) => {
-  base = realpathSync(mkdtempSync(join(outsideTempWorkspaceParent(), '.dsh-liveshare-policy-')))
+  base = realpathSync(mkdtempSync(join(outsideTempWorkspaceParent(), '.artifork-liveshare-policy-')))
   ctx = new Context()
   disposeAccess = undefined
   onTestFinished(async () => {

@@ -43,6 +43,18 @@ export interface BuildArguments {
 }
 
 /**
+ * Whether the invocation omits the Host and Client aggregate checks.
+ * `ARTIFORK_BUILD_SKIP_AGGREGATE_CHECKS=1` selects it; memory-constrained machines use
+ * it when one aggregate program cannot fit beside the build's parent processes, having
+ * verified both aggregate programs separately. Shipped artifacts still compile in checked mode.
+ * @param environment - Build process environment.
+ * @returns True when the aggregate checks must be skipped.
+ */
+export function skipsAggregateChecks(environment: NodeJS.ProcessEnv = process.env): boolean {
+  return environment.ARTIFORK_BUILD_SKIP_AGGREGATE_CHECKS === '1'
+}
+
+/**
  * Parse the build command line.
  * @param args - Arguments after the script path.
  * @returns The selected scope and requested client build profile.
@@ -91,6 +103,7 @@ export function buildGates(
   scope: BuildScope,
   environment: Readonly<Record<string, string | undefined>> = {},
   serial = false,
+  options: { skipAggregateChecks?: boolean } = {},
 ): Gate[] {
   const env = { ...environment }
   const gates: Gate[] = []
@@ -104,7 +117,7 @@ export function buildGates(
   if (scope === 'typecheck') {
     for (const step of contractSteps(root, 'all')) gates.push(libraryGate(step, step.needs, env))
   }
-  if (scope !== 'artifacts') {
+  if (scope !== 'artifacts' && options.skipAggregateChecks !== true) {
     for (const face of ['host', 'client'] as const) {
       gates.push({
         id: `${face}-check`,
@@ -172,8 +185,9 @@ async function main(): Promise<number> {
     workers: serial ? 1 : Math.min(gates.length, budget),
     source: serial ? '--serial' : describeDefaultParallelism(),
   })
+  const skipAggregateChecks = skipsAggregateChecks()
   if (scope === 'check' || scope === 'typecheck') {
-    const gates = buildGates(root, scope, {}, serial)
+    const gates = buildGates(root, scope, {}, serial, { skipAggregateChecks })
     return runAggregate(name, gates, workers(gates))
   }
 
@@ -181,7 +195,7 @@ async function main(): Promise<number> {
   const clientEnvironment = resolveClientBuildEnvironment(repositoryEnvironment, profile ?? process.env[CLIENT_BUILD_PROFILE_SELECTOR])
   const environment = environmentOverlay(process.env, clientBuildProcessEnvironment(process.env, clientEnvironment))
   rmSync(resolve(root, CLIENT_BUILD_RECORD_PATH), { force: true })
-  const gates = buildGates(root, scope, environment, serial)
+  const gates = buildGates(root, scope, environment, serial, { skipAggregateChecks })
   const exitCode = await runAggregate(name, gates, workers(gates))
   if (exitCode !== 0) return exitCode
   const record = writeClientBuildRecord(root, clientEnvironment)

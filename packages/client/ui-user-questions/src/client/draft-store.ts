@@ -43,7 +43,7 @@ type QuestionDraftActions = {
 export function createQuestionDraftStore(): EngineStoreHandle<QuestionDraftState, QuestionDraftActions> {
   return defineStore({
     init: (): QuestionDraftState => ({ progressByRequest: {} }),
-    persist: 'dsh.user-questions.drafts.v1',
+    persist: 'artifork.user-questions.drafts.v1',
     actions: {
       replace: (draft, requestKey, progress) => {
         draft.progressByRequest[requestKey] = progress

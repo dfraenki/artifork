@@ -40,7 +40,7 @@ function goalFor(criteria: string[]): string {
 let workspace: string
 
 beforeAll(async () => {
-  workspace = await mkdtemp(join(tmpdir(), 'dsh-factory-loop-'))
+  workspace = await mkdtemp(join(tmpdir(), 'artifork-factory-loop-'))
 })
 
 afterAll(async () => {

@@ -30,9 +30,9 @@ const manifest = JSON.parse(readFileSync(new URL('../package.json', import.meta.
   name: string
   publishConfig: { access: string }
   dependencies: Record<string, string>
-  dsh: { bundle: { patch: string } }
+  artifork: { bundle: { patch: string } }
 }
-const patch = yaml.load(readFileSync(new URL(`../${manifest.dsh.bundle.patch}`, import.meta.url), 'utf8'), {
+const patch = yaml.load(readFileSync(new URL(`../${manifest.artifork.bundle.patch}`, import.meta.url), 'utf8'), {
   schema: entryListSchema,
 }) as { insert: Row[] }[]
 const rows = patch[0]?.insert ?? []
@@ -54,7 +54,7 @@ const MODULES: Readonly<Record<string, object>> = {
 
 it('publishes one layer inserting the card service, the card display and both features with their card bodies', () => {
   expect(manifest.publishConfig.access).toBe('public')
-  expect(manifest.dsh.bundle.patch).toBe('./cordis.patch.yml')
+  expect(manifest.artifork.bundle.patch).toBe('./cordis.patch.yml')
   expect(patch).toEqual([{ insert: [
     { id: 'action-cards', name: '@artifork/action-cards' },
     { id: 'client-ui-action-cards', name: '@artifork/client-ui-action-cards' },
@@ -67,7 +67,7 @@ it('publishes one layer inserting the card service, the card display and both fe
 })
 
 it('addresses every row through its own id and switches the shared card service and each feature', async () => {
-  const home = await mkdtemp(join(tmpdir(), 'dsh-personalized-recommendations-'))
+  const home = await mkdtemp(join(tmpdir(), 'artifork-personalized-recommendations-'))
   let owner: Context | undefined
   onTestFinished(async () => { await owner?.fiber.dispose(); await rm(home, { recursive: true, force: true }) })
   const dir = join(home, 'profiles', 'test')
@@ -78,7 +78,7 @@ it('addresses every row through its own id and switches the shared card service 
     const path = join(root, 'node_modules', name)
     await mkdir(path, { recursive: true })
     await writeFile(join(path, 'package.json'), JSON.stringify({
-      name, version: '1.0.0', dsh: { bundle: { patch: './cordis.patch.yml' } },
+      name, version: '1.0.0', artifork: { bundle: { patch: './cordis.patch.yml' } },
     }))
     await writeFile(join(path, 'cordis.patch.yml'), JSON.stringify([{ insert: inserted }]))
   }

@@ -21,8 +21,8 @@ describe('desktop package-set selection', () => {
   })
 
   it('does not select a packaging target when imported as a library', async () => {
-    vi.stubEnv('DSH_DESKTOP_TARGET_PLATFORM', 'linux')
-    vi.stubEnv('DSH_DESKTOP_TARGET_ARCH', 'x64')
+    vi.stubEnv('ARTIFORK_DESKTOP_TARGET_PLATFORM', 'linux')
+    vi.stubEnv('ARTIFORK_DESKTOP_TARGET_ARCH', 'x64')
     vi.resetModules()
     await expect(import('../scripts/prepare-package-set.ts')).resolves.toHaveProperty('prepareDesktopPackageSet')
   })
@@ -157,8 +157,8 @@ it('copies no macOS tarball into the Windows package set', () => {
   }
   const output = join(root, 'output')
   prepareDesktopPackageSet([inputs], output, { platform: 'win32', arch: 'x64' })
-  expect(readdirSync(join(output, DESKTOP_PACKAGES_DIR))).not.toContain('dsh-experimental-cua-macos.tgz')
+  expect(readdirSync(join(output, DESKTOP_PACKAGES_DIR))).not.toContain('artifork-experimental-cua-macos.tgz')
   prepareDesktopPackageSet([inputs], output, { platform: 'darwin', arch: 'arm64' })
-  expect(readFileSync(join(output, DESKTOP_PACKAGES_DIR, 'dsh-experimental-cua-macos.tgz')))
-    .toEqual(readFileSync(join(inputs, 'dsh-experimental-cua-macos.tgz')))
+  expect(readFileSync(join(output, DESKTOP_PACKAGES_DIR, 'artifork-experimental-cua-macos.tgz')))
+    .toEqual(readFileSync(join(inputs, 'artifork-experimental-cua-macos.tgz')))
 })

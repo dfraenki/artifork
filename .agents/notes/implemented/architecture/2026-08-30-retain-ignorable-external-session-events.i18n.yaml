@@ -3,14 +3,14 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write .agents/notes/implemented/architecture/2026-08-30-retain-ignorable-external-session-events.md
 /agent-note-retain-ignorable-session-events-for-external-plugins:
-  en: 09f4f7ee764601c3
-  zh: af6ead8e96015e51
+  en: d216f51cbaf223a2
+  zh: 99f733f9dee7cee3
 /agent-note-retain-ignorable-session-events-for-external-plugins/problem:
   en: d2df1eb3602af45d
   zh: fd162b1c214f1494
 /agent-note-retain-ignorable-session-events-for-external-plugins/decision:
-  en: d101639d19f4b8d0
-  zh: e5c5cb3d1e249a87
+  en: 356f6ca0c84d5b06
+  zh: e9cf2c718e48f5fb
 /agent-note-retain-ignorable-session-events-for-external-plugins/alternatives-considered:
   en: c91cdee1dda42176
   zh: 870dfbda591abb76

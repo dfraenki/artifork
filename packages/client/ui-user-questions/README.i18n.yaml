@@ -3,11 +3,11 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write packages/client/ui-user-questions/README.md
 /:
-  en: 50286bfa65e45456
-  zh: 2347492bb65bd1b4
+  en: 8b1af23d9d1c2811
+  zh: 459076a0aa7376a5
 /artifork-client-ui-user-questions:
-  en: 870984af5e78f3d2
-  zh: c4187eed45a42c20
+  en: 628cbf3b5721806c
+  zh: 4b2f0de36447aa70
 /artifork-client-ui-user-questions/summary:
   en: 1aa6291852d48a08
   zh: 414eed268fb2cf1f
@@ -24,8 +24,8 @@
   en: d51f61aec8981c28
   zh: 9973db6ce3fe6b72
 /artifork-client-ui-user-questions/use-this-package/the-plan-review-card:
-  en: 6b12f1362c614a39
-  zh: 27d9cf54d4cbd5d2
+  en: b781e8a3839376bc
+  zh: 142f95b56e0389b6
 /artifork-client-ui-user-questions/use-this-package/failure-and-recovery:
   en: d4f1dee7e7ff1d15
   zh: 6fb56ad50ca6851c
@@ -33,23 +33,23 @@
   en: 77e1b2585acdf67b
   zh: d433ec185c6b8f57
 /artifork-client-ui-user-questions/understand-the-implementation/reopening-a-panel:
-  en: 4350f2fbc41f6c86
-  zh: a11ef5e97d0c936e
+  en: 486743b21c70c89f
+  zh: 6f7c78727cc43ae5
 /artifork-client-ui-user-questions/understand-the-implementation/intent-surface-election:
   en: 126a889edbc42edd
   zh: 7e08968cd61d42a2
 /artifork-client-ui-user-questions/understand-the-implementation/copy-and-locale:
-  en: 00b3f92cdad70faf
-  zh: ab672ddc2faef857
+  en: fb492be5a6d56d7b
+  zh: b109a6a473bc130c
 /artifork-client-ui-user-questions/further-exploration:
-  en: dc98d242987579a3
-  zh: a193b9f33a197089
+  en: 40850a070f78b2d3
+  zh: 511cb310f80ca2f7
 /artifork-client-ui-user-questions/model-experience:
-  en: 198421eb8ed8923f
-  zh: 84f719be6e6dfe62
+  en: a1b7410a48068c25
+  zh: c2aba079f00cae73
 /artifork-client-ui-user-questions/model-experience/kv-cache-effect:
-  en: 1032ba29b7d7f9d7
-  zh: 01f1dbf4c2164fd2
+  en: df8b3005d0971aa8
+  zh: 02211c1a4a803502
 /artifork-client-ui-user-questions/known-limitations-and-deferred-work:
   en: d61767a407077aaf
   zh: 891e7bffa61f3017

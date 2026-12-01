@@ -10,7 +10,7 @@ import { MCP_ROUTE_PATH } from '../src/protocol.ts'
 let workspace: string
 
 beforeAll(async () => {
-  workspace = await mkdtemp(join(tmpdir(), 'dsh-factory-mcp-tool-'))
+  workspace = await mkdtemp(join(tmpdir(), 'artifork-factory-mcp-tool-'))
 })
 
 afterAll(async () => {

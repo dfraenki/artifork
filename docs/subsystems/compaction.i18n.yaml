@@ -3,20 +3,20 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write docs/subsystems/compaction.md
 /compaction:
-  en: 2b372c8f979dfc0e
-  zh: 818c50976481b90b
+  en: d52ac2e311342690
+  zh: bbce672426077b98
 /compaction/the-compaction-session-events:
-  en: d75f269862cae453
-  zh: 6fa517ce15e1b491
+  en: 9e339f1e1251f59d
+  zh: 74b1ee7ad51a8d7d
 /compaction/image-offload:
-  en: 19632b674911826b
-  zh: b29ef7ff4ae58e58
+  en: 1044a495529507e4
+  zh: 23925f1ba8cfcc89
 /compaction/compactionresult:
   en: 9dde333b53c14f24
   zh: 8959aafefc55f9a4
 /compaction/the-service:
-  en: fd934cae415caf2a
-  zh: 58378bd768e6f820
+  en: 3812a6a0ac00891b
+  zh: 092b4157961fce97
 /compaction/tool-result-pruning-outcomes:
   en: 27091b0a3d454575
   zh: e22431e27e1349f2

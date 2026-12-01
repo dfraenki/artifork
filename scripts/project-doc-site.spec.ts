@@ -28,7 +28,7 @@ afterEach(() => {
 })
 
 function fixture(): { root: string; pages: DocsPage[] } {
-  const root = mkdtempSync(join(tmpdir(), 'dsh-doc-site-'))
+  const root = mkdtempSync(join(tmpdir(), 'artifork-doc-site-'))
   roots.push(root)
   mkdirSync(join(root, 'docs'), { recursive: true })
   mkdirSync(join(root, 'packages'), { recursive: true })
@@ -76,7 +76,7 @@ describe('documentation site build', () => {
     { mode: 'SPA', mpa: false, expectedMpa: undefined },
     { mode: 'MPA', mpa: true, expectedMpa: 'true' },
   ])('$mode build removes stale output before writing', async ({ mpa, expectedMpa }) => {
-    const root = mkdtempSync(join(tmpdir(), 'dsh-doc-build-'))
+    const root = mkdtempSync(join(tmpdir(), 'artifork-doc-build-'))
     roots.push(root)
     const outDir = join(root, '.dist')
     const stale = join(outDir, 'stale.md')
@@ -91,8 +91,8 @@ describe('documentation site build', () => {
   })
 
   it('refuses to remove the site root or an outside directory', () => {
-    const root = mkdtempSync(join(tmpdir(), 'dsh-doc-build-root-'))
-    const outside = mkdtempSync(join(tmpdir(), 'dsh-doc-build-outside-'))
+    const root = mkdtempSync(join(tmpdir(), 'artifork-doc-build-root-'))
+    const outside = mkdtempSync(join(tmpdir(), 'artifork-doc-build-outside-'))
     roots.push(root, outside)
     writeFileSync(join(root, 'keep'), 'root\n')
     writeFileSync(join(outside, 'keep'), 'outside\n')
@@ -108,8 +108,8 @@ describe('documentation site build', () => {
   })
 
   it('unlinks a link-shaped output without removing its target', () => {
-    const root = mkdtempSync(join(tmpdir(), 'dsh-doc-build-link-root-'))
-    const outside = mkdtempSync(join(tmpdir(), 'dsh-doc-build-link-target-'))
+    const root = mkdtempSync(join(tmpdir(), 'artifork-doc-build-link-root-'))
+    const outside = mkdtempSync(join(tmpdir(), 'artifork-doc-build-link-target-'))
     roots.push(root, outside)
     const outDir = join(root, '.dist')
     const keep = join(outside, 'keep')
@@ -123,8 +123,8 @@ describe('documentation site build', () => {
   })
 
   it('refuses output whose nearest existing parent resolves outside the site root', () => {
-    const root = mkdtempSync(join(tmpdir(), 'dsh-doc-build-parent-link-root-'))
-    const outside = mkdtempSync(join(tmpdir(), 'dsh-doc-build-parent-link-target-'))
+    const root = mkdtempSync(join(tmpdir(), 'artifork-doc-build-parent-link-root-'))
+    const outside = mkdtempSync(join(tmpdir(), 'artifork-doc-build-parent-link-target-'))
     roots.push(root, outside)
     const linkedParent = join(root, 'linked')
     const outDir = join(linkedParent, 'missing', '.dist')
@@ -154,7 +154,7 @@ describe('publishableImage', () => {
     // Publication copies the bytes onto the site, so a reference reaching a
     // build-machine file must not be treated as an image the repository owns.
     const { root } = fixture()
-    const outside = mkdtempSync(join(tmpdir(), 'dsh-doc-site-outside-'))
+    const outside = mkdtempSync(join(tmpdir(), 'artifork-doc-site-outside-'))
     roots.push(outside)
     writeFileSync(join(outside, 'secret.png'), 'not really a png\n')
     symlinkSync(join(outside, 'secret.png'), join(root, 'packages/linked.png'))
@@ -192,7 +192,7 @@ describe('rewriteMarkdown', () => {
       repositoryRef: 'abc123',
     })).toBe(
       '[B](./reference/b.md#part) '
-      + '[source](https://github.com/deepseek-ai/deepseek-harness/blob/abc123/packages/tool.ts#L2) '
+      + '[source](https://github.com/dfraenki/artifork-harness/blob/abc123/packages/tool.ts#L2) '
       + '[web](https://example.com)\n',
     )
   })
@@ -218,7 +218,7 @@ describe('rewriteMarkdown', () => {
       pages,
       repoRoot: root,
       repositoryRef: 'abc123',
-    })).toBe('![logo](https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/abc123/packages/logo.svg)\n')
+    })).toBe('![logo](https://raw.githubusercontent.com/deepseek-ai/artifork-harness/abc123/packages/logo.svg)\n')
   })
 
   it('hands an image to the placer and uses the URL it returns', () => {
@@ -297,7 +297,7 @@ describe('rewriteMarkdown', () => {
       repositoryRef: 'abc123',
     })).toBe(
       '[title](./reference/b.md "b.md") '
-      + '[escaped](https://github.com/deepseek-ai/deepseek-harness/blob/abc123/docs/x(y).md)\n',
+      + '[escaped](https://github.com/dfraenki/artifork-harness/blob/abc123/docs/x(y).md)\n',
     )
   })
 
@@ -361,7 +361,7 @@ describe('docsPages locale routes', () => {
       expect(projected).toContain('layout: false')
       expect(projected).toContain('http-equiv: refresh')
       expect(projected).toContain('content: 0; url=./guide/quickstart')
-      expect(projected).not.toContain('# DeepSeek Harness')
+      expect(projected).not.toContain('# Artifork')
     }
   })
 
@@ -437,9 +437,9 @@ describe('docsPages locale routes', () => {
 
   it('places the shared todo fragment alias on the translated todo section', () => {
     const catalog = readFileSync(resolve(repositoryRoot, 'docs/tool-catalog.zh.md'), 'utf8')
-    expect(catalog.match(/<a id="deepseek-aidsh-tool-todo"><\/a>/g)).toHaveLength(1)
+    expect(catalog.match(/<a id="artifork-tool-todo"><\/a>/g)).toHaveLength(1)
     expect(catalog).toContain(
-      '<a id="deepseek-aidsh-tool-todo"></a>\n\n## `@artifork/tool-todo`',
+      '<a id="artifork-tool-todo"></a>\n\n## `@artifork/tool-todo`',
     )
   })
 
@@ -621,7 +621,7 @@ describe('projectedPageContent', () => {
   })
 
   it('drops the repository badge every page links from its footer', () => {
-    const badge = '[![](https://img.shields.io/badge/powered_by-dsh-4D6BFE?style=flat-square)](https://github.com/deepseek-ai/deepseek-harness)'
+    const badge = '[![](https://img.shields.io/badge/powered_by-artifork-4D6BFE?style=flat-square)](https://github.com/dfraenki/artifork-harness)'
     expect(projectedPageContent(`# Guide\n\nBody.\n\n${badge}\n`, page('zh-guide')))
       .toBe('# Guide\n\nBody.\n')
   })
@@ -647,7 +647,7 @@ describe('rawMarkdownPageContent', () => {
   })
 
   it('drops the language switcher and repository badge like the rendered site', () => {
-    const badge = '[![](https://img.shields.io/badge/powered_by-dsh-4D6BFE?style=flat-square)](https://github.com/deepseek-ai/deepseek-harness)'
+    const badge = '[![](https://img.shields.io/badge/powered_by-artifork-4D6BFE?style=flat-square)](https://github.com/dfraenki/artifork-harness)'
     expect(rawMarkdownPageContent(`# Guide\n\nEnglish | [中文](./x)\n\nBody.\n\n${badge}\n`, 'docs/guide.md'))
       .toBe('# Guide\n\nBody.\n')
   })
@@ -662,7 +662,7 @@ describe('rawMarkdownPageContent', () => {
 
 describe('emitRawMarkdownPages', () => {
   function mirrorDir(): string {
-    const out = mkdtempSync(join(tmpdir(), 'dsh-doc-mirror-'))
+    const out = mkdtempSync(join(tmpdir(), 'artifork-doc-mirror-'))
     roots.push(out)
     return out
   }
@@ -760,7 +760,7 @@ describe('raw Markdown projection of the published manifest', () => {
   // Coverage instrumentation on a loaded CI runner stretches the full-manifest
   // emission and the 181-file link walk past vitest's 5s default.
   beforeAll(() => {
-    mirror = mkdtempSync(join(tmpdir(), 'dsh-doc-mirror-real-'))
+    mirror = mkdtempSync(join(tmpdir(), 'artifork-doc-mirror-real-'))
     emitRawMarkdownPages(mirror, { pages: docsPages, repoRoot: repositoryRoot, repositoryRef: 'master' })
   }, 60_000)
 
@@ -778,7 +778,7 @@ describe('raw Markdown projection of the published manifest', () => {
     for (const route of ['index.md', 'en/index.md']) {
       const home = new TextDecoder().decode(readFileSync(join(mirror, route)))
       expect(home.startsWith('---'), route).toBe(false)
-      expect(home, route).toContain('# DeepSeek Harness')
+      expect(home, route).toContain('# Artifork')
     }
   })
 
@@ -815,7 +815,7 @@ function relativeTargets(markdown: string): string[] {
 }
 
 describe('llmsTxt', () => {
-  const site = { base: '/x/', title: 'DeepSeek Harness', description: '插件化 SDK' }
+  const site = { base: '/x/', title: 'Artifork', description: '插件化 SDK' }
 
   it('lists every sidebar page as a base-prefixed raw-Markdown link', () => {
     const text = llmsTxt(site)
@@ -833,7 +833,7 @@ describe('llmsTxt', () => {
 
   it('carries the site identity and the raw-Markdown convention', () => {
     const text = llmsTxt(site)
-    expect(text.startsWith('# DeepSeek Harness\n')).toBe(true)
+    expect(text.startsWith('# Artifork\n')).toBe(true)
     expect(text).toContain('> 插件化 SDK')
     expect(text).toMatch(/`\.md`/)
   })

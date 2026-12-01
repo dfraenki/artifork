@@ -11,27 +11,27 @@ import type { PluginTab } from '../src/client/tab-ledger.ts'
 import type { ConfigLedger } from '../src/client/config-ledger.ts'
 import { installable, offeredRegistries, packageView, PluginManagerController, rowKey, sortPackages, updateCandidate } from '../src/client/manager-store.ts'
 
-const INCOMPATIBLE = { name: 'dsh-late', version: '2.0.0', runtimeVersion: '0.1.0', requirements: { '@artifork/cli': '^0.2.0' } }
+const INCOMPATIBLE = { name: 'artifork-late', version: '2.0.0', runtimeVersion: '0.1.0', requirements: { '@artifork/cli': '^0.2.0' } }
 const ROW_ENTRY = 'include:sidebar' as PluginEntryId
 
 const BUNDLE: BundleInfo = {
-  name: 'dsh-better-sidebar',
+  name: 'artifork-better-sidebar',
   official: false,
   availability: 'profile',
   version: '0.16.0',
   description: 'A sidebar.',
   enabled: false,
   installed: true,
-  source: 'dsh-better-sidebar@^0.16.0',
+  source: 'artifork-better-sidebar@^0.16.0',
   optional: false,
   removable: true,
   updatable: false,
-  rows: [{ rowId: 'sidebar', moduleName: 'dsh-better-sidebar', entryId: ROW_ENTRY }, { rowId: 'theme', moduleName: 'dsh-better-sidebar/theme' }],
+  rows: [{ rowId: 'sidebar', moduleName: 'artifork-better-sidebar', entryId: ROW_ENTRY }, { rowId: 'theme', moduleName: 'artifork-better-sidebar/theme' }],
   overrides: [],
 }
 
 const PLUGINS: PluginInfo[] = [
-  { entryId: ROW_ENTRY, moduleName: 'dsh-better-sidebar', enabled: true, fiberPhase: 'active', patchId: 'sidebar' },
+  { entryId: ROW_ENTRY, moduleName: 'artifork-better-sidebar', enabled: true, fiberPhase: 'active', patchId: 'sidebar' },
   { entryId: 'include:core' as PluginEntryId, moduleName: '@artifork/base', enabled: true, fiberPhase: 'active', readOnlyReason: 'management-required' },
 ]
 
@@ -43,16 +43,16 @@ const CORP = 'https://npm.corp.example/'
 const REGISTRIES = { registry: null, fallbackRegistries: [MIRROR], resolved: OFFICIAL }
 
 /** What the check answers for a registry name. */
-const INSPECTED = { status: 'accepted' as const, kind: 'registry' as const, name: 'dsh-better-sidebar', version: '1.0.0', bundle: true, registry: null }
+const INSPECTED = { status: 'accepted' as const, kind: 'registry' as const, name: 'artifork-better-sidebar', version: '1.0.0', bundle: true, registry: null }
 
-const APPLIED: ChangeResult = { changed: true, application: 'applied', stage: 'enable', target: 'dsh-better-sidebar' }
+const APPLIED: ChangeResult = { changed: true, application: 'applied', stage: 'enable', target: 'artifork-better-sidebar' }
 
 /** A change the Host could not apply, with the refusal it names. */
 function failed(
   error?: ManagementError, packageResult?: ChangeResult['packageResult'], facts: Pick<ChangeResult, 'stage' | 'enabled'> = { stage: 'install' },
 ): ChangeResult {
   return {
-    changed: false, application: 'failed', target: 'dsh-better-sidebar', ...facts,
+    changed: false, application: 'failed', target: 'artifork-better-sidebar', ...facts,
     ...error === undefined ? {} : { error }, ...packageResult === undefined ? {} : { packageResult },
   }
 }
@@ -89,7 +89,7 @@ function bench(overrides: Partial<Record<string, ReturnType<typeof vi.fn>>> = {}
     listPlugins: vi.fn(() => Promise.resolve(ok(PLUGINS))),
     inspect: vi.fn(() => Promise.resolve(ok(INSPECTED))),
     registries: vi.fn(() => Promise.resolve(ok(REGISTRIES))),
-    installBundle: vi.fn(() => Promise.resolve(ok({ ...APPLIED, bundle: 'dsh-new' }))),
+    installBundle: vi.fn(() => Promise.resolve(ok({ ...APPLIED, bundle: 'artifork-new' }))),
     waitForInstall: vi.fn(() => Promise.resolve(refused('gateway/internal', 'offline'))),
     cancelInstall: vi.fn(() => Promise.resolve(ok({ status: 'cancelled' }))),
     removeBundle: vi.fn(() => Promise.resolve(ok(APPLIED))),
@@ -131,11 +131,11 @@ describe('packageView', () => {
 
   it('joins a bundle with the entries its rows run as', () => {
     expect(packageView(BUNDLE, PLUGINS)).toEqual({
-      name: 'dsh-better-sidebar', version: '0.16.0', description: 'A sidebar.', source: 'dsh-better-sidebar@^0.16.0',
+      name: 'artifork-better-sidebar', version: '0.16.0', description: 'A sidebar.', source: 'artifork-better-sidebar@^0.16.0',
       installed: true, official: false, availability: 'profile', optional: false, removable: true, updatable: false, enabled: false,
       rows: [
-        { rowId: 'sidebar', moduleName: 'dsh-better-sidebar', entryId: ROW_ENTRY, enabled: true, phase: 'active' },
-        { rowId: 'theme', moduleName: 'dsh-better-sidebar/theme', enabled: false, phase: null },
+        { rowId: 'sidebar', moduleName: 'artifork-better-sidebar', entryId: ROW_ENTRY, enabled: true, phase: 'active' },
+        { rowId: 'theme', moduleName: 'artifork-better-sidebar/theme', enabled: false, phase: null },
       ],
     })
     // A row the inventory no longer lists, a protected row, and a bundle the Host cannot read.
@@ -159,14 +159,14 @@ describe('packageView', () => {
 describe('sortPackages', () => {
   it('orders packages by the short name a person reads, not by the Host order or enablement', async () => {
     const plain = { enabled: true, installed: true, official: false, availability: 'profile' as const, optional: false, removable: true, updatable: false, rows: [], overrides: [] }
-    const zeta: BundleInfo = { ...plain, name: 'dsh-zeta' }
-    const alpha: BundleInfo = { ...plain, name: '@acme/dsh-alpha', enabled: false }
+    const zeta: BundleInfo = { ...plain, name: 'artifork-zeta' }
+    const alpha: BundleInfo = { ...plain, name: '@acme/artifork-alpha', enabled: false }
     const views = [zeta, BUNDLE, alpha].map(bundle => packageView(bundle, PLUGINS))
-    expect(sortPackages(views).map(pkg => pkg.name)).toEqual(['@acme/dsh-alpha', 'dsh-better-sidebar', 'dsh-zeta'])
+    expect(sortPackages(views).map(pkg => pkg.name)).toEqual(['@acme/artifork-alpha', 'artifork-better-sidebar', 'artifork-zeta'])
     // The store lists what it read in that order, whatever the Host's order.
     const { state, controller } = bench({ listBundles: vi.fn(() => Promise.resolve(ok([zeta, BUNDLE, alpha]))) })
     await controller.load()
-    expect(state().packages.map(pkg => pkg.name)).toEqual(['@acme/dsh-alpha', 'dsh-better-sidebar', 'dsh-zeta'])
+    expect(state().packages.map(pkg => pkg.name)).toEqual(['@acme/artifork-alpha', 'artifork-better-sidebar', 'artifork-zeta'])
   })
 })
 
@@ -595,24 +595,24 @@ describe('PluginManagerController', () => {
 
   it('installs a Discover spec through the dialog, asking its registry first, and reopens a hidden installation instead', async () => {
     const gate = deferred<ReturnType<typeof ok<ChangeResult>>>()
-    const installBundle = vi.fn((): Promise<ReturnType<typeof ok<ChangeResult>>> => Promise.resolve(ok({ ...APPLIED, bundle: 'dsh-other' })))
+    const installBundle = vi.fn((): Promise<ReturnType<typeof ok<ChangeResult>>> => Promise.resolve(ok({ ...APPLIED, bundle: 'artifork-other' })))
       .mockReturnValueOnce(gate.promise)
     const { plugins, face, state, controller, started, track } = bench({ installBundle })
     await controller.load()
-    face.installFrom({ spec: 'dsh-new@1.0.0', registry: 'https://r.example/', title: 'New', version: '1.0.0' })
+    face.installFrom({ spec: 'artifork-new@1.0.0', registry: 'https://r.example/', title: 'New', version: '1.0.0' })
     expect(track).not.toHaveBeenCalledWith('plugin_add_button_click', {})
-    expect(state().install).toMatchObject({ open: true, spec: 'dsh-new@1.0.0', confirmed: { title: 'New', version: '1.0.0' }, registry: { kind: 'custom', url: 'https://r.example/' } })
+    expect(state().install).toMatchObject({ open: true, spec: 'artifork-new@1.0.0', confirmed: { title: 'New', version: '1.0.0' }, registry: { kind: 'custom', url: 'https://r.example/' } })
     await started()
-    expect(plugins.inspect).toHaveBeenCalledWith('dsh-new@1.0.0', { registry: 'https://r.example/' }, expect.any(AbortSignal))
+    expect(plugins.inspect).toHaveBeenCalledWith('artifork-new@1.0.0', { registry: 'https://r.example/' }, expect.any(AbortSignal))
     face.closeInstall()
-    face.installFrom({ spec: 'dsh-other@2.0.0', title: 'Other', version: '2.0.0' })
-    expect(state().install).toMatchObject({ open: true, spec: 'dsh-new@1.0.0' })
-    gate.resolve(ok({ ...APPLIED, bundle: 'dsh-new' }))
+    face.installFrom({ spec: 'artifork-other@2.0.0', title: 'Other', version: '2.0.0' })
+    expect(state().install).toMatchObject({ open: true, spec: 'artifork-new@1.0.0' })
+    gate.resolve(ok({ ...APPLIED, bundle: 'artifork-new' }))
     await vi.waitFor(() => { expect(state().install.requestId).toBeUndefined() })
     face.closeInstall()
-    face.installFrom({ spec: 'dsh-other@2.0.0', title: 'Other', version: '2.0.0' })
-    expect(state().install).toMatchObject({ open: true, spec: 'dsh-other@2.0.0', registry: { kind: 'offered', registry: null } })
-    await vi.waitFor(() => { expect(plugins.inspect).toHaveBeenLastCalledWith('dsh-other@2.0.0', { registry: null }, expect.any(AbortSignal)) })
+    face.installFrom({ spec: 'artifork-other@2.0.0', title: 'Other', version: '2.0.0' })
+    expect(state().install).toMatchObject({ open: true, spec: 'artifork-other@2.0.0', registry: { kind: 'offered', registry: null } })
+    await vi.waitFor(() => { expect(plugins.inspect).toHaveBeenLastCalledWith('artifork-other@2.0.0', { registry: null }, expect.any(AbortSignal)) })
     await vi.waitFor(() => { expect(state().install.phase).toBe('done') })
     expect(installBundle).toHaveBeenCalledTimes(2)
   })
@@ -625,46 +625,46 @@ describe('PluginManagerController', () => {
     expect(plugins.inspect).not.toHaveBeenCalled()
     face.openInstall()
     expect(state().install).toMatchObject({ open: true, spec: '', phase: 'idle', inputError: null, subject: null })
-    face.editInstallSpec('  dsh-new ')
+    face.editInstallSpec('  artifork-new ')
     face.runInstall()
     face.runInstall()
     expect(state().install.phase).toBe('checking')
     // Neither typing nor a second run reaches the Host while it checks.
     face.editInstallSpec('other')
-    expect(state().install.spec).toBe('  dsh-new ')
+    expect(state().install.spec).toBe('  artifork-new ')
     await vi.waitFor(() => { expect(plugins.inspect).toHaveBeenCalledTimes(1) })
-    expect(plugins.inspect).toHaveBeenCalledWith('dsh-new', { registry: null }, expect.any(AbortSignal))
+    expect(plugins.inspect).toHaveBeenCalledWith('artifork-new', { registry: null }, expect.any(AbortSignal))
     const requestId = await started()
-    expect(state().install.subject).toEqual({ spec: 'dsh-new', ...INSPECTED })
+    expect(state().install.subject).toEqual({ spec: 'artifork-new', ...INSPECTED })
     expect(plugins.installBundle).toHaveBeenCalledTimes(1)
-    expect(plugins.installBundle).toHaveBeenCalledWith('dsh-new', { enabled: false, requestId, registry: null })
+    expect(plugins.installBundle).toHaveBeenCalledWith('artifork-new', { enabled: false, requestId, registry: null })
     // The Host's acknowledgement makes the run stoppable; a chunk of another request is not this run's.
     controller.installProgress({ requestId, phase: 'installing' })
     expect(state().install.phase).toBe('running')
     controller.appendLog({ requestId: 'other' as PluginInstallRequestId, jobId: 'j1', argv: [], cwd: '/p', stream: 'stdout', text: 'x' })
     expect(state().install.runs).toEqual([])
-    const argv = ['pnpm', 'add', 'dsh-new']
+    const argv = ['pnpm', 'add', 'artifork-new']
     controller.appendLog({ requestId, jobId: 'j1', argv, cwd: '/p', stream: 'stdout', text: 'Progress\n' })
     // A second run of the same install is its own terminal; a later chunk lands on the run it names.
     controller.appendLog({ requestId, jobId: 'j2', argv: ['pnpm', 'remove', 'lib'], cwd: '/p', stream: 'stdout', text: '- lib\n', exitCode: 0 })
     controller.appendLog({ requestId, jobId: 'j1', argv, cwd: '/p', stream: 'stderr', text: 'Done\n' })
     expect(state().install.runs).toEqual([
-      { jobId: 'j1', command: 'pnpm add dsh-new', cwd: '/p', output: 'Progress\nDone\n' },
+      { jobId: 'j1', command: 'pnpm add artifork-new', cwd: '/p', output: 'Progress\nDone\n' },
       { jobId: 'j2', command: 'pnpm remove lib', cwd: '/p', output: '- lib\n', exitCode: 0 },
     ])
     face.toggleInstallDetails()
     expect(state().install.detailsOpen).toBe(true)
-    gate.resolve(ok({ ...APPLIED, bundle: 'dsh-new', version: '1.0.0' }))
+    gate.resolve(ok({ ...APPLIED, bundle: 'artifork-new', version: '1.0.0' }))
     await vi.waitFor(() => { expect(state().install.phase).toBe('done') })
-    expect(state().install).toMatchObject({ installed: 'dsh-new', installedVersion: '1.0.0', restartRequired: false, detailsOpen: true })
+    expect(state().install).toMatchObject({ installed: 'artifork-new', installedVersion: '1.0.0', restartRequired: false, detailsOpen: true })
     // The answer and the log travel over separate transports: the settled dialog keeps a trailing chunk of a
     // known run, and a run whose first chunk arrived after the answer settles with the outcome, not as running.
     controller.appendLog({ requestId, jobId: 'j1', argv, cwd: '/p', stream: 'stdout', text: '', exitCode: 0 })
     controller.appendLog({ requestId, jobId: 'j3', argv, cwd: '/p', stream: 'stdout', text: 'late diagnostic' })
     expect(state().install.runs).toEqual([
-      { jobId: 'j1', command: 'pnpm add dsh-new', cwd: '/p', output: 'Progress\nDone\n', exitCode: 0 },
+      { jobId: 'j1', command: 'pnpm add artifork-new', cwd: '/p', output: 'Progress\nDone\n', exitCode: 0 },
       { jobId: 'j2', command: 'pnpm remove lib', cwd: '/p', output: '- lib\n', exitCode: 0 },
-      { jobId: 'j3', command: 'pnpm add dsh-new', cwd: '/p', output: 'late diagnostic', exitCode: null },
+      { jobId: 'j3', command: 'pnpm add artifork-new', cwd: '/p', output: 'late diagnostic', exitCode: null },
     ])
     await vi.waitFor(() => { expect(plugins.listBundles).toHaveBeenCalledTimes(2) })
     // Cancelling from the finished screen does nothing, nor does the Host's late progress; a new spec after it starts over.
@@ -683,7 +683,7 @@ describe('PluginManagerController', () => {
       listBundles: vi.fn(() => Promise.resolve(ok([BUNDLE, shipped]))),
       inspect: vi.fn()
         .mockResolvedValueOnce(ok({ status: 'refused', problem: 'not-found', reason: 'E404', registries: [null, MIRROR] }))
-        .mockResolvedValueOnce(ok({ status: 'refused', problem: 'not-a-bundle', reason: 'plain declares no dsh.bundle' }))
+        .mockResolvedValueOnce(ok({ status: 'refused', problem: 'not-a-bundle', reason: 'plain declares no artifork.bundle' }))
         .mockResolvedValueOnce(refused('gateway/internal', 'offline')),
     })
     await controller.load()
@@ -692,7 +692,7 @@ describe('PluginManagerController', () => {
     face.runInstall()
     expect(plugins.inspect).not.toHaveBeenCalled()
     expect(state().install).toMatchObject({ phase: 'idle', inputError: { problem: 'already-installed', reason: BUNDLE.name } })
-    // A bundle the installation supplies upgrades with DSH instead.
+    // A bundle the installation supplies upgrades with ARTIFORK instead.
     face.editInstallSpec(shipped.name)
     face.runInstall()
     expect(state().install).toMatchObject({ phase: 'idle', inputError: { problem: 'shipped', reason: shipped.name } })
@@ -705,7 +705,7 @@ describe('PluginManagerController', () => {
     expect(plugins.installBundle).not.toHaveBeenCalled()
     face.editInstallSpec('plain')
     face.runInstall()
-    await vi.waitFor(() => { expect(state().install.inputError).toEqual({ problem: 'not-a-bundle', reason: 'plain declares no dsh.bundle' }) })
+    await vi.waitFor(() => { expect(state().install.inputError).toEqual({ problem: 'not-a-bundle', reason: 'plain declares no artifork.bundle' }) })
     // A refused answer, rather than a refused spec, reads as unknown with the transport's words.
     face.editInstallSpec('x')
     face.runInstall()
@@ -795,13 +795,13 @@ describe('PluginManagerController', () => {
     })
     await controller.load()
     face.openInstall()
-    face.editInstallSpec('dsh-x')
+    face.editInstallSpec('artifork-x')
     face.runInstall()
     await vi.waitFor(() => { expect(plugins.inspect).toHaveBeenCalledOnce() })
     const checkSignal = (plugins.inspect.mock.calls[0] as unknown[])[2] as AbortSignal
     face.cancelInstall()
     expect(checkSignal.aborted).toBe(true)
-    expect(state().install).toMatchObject({ open: true, phase: 'idle', spec: 'dsh-x', inputError: null })
+    expect(state().install).toMatchObject({ open: true, phase: 'idle', spec: 'artifork-x', inputError: null })
     // The settlement of the dropped check changes nothing.
     inspectGate.resolve(ok(INSPECTED))
     await Promise.resolve()
@@ -815,12 +815,12 @@ describe('PluginManagerController', () => {
     expect((plugins.inspect.mock.calls[1] as unknown[])[2]).toMatchObject({ aborted: true })
     // From the failed screen the same control goes back to the spec.
     face.openInstall()
-    face.editInstallSpec('dsh-x')
+    face.editInstallSpec('artifork-x')
     face.runInstall()
     await vi.waitFor(() => { expect(state().install.phase).toBe('failed') })
     expect(state().install.failure).toEqual({ reason: 'ERR', code: 'operation-error', kind: 'network', stage: 'install' })
     face.cancelInstall()
-    expect(state().install).toMatchObject({ open: true, phase: 'idle', spec: 'dsh-x', failure: null, subject: null })
+    expect(state().install).toMatchObject({ open: true, phase: 'idle', spec: 'artifork-x', failure: null, subject: null })
   })
 
   it('asks the Host to stop a run, keeps the spec once it confirms, and forgets the stopped run', async () => {
@@ -1159,8 +1159,8 @@ describe('PluginManagerController', () => {
   it('enables what a finished install added from its screen, closes, and marks it in the list', async () => {
     const { plugins, face, state, controller } = bench({
       installBundle: vi.fn()
-        .mockResolvedValueOnce(ok({ ...APPLIED, bundle: 'dsh-a' }))
-        .mockResolvedValueOnce(ok({ ...APPLIED, bundle: 'dsh-a' }))
+        .mockResolvedValueOnce(ok({ ...APPLIED, bundle: 'artifork-a' }))
+        .mockResolvedValueOnce(ok({ ...APPLIED, bundle: 'artifork-a' }))
         .mockResolvedValueOnce(ok({ ...APPLIED, application: 'overridden' })),
       setBundleEnabled: vi.fn()
         .mockResolvedValueOnce(ok({ ...APPLIED, application: 'restart-required' }))
@@ -1170,31 +1170,31 @@ describe('PluginManagerController', () => {
     face.enableInstalled()
     expect(plugins.setBundleEnabled).not.toHaveBeenCalled()
     face.openInstall()
-    face.editInstallSpec('dsh-a')
+    face.editInstallSpec('artifork-a')
     face.runInstall()
     await vi.waitFor(() => { expect(state().install.phase).toBe('done') })
     face.enableInstalled()
     face.enableInstalled()
     expect(state().install.enabling).toBe(true)
     await vi.waitFor(() => { expect(state().install.open).toBe(false) })
-    expect(plugins.setBundleEnabled).toHaveBeenCalledExactlyOnceWith('dsh-a', true)
+    expect(plugins.setBundleEnabled).toHaveBeenCalledExactlyOnceWith('artifork-a', true)
     // A restart it waits for is said in passing; the list marks it.
-    expect(state().notice).toEqual({ kind: 'restart', packageName: 'dsh-a', seq: 1 })
-    expect(state().highlight).toBe('dsh-a')
+    expect(state().notice).toEqual({ kind: 'restart', packageName: 'artifork-a', seq: 1 })
+    expect(state().highlight).toBe('artifork-a')
     face.clearHighlight()
     face.clearHighlight()
     expect(state().highlight).toBeNull()
 
     // A refusal toasts it and still closes.
     face.openInstall()
-    face.editInstallSpec('dsh-a')
+    face.editInstallSpec('artifork-a')
     face.runInstall()
     await vi.waitFor(() => { expect(state().install.phase).toBe('done') })
     face.enableInstalled()
     await vi.waitFor(() => { expect(state().install.open).toBe(false) })
     expect(plugins.setBundleEnabled).toHaveBeenCalledTimes(2)
-    expect(state().notice).toEqual({ kind: 'failed', action: 'enable', code: 'operation-error', reason: 'the tree rejected it', packageName: 'dsh-a', seq: 2 })
-    expect(state().highlight).toBe('dsh-a')
+    expect(state().notice).toEqual({ kind: 'failed', action: 'enable', code: 'operation-error', reason: 'the tree rejected it', packageName: 'artifork-a', seq: 2 })
+    expect(state().highlight).toBe('artifork-a')
 
     // An install that named no bundle has nothing to enable or mark: the screen just closes.
     face.openInstall()
@@ -1236,10 +1236,10 @@ describe('PluginManagerController', () => {
     const second = await started()
     expect(second).not.toBe(first)
     expect(plugins.installBundle).toHaveBeenLastCalledWith('x', { enabled: false, requestId: second, registry: null, approvedBuilds: ['native'] })
-    expect(state().install).toMatchObject({ subject: { spec: 'x', name: 'dsh-better-sidebar' }, failure: null })
-    gates[1]!.resolve(ok({ ...APPLIED, bundle: 'dsh-better-sidebar', approvedBuilds: ['native'] }))
+    expect(state().install).toMatchObject({ subject: { spec: 'x', name: 'artifork-better-sidebar' }, failure: null })
+    gates[1]!.resolve(ok({ ...APPLIED, bundle: 'artifork-better-sidebar', approvedBuilds: ['native'] }))
     await vi.waitFor(() => { expect(state().install.phase).toBe('done') })
-    expect(state().install).toMatchObject({ installed: 'dsh-better-sidebar', approvedBuilds: ['native'] })
+    expect(state().install).toMatchObject({ installed: 'artifork-better-sidebar', approvedBuilds: ['native'] })
     expect(plugins.installBundle).toHaveBeenCalledTimes(2)
   })
 
@@ -1248,11 +1248,11 @@ describe('PluginManagerController', () => {
     const { plugins, face, state, controller } = bench({ setBundleEnabled: vi.fn().mockReturnValueOnce(enableGate.promise) })
     await controller.load()
     face.openInstall()
-    face.editInstallSpec('dsh-a')
+    face.editInstallSpec('artifork-a')
     face.runInstall()
     await vi.waitFor(() => { expect(state().install.phase).toBe('done') })
     face.enableInstalled()
-    expect(plugins.setBundleEnabled).toHaveBeenCalledWith('dsh-new', true)
+    expect(plugins.setBundleEnabled).toHaveBeenCalledWith('artifork-new', true)
     const before = state()
     controller.dispose()
     enableGate.resolve(ok(APPLIED))
@@ -1375,8 +1375,8 @@ describe('PluginManagerController', () => {
 
   it('keeps the step a failed install reached and the complete Host log it settled with', async () => {
     const retry = deferred<ReturnType<typeof ok<ChangeResult>>>()
-    const failedLog = '/var/log/dsh/plugin-manager/install-failed.log'
-    const doneLog = '/var/log/dsh/plugin-manager/install-done.log'
+    const failedLog = '/var/log/artifork/plugin-manager/install-failed.log'
+    const doneLog = '/var/log/artifork/plugin-manager/install-done.log'
     const { face, state, plugins, started } = bench({
       installBundle: vi.fn()
         .mockResolvedValueOnce(ok(failed(
@@ -1387,7 +1387,7 @@ describe('PluginManagerController', () => {
         .mockReturnValueOnce(retry.promise),
     })
     face.openInstall()
-    face.editInstallSpec('dsh-x')
+    face.editInstallSpec('artifork-x')
     face.runInstall()
     await vi.waitFor(() => { expect(state().install.phase).toBe('failed') })
     // The Host laid the failure at activation, and the details keep the run's complete log.
@@ -1398,7 +1398,7 @@ describe('PluginManagerController', () => {
     await started()
     expect(state().install.logPath).toBeNull()
     retry.resolve(ok({
-      ...APPLIED, bundle: 'dsh-x',
+      ...APPLIED, bundle: 'artifork-x',
       packageResult: { exitCode: 0, output: '', truncated: false, logPath: doneLog },
     }))
     await vi.waitFor(() => { expect(state().install.phase).toBe('done') })
@@ -1519,21 +1519,21 @@ describe('PluginManagerController', () => {
     face.changeRegistry()
     expect(state().install.registryOpen).toBe(true)
     face.chooseRegistry({ kind: 'offered', registry: MIRROR })
-    face.editInstallSpec('dsh-new')
+    face.editInstallSpec('artifork-new')
     face.runInstall()
-    expect(plugins.inspect).toHaveBeenCalledWith('dsh-new', { registry: MIRROR }, expect.any(AbortSignal))
+    expect(plugins.inspect).toHaveBeenCalledWith('artifork-new', { registry: MIRROR }, expect.any(AbortSignal))
     // A choice made while the Host checks or runs is dropped.
     face.chooseRegistry({ kind: 'offered', registry: null })
     expect(state().install.registry).toEqual({ kind: 'offered', registry: MIRROR })
     const requestId = await started()
     // The run starts at the registry that answered the check.
     expect(state().install.subject).toMatchObject({ registry: MIRROR })
-    expect(plugins.installBundle).toHaveBeenCalledWith('dsh-new', { enabled: false, requestId, registry: MIRROR })
+    expect(plugins.installBundle).toHaveBeenCalledWith('artifork-new', { enabled: false, requestId, registry: MIRROR })
     // The Host names each registry it asks; the dialog keeps their order and how many there may be.
     controller.installProgress({ requestId, phase: 'installing', attempt: { registry: MIRROR, index: 1, total: 2 } })
     controller.installProgress({ requestId, phase: 'installing', attempt: { registry: null, index: 2, total: 2 } })
     expect(state().install).toMatchObject({ phase: 'running', attempts: { registries: [MIRROR, null], total: 2 } })
-    gate.resolve(ok({ ...APPLIED, bundle: 'dsh-new', registries: [MIRROR, null] }))
+    gate.resolve(ok({ ...APPLIED, bundle: 'artifork-new', registries: [MIRROR, null] }))
     await vi.waitFor(() => { expect(state().install.phase).toBe('done') })
     expect(state().install.attempts).toEqual({ registries: [MIRROR, null], total: 2 })
   })
@@ -1546,7 +1546,7 @@ describe('PluginManagerController', () => {
 
   it('lists pnpm\'s own configuration once when it names the registry the Host also offers', async () => {
     const shared = { registry: null, fallbackRegistries: [MIRROR], resolved: MIRROR }
-    const storage = new Map([['dsh.plugin-manager.install-registry', JSON.stringify({ kind: 'offered', registry: MIRROR })]])
+    const storage = new Map([['artifork.plugin-manager.install-registry', JSON.stringify({ kind: 'offered', registry: MIRROR })]])
     vi.stubGlobal('localStorage', {
       getItem: (key: string) => storage.get(key) ?? null,
       setItem: (key: string, value: string) => { storage.set(key, value) },
@@ -1566,7 +1566,7 @@ describe('PluginManagerController', () => {
   })
 
   it('keeps a remembered pnpm configuration that names its own registry', async () => {
-    const storage = new Map([['dsh.plugin-manager.install-registry', JSON.stringify({ kind: 'offered', registry: null })]])
+    const storage = new Map([['artifork.plugin-manager.install-registry', JSON.stringify({ kind: 'offered', registry: null })]])
     vi.stubGlobal('localStorage', {
       getItem: (key: string) => storage.get(key) ?? null,
       setItem: (key: string, value: string) => { storage.set(key, value) },
@@ -1591,11 +1591,11 @@ describe('PluginManagerController', () => {
     face.openInstall()
     await vi.waitFor(() => { expect(state().install.registries).toEqual(corporate) })
     expect(state().install.registry).toEqual({ kind: 'offered', registry: CORP })
-    face.editInstallSpec('dsh-new')
+    face.editInstallSpec('artifork-new')
     face.runInstall()
-    expect(plugins.inspect).toHaveBeenCalledWith('dsh-new', { registry: CORP }, expect.any(AbortSignal))
+    expect(plugins.inspect).toHaveBeenCalledWith('artifork-new', { registry: CORP }, expect.any(AbortSignal))
     await vi.waitFor(() => { expect(state().install.phase).toBe('done') })
-    expect(plugins.installBundle).toHaveBeenCalledWith('dsh-new', expect.objectContaining({ registry: CORP }))
+    expect(plugins.installBundle).toHaveBeenCalledWith('artifork-new', expect.objectContaining({ registry: CORP }))
   })
 
   it('refuses a custom registry that is not an http(s) URL before asking the Host, and remembers the registry last used', async () => {
@@ -1610,30 +1610,30 @@ describe('PluginManagerController', () => {
         inspect: vi.fn(() => Promise.resolve(ok({ ...INSPECTED, registry: 'https://npm.corp.example/' }))),
       })
       face.openInstall()
-      face.editInstallSpec('dsh-new')
+      face.editInstallSpec('artifork-new')
       face.chooseRegistry({ kind: 'custom', url: ' npm.corp.example ' })
       face.runInstall()
       expect(state().install).toMatchObject({ phase: 'idle', registryError: true, registryOpen: true })
       expect(plugins.inspect).not.toHaveBeenCalled()
       expect(track.mock.calls.filter(([event]) => event === 'install_plugin_result')).toEqual([
-        ['install_plugin_result', expect.objectContaining({ input_value: 'dsh-new', is_success: false, error_reason: 'invalid-registry' })],
+        ['install_plugin_result', expect.objectContaining({ input_value: 'artifork-new', is_success: false, error_reason: 'invalid-registry' })],
       ])
       // Typing again clears the refusal; a URL is asked as typed, trimmed.
       face.chooseRegistry({ kind: 'custom', url: ' https://npm.corp.example ' })
       expect(state().install.registryError).toBe(false)
       face.runInstall()
-      expect(plugins.inspect).toHaveBeenCalledWith('dsh-new', { registry: 'https://npm.corp.example' }, expect.any(AbortSignal))
+      expect(plugins.inspect).toHaveBeenCalledWith('artifork-new', { registry: 'https://npm.corp.example' }, expect.any(AbortSignal))
       await vi.waitFor(() => { expect(state().install.phase).toBe('done') })
-      expect(plugins.installBundle).toHaveBeenCalledWith('dsh-new', expect.objectContaining({ registry: 'https://npm.corp.example/' }))
+      expect(plugins.installBundle).toHaveBeenCalledWith('artifork-new', expect.objectContaining({ registry: 'https://npm.corp.example/' }))
       const results = track.mock.calls.filter(([event]) => event === 'install_plugin_result')
       expect(results).toHaveLength(2)
-      expect(results[1]).toEqual(['install_plugin_result', expect.objectContaining({ is_success: true, plugin_name: 'dsh-new' })])
+      expect(results[1]).toEqual(['install_plugin_result', expect.objectContaining({ is_success: true, plugin_name: 'artifork-new' })])
       // A dialog opened later, by another controller, starts from the registry last used.
       const later = bench()
       later.face.openInstall()
       expect(later.state().install.registry).toEqual({ kind: 'custom', url: 'https://npm.corp.example' })
       // A remembered registry the Host no longer offers is kept as a typed one.
-      storage.set('dsh.plugin-manager.install-registry', JSON.stringify({ kind: 'offered', registry: 'https://old.example/' }))
+      storage.set('artifork.plugin-manager.install-registry', JSON.stringify({ kind: 'offered', registry: 'https://old.example/' }))
       const stale = bench()
       stale.face.openInstall()
       expect(stale.state().install.registry).toEqual({ kind: 'offered', registry: 'https://old.example/' })
@@ -1665,17 +1665,17 @@ describe('PluginManagerController', () => {
     }
     const { face, state } = bench({ installBundle: vi.fn(() => Promise.resolve(ok(outcome))) })
     face.openInstall()
-    face.editInstallSpec('dsh-new')
+    face.editInstallSpec('artifork-new')
     face.runInstall()
     await vi.waitFor(() => { expect(state().install.phase).toBe('failed') })
     expect(state().install.failure).toMatchObject({ kind: 'network', failedAt: 'registry' })
     expect(state().install.attempts).toEqual({ registries: [null, MIRROR], total: 2 })
     face.changeRegistry()
-    expect(state().install).toMatchObject({ phase: 'idle', spec: 'dsh-new', registryOpen: true, runs: [], failure: null })
+    expect(state().install).toMatchObject({ phase: 'idle', spec: 'artifork-new', registryOpen: true, runs: [], failure: null })
   })
 
   it.each(['network', 'timeout'] as const)('recovers a GitHub %s failure without retrying its URL through a mirror', async (kind) => {
-    const spec = 'https://github.com/example/dsh-plugin.git'
+    const spec = 'https://github.com/example/artifork-plugin.git'
     const inspect = vi.fn().mockResolvedValueOnce(ok({ status: 'accepted', kind: 'git', bundle: null, registry: null, host: 'github.com' }))
       .mockResolvedValue(ok({ ...INSPECTED, registry: MIRROR }))
     const { face, state, plugins } = bench({
@@ -1686,7 +1686,7 @@ describe('PluginManagerController', () => {
       })).mockResolvedValueOnce(ok({
         ...failed(undefined, { exitCode: 1, output: 'Registry connection failed', truncated: false, logPath: '/l', kind: 'network' }),
         failedAt: 'registry',
-      })).mockResolvedValue(ok({ ...APPLIED, bundle: 'dsh-new' })),
+      })).mockResolvedValue(ok({ ...APPLIED, bundle: 'artifork-new' })),
     })
     face.openInstall()
     await vi.waitFor(() => { expect(state().install.registries).toEqual(REGISTRIES) })
@@ -1701,15 +1701,15 @@ describe('PluginManagerController', () => {
       registryOpen: false, failure: null, runs: [],
     })
     expect(plugins.installBundle).toHaveBeenCalledTimes(1)
-    face.editInstallSpec('dsh-new')
+    face.editInstallSpec('artifork-new')
     face.runInstall()
     await vi.waitFor(() => { expect(state().install.phase).toBe('failed') })
     face.changeRegistry()
-    expect(state().install).toMatchObject({ phase: 'idle', spec: 'dsh-new', mirrorRecovery: true, registryOpen: true })
+    expect(state().install).toMatchObject({ phase: 'idle', spec: 'artifork-new', mirrorRecovery: true, registryOpen: true })
     face.runInstall()
     await vi.waitFor(() => { expect(state().install.phase).toBe('done') })
-    expect(plugins.inspect).toHaveBeenLastCalledWith('dsh-new', { registry: MIRROR }, expect.any(AbortSignal))
-    expect(plugins.installBundle).toHaveBeenLastCalledWith('dsh-new', expect.objectContaining({ registry: MIRROR }))
+    expect(plugins.inspect).toHaveBeenLastCalledWith('artifork-new', { registry: MIRROR }, expect.any(AbortSignal))
+    expect(plugins.installBundle).toHaveBeenLastCalledWith('artifork-new', expect.objectContaining({ registry: MIRROR }))
     face.closeInstall()
     face.openInstall()
     await vi.waitFor(() => { expect(state().install.registries).toEqual(REGISTRIES) })
@@ -1731,7 +1731,7 @@ describe('PluginManagerController', () => {
     face.openInstall()
     await vi.waitFor(() => { expect(state().install.registries).toEqual(registries) })
     face.chooseRegistry(choice)
-    face.editInstallSpec('https://github.com/example/dsh-plugin.git')
+    face.editInstallSpec('https://github.com/example/artifork-plugin.git')
     face.runInstall()
     await vi.waitFor(() => { expect(state().install.phase).toBe('failed') })
     face.useGithubMirror()
@@ -1747,7 +1747,7 @@ describe('PluginManagerController', () => {
 
 describe('Host registry response recommendation', () => {
   it('inspects the remembered registry when the offered choice becomes custom during the initial read', async () => {
-    const key = 'dsh.plugin-manager.install-registry'
+    const key = 'artifork.plugin-manager.install-registry'
     const registry = 'https://old.example/'
     const storage = new Map([[key, JSON.stringify({ kind: 'offered', registry })]])
     const registries = deferred<ReturnType<typeof ok<typeof REGISTRIES>>>()
@@ -1762,18 +1762,18 @@ describe('Host registry response recommendation', () => {
         inspect: vi.fn(async () => ok({ ...INSPECTED, registry })),
       })
       face.openInstall()
-      face.editInstallSpec('dsh-new')
+      face.editInstallSpec('artifork-new')
       face.runInstall()
       expect(state().install.phase).toBe('checking')
       expect(plugins.inspect).not.toHaveBeenCalled()
       registries.resolve(ok(REGISTRIES))
       await vi.waitFor(() => { expect(plugins.inspect).toHaveBeenCalled() })
-      expect(plugins.inspect).toHaveBeenCalledWith('dsh-new', { registry }, expect.any(AbortSignal))
+      expect(plugins.inspect).toHaveBeenCalledWith('artifork-new', { registry }, expect.any(AbortSignal))
       expect(state().install.registry).toEqual({ kind: 'custom', url: registry })
       expect(JSON.parse(storage.get(key)!)).toEqual({ kind: 'custom', url: registry })
       expect(probe.fastest).not.toHaveBeenCalled()
       await vi.waitFor(() => { expect(state().install.phase).toBe('done') })
-      expect(plugins.installBundle).toHaveBeenCalledWith('dsh-new', expect.objectContaining({ registry }))
+      expect(plugins.installBundle).toHaveBeenCalledWith('artifork-new', expect.objectContaining({ registry }))
     } finally {
       registries.resolve(ok(REGISTRIES))
       vi.unstubAllGlobals()
@@ -1784,13 +1784,13 @@ describe('Host registry response recommendation', () => {
     const fastest = deferred<ReturnType<typeof ok<string | null>>>()
     const { face, state, plugins, probe } = bench({ fastest: vi.fn(() => fastest.promise) })
     face.openInstall()
-    face.editInstallSpec('dsh-new')
+    face.editInstallSpec('artifork-new')
     face.runInstall()
     await vi.waitFor(() => { expect(probe.fastest).toHaveBeenCalledOnce() })
     expect(plugins.inspect).not.toHaveBeenCalled()
     fastest.resolve(ok(MIRROR))
     await vi.waitFor(() => { expect(plugins.inspect).toHaveBeenCalled() })
-    expect(plugins.inspect).toHaveBeenCalledWith('dsh-new', { registry: MIRROR }, expect.any(AbortSignal))
+    expect(plugins.inspect).toHaveBeenCalledWith('artifork-new', { registry: MIRROR }, expect.any(AbortSignal))
     expect(state().install.registry).toEqual({ kind: 'offered', registry: MIRROR })
   })
 
@@ -1839,20 +1839,20 @@ describe('Host registry response recommendation', () => {
     face.openInstall()
     await vi.waitFor(() => { expect(probe.fastest).toHaveBeenCalledOnce() })
     face.chooseRegistry({ kind: 'custom', url: CORP })
-    face.editInstallSpec('dsh-new')
+    face.editInstallSpec('artifork-new')
     face.runInstall()
     await vi.waitFor(() => { expect(plugins.inspect).toHaveBeenCalled() })
     fastest.resolve(ok(MIRROR))
     await fastest.promise
     expect(state().install.registry).toEqual({ kind: 'custom', url: CORP })
-    expect(plugins.inspect).toHaveBeenCalledWith('dsh-new', { registry: CORP }, expect.any(AbortSignal))
+    expect(plugins.inspect).toHaveBeenCalledWith('artifork-new', { registry: CORP }, expect.any(AbortSignal))
   })
 
   it.each(['close', 'dispose'] as const)('discards a waiting install after %s', async (action) => {
     const fastest = deferred<ReturnType<typeof ok<string | null>>>()
     const { face, controller, plugins, probe } = bench({ fastest: vi.fn(() => fastest.promise) })
     face.openInstall()
-    face.editInstallSpec('dsh-new')
+    face.editInstallSpec('artifork-new')
     face.runInstall()
     await vi.waitFor(() => { expect(probe.fastest).toHaveBeenCalledOnce() })
     if (action === 'close') face.closeInstall()
@@ -1888,17 +1888,17 @@ describe('desktop analytics outcomes', () => {
   it('reports input inspection failure separately from cancellation', async () => {
     const b = bench({ inspect: vi.fn(async () => ok({ status: 'refused', problem: 'not-bundle', reason: 'not a bundle' })) })
     b.face.openInstall()
-    b.face.editInstallSpec('dsh-new')
+    b.face.editInstallSpec('artifork-new')
     b.face.runInstall()
-    await vi.waitFor(() => { expect(b.track).toHaveBeenCalledWith('install_plugin_result', expect.objectContaining({ input_value: 'dsh-new', is_success: false, error_reason: 'not-bundle', duration: expect.any(Number) as number })) })
-    expect(b.track).toHaveBeenCalledWith('plugin_install_click', { input_value: 'dsh-new' })
+    await vi.waitFor(() => { expect(b.track).toHaveBeenCalledWith('install_plugin_result', expect.objectContaining({ input_value: 'artifork-new', is_success: false, error_reason: 'not-bundle', duration: expect.any(Number) as number })) })
+    expect(b.track).toHaveBeenCalledWith('plugin_install_click', { input_value: 'artifork-new' })
   })
 
   it('reports unknown only after recovery confirms the result is absent', async () => {
     const lost = deferred<ReturnType<typeof ok<ChangeResult | null>>>()
     const b = bench({ installBundle: vi.fn(async () => refused('gateway/internal', 'offline')), waitForInstall: vi.fn(() => lost.promise) })
     b.face.openInstall()
-    b.face.editInstallSpec('dsh-new')
+    b.face.editInstallSpec('artifork-new')
     b.face.runInstall()
     await vi.waitFor(() => { expect(b.plugins.waitForInstall).toHaveBeenCalledTimes(1) })
     expect(b.track.mock.calls.filter(call => call[0] === 'install_plugin_result')).toEqual([])
@@ -1912,7 +1912,7 @@ describe('desktop analytics outcomes', () => {
     const inspecting = deferred<ReturnType<typeof ok<typeof INSPECTED>>>()
     const b = bench({ inspect: vi.fn(() => inspecting.promise) })
     b.face.openInstall()
-    b.face.editInstallSpec('dsh-new')
+    b.face.editInstallSpec('artifork-new')
     b.face.runInstall()
     await vi.waitFor(() => { expect(b.plugins.inspect).toHaveBeenCalledTimes(1) })
     b.face.closeInstall()
@@ -1944,7 +1944,7 @@ describe('desktop analytics outcomes', () => {
 it('does not retain install identity when analytics is disabled', async () => {
   const b = bench({}, false)
   b.face.openInstall()
-  b.face.editInstallSpec('dsh-new')
+  b.face.editInstallSpec('artifork-new')
   b.face.runInstall()
   await vi.waitFor(() => { expect(b.state().install.phase).toBe('done') })
   expect(b.track.mock.calls.filter(([name]) => name === 'plugin_install_click' || name === 'install_plugin_result')).toEqual([])
@@ -1963,12 +1963,12 @@ it('reports restart-required row toggles and tolerates a vanished inventory entr
 it('reports a successful install with only documented result fields', async () => {
   const b = bench()
   b.face.openInstall()
-  b.face.editInstallSpec('dsh-new')
+  b.face.editInstallSpec('artifork-new')
   b.face.runInstall()
   await vi.waitFor(() => { expect(b.state().install.phase).toBe('done') })
   const results = b.track.mock.calls.filter(([name]) => name === 'install_plugin_result')
   expect(results).toEqual([['install_plugin_result', {
-    input_value: 'dsh-new', is_success: true, duration: expect.any(Number) as number, plugin_name: 'dsh-new',
+    input_value: 'artifork-new', is_success: true, duration: expect.any(Number) as number, plugin_name: 'artifork-new',
   }]])
 })
 
@@ -2168,7 +2168,7 @@ it('ignores a stale update target and prevents a disposed tab from beginning an 
 
 
 it('installs a source Official entry as a local path through the ordinary installer', async () => {
-  const spec = 'link:/development/dsh/packages/subagent/subagent-codex'
+  const spec = 'link:/development/artifork/packages/subagent/subagent-codex'
   const entry = { ...CATALOG, installTarget: { spec, version: '2.0.0' } }
   const { controller, plugins, face, state } = bench({ listBundles: vi.fn().mockResolvedValue(ok([entry])) })
   await controller.load()
@@ -2183,7 +2183,7 @@ it('installs a source Official entry as a local path through the ordinary instal
 })
 
 it.each([true, false])('replaces a same-version registry package with its source link and preserves enabled=%s', async (enabled) => {
-  const spec = 'link:/development/dsh/packages/subagent/subagent-codex'
+  const spec = 'link:/development/artifork/packages/subagent/subagent-codex'
   const entry: BundleInfo = { ...CATALOG, installTarget: { spec, version: '2.0.0' }, availability: 'profile',
     installed: true, version: '2.0.0', source: `${CATALOG.name}@2.0.0`, enabled, removable: true }
   const { controller, plugins, face, state } = bench({ listBundles: vi.fn().mockResolvedValue(ok([entry])),
@@ -2223,7 +2223,7 @@ describe('version checks and updates', () => {
   }
   const UPDATED = { from: '0.16.0', to: '0.17.0', step: 'install' as const, result: { ...APPLIED, version: '0.17.0' } }
 
-  it('offers the newest version that declares a bundle, accepts this DSH, and is neither deprecated nor a prerelease', () => {
+  it('offers the newest version that declares a bundle, accepts this ARTIFORK, and is neither deprecated nor a prerelease', () => {
     expect(updateCandidate(LISTED)?.version).toBe('0.17.0')
     expect(updateCandidate({ ...LISTED, versions: LISTED.versions.slice(0, 3) })).toBeUndefined()
     expect(updateCandidate({ status: 'refused', problem: 'network', reason: 'down', attempts: [] })).toBeUndefined()
@@ -2233,31 +2233,31 @@ describe('version checks and updates', () => {
   it('checks a package once on ensure, again on request, and keeps a transport failure as an unknown refusal', async () => {
     const listVersions = vi.fn().mockResolvedValueOnce(ok(LISTED)).mockResolvedValueOnce(refused('gateway/internal', 'offline'))
     const { face, state } = bench({ listVersions })
-    face.ensureVersions('dsh-better-sidebar')
-    expect(state().versions['dsh-better-sidebar']).toEqual({ phase: 'checking' })
+    face.ensureVersions('artifork-better-sidebar')
+    expect(state().versions['artifork-better-sidebar']).toEqual({ phase: 'checking' })
     // A check in flight is not started again.
-    face.checkVersions('dsh-better-sidebar')
-    await vi.waitFor(() => { expect(state().versions['dsh-better-sidebar']).toMatchObject({ phase: 'done', list: LISTED }) })
-    face.ensureVersions('dsh-better-sidebar')
+    face.checkVersions('artifork-better-sidebar')
+    await vi.waitFor(() => { expect(state().versions['artifork-better-sidebar']).toMatchObject({ phase: 'done', list: LISTED }) })
+    face.ensureVersions('artifork-better-sidebar')
     expect(listVersions).toHaveBeenCalledOnce()
-    expect(listVersions).toHaveBeenCalledWith('dsh-better-sidebar', {})
-    face.checkVersions('dsh-better-sidebar')
+    expect(listVersions).toHaveBeenCalledWith('artifork-better-sidebar', {})
+    face.checkVersions('artifork-better-sidebar')
     await vi.waitFor(() => {
-      expect(state().versions['dsh-better-sidebar']).toMatchObject({ phase: 'done', list: { status: 'refused', problem: 'unknown', reason: 'offline', attempts: [] } })
+      expect(state().versions['artifork-better-sidebar']).toMatchObject({ phase: 'done', list: { status: 'refused', problem: 'unknown', reason: 'offline', attempts: [] } })
     })
     expect(listVersions).toHaveBeenCalledTimes(2)
   })
 
   it('forgets a check answered for another installed version, or for a package that is no longer updatable', async () => {
-    const listBundles = vi.fn(() => Promise.resolve(ok([UPDATABLE, { ...UPDATABLE, name: 'dsh-a' }])))
+    const listBundles = vi.fn(() => Promise.resolve(ok([UPDATABLE, { ...UPDATABLE, name: 'artifork-a' }])))
     const { controller, face, state } = bench({ listBundles, listVersions: vi.fn(() => Promise.resolve(ok(LISTED))) })
     await controller.load()
-    face.checkVersions('dsh-better-sidebar')
-    face.checkVersions('dsh-a')
-    await vi.waitFor(() => { expect(state().versions['dsh-a']?.phase).toBe('done') })
-    await vi.waitFor(() => { expect(state().versions['dsh-better-sidebar']?.phase).toBe('done') })
+    face.checkVersions('artifork-better-sidebar')
+    face.checkVersions('artifork-a')
+    await vi.waitFor(() => { expect(state().versions['artifork-a']?.phase).toBe('done') })
+    await vi.waitFor(() => { expect(state().versions['artifork-better-sidebar']?.phase).toBe('done') })
     // Another surface reinstalled one package at another version and replaced the other by a linked copy.
-    listBundles.mockResolvedValue(ok([{ ...UPDATABLE, version: '0.17.0' }, { ...UPDATABLE, name: 'dsh-a', updatable: false }]))
+    listBundles.mockResolvedValue(ok([{ ...UPDATABLE, version: '0.17.0' }, { ...UPDATABLE, name: 'artifork-a', updatable: false }]))
     await controller.load()
     expect(state().versions).toEqual({})
   })
@@ -2265,15 +2265,15 @@ describe('version checks and updates', () => {
   it('checks every updatable package in turn on a manual refresh and keeps the spinner until the checks settle', async () => {
     const order: string[] = []
     const last = deferred<ReturnType<typeof ok<typeof LISTED>>>()
-    const listVersions = vi.fn(async (name: string) => { order.push(name); return name === 'dsh-better-sidebar' ? last.promise : ok(LISTED) })
-    const listBundles = vi.fn(() => Promise.resolve(ok([UPDATABLE, { ...UPDATABLE, name: 'dsh-a' }, { ...BUNDLE, name: 'dsh-linked' }])))
+    const listVersions = vi.fn(async (name: string) => { order.push(name); return name === 'artifork-better-sidebar' ? last.promise : ok(LISTED) })
+    const listBundles = vi.fn(() => Promise.resolve(ok([UPDATABLE, { ...UPDATABLE, name: 'artifork-a' }, { ...BUNDLE, name: 'artifork-linked' }])))
     const { face, state } = bench({ listVersions, listBundles })
     face.refresh()
-    await vi.waitFor(() => { expect(order).toEqual(['dsh-a', 'dsh-better-sidebar']) })
+    await vi.waitFor(() => { expect(order).toEqual(['artifork-a', 'artifork-better-sidebar']) })
     expect(state().refreshStatus).toBe('refreshing')
     last.resolve(ok(LISTED))
     await vi.waitFor(() => { expect(state().refreshStatus).toBe('idle') })
-    expect(state().versions['dsh-better-sidebar']?.phase).toBe('done')
+    expect(state().versions['artifork-better-sidebar']?.phase).toBe('done')
   })
 
   it('checks no versions after a failed refresh', async () => {
@@ -2293,21 +2293,21 @@ describe('version checks and updates', () => {
     const { controller, face, state, plugins } = bench({ updateBundle, listVersions, listBundles })
     await controller.load()
     // Nothing to confirm before the package's versions are read.
-    face.openUpdate('dsh-better-sidebar', '0.17.0')
+    face.openUpdate('artifork-better-sidebar', '0.17.0')
     expect(state().update).toBeNull()
-    face.checkVersions('dsh-better-sidebar')
-    await vi.waitFor(() => { expect(state().versions['dsh-better-sidebar']?.phase).toBe('done') })
-    face.openUpdate('dsh-better-sidebar', '0.17.0')
+    face.checkVersions('artifork-better-sidebar')
+    await vi.waitFor(() => { expect(state().versions['artifork-better-sidebar']?.phase).toBe('done') })
+    face.openUpdate('artifork-better-sidebar', '0.17.0')
     expect(state().update).toEqual({
-      packageName: 'dsh-better-sidebar', from: '0.16.0', to: '0.17.0', registry: MIRROR, phase: 'confirm', steps: [], result: null, outputOpen: false,
+      packageName: 'artifork-better-sidebar', from: '0.16.0', to: '0.17.0', registry: MIRROR, phase: 'confirm', steps: [], result: null, outputOpen: false,
     })
     face.closeUpdate()
     expect(state().update).toBeNull()
-    face.openUpdate('dsh-better-sidebar', '0.17.0')
+    face.openUpdate('artifork-better-sidebar', '0.17.0')
     face.runUpdate()
     expect(state().update).toMatchObject({ phase: 'running' })
     const requestId = state().update?.requestId as PluginInstallRequestId
-    expect(updateBundle).toHaveBeenCalledWith('dsh-better-sidebar', '0.17.0', { registry: MIRROR, requestId })
+    expect(updateBundle).toHaveBeenCalledWith('artifork-better-sidebar', '0.17.0', { registry: MIRROR, requestId })
     face.runUpdate()
     face.closeUpdate()
     expect(updateBundle).toHaveBeenCalledOnce()
@@ -2318,10 +2318,10 @@ describe('version checks and updates', () => {
     controller.updateProgress({ requestId, step: 'checking' })
     controller.updateProgress({ requestId, step: 'removing' })
     expect(state().update?.steps).toEqual(['checking', 'removing'])
-    face.openUpdate('dsh-better-sidebar', '1.0.0')
+    face.openUpdate('artifork-better-sidebar', '1.0.0')
     expect(state().update?.to).toBe('0.17.0')
     // A check of the package being replaced waits for the update.
-    face.checkVersions('dsh-better-sidebar')
+    face.checkVersions('artifork-better-sidebar')
     expect(listVersions).toHaveBeenCalledOnce()
     const reads = plugins.listBundles.mock.calls.length
     answer.resolve(ok(UPDATED))
@@ -2329,7 +2329,7 @@ describe('version checks and updates', () => {
     expect(plugins.listBundles.mock.calls.length).toBeGreaterThan(reads)
     // The package's versions are read again for the version now installed.
     await vi.waitFor(() => { expect(listVersions).toHaveBeenCalledTimes(2) })
-    await vi.waitFor(() => { expect(state().versions['dsh-better-sidebar']?.phase).toBe('done') })
+    await vi.waitFor(() => { expect(state().versions['artifork-better-sidebar']?.phase).toBe('done') })
     controller.updateProgress({ requestId, step: 'installing' })
     expect(state().update?.steps).toEqual(['checking', 'removing'])
     face.toggleUpdateOutput()
@@ -2345,17 +2345,17 @@ describe('version checks and updates', () => {
     const listVersions = vi.fn(() => Promise.resolve(ok(LISTED)))
     const { controller, face, state } = bench({ updateBundle, listVersions, listBundles: vi.fn(() => Promise.resolve(ok([UPDATABLE]))) })
     await controller.load()
-    face.checkVersions('dsh-better-sidebar')
-    await vi.waitFor(() => { expect(state().versions['dsh-better-sidebar']?.phase).toBe('done') })
-    face.openUpdate('dsh-better-sidebar', '0.17.0')
+    face.checkVersions('artifork-better-sidebar')
+    await vi.waitFor(() => { expect(state().versions['artifork-better-sidebar']?.phase).toBe('done') })
+    face.openUpdate('artifork-better-sidebar', '0.17.0')
     face.runUpdate()
     await vi.waitFor(() => { expect(state().update).toMatchObject({ phase: 'done', result: null, lost: 'socket closed' }) })
     const late = deferred<ReturnType<typeof ok<typeof UPDATED>>>()
     updateBundle.mockReturnValueOnce(late.promise)
     await vi.waitFor(() => { expect(listVersions).toHaveBeenCalledTimes(2) })
-    await vi.waitFor(() => { expect(state().versions['dsh-better-sidebar']?.phase).toBe('done') })
+    await vi.waitFor(() => { expect(state().versions['artifork-better-sidebar']?.phase).toBe('done') })
     face.closeUpdate()
-    face.openUpdate('dsh-better-sidebar', '0.17.0')
+    face.openUpdate('artifork-better-sidebar', '0.17.0')
     face.runUpdate()
     controller.dispose()
     late.resolve(ok(UPDATED))

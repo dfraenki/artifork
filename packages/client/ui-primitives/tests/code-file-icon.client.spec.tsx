@@ -16,7 +16,7 @@ const flutter: FileTypeProjectContext = {
 }
 
 function normalizeCodeIconIds(html: string): string {
-  return html.replace(/dsh-code-icon-[A-Za-z0-9_-]+/gu, 'dsh-code-icon-instance')
+  return html.replace(/artifork-code-icon-[A-Za-z0-9_-]+/gu, 'artifork-code-icon-instance')
 }
 
 describe('code-file classification', () => {
@@ -125,7 +125,7 @@ describe('full-color code-file artwork', () => {
       sources: Array<{ kind: string; sha256: string; icons: string[] }>
       excluded: string[]
     }
-    expect(manifest.owner).toBe('DeepSeek Harness product design')
+    expect(manifest.owner).toBe('Artifork product design')
     expect(manifest.sources.every(source => source.kind === 'internal-design-export')).toBe(true)
     expect(manifest.sources.every(source => /^[0-9a-f]{64}$/u.test(source.sha256))).toBe(true)
     expect(manifest.sources.flatMap(source => source.icons).sort()).toEqual([...CODE_FILE_TYPES].sort())

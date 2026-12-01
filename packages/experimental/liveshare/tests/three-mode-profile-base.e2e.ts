@@ -1,7 +1,7 @@
 /**
  * Minimal real-profile base for the three-mode acceptance driver.
  *
- * A normal `dsh` profile starts with real Session, controller, Agent, permissions and file tools in
+ * A normal `artifork` profile starts with real Session, controller, Agent, permissions and file tools in
  * a private temp home; one completed turn runs through that pipeline with a deterministic keyless
  * model, and the real `write` tool must have created a file inside the run's workspace before every
  * resource is reclaimed. Only the model is a fixture: execution, authorization, the controller and
@@ -19,22 +19,22 @@ import { execa } from 'execa'
 import { describe, expect, it } from 'vitest'
 import { resolveExampleLaunch } from '@artifork/loader-smoke'
 
-const dshBinScript = fileURLToPath(new URL('../../../../apps/cli/src/bin.ts', import.meta.url))
+const artiforkBinScript = fileURLToPath(new URL('../../../../apps/cli/src/bin.ts', import.meta.url))
 const tsconfigPath = fileURLToPath(new URL('../../../../tsconfig.json', import.meta.url))
 const fixturePlugin = pathToFileURL(fileURLToPath(new URL('./fixtures/base-llm.mjs', import.meta.url))).href
 
-/** One `dsh` run against the private home; the model is the only fixture. */
+/** One `artifork` run against the private home; the model is the only fixture. */
 async function run(cwd: string, home: string, args: readonly string[]) {
   const launch = resolveExampleLaunch({
-    srcBin: dshBinScript,
+    srcBin: artiforkBinScript,
     configArgs: ['--profile', 'headless', ...args],
     tsconfigPath,
     // Source diagnostics use the hook the launch contract names; artifact acceptance uses built lib.
     sourceImport: 'tsx/esm',
     env: {
-      DSH_HOME: home,
-      DSH_AGENTS_HOME: join(cwd, '.agents'),
-      DSH_TELEMETRY_DISABLED: '1',
+      ARTIFORK_HOME: home,
+      ARTIFORK_AGENTS_HOME: join(cwd, '.agents'),
+      ARTIFORK_TELEMETRY_DISABLED: '1',
       DEEPSEEK_API_KEY: '',
       NODE_OPTIONS: [
         process.env.NODE_OPTIONS,
@@ -84,15 +84,15 @@ describe('three-mode acceptance: real-profile base', () => {
   it('completes one real turn, writes through the real tool, and reclaims the workspace', async () => {
     const cwd = await mkdtemp(join(tmpdir(), 'liveshare-profile-'))
     try {
-      const home = join(cwd, '.dsh')
+      const home = join(cwd, '.artifork')
       const sessions = join(home, 'sessions')
       const profileDir = join(home, 'profiles', 'headless')
       await mkdir(profileDir, { recursive: true })
       await writeFile(join(profileDir, 'package.json'), JSON.stringify({
-        name: 'dsh-profile-headless',
+        name: 'artifork-profile-headless',
         private: true,
         dependencies: { '@artifork/experimental-liveshare': 'workspace:^' },
-        dsh: { profile: { bundles: ['@artifork/base', '@artifork/headless'] } },
+        artifork: { profile: { bundles: ['@artifork/base', '@artifork/headless'] } },
       }, undefined, 2) + '\n')
       await writeFile(join(profileDir, 'cordis.patch.yml'), [
         '- id: llm-deepseek',

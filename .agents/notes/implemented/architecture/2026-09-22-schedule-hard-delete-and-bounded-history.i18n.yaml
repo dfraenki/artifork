@@ -3,14 +3,14 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write .agents/notes/implemented/architecture/2026-09-22-schedule-hard-delete-and-bounded-history.md
 /agent-note-schedule-deletes-task-rows-and-bounds-delivery-history:
-  en: 17a73230ad22ec0b
-  zh: 5bcf27d7c0e86764
+  en: f006b9e4d5a7c6a3
+  zh: b5644de11fe7e643
 /agent-note-schedule-deletes-task-rows-and-bounds-delivery-history/problem:
   en: c49b11c393e59f35
   zh: 03cab3ae79a6c878
 /agent-note-schedule-deletes-task-rows-and-bounds-delivery-history/decision:
-  en: 48272c9bbe2a0040
-  zh: 668799310bcd20ba
+  en: 0b40445a359aa29b
+  zh: 53643cbd816d4ce2
 /agent-note-schedule-deletes-task-rows-and-bounds-delivery-history/alternatives-considered:
   en: 7663bb52e1034eeb
   zh: 2ef8f146c5642837

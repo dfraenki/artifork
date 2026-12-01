@@ -3,14 +3,14 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write packages/acp/acp/README.md
 /:
-  en: c2dc875f178f219b
-  zh: e1ebac19bf1c696d
+  en: d359b5e7f51885f8
+  zh: 97d81a40093466bc
 /artifork-acp:
-  en: f8fc5920fc1f42b5
-  zh: e0a8236e7651cdc8
+  en: 60605c9b7e7ad9af
+  zh: 179d09a472b55d1c
 /artifork-acp/summary:
-  en: 59aff9dea7a075b1
-  zh: c0f5734c5fd09126
+  en: 118a5bcbb763df87
+  zh: d9bd46af48c30c3f
 /artifork-acp/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
@@ -18,14 +18,14 @@
   en: 014a5573a8c05663
   zh: e45302786655eea5
 /artifork-acp/use-this-package/when-to-choose-it:
-  en: c3f5f144daf83157
-  zh: a65a64842fd35bef
+  en: 3e314ef7c96a9b87
+  zh: 335ca38b767b1c3e
 /artifork-acp/use-this-package/minimal-configuration:
-  en: 320139cc5ebcf34a
-  zh: 89beb58d9a0511ba
+  en: 9a786387de876921
+  zh: af8ea34d7170e397
 /artifork-acp/use-this-package/start-a-server:
-  en: 4cbeb50562ae2975
-  zh: 7a108655f3dc5a92
+  en: d2675e7e76e797f8
+  zh: 1b8bc0e91285fc52
 /artifork-acp/use-this-package/protocol-contract:
   en: 195315c12edf895f
   zh: de307288858a8ece
@@ -33,8 +33,8 @@
   en: ea8afe89dbdd1934
   zh: 6567979f92f34afd
 /artifork-acp/understand-the-implementation/design-philosophy:
-  en: ad90a93d87b6caa4
-  zh: d7e90af3ea7a678c
+  en: f8dc93cb265589d2
+  zh: 4ba6c79450d00623
 /artifork-acp/understand-the-implementation/source-map:
   en: 9f85ae4ecdb5d022
   zh: dc2b911360768b9e
@@ -45,8 +45,8 @@
   en: 7e2be6a9e211d4d6
   zh: 3ba8482d3231b9d0
 /artifork-acp/further-exploration:
-  en: 8238535f032b31c9
-  zh: c97975bfaf6eac4f
+  en: 4aacc4454e293a67
+  zh: 17969cc5d5b049f0
 /artifork-acp/model-experience:
   en: 215e7ba838619b7b
   zh: a311da3843709f90
@@ -75,8 +75,8 @@
   en: 83120763a07c4b72
   zh: 6a1a181dc4da869d
 /artifork-acp/known-limitations-and-deferred-work:
-  en: da83c6d3b9604f74
-  zh: d93d6f6d418bebdc
+  en: 54425973503d985b
+  zh: 6a74fec09b19fd20
 /artifork-acp/known-limitations-and-deferred-work/dev-note:
   en: e67f633dc6fe7773
   zh: 3bb0c20c93f16f98

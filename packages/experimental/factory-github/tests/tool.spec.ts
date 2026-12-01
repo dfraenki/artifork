@@ -151,7 +151,7 @@ describe('apply', () => {
 
 describe('tool execution', () => {
   it('pushes with the injected runner, detecting owner and repo when omitted', async () => {
-    const root = await mkdtemp(join(tmpdir(), 'dsh-factory-github-tool-'))
+    const root = await mkdtemp(join(tmpdir(), 'artifork-factory-github-tool-'))
     workspace = root
     const app = await spawnedApp(root, 'tool-app')
     const subject = tool({ repositoryPath: root }, fakeRunner(ghScript(true, true)))
@@ -162,7 +162,7 @@ describe('tool execution', () => {
   })
 
   it('creates the repository when overrides name a missing one', async () => {
-    const root = await mkdtemp(join(tmpdir(), 'dsh-factory-github-tool-'))
+    const root = await mkdtemp(join(tmpdir(), 'artifork-factory-github-tool-'))
     workspace = root
     const app = await spawnedApp(root, 'override-app')
     const subject = tool({ repositoryPath: root }, fakeRunner(ghScript(false)))
@@ -172,7 +172,7 @@ describe('tool execution', () => {
   })
 
   it('refuses a non-app through the tool path without touching any command', async () => {
-    const root = await mkdtemp(join(tmpdir(), 'dsh-factory-github-tool-'))
+    const root = await mkdtemp(join(tmpdir(), 'artifork-factory-github-tool-'))
     workspace = root
     const plain = join(root, 'plain')
     await mkdir(plain)

@@ -3,17 +3,17 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write docs/subsystems/office-to-pdf.md
 /office-to-pdf:
-  en: 9a24c6158f9fb214
-  zh: 773155d0e59fffe2
+  en: 2ef15c8bf00f0e4d
+  zh: 653167b2697cf854
 /office-to-pdf/ownership:
-  en: b21c1a3345590b3a
-  zh: d402b06930599e07
+  en: 36198824a05e70db
+  zh: da097578547dedd8
 /office-to-pdf/requests-and-results:
-  en: 8a1fa9eb6e82ef8f
-  zh: e263ca49c5c957d6
+  en: 14155a7a9cb37cd6
+  zh: 8d1529c194080839
 /office-to-pdf/preview-reads:
-  en: 715105e6fff89e7c
-  zh: a7fe63c7dd0be17f
+  en: 82ac6495b1c69cff
+  zh: b4a159a93327ffc1
 /office-to-pdf/engine-selection-and-limits:
-  en: 3908dab1b7d78890
-  zh: 8f2aed6e27c5b5dd
+  en: dcb08d3c980c87a5
+  zh: 37e46ef1ac21e56a

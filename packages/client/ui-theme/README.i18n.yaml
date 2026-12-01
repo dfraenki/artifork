@@ -3,14 +3,14 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write packages/client/ui-theme/README.md
 /:
-  en: e9c14ae3732deb3a
-  zh: fee230def9844d2d
+  en: 5138c67216410266
+  zh: 52b377dcb5655fe4
 /artifork-client-ui-theme:
-  en: 299c85ef499b8898
-  zh: 049ed0538b0d961d
+  en: 06121136aea5f525
+  zh: 60b1da6d8e87e182
 /artifork-client-ui-theme/summary:
-  en: d9832b31c4cb3ca4
-  zh: f2ec42bb5ae66188
+  en: 2135dc953aeb9a8a
+  zh: 7a737adf6e8ff13c
 /artifork-client-ui-theme/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
@@ -27,23 +27,23 @@
   en: 5244fc168d0a03f8
   zh: c7ab12fdf8c6c55b
 /artifork-client-ui-theme/use-this-package/pre-plugin-palette:
-  en: 203523ddd7927c34
-  zh: 31dd89da78f9ab4f
+  en: 4982edc1a7ec928c
+  zh: 9afb931bd3052f33
 /artifork-client-ui-theme/understand-the-implementation:
-  en: 3eb9b0e3365b2db3
-  zh: c73acc55dd897266
+  en: e716a068f1dedff8
+  zh: 273e4ec763eeb0ed
 /artifork-client-ui-theme/understand-the-implementation/stylesheets:
-  en: 30227476ccabe895
-  zh: 08785d4340d8c797
+  en: 0be4b7c261a17d8d
+  zh: 8a3609a6322be5d8
 /artifork-client-ui-theme/understand-the-implementation/scrollbar-rebinding:
-  en: bf76e7c34a331595
-  zh: 5accd0260ef7c61e
+  en: d67af19051a984c7
+  zh: fd43bb5fd1500180
 /artifork-client-ui-theme/understand-the-implementation/preference-persistence:
-  en: b1f0b0bce5e53bae
-  zh: 26ded298f85834ae
+  en: 882ea89be26f1e37
+  zh: 9c4cc7318bc2dbd6
 /artifork-client-ui-theme/further-exploration:
-  en: 7d5b953aaeeaf591
-  zh: ff4bccb0f196f2b9
+  en: d9c16b6aff34732f
+  zh: 876df350f733ca36
 /artifork-client-ui-theme/model-experience:
   en: 3120df665299c634
   zh: 1d9f365d091d0d2a

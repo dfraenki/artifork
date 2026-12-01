@@ -1,14 +1,14 @@
 ---
-description: "Browse Session persistence-type changes across every captured DSH alpha/RC tag and validate the historical snapshots offline."
+description: "Browse Session persistence-type changes across every captured ARTIFORK alpha/RC tag and validate the historical snapshots offline."
 ---
 
-# Persistence changes across DSH prereleases
+# Persistence changes across ARTIFORK prereleases
 
 English | [中文](README.zh.md)
 
 ## Summary
 
-This archive provides an approximate historical view of 26 DSH alpha/RC tags and their 25 adjacent transitions. Each release includes a short explanation, source tag, before/after digests, and complete snapshots of changed types for reading and format validation. It does not establish historical runtime compatibility or replace [current-source acknowledgements](../README.md).
+This archive provides an approximate historical view of 26 ARTIFORK alpha/RC tags and their 25 adjacent transitions. Each release includes a short explanation, source tag, before/after digests, and complete snapshots of changed types for reading and format validation. It does not establish historical runtime compatibility or replace [current-source acknowledgements](../README.md).
 
 ## Table of Contents
 
@@ -23,38 +23,38 @@ This archive provides an approximate historical view of 26 DSH alpha/RC tags and
 <a id="releases"></a>
 ## Archived releases
 
-The [manifest](manifest.json) records every DSH alpha/RC tag captured on 2026-09-12: 16 have release records, and the earliest 10 are tag-only. Entries follow semantic-version order; absent tags are not invented. The first entry establishes the historical starting point, so its change count includes every root.
+The [manifest](manifest.json) records every ARTIFORK alpha/RC tag captured on 2026-09-12: 16 have release records, and the earliest 10 are tag-only. Entries follow semantic-version order; absent tags are not invented. The first entry establishes the historical starting point, so its change count includes every root.
 
 <!-- persistence-release-index:start -->
 
 | Tag | Source date (UTC) | Session version | Roots / types | Changed roots |
 |---|---|---|---|---|
-| [dsh-v0.0.1-rc.1](dsh-v0.0.1-rc.1.md) | 2026-08-10 | 0 | 42 / 341 | 42 |
-| [dsh-v0.0.1-rc.2](dsh-v0.0.1-rc.2.md) | 2026-08-11 | 0 | 47 / 374 | 45 |
-| [dsh-v0.0.1-rc.3](dsh-v0.0.1-rc.3.md) | 2026-08-12 | 0 | 47 / 374 | 12 |
-| [dsh-v0.0.1-rc.4](dsh-v0.0.1-rc.4.md) | 2026-08-12 | 0 | 47 / 374 | 0 |
-| [dsh-v0.0.1-rc.5](dsh-v0.0.1-rc.5.md) | 2026-08-12 | 0 | 47 / 374 | 0 |
-| [dsh-v0.1.0-rc.1](dsh-v0.1.0-rc.1.md) | 2026-08-13 | 0 | 47 / 374 | 0 |
-| [dsh-v0.1.0-rc.2](dsh-v0.1.0-rc.2.md) | 2026-08-13 | 0 | 47 / 374 | 0 |
-| [dsh-v0.1.0-rc.3](dsh-v0.1.0-rc.3.md) | 2026-08-13 | 0 | 47 / 374 | 0 |
-| [dsh-v0.1.0-rc.5](dsh-v0.1.0-rc.5.md) | 2026-08-13 | 0 | 47 / 374 | 0 |
-| [dsh-v0.1.0-rc.6](dsh-v0.1.0-rc.6.md) | 2026-08-13 | 0 | 47 / 374 | 0 |
-| [dsh-v0.1.0-rc.7](dsh-v0.1.0-rc.7.md) | 2026-08-17 | 0 | 47 / 376 | 1 |
-| [dsh-v0.1.0-rc.8](dsh-v0.1.0-rc.8.md) | 2026-08-19 | 0 | 51 / 403 | 8 |
-| [dsh-v0.1.1-rc.1](dsh-v0.1.1-rc.1.md) | 2026-08-21 | 0 | 51 / 407 | 1 |
-| [dsh-v0.1.1-rc.2](dsh-v0.1.1-rc.2.md) | 2026-08-21 | 0 | 51 / 404 | 10 |
-| [dsh-v0.1.2-alpha.1](dsh-v0.1.2-alpha.1.md) | 2026-08-27 | 0 | 54 / 417 | 52 |
-| [dsh-v0.1.2-alpha.2](dsh-v0.1.2-alpha.2.md) | 2026-08-30 | 0 | 54 / 417 | 52 |
-| [dsh-v0.1.2-alpha.3](dsh-v0.1.2-alpha.3.md) | 2026-08-31 | 0 | 54 / 417 | 0 |
-| [dsh-v0.1.2-alpha.4](dsh-v0.1.2-alpha.4.md) | 2026-09-01 | 0 | 54 / 415 | 4 |
-| [dsh-v0.1.2-alpha.5](dsh-v0.1.2-alpha.5.md) | 2026-09-02 | 0 | 54 / 415 | 0 |
-| [dsh-v0.1.2-rc.1](dsh-v0.1.2-rc.1.md) | 2026-09-03 | 0 | 54 / 415 | 0 |
-| [dsh-v0.1.3-alpha.1](dsh-v0.1.3-alpha.1.md) | 2026-09-04 | 2 | 54 / 425 | 17 |
-| [dsh-v0.1.3-alpha.2](dsh-v0.1.3-alpha.2.md) | 2026-09-07 | 2 | 56 / 435 | 2 |
-| [dsh-v0.1.5-alpha.1](dsh-v0.1.5-alpha.1.md) | 2026-09-08 | 3 | 57 / 443 | 12 |
-| [dsh-v0.1.5-alpha.2](dsh-v0.1.5-alpha.2.md) | 2026-09-09 | 3 | 59 / 462 | 4 |
-| [dsh-v0.1.5-rc.1](dsh-v0.1.5-rc.1.md) | 2026-09-10 | 3 | 59 / 462 | 0 |
-| [dsh-v0.1.5-rc.2](dsh-v0.1.5-rc.2.md) | 2026-09-10 | 3 | 59 / 462 | 0 |
+| [artifork-v0.0.1-rc.1](artifork-v0.0.1-rc.1.md) | 2026-08-10 | 0 | 42 / 341 | 42 |
+| [artifork-v0.0.1-rc.2](artifork-v0.0.1-rc.2.md) | 2026-08-11 | 0 | 47 / 374 | 45 |
+| [artifork-v0.0.1-rc.3](artifork-v0.0.1-rc.3.md) | 2026-08-12 | 0 | 47 / 374 | 12 |
+| [artifork-v0.0.1-rc.4](artifork-v0.0.1-rc.4.md) | 2026-08-12 | 0 | 47 / 374 | 0 |
+| [artifork-v0.0.1-rc.5](artifork-v0.0.1-rc.5.md) | 2026-08-12 | 0 | 47 / 374 | 0 |
+| [artifork-v0.1.0-rc.1](artifork-v0.1.0-rc.1.md) | 2026-08-13 | 0 | 47 / 374 | 0 |
+| [artifork-v0.1.0-rc.2](artifork-v0.1.0-rc.2.md) | 2026-08-13 | 0 | 47 / 374 | 0 |
+| [artifork-v0.1.0-rc.3](artifork-v0.1.0-rc.3.md) | 2026-08-13 | 0 | 47 / 374 | 0 |
+| [artifork-v0.1.0-rc.5](artifork-v0.1.0-rc.5.md) | 2026-08-13 | 0 | 47 / 374 | 0 |
+| [artifork-v0.1.0-rc.6](artifork-v0.1.0-rc.6.md) | 2026-08-13 | 0 | 47 / 374 | 0 |
+| [artifork-v0.1.0-rc.7](artifork-v0.1.0-rc.7.md) | 2026-08-17 | 0 | 47 / 376 | 1 |
+| [artifork-v0.1.0-rc.8](artifork-v0.1.0-rc.8.md) | 2026-08-19 | 0 | 51 / 403 | 8 |
+| [artifork-v0.1.1-rc.1](artifork-v0.1.1-rc.1.md) | 2026-08-21 | 0 | 51 / 407 | 1 |
+| [artifork-v0.1.1-rc.2](artifork-v0.1.1-rc.2.md) | 2026-08-21 | 0 | 51 / 404 | 10 |
+| [artifork-v0.1.2-alpha.1](artifork-v0.1.2-alpha.1.md) | 2026-08-27 | 0 | 54 / 417 | 52 |
+| [artifork-v0.1.2-alpha.2](artifork-v0.1.2-alpha.2.md) | 2026-08-30 | 0 | 54 / 417 | 52 |
+| [artifork-v0.1.2-alpha.3](artifork-v0.1.2-alpha.3.md) | 2026-08-31 | 0 | 54 / 417 | 0 |
+| [artifork-v0.1.2-alpha.4](artifork-v0.1.2-alpha.4.md) | 2026-09-01 | 0 | 54 / 415 | 4 |
+| [artifork-v0.1.2-alpha.5](artifork-v0.1.2-alpha.5.md) | 2026-09-02 | 0 | 54 / 415 | 0 |
+| [artifork-v0.1.2-rc.1](artifork-v0.1.2-rc.1.md) | 2026-09-03 | 0 | 54 / 415 | 0 |
+| [artifork-v0.1.3-alpha.1](artifork-v0.1.3-alpha.1.md) | 2026-09-04 | 2 | 54 / 425 | 17 |
+| [artifork-v0.1.3-alpha.2](artifork-v0.1.3-alpha.2.md) | 2026-09-07 | 2 | 56 / 435 | 2 |
+| [artifork-v0.1.5-alpha.1](artifork-v0.1.5-alpha.1.md) | 2026-09-08 | 3 | 57 / 443 | 12 |
+| [artifork-v0.1.5-alpha.2](artifork-v0.1.5-alpha.2.md) | 2026-09-09 | 3 | 59 / 462 | 4 |
+| [artifork-v0.1.5-rc.1](artifork-v0.1.5-rc.1.md) | 2026-09-10 | 3 | 59 / 462 | 0 |
+| [artifork-v0.1.5-rc.2](artifork-v0.1.5-rc.2.md) | 2026-09-10 | 3 | 59 / 462 | 0 |
 
 <!-- persistence-release-index:end -->
 
@@ -90,7 +90,7 @@ pnpm run doc-sync
 
 The marker-delimited index, inventory cells, and structural-change facts are generated from the snapshots. Default verification rejects stale facts. Run `pnpm run verify-persistence-releases --write` to refresh those regions and pairing records after validating all machine data; authored summaries, source evidence, machine declarations, and schema files are preserved.
 
-Tag completeness is relative to the manifest’s captured scope; offline checks do not discover later tags automatically. Standard documentation checks validate pairing records and Markdown links. The [format template](../../../.agents/skills/dsh-doc/templates/persistence-release.md) defines each record’s fields.
+Tag completeness is relative to the manifest’s captured scope; offline checks do not discover later tags automatically. Standard documentation checks validate pairing records and Markdown links. The [format template](../../../.agents/skills/artifork-doc/templates/persistence-release.md) defines each record’s fields.
 
 <a id="dev-note"></a>
 ## Dev Note

@@ -48,10 +48,10 @@ it.each(languages)('selects %s from the browser, localizes metadata and persists
   })).toEqual({ panel: true, content: true })
   await dialog.getByRole('button', { name: label, exact: true }).click()
   await page.getByRole('menuitem', { name: label, exact: true }).click()
-  await expect.poll(() => readFile(join(scaffold.harnessHome, 'profiles', 'scaffold', 'cordis.patch.yml'), 'utf8')).toContain(`preference: ${id}`)
+  await expect.poll(() => readFile(join(scaffold.artiforkHome, 'profiles', 'scaffold', 'cordis.patch.yml'), 'utf8')).toContain(`preference: ${id}`)
   await dialog.getByRole('button', { name: label, exact: true }).click()
   await page.getByRole('menuitem', { name: 'English', exact: true }).click()
-  await expect.poll(() => readFile(join(scaffold.harnessHome, 'profiles', 'scaffold', 'cordis.patch.yml'), 'utf8')).toContain('preference: en')
+  await expect.poll(() => readFile(join(scaffold.artiforkHome, 'profiles', 'scaffold', 'cordis.patch.yml'), 'utf8')).toContain('preference: en')
   const warningsBeforeReload = tripwire.warnings.length
   await page.reload()
   acknowledgeReloadConnectionLoss(tripwire, warningsBeforeReload)

@@ -3,11 +3,11 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write packages/client/ui-dockkit/README.md
 /:
-  en: 93fc2e9e86fc50f8
-  zh: 61c7c38a66935ad6
+  en: a56a3b703b43220c
+  zh: 577539e2a050dee0
 /artifork-client-ui-dockkit:
-  en: 406974d7f8436185
-  zh: bcfd93a342f79407
+  en: 1209ed4426c3d82f
+  zh: 1ff178c855615c0c
 /artifork-client-ui-dockkit/summary:
   en: 3ee4584a73215ef4
   zh: 051170a6d0993fa5
@@ -36,5 +36,5 @@
   en: 4323810ca5a87e6c
   zh: 3a24af2ea4467ab7
 /artifork-client-ui-dockkit/known-limitations-and-deferred-work/dev-note:
-  en: 45680a19e42f401a
-  zh: 5500de88331c8a59
+  en: 0ec23eeb1c0ce1fa
+  zh: b5375010c9c82ed8

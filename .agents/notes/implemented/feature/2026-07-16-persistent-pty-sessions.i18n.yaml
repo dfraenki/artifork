@@ -3,29 +3,29 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write .agents/notes/implemented/feature/2026-07-16-persistent-pty-sessions.md
 /agent-note-persistent-pty-sessions:
-  en: c7796dc579fe7fb3
-  zh: 2126be0b08124ca5
+  en: 8e94609a0f28979c
+  zh: 648c5b7b07f03fd0
 /agent-note-persistent-pty-sessions/problem:
-  en: cd408e9b6e9705e8
-  zh: 7811f9216b6961fa
+  en: 06fb35385c1111bb
+  zh: 75d59fd4b7dce499
 /agent-note-persistent-pty-sessions/decision:
-  en: 5656c117648160c8
-  zh: 7f7c3de8e2ea6d9a
+  en: 9ae27d6ae0953ac2
+  zh: 0f48fece46640add
 /agent-note-persistent-pty-sessions/decision/package-topology:
-  en: 0187ac573d06a360
-  zh: 13e08f4f22bacfff
+  en: 750f7f2765f9c740
+  zh: 62e3dfba8bdb6502
 /agent-note-persistent-pty-sessions/decision/agent-ownership-and-identity:
-  en: c2a38b8c0403e1e4
-  zh: 6063cf5e41a6582e
+  en: 019e276dcc4789d6
+  zh: be179f91ab1a4ccc
 /agent-note-persistent-pty-sessions/decision/security-and-process-boundary:
-  en: 882bbfd3f0dc6e09
-  zh: a547d6ff5e6ef7a1
+  en: b70a87af6a0e3cfd
+  zh: ee16e461447f5e2a
 /agent-note-persistent-pty-sessions/decision/six-model-facing-tools:
-  en: b92715f36550c728
-  zh: e18d7e0e2363347a
+  en: 13fd12a90f141433
+  zh: 0cb93c226b073878
 /agent-note-persistent-pty-sessions/decision/local-readiness-detection:
-  en: 8f36f06869bd5367
-  zh: f3560477a8965cbe
+  en: f59398ac57b944ee
+  zh: a0bf99be9218fc44
 /agent-note-persistent-pty-sessions/decision/model-visible-output-and-durability:
   en: 1b504ab41b47216d
   zh: 8fb3d360b3a4e6a1
@@ -33,17 +33,17 @@
   en: e96a972845bc3513
   zh: d76d7dfb80985e9d
 /agent-note-persistent-pty-sessions/decision/composition-and-rollout:
-  en: db49b6dff73d8772
-  zh: 1f2182fd2c7dc3af
+  en: 4f4d338c57d06e34
+  zh: 52ce61b7653e017e
 /agent-note-persistent-pty-sessions/decision/deferred-work:
   en: c0ae6d86dd5c0635
   zh: 737bd3fda903d5e3
 /agent-note-persistent-pty-sessions/alternatives-considered:
-  en: cda0998b2bb05b7d
-  zh: 7cc5683a6dfd64be
+  en: 6b68c0b3a97da944
+  zh: 037f21fd75da4ae0
 /agent-note-persistent-pty-sessions/verification:
   en: 08cd5f0369ee69e9
   zh: 3e9b13ba1f8b6bff
 /agent-note-persistent-pty-sessions/consequences:
-  en: f8784b2ca03fc80a
-  zh: e20e38014292f86a
+  en: 36ad41126cda0f40
+  zh: 99302fa3edda69d8

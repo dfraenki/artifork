@@ -3,14 +3,14 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write packages/bundle/web-app/README.md
 /:
-  en: af2e4e5296596e8f
-  zh: 70c0b5ac93209d00
+  en: 6c0d9194b6752386
+  zh: b6445c8d6d72256b
 /artifork-web-app:
-  en: f461dfc5438256dd
-  zh: d8ba94dce7847b59
+  en: e14cbaa7c67b266c
+  zh: 0dcdb1fa746b9df1
 /artifork-web-app/summary:
-  en: 0a2a9876194543e5
-  zh: ff472776a44ae260
+  en: d5c7eccaa3002ee8
+  zh: d3d0a8794a5bc001
 /artifork-web-app/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
@@ -18,29 +18,29 @@
   en: 3bd37b85139d2fa7
   zh: ba86c807eb83866e
 /artifork-web-app/use-this-package/starting-the-web-gui:
-  en: e3cac911f080d8ef
-  zh: 60749e9f5c39c1bc
+  en: 3323cfd8a77f9fe4
+  zh: b3da75c33b1bdf57
 /artifork-web-app/use-this-package/configuration:
-  en: b1787804544f2587
-  zh: ce09d2c248ffd999
+  en: 764b60976e8ec8b9
+  zh: b5deeaefc658ea86
 /artifork-web-app/use-this-package/listening-trust-and-public-deployments:
-  en: e6ddea1d2fc40501
-  zh: ff08b6fa3fc24136
+  en: 0428d3384a14b2e4
+  zh: 11e9e58603423908
 /artifork-web-app/use-this-package/running-over-ssh:
-  en: df205a26b6d49168
-  zh: e46ed7cf9e06248a
+  en: 765d5ef9ae2cab8a
+  zh: d1770f733a313183
 /artifork-web-app/use-this-package/per-session-agent-setup:
-  en: fdf38cb6e1b24464
-  zh: c14a8bcac9d4e5cd
+  en: e0db4a5cf71ff117
+  zh: 21c26e3e9a415289
 /artifork-web-app/understand-the-implementation:
-  en: 323742a00cfe67b2
-  zh: eff5245a82fc16e7
+  en: 6ee79fab787040af
+  zh: 55790305d1f12899
 /artifork-web-app/understand-the-implementation/patch-semantics:
   en: a6d126f30b1594d7
   zh: 7f0ccc8a55d6f743
 /artifork-web-app/understand-the-implementation/advertised-application-url:
-  en: 0b22e03e28d41420
-  zh: fd45a97dd4336c25
+  en: 321bb23a75dc95ce
+  zh: de97658bc434b39f
 /artifork-web-app/understand-the-implementation/readiness:
   en: 973128fd346869df
   zh: 54e6792f9f82a192
@@ -48,8 +48,8 @@
   en: 8b24490b49c55373
   zh: 0c802d11528ce17f
 /artifork-web-app/further-exploration:
-  en: f81694f7424e2988
-  zh: 6643f9227039e228
+  en: a8e156d99efed3fc
+  zh: 14a8c6a342d80824
 /artifork-web-app/model-experience:
   en: 215e7ba838619b7b
   zh: a311da3843709f90
@@ -57,8 +57,8 @@
   en: 623bf8a0bf05599d
   zh: 398ded2e7b20c1ea
 /artifork-web-app/model-experience/web-runtime-variable/what-the-model-sees:
-  en: ebaddc153ad7a835
-  zh: 21aa60f73d14f26c
+  en: b7257c953feaa2b8
+  zh: e0527356b1a9c181
 /artifork-web-app/model-experience/web-runtime-variable/token-effect:
   en: 449fbfa3986f98f0
   zh: a7d66333594ab2dd
@@ -66,8 +66,8 @@
   en: 37542a8b81a744f5
   zh: c0048aaadecae296
 /artifork-web-app/known-limitations-and-deferred-work:
-  en: 635c1336e2f4e821
-  zh: caabdecb02e2df14
+  en: 1c25ecb4f312a3cb
+  zh: 4e343b924bf4ef75
 /artifork-web-app/known-limitations-and-deferred-work/dev-note:
   en: 3f81b4f3beb74a0d
   zh: 2e377ca40822d093

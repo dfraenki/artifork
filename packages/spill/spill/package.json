@@ -1,13 +1,13 @@
 {
   "name": "@artifork/spill",
-  "description": "Abstract spill storage seam (ctx.spillStore) for the DeepSeek Harness — save oversized tool text and return a retrieval locator",
+  "description": "Abstract spill storage seam (ctx.spillStore) for the Artifork — save oversized tool text and return a retrieval locator",
   "version": "0.2.2-alpha.2",
   "publishConfig": {
     "access": "public"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/dfraenki/artifork-harness.git",
     "directory": "packages/spill/spill"
   },
   "type": "module",

@@ -106,7 +106,7 @@ export const CuaConfig = Schema.object({
 
 
 function executionAgent(execution: Readonly<ToolExecution>): Agent {
-  if (!execution.agent) throw new Error('dsh-cua requires an agent-owned execution')
+  if (!execution.agent) throw new Error('artifork-cua requires an agent-owned execution')
   return execution.agent
 }
 
@@ -180,7 +180,7 @@ export function installCua(ctx: Context, config: CuaConfig, backend: CuaBackend)
   }>()
   const closedOwners = new WeakSet<Agent>()
   function ownerFor(agent: Agent) {
-    if (closedOwners.has(agent) || ctx.agents.get(agent.id) !== agent) throw new Error('dsh-cua agent has been disposed')
+    if (closedOwners.has(agent) || ctx.agents.get(agent.id) !== agent) throw new Error('artifork-cua agent has been disposed')
     const existing = ownerCleanups.get(agent)
     if (existing) return existing
     const controller = new AbortController()
@@ -199,13 +199,13 @@ export function installCua(ctx: Context, config: CuaConfig, backend: CuaBackend)
         }
       })
     }
-    const release = agent.ctx.effect(() => close, 'dsh-cua.agent')
+    const release = agent.ctx.effect(() => close, 'artifork-cua.agent')
     const owner = { close, release, signal: controller.signal, coordinates: new CuaCoordinates() }
     ownerCleanups.set(agent, owner)
     return owner
   }
   ctx.effect(function* () {
-    yield ctx.computerUse.register(ComputerUseProviderName('dsh-cua'))
+    yield ctx.computerUse.register(ComputerUseProviderName('artifork-cua'))
     yield async () => {
       lifetime.abort()
       const permissions = Promise.allSettled([access.dispose()])
@@ -215,7 +215,7 @@ export function installCua(ctx: Context, config: CuaConfig, backend: CuaBackend)
       const releases = await Promise.allSettled(owners.map(owner => owner.release()))
       const errors: unknown[] = []
       for (const result of [...await permissions, ...results, ...releases]) if (result.status === 'rejected') errors.push(result.reason)
-      if (errors.length > 0) throw new AggregateError(errors, 'dsh-cua helper cleanup failed')
+      if (errors.length > 0) throw new AggregateError(errors, 'artifork-cua helper cleanup failed')
     }
     const callNative = async (request: CuaOperation, execution: Readonly<CuaExecution>) => {
       const { method, params: parsedParams } = request
@@ -252,7 +252,7 @@ export function installCua(ctx: Context, config: CuaConfig, backend: CuaBackend)
           pixelWidth: image.width, pixelHeight: image.height, coordinateSpace: 'screenshot-pixels', attachment }
       }
       const result = method === 'paste'
-        ? await withFileLock(join(tmpdir(), 'dsh-cua-system-clipboard'), requestNative, { waitMs: config.timeoutMs, signal })
+        ? await withFileLock(join(tmpdir(), 'artifork-cua-system-clipboard'), requestNative, { waitMs: config.timeoutMs, signal })
         : await requestNative()
       if (method === 'getApp') {
         const prepared = AppResult.extend({ pid: AppResult.shape.pid.nullable() }).parse(result)
@@ -323,7 +323,7 @@ export function installCua(ctx: Context, config: CuaConfig, backend: CuaBackend)
       },
     }
     const prompt: PromptSection = {
-      name: 'computer-use:dsh-cua', order: ctx.systemPrompt.getSectionOrder('TOOL_COMPUTER_USE'),
+      name: 'computer-use:artifork-cua', order: ctx.systemPrompt.getSectionOrder('TOOL_COMPUTER_USE'),
       text: () => {
         const runtime = ctx.get('ptcRuntime')
         return !runtime?.retainsState ? guidance : `${guidance}
@@ -369,7 +369,7 @@ var cua = connectCua(() => tools.cua, text => console.log(text));
       })
       yield () => consumer.dispose()
     }
-  }, 'dsh-cua.runtime')
+  }, 'artifork-cua.runtime')
 }
 
 /** Host marker for the optional Client contribution; platform providers install native execution separately. */

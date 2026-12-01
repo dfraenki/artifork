@@ -17,7 +17,7 @@ import type {
   ShellDirent, ShellFileSystem, ShellRunOutcome, ShellStats,
 } from '@artifork/experimental-webworker-runtime/src/shell/types.ts'
 
-const WORKSPACE = '/dsh/workspace'
+const WORKSPACE = '/artifork/workspace'
 
 /** One call a program made on the injected filesystem. */
 interface Call {

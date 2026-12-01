@@ -28,7 +28,7 @@ export const inject = ['tools', 'systemPrompt']
 export interface Config {
   /** The mutation clone whose app is previewed; defaults to the process working directory. */
   repositoryPath?: string
-  /** Executable launching the app; default the clone's `node_modules/.bin/dsh`. */
+  /** Executable launching the app; default the clone's `node_modules/.bin/artifork`. */
   command?: string
   /** Arguments before the port; default `web --port`. */
   args?: string[]

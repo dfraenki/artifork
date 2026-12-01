@@ -6,11 +6,11 @@
   en: 14d3fdd57b94c86f
   zh: abcd3b4f9dd908fa
 /artifork-sandbox-windows-acl:
-  en: 51118ff0e0472bde
-  zh: 653372e8457eea60
+  en: 9b1681bbbeb0b861
+  zh: 98a3db2b053428b9
 /artifork-sandbox-windows-acl/summary:
-  en: 777921135c23ee55
-  zh: 7c726cc63995d443
+  en: 16d62a45c3dc65fb
+  zh: 8faf538eb92f3559
 /artifork-sandbox-windows-acl/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
@@ -27,38 +27,38 @@
   en: 289e65bddf20dd79
   zh: 7ff72ed64c4b4d1c
 /artifork-sandbox-windows-acl/use-this-package/failures-and-recovery:
-  en: 7fc0707debb1e67c
-  zh: e3b5529bf82f868e
+  en: ae1bcf586a51e3bb
+  zh: bb1368a56dbd54cf
 /artifork-sandbox-windows-acl/understand-the-implementation:
   en: c2cde86c85c2c619
   zh: a29a114e591f9d3f
 /artifork-sandbox-windows-acl/understand-the-implementation/mechanism:
-  en: a37ea37f2d527693
-  zh: 749b5a263d0e1534
+  en: 8f505ee21f136ad5
+  zh: cb37ec2ca2937bbb
 /artifork-sandbox-windows-acl/understand-the-implementation/modes-and-token-lists:
   en: 9c8d9af84f9abd99
   zh: 1c82b355aa5f210f
 /artifork-sandbox-windows-acl/understand-the-implementation/the-confinement-runner:
-  en: 0847de0e53e50061
-  zh: 90fa3dcaf080c3be
+  en: 86a9eb8ea7c5e433
+  zh: 9bb36a9e76d3bbd5
 /artifork-sandbox-windows-acl/understand-the-implementation/verified-boundaries:
-  en: ad02570eae90037f
-  zh: fd78c2318de18dda
+  en: 431d20867f6ca0bc
+  zh: 6a50c5367437064a
 /artifork-sandbox-windows-acl/understand-the-implementation/header-verification-and-source-map:
-  en: f137dbe5f8ecda95
-  zh: 1332485a601e948c
+  en: 6d88da5af2e0144c
+  zh: 182e68efc0204985
 /artifork-sandbox-windows-acl/further-exploration:
-  en: 7850da9522bf984b
-  zh: a9f2273a85bafcf9
+  en: 01266d2619d4e76e
+  zh: 6e9b489f45c614b5
 /artifork-sandbox-windows-acl/model-experience:
-  en: bbb19594a2c2e4d4
-  zh: 075a65d9b9182aad
+  en: 3c0df2e5c0ff9d98
+  zh: 371a1d8b252cf2d2
 /artifork-sandbox-windows-acl/model-experience/kv-cache-effect:
   en: 817eb1b7de13872e
   zh: 06fe175e41e7459b
 /artifork-sandbox-windows-acl/known-limitations-and-deferred-work:
-  en: 046831a864786b2a
-  zh: 4a261fbab3396ea4
+  en: 5bcbe7ec095d728e
+  zh: cf826a2a831e0cb1
 /artifork-sandbox-windows-acl/known-limitations-and-deferred-work/dev-note:
   en: cc273320f6a1beaf
   zh: 5c57a312ddc50651

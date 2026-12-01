@@ -3,23 +3,23 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write .agents/notes/implemented/architecture/2026-09-22-fatal-diagnostics-and-crash-reports.md
 /agent-note-fatal-diagnostics-and-desktop-crash-reports:
-  en: a87890699e70ccc6
-  zh: 189d21b852a20760
+  en: 05122f3ab88aee51
+  zh: 08a217a60b793cd3
 /agent-note-fatal-diagnostics-and-desktop-crash-reports/problem:
-  en: f7d0c561d7576f9a
-  zh: ac96a7d1c470c8cf
+  en: b71e51d342f18e46
+  zh: 8870cd772980be0d
 /agent-note-fatal-diagnostics-and-desktop-crash-reports/decision:
-  en: ac461e0ea1702ecc
-  zh: 745def8581dc7974
+  en: cb6f177f17b709fb
+  zh: 847cf408bbb55f17
 /agent-note-fatal-diagnostics-and-desktop-crash-reports/relationship-to-earlier-decisions:
-  en: eced414858f08ef9
-  zh: 40639593b0d5bb6f
+  en: d23350d692331cce
+  zh: ddfbda64ccb5d2fb
 /agent-note-fatal-diagnostics-and-desktop-crash-reports/relationship-to-the-desktop-logging-design:
-  en: ca4a912437c7b02e
-  zh: 2c7953ce5e8c196f
+  en: 82d4f096d3dccb75
+  zh: abec29e306f5cb8e
 /agent-note-fatal-diagnostics-and-desktop-crash-reports/testing:
-  en: 864a8e71e3b3378b
-  zh: a71807db24d9409c
+  en: bfd95ab8d10d72ba
+  zh: 7488c301f965c1e6
 /agent-note-fatal-diagnostics-and-desktop-crash-reports/consequences:
   en: a9bf0176caf92221
   zh: 169d31d00bd28585

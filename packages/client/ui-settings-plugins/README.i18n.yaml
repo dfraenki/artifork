@@ -3,11 +3,11 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write packages/client/ui-settings-plugins/README.md
 /:
-  en: 06bd505cb0147b05
-  zh: 8d7646e22faac71b
+  en: 7af43156adbd3bfb
+  zh: ea3a272f72261238
 /artifork-client-ui-settings-plugins:
-  en: 83d9d901cb54f920
-  zh: 356cb06a2447940c
+  en: 6921f8eb3a46f09b
+  zh: d4bb6e2cc23dae3b
 /artifork-client-ui-settings-plugins/summary:
   en: d9b27f1dd9713b4f
   zh: 3ec674429179ae7d
@@ -15,14 +15,14 @@
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
 /artifork-client-ui-settings-plugins/use-this-package:
-  en: b4deec821244f970
-  zh: 49b3afedc992b7fe
+  en: 05b0a74bd3139ed4
+  zh: 3f2afa652c010083
 /artifork-client-ui-settings-plugins/understand-the-implementation:
   en: c5cfef002b32c7c1
   zh: 0249b45a28c16b61
 /artifork-client-ui-settings-plugins/further-exploration:
-  en: 54ba782a2b26f615
-  zh: fee9148d9658d83f
+  en: 0c8df052c0fe0cf5
+  zh: e00eb84cbb3bfb9a
 /artifork-client-ui-settings-plugins/model-experience:
   en: 6b7c6f82ab6c8435
   zh: 4517689c899abcbe

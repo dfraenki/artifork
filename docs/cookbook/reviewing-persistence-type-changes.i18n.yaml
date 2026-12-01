@@ -6,26 +6,26 @@
   en: 81db5d0ea2dbd0e2
   zh: 2eb04cd5b470fd53
 /cookbook-reviewing-persistence-type-changes:
-  en: 50fa0e1367687c7d
-  zh: cd76f6e9649351c9
+  en: 77b29b1105d2608a
+  zh: 91b9a4257bf4da48
 /cookbook-reviewing-persistence-type-changes/summary:
-  en: 58040d6422d9ef9d
-  zh: 7deda8fc45752e8c
+  en: 8fae2aede5dfd5b9
+  zh: 5a5199132d7224b8
 /cookbook-reviewing-persistence-type-changes/table-of-contents:
   en: 5fca19ac2bb1ddac
   zh: 00d78fe7e80ba4f7
 /cookbook-reviewing-persistence-type-changes/optional-inspect-the-change:
-  en: 841a75ed33db17bd
-  zh: ed4e80aae708bfb9
+  en: 33ffe52ed6eceb92
+  zh: e0a652bf797efe6b
 /cookbook-reviewing-persistence-type-changes/1-record-the-change:
-  en: de16b6e1ac883317
-  zh: 21d367bb78e799d1
+  en: 6369db37510e2d1a
+  zh: 453d4eb555360588
 /cookbook-reviewing-persistence-type-changes/2-check-commit-and-push:
-  en: 91d39719ec40b0f7
-  zh: 405116ae4c91b100
+  en: b7d10167286cd728
+  zh: 17013f7d176421da
 /cookbook-reviewing-persistence-type-changes/update-an-unaccepted-record:
-  en: e3872db4ec9aad7d
-  zh: 18de4f6ebcb4b31c
+  en: f2469065db423637
+  zh: 1e796a3de9444c54
 /cookbook-reviewing-persistence-type-changes/dev-note:
   en: 5de1d6304e00c58f
   zh: 8d8225361cfa29e5

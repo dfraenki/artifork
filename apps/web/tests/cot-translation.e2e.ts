@@ -57,7 +57,7 @@ async function requestBody(request: IncomingMessage): Promise<string> {
 
 it.skipIf(MODE === 'record')('persists Bing reasoning translation across reopen and browser reload, changes provider and language, retains originals on failure and cancels uncached requests', async () => {
   const resources: { scaffold?: WebScaffold; browser?: Browser } = {}
-  const root = await mkdtemp(join(tmpdir(), 'dsh-cot-translation-'))
+  const root = await mkdtemp(join(tmpdir(), 'artifork-cot-translation-'))
   const calls: TranslationCall[] = []
   const fixtureErrors: unknown[] = []
   const requests: Promise<void>[] = []

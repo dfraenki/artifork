@@ -18,16 +18,16 @@
   min-width: 0;
   display: flex;
   align-items: center;
-  gap: var(--dsh-sidebar-label-gap);
+  gap: var(--artifork-sidebar-label-gap);
   width: auto;
   height: 42px;
   margin: 0;
-  padding: 0 calc(var(--dsh-sidebar-row-padding) - var(--dsh-sidebar-paint-inset));
+  padding: 0 calc(var(--artifork-sidebar-row-padding) - var(--artifork-sidebar-paint-inset));
   box-sizing: border-box;
   border: none;
   border-radius: var(--dsw-radius-md);
   background: transparent;
-  border-inline: var(--dsh-sidebar-paint-inset) solid transparent;
+  border-inline: var(--artifork-sidebar-paint-inset) solid transparent;
   background-clip: padding-box;
   cursor: pointer;
   overflow: hidden;
@@ -76,7 +76,7 @@
 /* The full-viewport overlay blocks background clicks above the painted mask too. */
 .mask {
   position: absolute;
-  inset: var(--dsh-frame-chrome-top, 0px) 0 0;
+  inset: var(--artifork-frame-chrome-top, 0px) 0 0;
   background: var(--dsw-alias-bg-mask-1);
   backdrop-filter: var(--dsw-mask-blur);
 }
@@ -102,7 +102,7 @@
     'title header'
     'nav options';
   width: 800px;
-  height: min(800px, calc(100vh - 2 * max(24px, var(--dsh-frame-overlay-top, 24px))));
+  height: min(800px, calc(100vh - 2 * max(24px, var(--artifork-frame-overlay-top, 24px))));
   max-width: calc(100vw - 48px);
   border-radius: var(--dsw-radius-panel);
   overflow: hidden;
@@ -113,8 +113,8 @@
      elevation choice sits with the surface; the custom properties inherit
      down to whichever descendant scrolls (see ui-theme
      styles/scrollbar.css for the rebinding contract). */
-  --dsh-scrollbar-thumb: var(--dsw-alias-scrollbar-bg-l2);
-  --dsh-scrollbar-thumb-hover: var(--dsw-alias-scrollbar-hover-l2);
+  --artifork-scrollbar-thumb: var(--dsw-alias-scrollbar-bg-l2);
+  --artifork-scrollbar-thumb-hover: var(--dsw-alias-scrollbar-hover-l2);
 }
 
 .panel:focus {

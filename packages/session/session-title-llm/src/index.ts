@@ -18,7 +18,7 @@ import { createUserMessage, BlockAssembler } from '@artifork/llm'
 import type { ContextFormed } from '@artifork/llm'
 declare module '@artifork/llm' {
   interface MessageSourceMap {
-    'dsh-session-title-llm': { kind: 'dsh-session-title-llm' } & ContextFormed
+    'artifork-session-title-llm': { kind: 'artifork-session-title-llm' } & ContextFormed
   }
 }
 
@@ -251,7 +251,7 @@ export async function executeSessionTitleLlm(
   const route = resolveRoute(config, request)
   const messages: Message[] = [createUserMessage({
     content: [{ type: 'text', text: prepared.input }],
-    source: { kind: 'dsh-session-title-llm' },
+    source: { kind: 'artifork-session-title-llm' },
   })]
   using callDeadline = deadline(request.signal, config.timeoutMs, SESSION_TITLE_TIMEOUT_CODE)
   const maxTokens = config.maxOutputTokens

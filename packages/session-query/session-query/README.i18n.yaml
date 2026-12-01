@@ -6,17 +6,17 @@
   en: 3d1caf01d90c7f34
   zh: 4fa615b905574d83
 /artifork-session-query:
-  en: 2fd20f5c6ff14dee
-  zh: 533053b0407d9d14
+  en: 904e60a2371fa8ef
+  zh: 4d28097b4a897686
 /artifork-session-query/summary:
-  en: 25e9ed4d6de7c4ac
-  zh: 8b57631f7207b959
+  en: c290f68fb1ff58b8
+  zh: 7d20b89306d44229
 /artifork-session-query/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
 /artifork-session-query/use-this-package:
-  en: de7af247d2db4c54
-  zh: 081c8b29ff18055c
+  en: 7ce7114aff92d9f7
+  zh: 4405c88b269e4548
 /artifork-session-query/use-this-package/what-you-can-do:
   en: 608cd6d4c5cf2c35
   zh: 23d3c5a7374b5283
@@ -33,8 +33,8 @@
   en: 6a18034f1ccc247a
   zh: aecd49a7b846f913
 /artifork-session-query/understand-the-implementation/design-philosophy:
-  en: b34fb0d209192ff4
-  zh: 455bdb024d04f16a
+  en: 72429cc5150b61c6
+  zh: 3c757a1b9f013ef4
 /artifork-session-query/understand-the-implementation/source-map:
   en: c58f4f086e3d0728
   zh: 7d66b688c7f54c87
@@ -48,8 +48,8 @@
   en: 48922e284adddd1b
   zh: 9956dcc57e027d77
 /artifork-session-query/further-exploration:
-  en: f88ce622ab36eb5b
-  zh: 413c57eed9e81422
+  en: 3c79958a55b0fc85
+  zh: afe3fe934b74d5be
 /artifork-session-query/model-experience:
   en: dff12da8d1e64e66
   zh: e054b0d54e29f899
@@ -63,5 +63,5 @@
   en: d2f0d68fe29fb750
   zh: 323d21ee73a9e3f6
 /artifork-session-query/known-limitations-and-deferred-work/dev-note/future-extractor-and-search-provider-registries:
-  en: a02f189af688d9ff
-  zh: 375df15a0652e872
+  en: 53850404941c0ac3
+  zh: 02548fdd14b928b7

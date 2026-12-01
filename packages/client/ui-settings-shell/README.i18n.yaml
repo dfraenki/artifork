@@ -3,11 +3,11 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write packages/client/ui-settings-shell/README.md
 /:
-  en: f6377310e46f34e5
-  zh: 55f00c64a61fb235
+  en: b4445440a86fae35
+  zh: bc8c6233b2f2be8a
 /artifork-client-ui-settings-shell:
-  en: 5b04cb4710cbb4a1
-  zh: a48ba112ae5d9f87
+  en: 79d28c80a2106dab
+  zh: fe117958fdf8c197
 /artifork-client-ui-settings-shell/summary:
   en: 4a6764083793412e
   zh: f177136090ceee7e
@@ -21,8 +21,8 @@
   en: 2c58855d6b1dfaa6
   zh: 6e5546f2edb07687
 /artifork-client-ui-settings-shell/further-exploration:
-  en: 89337b623b8bf2f5
-  zh: c73362e199061864
+  en: 6c6a791663a70fc6
+  zh: d9cee1fa5f24dfb9
 /artifork-client-ui-settings-shell/model-experience:
   en: 6b7c6f82ab6c8435
   zh: 4517689c899abcbe

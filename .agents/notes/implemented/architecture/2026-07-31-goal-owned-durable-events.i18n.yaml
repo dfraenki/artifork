@@ -3,8 +3,8 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write .agents/notes/implemented/architecture/2026-07-31-goal-owned-durable-events.md
 /agent-note-goal-owned-durable-events:
-  en: a8fca44de335547c
-  zh: e0cc7072f2247a19
+  en: bf9e558ff13a574e
+  zh: 25996e73600f0b35
 /agent-note-goal-owned-durable-events/problem:
   en: 882023626c792880
   zh: 1966501718e96f92

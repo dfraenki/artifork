@@ -6,23 +6,23 @@
   en: 8904d5f5d5251a83
   zh: 69b48f289b0416f0
 /artifork-ptc-runtime:
-  en: 79500243c644ac51
-  zh: 0f5b7d99406dbd58
+  en: ca1fe1b59cfdfb35
+  zh: 8b1e603245694770
 /artifork-ptc-runtime/summary:
-  en: 6bf8184a933be9fa
-  zh: 19fe0bb198744a77
+  en: cd1eaa30d663d0f6
+  zh: 9c3402d6581596e3
 /artifork-ptc-runtime/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
 /artifork-ptc-runtime/use-this-package:
-  en: 346f62bbfd0e6d9d
-  zh: bf86b2d7a26e8193
+  en: 52bd45d4c94c2968
+  zh: 1449eefea178847c
 /artifork-ptc-runtime/use-this-package/run-a-program:
-  en: aa58e5977dc6c33b
-  zh: cfa416436582b1cc
+  en: 0f909d6f09422caf
+  zh: 5266e45ff35d7c1c
 /artifork-ptc-runtime/use-this-package/choose-a-backend:
-  en: fc0d515f0c3664f3
-  zh: 0a1b646b5cf92232
+  en: dd9a9d4e39471179
+  zh: 0396173d571f3a7f
 /artifork-ptc-runtime/use-this-package/name-your-bindings-portably:
   en: 4e46c1672701b8df
   zh: 0353c5855c9ff6be
@@ -33,26 +33,26 @@
   en: 686d570f5e669fa4
   zh: 2075cf27c30f251a
 /artifork-ptc-runtime/understand-the-implementation/design-concept:
-  en: ea0b622628e418c6
-  zh: 230d7f9ef73513a7
+  en: f907a3ff76fab9ec
+  zh: fe33e8e56fd3ebe1
 /artifork-ptc-runtime/understand-the-implementation/service-api:
-  en: 1d7a792c9a78a517
-  zh: b49bddf18c259edc
+  en: 6de62abb13f32c8d
+  zh: 466b8dbe0a2bada6
 /artifork-ptc-runtime/understand-the-implementation/vocabulary:
   en: 855cb8366e3bd293
   zh: da6d7a0ce51f97fc
 /artifork-ptc-runtime/understand-the-implementation/portable-identifiers:
-  en: 01c82c6e73180979
-  zh: e29b066f9f82c8b4
+  en: 2f24803c79afcf2e
+  zh: eb97fc4218c84056
 /artifork-ptc-runtime/understand-the-implementation/source-map:
   en: 85b65ceb9be0c49f
   zh: 52df7f06d4e49d6e
 /artifork-ptc-runtime/further-exploration:
-  en: a77e68bc4f5e66d9
-  zh: 101a57bcad581668
+  en: 978966f998db9960
+  zh: 8585560bcf590c97
 /artifork-ptc-runtime/model-experience:
-  en: 711163291bdd8157
-  zh: 4e05f1e7c60058a0
+  en: d9f98c8de6c5b74d
+  zh: 7e917d603cd762ac
 /artifork-ptc-runtime/model-experience/kv-cache-effect:
   en: 40294c1c31b74824
   zh: 081cebc2e2650f03

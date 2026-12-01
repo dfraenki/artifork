@@ -11,7 +11,7 @@
   padding: 12px;
   overflow-y: auto;
   color: var(--dsw-alias-label-primary);
-  font-size: var(--dsh-content-font-size-secondary, 13px);
+  font-size: var(--artifork-content-font-size-secondary, 13px);
   line-height: 20px;
 }
 
@@ -30,7 +30,7 @@
   box-sizing: border-box;
   padding: 24px;
   color: var(--dsw-alias-label-secondary);
-  font-size: var(--dsh-content-font-size-secondary, 13px);
+  font-size: var(--artifork-content-font-size-secondary, 13px);
   text-align: center;
 }
 

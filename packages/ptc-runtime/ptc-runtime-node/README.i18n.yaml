@@ -6,8 +6,8 @@
   en: 66cfe944c731a54f
   zh: 30b9e7f852723301
 /artifork-ptc-runtime-node:
-  en: d80bff664e460b73
-  zh: acd3bd5b08c1e6cb
+  en: 329e39ae6a127f52
+  zh: a8a3e11cd24ee7ff
 /artifork-ptc-runtime-node/summary:
   en: 79d30a488dfb61a9
   zh: 6b375f440656da9c
@@ -15,20 +15,20 @@
   en: d152484eb41ac6b4
   zh: 725b47765ee8f30b
 /artifork-ptc-runtime-node/use-this-package:
-  en: 9c742ab3175c4f80
-  zh: 5fa7d1ce9c3920d2
+  en: 6a7ae248a44f72b8
+  zh: 7392bd07fb26d4c0
 /artifork-ptc-runtime-node/use-this-package/configuration:
-  en: 2ab70e34a0abd554
-  zh: 510ca518e0044590
+  en: 9484c9432bdef4bf
+  zh: 63d270540acb8d5c
 /artifork-ptc-runtime-node/use-this-package/execution-and-results:
   en: 2a9fa3292bf07355
   zh: db0b5684820915eb
 /artifork-ptc-runtime-node/use-this-package/in-memory-modes:
-  en: b9c83ffd81908793
-  zh: 0cdcfce0292eed91
+  en: b64893a21414baf0
+  zh: 4d0b39fcde281c79
 /artifork-ptc-runtime-node/use-this-package/deadlines-and-cancellation:
-  en: 3e7ab293fac35688
-  zh: 617ed4930bbef6c7
+  en: 5b98a414107705a8
+  zh: 188af457bfc79823
 /artifork-ptc-runtime-node/use-this-package/failures:
   en: 34a221d0f26b8e47
   zh: 2fd20ac9c9953c7f
@@ -45,11 +45,11 @@
   en: 9d4f795c1a17885c
   zh: fd72fb6e35009650
 /artifork-ptc-runtime-node/further-exploration:
-  en: ac2e2ae13d3f1394
-  zh: 5d08b9c658fcf83a
+  en: d15ab28b16fe68d0
+  zh: a4790ecd651dc8bf
 /artifork-ptc-runtime-node/model-experience:
-  en: 4e89db2b3ccd585a
-  zh: 461b5e1e9caaf959
+  en: bf03a175eb5fb968
+  zh: 0ad03a7e2cd4987c
 /artifork-ptc-runtime-node/model-experience/kv-cache-effect:
   en: 40294c1c31b74824
   zh: d91e7b78c0619c7e
@@ -57,5 +57,5 @@
   en: 450fb60c7ec2faa3
   zh: 3dd2fc1c295e7865
 /artifork-ptc-runtime-node/known-limitations-and-deferred-work/dev-note:
-  en: 6373aba4e08f7205
-  zh: 2a8c33d1f2839df4
+  en: ff14b6c072a0b5b7
+  zh: 558d4304e3ac6ff7

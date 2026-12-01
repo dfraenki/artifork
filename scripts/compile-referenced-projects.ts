@@ -87,6 +87,17 @@ export function referencedProjectsCompilerArgs(
 }
 
 /**
+ * Resolve the Node heap arguments for aggregate checks and Host compilation.
+ * Release machines default to 8 GiB; `ARTIFORK_TSC_HEAP_MB` lowers the heap on
+ * memory-constrained machines (containers, sandboxes) where 8 GiB cannot be committed.
+ * @returns The leading Node arguments that bound the V8 old-space heap.
+ */
+function aggregateHeapArgs(): string[] {
+  const heapMb = process.env.ARTIFORK_TSC_HEAP_MB
+  return [`--max-old-space-size=${heapMb !== undefined && /^[1-9][0-9]*$/u.test(heapMb) ? heapMb : '8192'}`]
+}
+
+/**
  * Resolve the Node arguments that type-check one aggregate's own test and script program in project mode.
  * Project mode reads the declarations that its references already emitted and never compiles a reference,
  * so missing package outputs surface as compiler diagnostics.
@@ -94,7 +105,7 @@ export function referencedProjectsCompilerArgs(
  * @returns Arguments for `process.execPath`, run from the repository root.
  */
 export function aggregateCheckArgs(face: 'host' | 'client'): string[] {
-  return ['--max-old-space-size=8192', fileURLToPath(import.meta.resolve('typescript/bin/tsc')), '-p', `tsconfig.${face}.json`]
+  return [...aggregateHeapArgs(), fileURLToPath(import.meta.resolve('typescript/bin/tsc')), '-p', `tsconfig.${face}.json`]
 }
 
 /**
@@ -105,11 +116,11 @@ export function aggregateCheckArgs(face: 'host' | 'client'): string[] {
  * @returns Arguments for `process.execPath`, run from the repository root.
  */
 export function aggregateBuildArgs(face: 'host' | 'client'): string[] {
-  return ['--max-old-space-size=8192', fileURLToPath(import.meta.resolve('typescript/bin/tsc')), '-b', `tsconfig.${face}.json`]
+  return [...aggregateHeapArgs(), fileURLToPath(import.meta.resolve('typescript/bin/tsc')), '-b', `tsconfig.${face}.json`]
 }
 
 function hostHeapArgs(face: 'host' | 'client'): string[] {
-  return face === 'host' ? ['--max-old-space-size=8192'] : []
+  return face === 'host' ? aggregateHeapArgs() : []
 }
 
 /**
@@ -178,14 +189,14 @@ export function libraryBuildSteps(root: string, faces: 'host' | 'all', mode: Com
   const host: LibraryStep[] = [
     typertStep(),
     compilerStep(root, 'host', mode, ['host-typert']),
-    pnpmStep('host-bundle', 'Host bundle', ['exec', 'tsdown', '--config-loader', 'native', '--env.DSH_BUILD_FACE', 'host'], ['host-src']),
+    pnpmStep('host-bundle', 'Host bundle', ['exec', 'tsdown', '--config-loader', 'native', '--env.ARTIFORK_BUILD_FACE', 'host'], ['host-src']),
   ]
   if (faces === 'host') return host
   return [
     ...host,
     pnpmStep('desktop-bundle', 'Desktop bundle', ['--filter', '@artifork/desktop', 'run', 'bundle'], ['host-bundle']),
     compilerStep(root, 'client', mode, ['desktop-bundle']),
-    pnpmStep('client-bundle', 'Client bundle', ['exec', 'tsdown', '--config-loader', 'native', '--env.DSH_BUILD_FACE', 'client'], ['client-src']),
+    pnpmStep('client-bundle', 'Client bundle', ['exec', 'tsdown', '--config-loader', 'native', '--env.ARTIFORK_BUILD_FACE', 'client'], ['client-src']),
   ]
 }
 

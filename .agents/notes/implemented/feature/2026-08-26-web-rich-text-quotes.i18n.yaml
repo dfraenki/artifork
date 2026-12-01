@@ -3,14 +3,14 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write .agents/notes/implemented/feature/2026-08-26-web-rich-text-quotes.md
 /agent-note-durable-rich-text-quotes-in-the-web-composer:
-  en: 49522a0a81db6981
-  zh: 92e81872377e96e9
+  en: 43428f3bceb7e6e2
+  zh: e7050577334f3427
 /agent-note-durable-rich-text-quotes-in-the-web-composer/problem:
   en: 7bd295c086ad9905
   zh: 704dc665acfaa5ec
 /agent-note-durable-rich-text-quotes-in-the-web-composer/decision:
-  en: d27134e46ab55ea0
-  zh: 3f1da063b661a1b3
+  en: 6463ccff239b4ba8
+  zh: e8b3b957bf24b737
 /agent-note-durable-rich-text-quotes-in-the-web-composer/alternatives-considered:
   en: 1999da9f900c9be3
   zh: cf6aad990a180851

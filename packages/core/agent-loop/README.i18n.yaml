@@ -6,20 +6,20 @@
   en: 5d57c28077cb670a
   zh: 8113ea0248d66a17
 /artifork-agent-loop:
-  en: 1e3be9845bc9eff6
-  zh: 43155e33bcb071b3
+  en: e529dc300af6183c
+  zh: 37d8391f8de25219
 /artifork-agent-loop/summary:
-  en: b2971780b74fd785
-  zh: 05a3043f49fb646d
+  en: 482840910631034f
+  zh: 8404c1b5d25602a1
 /artifork-agent-loop/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
 /artifork-agent-loop/use-this-package:
-  en: 35a960c0100a6aa4
-  zh: 438e133fb4c24a9e
+  en: 5fa7a55460ab5ad5
+  zh: e0a29961ba32d2f3
 /artifork-agent-loop/use-this-package/configure-declarative-agents:
-  en: d5ac4be018308358
-  zh: 4c429a40f666abfb
+  en: d4c5a7e25387fdd8
+  zh: 1bdbe542f3301a68
 /artifork-agent-loop/use-this-package/create-or-resume-agents-programmatically:
   en: 82ec792637e8e57f
   zh: e32f8ec5ee17afcf
@@ -45,14 +45,14 @@
   en: 3b48a480036bd5df
   zh: 28cea2036b0dccee
 /artifork-agent-loop/understand-the-implementation/turn-and-step-flow:
-  en: ad92c751515520ff
-  zh: ca6b24db5ab4e471
+  en: 31065018a318234b
+  zh: fae2496855150486
 /artifork-agent-loop/understand-the-implementation/failure-and-cancellation:
   en: eea56903c4ff82f5
   zh: c0d5abb5767780ed
 /artifork-agent-loop/further-exploration:
-  en: 7ac519f8e635acbc
-  zh: 975e514915dc6c9f
+  en: e73d3966dfa2bc1c
+  zh: 49649993e9f53021
 /artifork-agent-loop/model-experience:
   en: 215e7ba838619b7b
   zh: a311da3843709f90
@@ -105,8 +105,8 @@
   en: 83531f2a13cc1f0e
   zh: 81a780d637dd8c5d
 /artifork-agent-loop/known-limitations-and-deferred-work:
-  en: a57822fab5e6fdfd
-  zh: 39f97b0c5040f7c8
+  en: 75b85351673914be
+  zh: a77bcc460f8c42d7
 /artifork-agent-loop/known-limitations-and-deferred-work/dev-note:
   en: e67f633dc6fe7773
   zh: 3bb0c20c93f16f98

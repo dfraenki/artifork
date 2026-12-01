@@ -223,7 +223,7 @@ export function renderManifest(app: string, target: PublishTarget, surface: 'web
       'pnpm install --frozen-lockfile',
       'pnpm --filter @artifork/web run build',
       '# upload the built output and the node runtime to the VPS, then:',
-      'node node_modules/.bin/dsh web --port 8080',
+      'node node_modules/.bin/artifork web --port 8080',
       '```',
     )
   } else {
@@ -232,7 +232,7 @@ export function renderManifest(app: string, target: PublishTarget, surface: 'web
       'pnpm install --frozen-lockfile',
       'pnpm build:lib:host',
       '# run the node service on the VPS:',
-      'node node_modules/.bin/dsh web --port 8080',
+      'node node_modules/.bin/artifork web --port 8080',
       '```',
     )
   }

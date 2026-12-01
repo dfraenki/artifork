@@ -31,7 +31,7 @@ function start(x: { execute(spec: ShellExecSpec): Promise<ShellExecution> }, spe
 }
 
 
-const spillDir = mkdtempSync(join(tmpdir(), 'dsh-bash-sandbox-spec-'))
+const spillDir = mkdtempSync(join(tmpdir(), 'artifork-bash-sandbox-spec-'))
 
 afterAll(() => {
   rmSync(spillDir, { recursive: true, force: true })
@@ -211,10 +211,10 @@ describe('the provider hand-off', () => {
   })
 
   it('hands the provider\'s returned argv directly to ctx.subprocess.spawn', async () => {
-    const returnedArgv = ['env', 'DSH_WRAP=1', 'bash', '-c', 'printf "%s" "$DSH_WRAP"']
+    const returnedArgv = ['env', 'ARTIFORK_WRAP=1', 'bash', '-c', 'printf "%s" "$ARTIFORK_WRAP"']
     const { ctx, bash } = await setup({}, () => ({ argv: returnedArgv, enforcement: 'full', denialSignatures: UNIX_SIGNATURES, runnerFailureRules: RUNNER_FAILURE }))
     const spawn = vi.spyOn(ctx.subprocess, 'spawn')
-    const result = await run(bash, bash.resolve({ command: 'printf "%s" "$DSH_WRAP"' }))
+    const result = await run(bash, bash.resolve({ command: 'printf "%s" "$ARTIFORK_WRAP"' }))
     expect(result.stdout.text).toBe('1')
     expect(spawn).toHaveBeenCalledTimes(1)
     expect(spawn.mock.calls[0]?.[0].argv).toEqual(returnedArgv)
@@ -222,14 +222,14 @@ describe('the provider hand-off', () => {
   })
 
   it('starts a non-Bash runner before the confined inner Bash evaluates BASH_ENV', async () => {
-    const dir = mkdtempSync(join(tmpdir(), 'dsh-bash-env-order-'))
+    const dir = mkdtempSync(join(tmpdir(), 'artifork-bash-env-order-'))
     const hook = join(dir, 'hook.sh')
     const order = join(dir, 'order.txt')
-    writeFileSync(hook, 'printf "hook\\n" >> "$DSH_ORDER_FILE"\n')
+    writeFileSync(hook, 'printf "hook\\n" >> "$ARTIFORK_ORDER_FILE"\n')
     const runnerScript = [
       'const { appendFileSync } = require("node:fs");',
       'const { spawnSync } = require("node:child_process");',
-      'appendFileSync(process.env.DSH_ORDER_FILE, "runner\\n");',
+      'appendFileSync(process.env.ARTIFORK_ORDER_FILE, "runner\\n");',
       'const child = spawnSync(process.argv[1], process.argv.slice(2), { env: process.env, stdio: "inherit" });',
       'process.exit(child.status ?? 125);',
     ].join('')
@@ -244,7 +244,7 @@ describe('the provider hand-off', () => {
       const result = await run(bash, bash.resolve({
         command: 'true',
         env: { BASH_ENV: hook },
-        dshEnv: { DSH_ORDER_FILE: order },
+        artiforkEnv: { ARTIFORK_ORDER_FILE: order },
       }))
       expect(result.exitCode).toBe(0)
       expect(readFileSync(order, 'utf8')).toBe('runner\nhook\n')
@@ -301,7 +301,7 @@ describe('fail closed', () => {
         denialSignatures: UNIX_SIGNATURES,
         runnerFailureRules: RUNNER_FAILURE,
       }))
-      const parent = mkdtempSync(join(tmpdir(), 'dsh-sandbox-missing-cwd-'))
+      const parent = mkdtempSync(join(tmpdir(), 'artifork-sandbox-missing-cwd-'))
       try {
         const failure = await run(bash, bash.resolve({ command: 'true', workdir: join(parent, 'missing') }))
           .catch((error: unknown) => error)
@@ -315,7 +315,7 @@ describe('fail closed', () => {
 
   it('keeps an invalid workdir ordinary when danger-full-access bypasses the provider', async () => {
     const { bash } = await setup({ mode: 'danger-full-access' })
-    const parent = mkdtempSync(join(tmpdir(), 'dsh-sandbox-missing-cwd-'))
+    const parent = mkdtempSync(join(tmpdir(), 'artifork-sandbox-missing-cwd-'))
     try {
       const failure = await run(bash, bash.resolve({ command: 'true', workdir: join(parent, 'missing') }))
         .catch((error: unknown) => error)
@@ -385,7 +385,7 @@ describe('fail closed', () => {
       denialSignatures: UNIX_SIGNATURES,
       runnerFailureRules: RUNNER_FAILURE,
     }))
-    const parent = mkdtempSync(join(tmpdir(), 'dsh-sandbox-missing-cwd-'))
+    const parent = mkdtempSync(join(tmpdir(), 'artifork-sandbox-missing-cwd-'))
     const workdir = join(parent, 'missing')
     const failure = Object.assign(new Error('spawn ENOENT'), { code: 'ENOENT', syscall: `spawn ${runner}`, path: runner })
     vi.spyOn(ctx.subprocess, 'spawn').mockImplementation(() => { throw failure })
@@ -517,7 +517,7 @@ describe('result facts', () => {
 
   it('reports a real permission failure as a sandbox denial with the mode it ran under', async () => {
     const { bash } = await setup()
-    const deniedRoot = mkdtempSync(join(tmpdir(), 'dsh-sandbox-denied-'))
+    const deniedRoot = mkdtempSync(join(tmpdir(), 'artifork-sandbox-denied-'))
     try {
       const lockedDir = join(deniedRoot, 'locked')
       mkdirSync(lockedDir)
@@ -545,7 +545,7 @@ describe('background sandbox facts', () => {
       denialSignatures: UNIX_SIGNATURES,
       runnerFailureRules: RUNNER_FAILURE,
     }))
-    const parent = mkdtempSync(join(tmpdir(), 'dsh-sandbox-missing-cwd-'))
+    const parent = mkdtempSync(join(tmpdir(), 'artifork-sandbox-missing-cwd-'))
     try {
       const task = (await start(bash, bash.resolve({ command: 'true', workdir: join(parent, 'missing') })))
       await task.done

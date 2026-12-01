@@ -15,12 +15,12 @@ const linux = target === 'linux-x64'
 const artifacts = desktopArtifactOutput(paths, { unsigned: values.unsigned, skipNotarization: values['skip-notarization'] }).directory
 const application = windows ? join(artifacts, 'win-unpacked')
   : linux ? join(artifacts, 'linux-unpacked')
-    : join(artifacts, target === 'mac-arm64' ? 'mac-arm64' : 'mac', 'DeepSeek Harness.app', 'Contents')
+    : join(artifacts, target === 'mac-arm64' ? 'mac-arm64' : 'mac', 'Artifork.app', 'Contents')
 const resources = join(application, windows || linux ? 'resources' : 'Resources')
-const executable = windows ? join(application, 'DeepSeek Harness.exe')
-  : linux ? join(application, 'deepseek-harness')
-    : join(application, 'MacOS', 'DeepSeek Harness')
-const descriptor = await verifyDesktopRuntime(paths.dsh, readDesktopRuntime(paths.dsh).release.version,
+const executable = windows ? join(application, 'Artifork.exe')
+  : linux ? join(application, 'artifork-harness')
+    : join(application, 'MacOS', 'Artifork')
+const descriptor = await verifyDesktopRuntime(paths.artifork, readDesktopRuntime(paths.artifork).release.version,
   resolveDesktopPackageTarget(target))
 if (windows && !values.unsigned) await verifyWindowsCode(application)
-await smokePreparedRuntime(join(resources, 'app.asar', 'dsh'), executable, join(resources, 'runtime'), descriptor)
+await smokePreparedRuntime(join(resources, 'app.asar', 'artifork'), executable, join(resources, 'runtime'), descriptor)

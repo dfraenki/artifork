@@ -1,13 +1,13 @@
 {
   "name": "@artifork/hooks-claude-code",
-  "description": "Bridge plugin: run a Claude Code hooks.json / settings hook config on the DeepSeek Harness interception seams",
+  "description": "Bridge plugin: run a Claude Code hooks.json / settings hook config on the Artifork interception seams",
   "version": "0.2.2-alpha.2",
   "publishConfig": {
     "access": "public"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/dfraenki/artifork-harness.git",
     "directory": "packages/experimental/hooks-claude-code"
   },
   "type": "module",

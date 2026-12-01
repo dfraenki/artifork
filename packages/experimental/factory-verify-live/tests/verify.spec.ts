@@ -40,7 +40,7 @@ let rawPort: number
 let servers: Server[] = []
 
 beforeAll(async () => {
-  workspace = await mkdtemp(join(tmpdir(), 'dsh-factory-verify-live-'))
+  workspace = await mkdtemp(join(tmpdir(), 'artifork-factory-verify-live-'))
   const listen = (handler: (request: unknown, response: unknown) => void): Promise<number> =>
     new Promise(resolve => {
       const server = createServer(handler as never)

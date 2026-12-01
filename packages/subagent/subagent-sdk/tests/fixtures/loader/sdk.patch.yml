@@ -1,0 +1,63 @@
+# Test-only SDK provider patch over the shipped headless profile. The child
+# is a complete sdk profile; the parent omits `cwd` to exercise inheritance.
+- id: headless-startup
+  disabled: true
+
+- id: headless-runner
+  disabled: true
+
+- id: agent-loop
+  config:
+    agents:
+      - id: main
+        provider: mock
+        model: mock-delegate
+        cwd: !!js process.cwd()
+
+- id: session-persistence-jsonl
+  config:
+    root: './.sessions'
+    compression: none
+
+- id: tool-subagent
+  disabled: true
+
+- insert:
+    - id: mock-llm
+      name: './mock-delegating-llm.ts'
+
+    - id: subagent-model-selection-settings
+      name: '@artifork/tool-subagent/model-selection-settings'
+      config:
+        enabled: true
+        allowedModels:
+          - provider: mock
+            model: mock-routed
+
+    - id: test-tool-subagent
+      name: './scoped-tool-subagent.ts'
+      config:
+        provider: sdk
+        toolName: subagent
+        agentOptions:
+          maxTokens: 777
+        maxDepth: 'provider-managed'
+
+    # providerName is omitted to exercise the shipped `sdk` default.
+    - id: subagent-sdk
+      name: '@artifork/subagent-sdk'
+      config:
+        profile: sdk
+        patches: !!js JSON.parse(process.env.ARTIFORK_TEST_CHILD_PATCHES ?? '[]')
+        artiforkHome: !!js process.env.ARTIFORK_TEST_CHILD_HOME
+        provider: mock
+        model: mock-routed
+        env:
+          ARTIFORK_TELEMETRY_DISABLED: '1'
+          ARTIFORK_TEST_CHILD_FAILURE: !!js String(process.env.ARTIFORK_TEST_CHILD_FAILURE ?? '')
+
+- id: sandbox-policy
+  inject: []
+  config:
+    mode: !!js process.env.ARTIFORK_PERMISSION_MODE ?? 'workspace-write'
+    workspaceRoot: !!js process.cwd()

@@ -3,14 +3,14 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write docs/subsystems/claude-code-mods.md
 /claude-code-mods-compatibility:
-  en: e520df3bf44e1160
-  zh: 557956eaf6faf4a7
+  en: a3ceab148ada73c4
+  zh: ffc0845ee00d558b
 /claude-code-mods-compatibility/packaging-and-loading:
-  en: ab94f6e9e7c5b0c3
-  zh: 03b9c02cc2655db5
+  en: 1be6172894325c1d
+  zh: f8782b4178c79bd3
 /claude-code-mods-compatibility/events:
-  en: cea776ec0063c311
-  zh: 6b8c8b32f2f7ede9
+  en: 5f3e0f57ea908296
+  zh: fb40f5eba11d516d
 /claude-code-mods-compatibility/the-chain:
   en: 111c186536345342
   zh: 8ddc81c78c05a840

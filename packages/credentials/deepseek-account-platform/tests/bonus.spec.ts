@@ -46,7 +46,7 @@ function requestBody(req: IncomingMessage): Promise<string> {
 }
 
 async function fixture() {
-  const home = await mkdtemp(join(tmpdir(), 'dsh-bonus-'))
+  const home = await mkdtemp(join(tmpdir(), 'artifork-bonus-'))
   cleanups.push(() => rm(home, { recursive: true, force: true }))
   const requests: Recorded[] = []
   let profileId: string | null = USER
@@ -55,10 +55,10 @@ async function fixture() {
   let bonusBizCode = 0
   let bonusStatus = 200
   let bonuses: unknown = [
-    { order_id: ORDER, campaign: 'dsh_login_bonus', amount: '5.00', currency: 'CNY',
-      granted_at: '2026-09-21T12:00:00Z', expires_at: '2026-10-21T12:00:00Z', msg: '已赠送您 5.00 元 DSH 体验赠金。' },
-    { order_id: SECOND_ORDER, campaign: 'dsh_login_bonus', amount: '1.50', currency: 'CNY',
-      granted_at: '2026-09-20T12:00:00Z', expires_at: '2026-10-20T12:00:00Z', msg: '已赠送您 1.50 元 DSH 体验赠金。' },
+    { order_id: ORDER, campaign: 'artifork_login_bonus', amount: '5.00', currency: 'CNY',
+      granted_at: '2026-09-21T12:00:00Z', expires_at: '2026-10-21T12:00:00Z', msg: '已赠送您 5.00 元 ARTIFORK 体验赠金。' },
+    { order_id: SECOND_ORDER, campaign: 'artifork_login_bonus', amount: '1.50', currency: 'CNY',
+      granted_at: '2026-09-20T12:00:00Z', expires_at: '2026-10-20T12:00:00Z', msg: '已赠送您 1.50 元 ARTIFORK 体验赠金。' },
   ]
   let ackBizCode = 0
   let ackStatus = 200
@@ -67,7 +67,7 @@ async function fixture() {
   const handle = async (req: IncomingMessage, res: ServerResponse): Promise<void> => {
     expect(req.headers.authorization).toBeUndefined()
     const body = await requestBody(req)
-    requests.push({ method: req.method, url: req.url, token: req.headers['x-dsh-auth-token'] as string | undefined,
+    requests.push({ method: req.method, url: req.url, token: req.headers['x-artifork-auth-token'] as string | undefined,
       locale: req.headers['x-client-locale'] as string | undefined,
       bundleId: req.headers['x-client-bundle-id'] as string | undefined,
       platform: req.headers['x-client-platform'] as string | undefined,
@@ -192,10 +192,10 @@ it('reads unnotified bonuses with the platform origin, grant header, and locale 
   expect(batch).toEqual<AccountBonusBatch>({
     accountId: USER as AccountUserId,
     bonuses: [
-      { orderId: ORDER as AccountBonusOrderId, campaign: 'dsh_login_bonus', amount: '5.00', currency: 'CNY',
-        grantedAt: '2026-09-21T12:00:00Z', expiresAt: '2026-10-21T12:00:00Z', message: '已赠送您 5.00 元 DSH 体验赠金。' },
-      { orderId: SECOND_ORDER as AccountBonusOrderId, campaign: 'dsh_login_bonus', amount: '1.50', currency: 'CNY',
-        grantedAt: '2026-09-20T12:00:00Z', expiresAt: '2026-10-20T12:00:00Z', message: '已赠送您 1.50 元 DSH 体验赠金。' },
+      { orderId: ORDER as AccountBonusOrderId, campaign: 'artifork_login_bonus', amount: '5.00', currency: 'CNY',
+        grantedAt: '2026-09-21T12:00:00Z', expiresAt: '2026-10-21T12:00:00Z', message: '已赠送您 5.00 元 ARTIFORK 体验赠金。' },
+      { orderId: SECOND_ORDER as AccountBonusOrderId, campaign: 'artifork_login_bonus', amount: '1.50', currency: 'CNY',
+        grantedAt: '2026-09-20T12:00:00Z', expiresAt: '2026-10-20T12:00:00Z', message: '已赠送您 1.50 元 ARTIFORK 体验赠金。' },
     ],
   })
   expect(f.requests).toEqual([

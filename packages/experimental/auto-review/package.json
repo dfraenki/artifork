@@ -1,11 +1,11 @@
 {
   "name": "@artifork/experimental-auto-review",
-  "description": "Per-tool LLM authorization review for the DeepSeek Harness Auto permission preset",
+  "description": "Per-tool LLM authorization review for the Artifork Auto permission preset",
   "version": "0.2.2-alpha.2",
   "icon": "./icon.svg",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/dfraenki/artifork-harness.git",
     "directory": "packages/experimental/auto-review"
   },
   "type": "module",
@@ -81,7 +81,7 @@
   "publishConfig": {
     "access": "public"
   },
-  "dsh": {
+  "artifork": {
     "bundle": {
       "patch": "./cordis.patch.yml"
     }

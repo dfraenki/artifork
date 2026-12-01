@@ -6,11 +6,11 @@
   en: 07482fe1f03de5e9
   zh: 8ec16b9f9ac73b38
 /artifork-pwsh-local:
-  en: cb7fa1151ebb22c3
-  zh: 0aed04aa9eab24a2
+  en: 87ccc6de18db2acc
+  zh: 2ff61602b21a884a
 /artifork-pwsh-local/summary:
-  en: b3d58f4bee09b7ed
-  zh: 31f5ef9ba27a4df0
+  en: cf88539bd1ff948b
+  zh: 5729015859bbcec8
 /artifork-pwsh-local/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
@@ -18,11 +18,11 @@
   en: f53013bc78e9367f
   zh: cc15b499f6a95080
 /artifork-pwsh-local/use-this-package/when-to-choose-it:
-  en: 84f220a1eec48f24
-  zh: 72cf0681212efe82
+  en: 0d555f2f07f1e742
+  zh: ff0558cfe3cfa7b2
 /artifork-pwsh-local/use-this-package/minimal-configuration:
-  en: 47119e8b4e884a5d
-  zh: f9dfb155f06c4b73
+  en: 3b7f1e0d0b124231
+  zh: 6fbcb7853b1b079f
 /artifork-pwsh-local/use-this-package/running-commands:
   en: d0efd217ca8ce07d
   zh: 76eda93aa7300f87
@@ -45,14 +45,14 @@
   en: 1cb78cfddb484576
   zh: 94e16b60c9cd458b
 /artifork-pwsh-local/understand-the-implementation/invariants-and-ownership:
-  en: db6d1d14205d38ed
-  zh: 148b3764daee54e8
+  en: 097cb4f5f6e9e980
+  zh: ade1393ef329b85d
 /artifork-pwsh-local/further-exploration:
-  en: f88bd1a14fe62416
-  zh: a7c4a8c9ce49d374
+  en: 2217d8076dd29f19
+  zh: 8ab97bf20d872b3c
 /artifork-pwsh-local/model-experience:
-  en: cb8a0d1c1929e4ea
-  zh: 6b1d5aa2d10c0a01
+  en: a324d600d0d62e07
+  zh: 99cb77b937729328
 /artifork-pwsh-local/model-experience/kv-cache-effect:
   en: 40294c1c31b74824
   zh: 788a4799b1d65a8b

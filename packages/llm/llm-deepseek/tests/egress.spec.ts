@@ -42,8 +42,8 @@ import * as LlmDeepSeek from '@artifork/llm-deepseek-api-key'
 
 let home: string
 beforeAll(() => {
-  home = mkdtempSync(join(tmpdir(), 'dsh-deepseek-egress-'))
-  vi.stubEnv('DSH_HOME', home)
+  home = mkdtempSync(join(tmpdir(), 'artifork-deepseek-egress-'))
+  vi.stubEnv('ARTIFORK_HOME', home)
   vi.stubEnv('DEEPSEEK_API_KEY', 'probe-key')
 })
 afterAll(() => {

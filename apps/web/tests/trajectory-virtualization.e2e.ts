@@ -186,7 +186,7 @@ describe('web e2e: Trajectory virtualization over tail-paged history', () => {
   let replayDir: string
 
   beforeAll(async () => {
-    replayDir = await mkdtemp(join(tmpdir(), 'dsh-trajectory-virtualization-'))
+    replayDir = await mkdtemp(join(tmpdir(), 'artifork-trajectory-virtualization-'))
     const replayFixture = join(replayDir, sessionFixtureName(0, SESSION_FORMAT_VERSION))
     const replayOverride = join(replayDir, 'replay.override.json')
     await writeFile(replayFixture, FIXTURE.log)

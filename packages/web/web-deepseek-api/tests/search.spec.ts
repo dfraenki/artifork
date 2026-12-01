@@ -255,7 +255,7 @@ describe('Search API account route', () => {
       await ctx.agents.withInitiator({ session } as Agent, () => ctx.web.search({ query: 'q' }))
       expect(asked).toEqual(['https://api.deepseek.com/v1/tools/search'])
       const headers = (fetchMock.mock.calls[0]?.[1]?.headers ?? {}) as Record<string, string>
-      expect(headers['x-dsh-auth-token']).toBe('account-token')
+      expect(headers['x-artifork-auth-token']).toBe('account-token')
       expect(headers).not.toHaveProperty('authorization')
       expect(headers).not.toHaveProperty('x-api-key')
     } finally { await ctx.fiber.dispose() }

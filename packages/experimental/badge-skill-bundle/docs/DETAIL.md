@@ -1,1 +1,1 @@
-![DSH badge skill feature preview](preview.svg)
+![ARTIFORK badge skill feature preview](preview.svg)

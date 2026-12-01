@@ -41,7 +41,7 @@ export interface NativeBuildSpec {
  */
 export async function nativeExecutablePath(directory: string): Promise<string> {
   const receipt = NativeApplication.parse(JSON.parse(await readFile(join(directory, 'current.json'), 'utf8')))
-  const executable = join(directory, receipt.bundle, 'DSH Computer Use.app', 'Contents', 'MacOS', 'dsh-cua-native')
+  const executable = join(directory, receipt.bundle, 'ARTIFORK Computer Use.app', 'Contents', 'MacOS', 'artifork-cua-native')
   await access(executable, constants.X_OK)
   return executable
 }
@@ -49,7 +49,7 @@ export async function nativeExecutablePath(directory: string): Promise<string> {
 /**
  * Recognize the repository-owned package location before allowing local compilation.
  * @param packageRoot - Real directory containing the CUA package manifest.
- * @returns True only for a CUA package in a DSH source checkout.
+ * @returns True only for a CUA package in a ARTIFORK source checkout.
  */
 export async function isSourcePackage(packageRoot: string): Promise<boolean> {
   const root = resolve(packageRoot, '../../..')

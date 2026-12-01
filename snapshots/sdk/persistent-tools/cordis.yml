@@ -14,8 +14,8 @@
     apiKeyEnv: DEEPSEEK_API_KEY
     streamIdleTimeoutMs: 172800000
     models:
-      - id: !!js process.env.DSH_MODEL ?? 'deepseek-v4-flash'
-        contextWindow: !!js Number(process.env.DSH_CONTEXT_WINDOW ?? 1000000)
+      - id: !!js process.env.ARTIFORK_MODEL ?? 'deepseek-v4-flash'
+        contextWindow: !!js Number(process.env.ARTIFORK_CONTEXT_WINDOW ?? 1000000)
 
 - id: sandbox-policy
   name: '@artifork/sandbox-policy'
@@ -116,12 +116,12 @@
   name: '@artifork/system-prompt'
   config:
     includeHarnessIdentity: false
-    personaPrefix: !!js process.env.DSH_SYSTEM_PROMPT ?? 'You are a helpful software engineer assistant.'
+    personaPrefix: !!js process.env.ARTIFORK_SYSTEM_PROMPT ?? 'You are a helpful software engineer assistant.'
 
 - id: session-persistence-jsonl
   name: '@artifork/session-persistence-jsonl'
   config:
-    root: !!js dshHomePath('sessions')
+    root: !!js artiforkHomePath('sessions')
     compression: none
 
 - insert:

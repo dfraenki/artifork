@@ -3,14 +3,14 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write .agents/notes/implemented/bug-fix/2026-09-06-packed-install-private-npm-cache.md
 /agent-note-packed-install-verification-owns-its-npm-cache:
-  en: 54d54ee850476cb9
-  zh: 8d666e40eb2372f0
+  en: f652cf1b979f0f4b
+  zh: 02c1b3aa58bf66d6
 /agent-note-packed-install-verification-owns-its-npm-cache/problem:
   en: 5cd500387242a7cc
   zh: 75de2c0049631634
 /agent-note-packed-install-verification-owns-its-npm-cache/decision:
-  en: 8a9ead906e1148d6
-  zh: 6a5b911fc5849be2
+  en: 60a024150d222792
+  zh: e67b49e76930bb08
 /agent-note-packed-install-verification-owns-its-npm-cache/alternatives-considered:
   en: b2637475da22cec0
   zh: 5c0e3979caf44461

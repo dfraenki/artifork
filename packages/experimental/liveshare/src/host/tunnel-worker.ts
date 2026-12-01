@@ -1,4 +1,4 @@
-/** Owner of the single tunnel worker process used by one DSH web process. */
+/** Owner of the single tunnel worker process used by one ARTIFORK web process. */
 
 import { randomUUID } from 'node:crypto'
 import { spawn, type ChildProcess } from 'node:child_process'

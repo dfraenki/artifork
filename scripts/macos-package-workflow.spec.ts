@@ -31,7 +31,7 @@ describe.each(['arm64', 'x64'])('macOS %s packaging', (arch) => {
     expect(workflow.on.workflow_dispatch).not.toHaveProperty('inputs.publish')
     expect(workflow.permissions).toEqual({ contents: 'read' })
     expect(workflow.concurrency).toEqual({ group: 'macos-desktop-package', 'cancel-in-progress': false })
-    expect(workflow.jobs.package!['runs-on']).toEqual(['self-hosted', 'macOS', 'ARM64', 'dsh-mac-package-trial'])
+    expect(workflow.jobs.package!['runs-on']).toEqual(['self-hosted', 'macOS', 'ARM64', 'artifork-mac-package-trial'])
     const steps = workflow.jobs.package!.steps
     expect(steps.find(step => step.id === 'checkout')?.with).toMatchObject({ 'persist-credentials': false, clean: true })
     for (const step of steps) expect(step.run ?? '').not.toContain('${{ inputs.')
@@ -58,9 +58,9 @@ describe.each(['arm64', 'x64'])('macOS %s packaging', (arch) => {
     expect(JSON.stringify(env)).not.toContain('runner.')
     const steps = workflow.jobs.package!.steps
     const cache = steps.find(step => step.name === 'Configure persistent package caches')!
-    expect(cache.env?.DSH_DESKTOP_PACKAGE_CACHE_DIR).toBe('${{ runner.tool_cache }}/dsh-desktop-package-cache')
-    expect(cache.run).toContain('PNPM_CONFIG_STORE_DIR=$DSH_DESKTOP_PACKAGE_CACHE_DIR/workspace-pnpm-store')
-    expect(cache.run).toContain('DSH_DESKTOP_PACKAGE_CACHE_DIR=$DSH_DESKTOP_PACKAGE_CACHE_DIR')
+    expect(cache.env?.ARTIFORK_DESKTOP_PACKAGE_CACHE_DIR).toBe('${{ runner.tool_cache }}/artifork-desktop-package-cache')
+    expect(cache.run).toContain('PNPM_CONFIG_STORE_DIR=$ARTIFORK_DESKTOP_PACKAGE_CACHE_DIR/workspace-pnpm-store')
+    expect(cache.run).toContain('ARTIFORK_DESKTOP_PACKAGE_CACHE_DIR=$ARTIFORK_DESKTOP_PACKAGE_CACHE_DIR')
     expect(steps.indexOf(cache)).toBeLessThan(steps.findIndex(step => step.name === 'Install locked dependencies'))
   })
 
@@ -73,8 +73,8 @@ describe.each(['arm64', 'x64'])('macOS %s packaging', (arch) => {
 
   it('passes the same target to preparation, packaging and retention', () => {
     const job = workflow.jobs.package!
-    expect(job.env.DSH_DESKTOP_TARGET_PLATFORM).toBe('darwin')
-    expect(job.env.DSH_DESKTOP_TARGET_ARCH).toBe(arch)
+    expect(job.env.ARTIFORK_DESKTOP_TARGET_PLATFORM).toBe('darwin')
+    expect(job.env.ARTIFORK_DESKTOP_TARGET_ARCH).toBe(arch)
     const builds = job.steps.filter(step => step.run?.includes('pnpm run package:desktop:mac:'))
     expect(builds).toHaveLength(2)
     for (const step of builds) expect(step.run).toContain(`package:desktop:mac:${arch}`)

@@ -1,13 +1,13 @@
 {
   "name": "@artifork/web-app",
-  "description": "The dsh browser-surface bundle: the web patch layer over dsh-base plus the runtime glue plugin (frontend dist serving, bash runtime variables, URL line)",
+  "description": "The artifork browser-surface bundle: the web patch layer over artifork-base plus the runtime glue plugin (frontend dist serving, bash runtime variables, URL line)",
   "version": "0.2.2-alpha.2",
   "publishConfig": {
     "access": "public"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/dfraenki/artifork-harness.git",
     "directory": "packages/bundle/web-app"
   },
   "type": "module",
@@ -43,7 +43,7 @@
     "lib/types/**/*.d.ts"
   ],
   "license": "MIT",
-  "dsh": {
+  "artifork": {
     "bundle": {
       "patch": [
         "./cordis.patch.yml",
@@ -189,7 +189,7 @@
     "@artifork/client-product-analytics": "workspace:*",
     "@artifork/host-product-telemetry-otel": "workspace:*",
     "@artifork/client-ui-settings-session-log": "workspace:*",
-    "@artifork/harness-dev-context": "workspace:*",
+    "@artifork/dev-context": "workspace:*",
     "@artifork/deliverable-file-references": "workspace:*",
     "@artifork/client-ui-file-drag": "workspace:*",
     "@artifork/client-ui-context-menu": "workspace:*",

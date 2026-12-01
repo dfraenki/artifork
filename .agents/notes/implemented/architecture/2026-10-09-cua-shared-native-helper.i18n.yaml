@@ -3,17 +3,17 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write .agents/notes/implemented/architecture/2026-10-09-cua-shared-native-helper.md
 /agent-note-shared-native-cua-process-with-agent-scoped-state:
-  en: 65056aee19bf6b22
-  zh: 9823fa0c33497ff9
+  en: 319b9c343b47f218
+  zh: 8743f4771e90d7b9
 /agent-note-shared-native-cua-process-with-agent-scoped-state/problem:
   en: 386864a282e5ad58
   zh: a4ea75ec70eb7778
 /agent-note-shared-native-cua-process-with-agent-scoped-state/decision:
-  en: 11bab6870c3d802f
-  zh: a22114f2217a3a41
+  en: 15097ebb402ccbdc
+  zh: 632112cfcae9bfd1
 /agent-note-shared-native-cua-process-with-agent-scoped-state/alternatives-considered:
-  en: 883f71387f599160
-  zh: 4b5f1450be799397
+  en: db5732e8b213def0
+  zh: b2ce5ed0f4934d93
 /agent-note-shared-native-cua-process-with-agent-scoped-state/consequences:
   en: 518a4abf2c4c95be
   zh: 72bf2b9817975368

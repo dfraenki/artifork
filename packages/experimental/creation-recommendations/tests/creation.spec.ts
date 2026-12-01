@@ -60,7 +60,7 @@ describe('interface creation', () => {
     const guide = fileURLToPath(import.meta.resolve('@artifork/creation-recommendations/references/session-tab.md'))
     expect(spec.request.prompt.find(block => block.type === 'text')?.text).toContain(JSON.stringify(guide))
     expect(await readFile(guide, 'utf8')).toContain('conversation.view')
-    expect(spec.request.cwd!.startsWith(join(f.agent.session.header.cwd!, '.dsh-created-plugins'))).toBe(true)
+    expect(spec.request.cwd!.startsWith(join(f.agent.session.header.cwd!, '.artifork-created-plugins'))).toBe(true)
     expect(f.manager.installBundle).toHaveBeenCalledOnce()
     const installedDirectory = f.manager.installBundle.mock.calls[0]![0]
     expect(spec.request.cwd).not.toBe(installedDirectory)
@@ -126,7 +126,7 @@ describe('interface creation', () => {
     await f.propose('call-creation-1', proposal, handle.agent)
     await f.act('create', 'sidebar-right', undefined, handle.agent)
     const spec = await f.entered.promise
-    expect(spec.request.cwd!.startsWith(join(f.ctx.profileContext.cwd, '.dsh-created-plugins'))).toBe(true)
+    expect(spec.request.cwd!.startsWith(join(f.ctx.profileContext.cwd, '.artifork-created-plugins'))).toBe(true)
     await f.act('cancel', 'sidebar-right', undefined, handle.agent)
     expect(f.manager.installBundle).not.toHaveBeenCalled()
   })
@@ -256,16 +256,16 @@ describe('interface creation', () => {
   })
 
   it('keeps a Session usable when profile recovery fails, and checks again before any retry', async () => {
-    const f = await fixture({ callId, phase: 'creating', slot: 'page', bundleName: '@dsh-local/recover' })
+    const f = await fixture({ callId, phase: 'creating', slot: 'page', bundleName: '@artifork-local/recover' })
     await f.propose()
-    recordCard(f.agent.session, { callId: ToolCallId('other-kept'), phase: 'kept', slot: 'page', bundleName: '@dsh-local/kept' })
+    recordCard(f.agent.session, { callId: ToolCallId('other-kept'), phase: 'kept', slot: 'page', bundleName: '@artifork-local/kept' })
     await f.fiber.dispose()
     f.manager.listBundles.mockRejectedValue(new Error('profile read failed'))
     await f.ctx.plugin(CreationRecommendations)
     expect(f.current()?.phase).toBe('unconfirmed')
     expect(await f.act('create')).toEqual({ status: 'refused', reason: 'unavailable' })
     expect(f.startActivation).not.toHaveBeenCalled()
-    f.manager.listBundles.mockResolvedValue([installedBundle('@dsh-local/recover')])
+    f.manager.listBundles.mockResolvedValue([installedBundle('@artifork-local/recover')])
     expect((await f.act('create')).status).toBe('settled')
     expect(f.current()?.phase).toBe('installed')
   })
@@ -288,7 +288,7 @@ describe('interface creation', () => {
     await f.propose()
     recordCard(f.agent.session, { callId, phase: 'installed', slot: 'page' })
     expect(await f.act('undo')).toEqual({ status: 'refused', reason: 'unavailable' })
-    recordCard(f.agent.session, { callId, phase: 'installed', slot: 'page', bundleName: '@dsh-local/removed' })
+    recordCard(f.agent.session, { callId, phase: 'installed', slot: 'page', bundleName: '@artifork-local/removed' })
     await f.act('undo')
     expect(f.current()?.phase).toBe('removed')
     expect(f.manager.removeBundle).not.toHaveBeenCalled()
@@ -297,7 +297,7 @@ describe('interface creation', () => {
   it('ignores page receipts whose data no longer validates and decisions of other kinds', async () => {
     const f = await fixture()
     await f.propose()
-    const other = { callId: ToolCallId('other-card'), action: 'other_action', phase: 'creating', data: { slot: 'page', bundleName: '@dsh-local/other' } }
+    const other = { callId: ToolCallId('other-card'), action: 'other_action', phase: 'creating', data: { slot: 'page', bundleName: '@artifork-local/other' } }
     appendPluginRecord(f.agent.session, 'plugin:action-cards/decision', other)
     f.ctx.actionCards.record(f.agent, { callId, action: ACTION, phase: 'installed', data: { slot: 'elsewhere' } })
     expect(await f.act('keep')).toEqual({ status: 'refused', reason: 'unavailable' })
@@ -329,7 +329,7 @@ describe('interface creation', () => {
   })
 
   it('reconciles an unconfirmed card before Not now, so its installed page keeps Undo', async () => {
-    const f = await fixture({ callId, phase: 'creating', slot: 'page', bundleName: '@dsh-local/view-recover' })
+    const f = await fixture({ callId, phase: 'creating', slot: 'page', bundleName: '@artifork-local/view-recover' })
     await f.propose()
     await f.fiber.dispose()
     f.manager.listBundles.mockRejectedValue(new Error('profile read failed'))
@@ -337,17 +337,17 @@ describe('interface creation', () => {
     expect(f.current()?.phase).toBe('unconfirmed')
     expect(await f.act('dismiss')).toEqual({ status: 'refused', reason: 'unavailable' })
     expect(f.current()?.phase).toBe('unconfirmed')
-    f.manager.listBundles.mockResolvedValue([installedBundle('@dsh-local/view-recover')])
-    expect(await f.act('dismiss')).toEqual(settled('installed', { slot: 'page', bundleName: '@dsh-local/view-recover' }))
-    expect(await f.act('undo')).toEqual(settled('removed', { slot: 'page', bundleName: '@dsh-local/view-recover', application: 'applied' }))
-    expect(f.manager.removeBundle).toHaveBeenCalledWith('@dsh-local/view-recover')
+    f.manager.listBundles.mockResolvedValue([installedBundle('@artifork-local/view-recover')])
+    expect(await f.act('dismiss')).toEqual(settled('installed', { slot: 'page', bundleName: '@artifork-local/view-recover' }))
+    expect(await f.act('undo')).toEqual(settled('removed', { slot: 'page', bundleName: '@artifork-local/view-recover', application: 'applied' }))
+    expect(f.manager.removeBundle).toHaveBeenCalledWith('@artifork-local/view-recover')
   })
 
   it('reconciles an interrupted receipt with the installed profile before retrying', async () => {
     const f = await fixture()
     await f.propose()
-    recordCard(f.agent.session, { callId, phase: 'interrupted', slot: 'page', bundleName: '@dsh-local/recovered' })
-    f.bundles.push(installedBundle('@dsh-local/recovered'))
+    recordCard(f.agent.session, { callId, phase: 'interrupted', slot: 'page', bundleName: '@artifork-local/recovered' })
+    f.bundles.push(installedBundle('@artifork-local/recovered'))
     expect((await f.act('create')).status).toBe('settled')
     expect(f.current()?.phase).toBe('installed')
     expect(f.current()?.application).toBeUndefined()
@@ -355,9 +355,9 @@ describe('interface creation', () => {
   })
 
   it('recovers a lost creation as interrupted and retains installation errors', async () => {
-    const f = await fixture({ callId, phase: 'creating', slot: 'page', bundleName: '@dsh-local/recovered' })
+    const f = await fixture({ callId, phase: 'creating', slot: 'page', bundleName: '@artifork-local/recovered' })
     expect(f.current()?.phase).toBe('interrupted')
-    f.bundles.push({ ...installedBundle('@dsh-local/recovered'), enabled: false })
+    f.bundles.push({ ...installedBundle('@artifork-local/recovered'), enabled: false })
     await f.fiber.dispose()
     await f.ctx.plugin(CreationRecommendations)
     expect(f.current()).toMatchObject({ phase: 'installed', application: 'failed' })
@@ -442,7 +442,7 @@ describe('interface creation', () => {
 
   it('does not start after the owner stops or the root disappears during receipt recovery', async () => {
     for (const target of ['plugin', 'agent'] as const) {
-      const f = await fixture({ callId, phase: 'failed', slot: 'page', bundleName: '@dsh-local/failed' })
+      const f = await fixture({ callId, phase: 'failed', slot: 'page', bundleName: '@artifork-local/failed' })
       await f.propose()
       const entered = Promise.withResolvers<undefined>()
       const gate = Promise.withResolvers<ReturnType<typeof f.manager.listBundles> extends Promise<infer T> ? T : never>()
@@ -598,7 +598,7 @@ describe('interface creation', () => {
     await f.act('create')
     await f.complete()
     const bundleName = f.current()!.bundleName!
-    const directory = join(f.directory, 'created-plugins', bundleName.slice('@dsh-local/view-'.length))
+    const directory = join(f.directory, 'created-plugins', bundleName.slice('@artifork-local/view-'.length))
     expect(f.manager.installBundle).toHaveBeenCalledExactlyOnceWith(directory)
     await f.act('undo')
     expect(f.current()).toMatchObject({ phase: 'removed', application: 'applied' })

@@ -36,7 +36,7 @@ jobs:
           node-version: '24'
           package-manager-cache: false
 
-      - uses: deepseek-harness/deepseek-harness-check@master
+      - uses: artifork-harness/artifork-harness-check@master
         env:
           CHECK_MODE: ${{ vars.MERGE_POLICY_HEAD_DIFF }}
         with:
@@ -76,13 +76,13 @@ jobs:
         continue-on-error: true
         uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1
         with:
-          client-id: ${{ vars.DSH_APPROVAL_APP_CLIENT_ID }}
-          private-key: ${{ secrets.DSH_APPROVAL_APP_PRIVATE_KEY }}
-          owner: deepseek-harness
-          repositories: deepseek-harness
+          client-id: ${{ vars.ARTIFORK_APPROVAL_APP_CLIENT_ID }}
+          private-key: ${{ secrets.ARTIFORK_APPROVAL_APP_PRIVATE_KEY }}
+          owner: artifork-harness
+          repositories: artifork-harness
           permission-checks: write
 
-      - uses: deepseek-harness/deepseek-harness-check@master
+      - uses: artifork-harness/artifork-harness-check@master
         env:
           CHECK_MODE: ${{ vars.MERGE_POLICY_REVIEW }}
           CHECK_TOKEN: ${{ steps.token.outputs.token }}

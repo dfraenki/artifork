@@ -65,7 +65,7 @@ export function installDesktopShortcuts(
     closeBinding = close?.issue === null && close.conflicts.length === 0 ? close.binding : null
     if (wasEnabled !== (revision !== undefined) || previousAccelerator !== closeAccelerator()) updateMenu()
     const window = getWindow()
-    if (window !== undefined && !window.isDestroyed() && window.webContents.mainFrame.url.startsWith('dsh-app://app/')) {
+    if (window !== undefined && !window.isDestroyed() && window.webContents.mainFrame.url.startsWith('artifork-app://app/')) {
       window.webContents.send(DESKTOP_IPC.shortcutsChanged, snapshot)
     }
   }
@@ -242,7 +242,7 @@ export function installDesktopShortcuts(
     fileMenu: (labels) => {
       const accelerator = closeAccelerator()
       return { label: labels.fileMenu, submenu: [{
-        id: 'dsh-page-close', label: labels.closePage, enabled: revision !== undefined,
+        id: 'artifork-page-close', label: labels.closePage, enabled: revision !== undefined,
         ...accelerator === undefined ? {} : { accelerator },
         click: sendMenuClose,
       }] }

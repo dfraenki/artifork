@@ -26,8 +26,8 @@ const folder: ReferenceContent = {
   source: 'reference', ref: '@src/', label: 'src/', appearance: 'folder', clipboardText: '@src/',
 }
 const session: ReferenceContent = {
-  source: 'reference', ref: '@[研究记录](dsh-session:c291cmNl)', label: '研究记录', appearance: 'session',
-  clipboardText: '@[研究记录](dsh-session:c291cmNl)',
+  source: 'reference', ref: '@[研究记录](artifork-session:c291cmNl)', label: '研究记录', appearance: 'session',
+  clipboardText: '@[研究记录](artifork-session:c291cmNl)',
 }
 
 function documentOf(...parts: readonly (string | ReferenceContent)[]): DraftSnapshot {

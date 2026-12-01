@@ -3,38 +3,38 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write docs/subsystems/core.md
 /core:
-  en: f6ae07d8902e8edf
-  zh: c92fef531c6da331
+  en: 128e82aa4048b01d
+  zh: 4e7063629e42e505
 /core/the-spine-package-by-package:
-  en: c90cb23528ddb6c8
-  zh: 62724b7255b586b6
+  en: fc78a88396154828
+  zh: c9393515e5682f0c
 /core/creation-and-ownership:
   en: e516e14228c6bd35
   zh: dba25d7da1d5a44e
 /core/the-agent-handle:
-  en: 6ee15fec81bc0686
-  zh: b6f3fcd48823ea75
+  en: bbfb3808116db848
+  zh: 41b3970725a47a24
 /core/initiating-agent:
-  en: 6c8c47ac78de2dde
-  zh: c9d527a25a85d1d9
+  en: 53c585fec835a7a8
+  zh: b066b166e597e9fc
 /core/interception-decisions:
   en: 6fccceb0a5f1cad9
   zh: f43c30c2386d8cc8
 /core/sessions:
-  en: 9a38f693a00fa80d
-  zh: d0f66664ac85ae64
+  en: b3c683f72bf66a22
+  zh: 8fd566d11ee3ded3
 /core/tooldefinition:
-  en: d926a9b80aada2e5
-  zh: 7e191ba5dab904df
+  en: 6cdabe1450045d07
+  zh: 2ae995d1b68d98f4
 /core/repo-wide-type-patterns:
   en: 057db6d8bf356c0f
   zh: 1441b39e5142b0bf
 /core/repo-wide-type-patterns/the-map-derived-union-pattern:
-  en: 87a19311e2a97270
-  zh: 8df92c72793e8275
+  en: 13aab76924bfbd2e
+  zh: b360b97d56c8a68e
 /core/repo-wide-type-patterns/branded-ids:
-  en: 10f8ac0f97e7c54a
-  zh: 75cd2311aabfe464
+  en: b3bd8340efcab8ed
+  zh: f508cf68f7fe86f3
 /core/turnboundaryprojection:
   en: 3892ad06e90b25c1
   zh: ee6f592230ad89df

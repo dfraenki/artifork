@@ -3,11 +3,11 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write .agents/notes/implemented/feature/2026-10-14-host-release-change-refresh-prompt.md
 /agent-note-prompt-to-reload-when-the-host-release-changes-instead-of-hot-replacing-across-releases:
-  en: 559df9281e9994e0
-  zh: c51f2b1f9973127f
+  en: 9f88ac36f92b644b
+  zh: caf87b6438b61433
 /agent-note-prompt-to-reload-when-the-host-release-changes-instead-of-hot-replacing-across-releases/problem:
-  en: d98f5657dd30d9da
-  zh: 19d1210e57eb663b
+  en: 5943da4cfa7e9236
+  zh: f43b93b24888ee38
 /agent-note-prompt-to-reload-when-the-host-release-changes-instead-of-hot-replacing-across-releases/decision:
   en: d39be9788fe2a0c9
   zh: 1a68a3ae4d73930d
@@ -15,11 +15,11 @@
   en: f85ebe23d677ae93
   zh: a829e0692e711660
 /agent-note-prompt-to-reload-when-the-host-release-changes-instead-of-hot-replacing-across-releases/decision/release-identity:
-  en: e7cae8876e688f92
-  zh: 1d326330c34d128d
+  en: aaf0f86f3fed6fed
+  zh: 4b5272ba60c63c5f
 /agent-note-prompt-to-reload-when-the-host-release-changes-instead-of-hot-replacing-across-releases/decision/wire:
-  en: f15c4106f228f5f6
-  zh: ab80cf4ce62ae84c
+  en: 803b36d890ec8465
+  zh: 578eacdbd64f6c0d
 /agent-note-prompt-to-reload-when-the-host-release-changes-instead-of-hot-replacing-across-releases/decision/page-side:
   en: c0610c8f5a0882f3
   zh: d309cbc53183ec6e
@@ -27,8 +27,8 @@
   en: 41b5a3346a7edffa
   zh: a05ed84017556760
 /agent-note-prompt-to-reload-when-the-host-release-changes-instead-of-hot-replacing-across-releases/alternatives-considered:
-  en: abb9d7ab9ef1df15
-  zh: 1704732daf5f2886
+  en: 02abbc826b23bf30
+  zh: 63e7077878696557
 /agent-note-prompt-to-reload-when-the-host-release-changes-instead-of-hot-replacing-across-releases/consequences:
   en: 815b41dc4f9ffcee
   zh: b57388264cc459c7

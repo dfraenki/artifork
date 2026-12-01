@@ -17,7 +17,7 @@ const GOAL = '## Milestones\n\n- M1: Engine\n\n- M2: Interface\n\n## Acceptance 
 let workspace: string
 
 beforeAll(async () => {
-  workspace = await mkdtemp(join(tmpdir(), 'dsh-factory-catalog-web-'))
+  workspace = await mkdtemp(join(tmpdir(), 'artifork-factory-catalog-web-'))
 })
 
 afterAll(async () => {

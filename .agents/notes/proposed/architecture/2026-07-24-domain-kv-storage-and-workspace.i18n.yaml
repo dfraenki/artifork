@@ -3,35 +3,35 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write .agents/notes/proposed/architecture/2026-07-24-domain-kv-storage-and-workspace.md
 /agent-note-domain-kv-storage-capability-seam-and-the-workspace-entity:
-  en: e1792a25ca5d684d
-  zh: ddb20d72b56eebf8
+  en: 89ee6da56e1a359f
+  zh: 65188f052a56029e
 /agent-note-domain-kv-storage-capability-seam-and-the-workspace-entity/problem:
-  en: 22a80335f54b17e9
-  zh: 6c0d695a4dba7f0d
+  en: f753345979740458
+  zh: 79b26a310ae482e5
 /agent-note-domain-kv-storage-capability-seam-and-the-workspace-entity/proposal:
-  en: 0bba1721b2b82762
-  zh: 8c367cfbf2bb8b6a
-/agent-note-domain-kv-storage-capability-seam-and-the-workspace-entity/proposal/dsh-storage-the-storage-hub:
-  en: 5eb0b18c2adf5111
-  zh: 856ee7b1464b8bfc
-/agent-note-domain-kv-storage-capability-seam-and-the-workspace-entity/proposal/dsh-storage-json:
-  en: a18ec1e534a5488b
-  zh: 2f5beb445e30554b
-/agent-note-domain-kv-storage-capability-seam-and-the-workspace-entity/proposal/dsh-storage-sqlite:
-  en: 1a4bebbbf52db7a2
-  zh: 425c32b0dc17b49e
-/agent-note-domain-kv-storage-capability-seam-and-the-workspace-entity/proposal/dsh-domain-the-domain-data-form:
-  en: b99e07359dc78dc8
-  zh: 4af881d0b6d5b628
+  en: 9bc17331caa4aca4
+  zh: 20f37dfb14ee0eb5
+/agent-note-domain-kv-storage-capability-seam-and-the-workspace-entity/proposal/artifork-storage-the-storage-hub:
+  en: e28271d6816d0dcb
+  zh: 54ac26fb273766ca
+/agent-note-domain-kv-storage-capability-seam-and-the-workspace-entity/proposal/artifork-storage-json:
+  en: deb72a6fce40058c
+  zh: a323d8755ded6b67
+/agent-note-domain-kv-storage-capability-seam-and-the-workspace-entity/proposal/artifork-storage-sqlite:
+  en: e25b176066faf326
+  zh: e33ffe64dd551a51
+/agent-note-domain-kv-storage-capability-seam-and-the-workspace-entity/proposal/artifork-domain-the-domain-data-form:
+  en: 432ebed492a50ee2
+  zh: 2f18d4f52d633351
 /agent-note-domain-kv-storage-capability-seam-and-the-workspace-entity/proposal/future-work-session-side-deletion-design-settled-not-implemented-this-phase:
   en: a3824326587b6539
   zh: 9736e3060bd57651
-/agent-note-domain-kv-storage-capability-seam-and-the-workspace-entity/proposal/dsh-workspace:
-  en: 13e68c6072cbfc98
-  zh: 5f111dd13038b535
+/agent-note-domain-kv-storage-capability-seam-and-the-workspace-entity/proposal/artifork-workspace:
+  en: 780cccbed70c6ce9
+  zh: 49a40795d646bde9
 /agent-note-domain-kv-storage-capability-seam-and-the-workspace-entity/proposal/reuse-and-the-session-backend-migration-outlook:
-  en: e586acdb16085b91
-  zh: 4fae53c5b9e4fd5b
+  en: 9f4ec900cbec2236
+  zh: 875893d131c61334
 /agent-note-domain-kv-storage-capability-seam-and-the-workspace-entity/proposal/test-matrix:
   en: 4f8560110ec03322
   zh: 574d611d6e086e96

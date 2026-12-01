@@ -3,23 +3,23 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write .agents/notes/implemented/architecture/2026-07-28-portable-execution-world-consumers.md
 /agent-note-portable-consumers-over-filesystem-and-subprocess-execution-worlds:
-  en: 42609904ffe19d80
-  zh: fcacbf7912df216c
+  en: 8bc1669483627793
+  zh: 7c09e380058ec9b3
 /agent-note-portable-consumers-over-filesystem-and-subprocess-execution-worlds/problem:
-  en: 959a378a04f28e89
-  zh: ff496169735b4d7b
+  en: d087ec1bac4342e2
+  zh: 97f5c13bf6d9bbd8
 /agent-note-portable-consumers-over-filesystem-and-subprocess-execution-worlds/decision:
-  en: 69e97b0a63117d33
-  zh: 3c4188c40166264b
+  en: db4d50568ff077b9
+  zh: 36357a63c196c38f
 /agent-note-portable-consumers-over-filesystem-and-subprocess-execution-worlds/remote-provider-ownership:
-  en: bde2e1fa8f3aeee0
-  zh: 42a13bb4cf540d6d
+  en: ef6646cc809814b7
+  zh: 9c6b2e4bdc24b6b4
 /agent-note-portable-consumers-over-filesystem-and-subprocess-execution-worlds/verification:
   en: b34540c3548ea98f
   zh: 79e53bda3981802c
 /agent-note-portable-consumers-over-filesystem-and-subprocess-execution-worlds/alternatives-considered:
-  en: a5f455ad35d0615c
-  zh: df4f501a6d723838
+  en: 86a4a3f37b86f18f
+  zh: 8607c91dae6b1305
 /agent-note-portable-consumers-over-filesystem-and-subprocess-execution-worlds/consequences:
   en: 3e8426e4a6788505
   zh: 143b8c07d21d95d1

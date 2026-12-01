@@ -6,26 +6,26 @@
   en: eb52169ad8cf3b38
   zh: 3ad61fa2317079cf
 /artifork-web-deepseek-api:
-  en: c00ae00acd218d32
-  zh: 3d15e05f015d294e
+  en: b283bb6423313895
+  zh: de53d2b17f9d6017
 /artifork-web-deepseek-api/summary:
-  en: 0519addcba3db93f
-  zh: 7c8bb421d7c89a1e
+  en: 95fca16a1170c872
+  zh: 1cec8dee227d51d3
 /artifork-web-deepseek-api/table-of-contents:
   en: 76368b6b1da79c80
   zh: 1e8f931a56b7d34d
 /artifork-web-deepseek-api/use-this-package:
-  en: 918391d0d2ef5e75
-  zh: b9030f54ba1adfc5
+  en: 1e9a6d9c80af4e22
+  zh: f1d0af7a0df53dee
 /artifork-web-deepseek-api/use-this-package/authentication:
-  en: 3037d291178a5b62
-  zh: 27ed3abccd9d5cf3
+  en: f72cb225b6c30fa4
+  zh: 2b5ea5e1506e299b
 /artifork-web-deepseek-api/use-this-package/results-and-failures:
-  en: ed83053d3e5a7e57
-  zh: 4c82d231fb6847d7
+  en: b50d44ba261c669d
+  zh: f2c8e4edf2355d12
 /artifork-web-deepseek-api/understand-the-implementation:
-  en: 0372c46bac133870
-  zh: 0c803f4fb04a7ee4
+  en: b7484389f6eaa4c8
+  zh: 3f9ddd9ad39c61dd
 /artifork-web-deepseek-api/model-experience:
   en: 215e7ba838619b7b
   zh: a311da3843709f90
@@ -45,14 +45,14 @@
   en: ddcce72a4a4e0def
   zh: 338aa339f5708d7d
 /artifork-web-deepseek-api/model-experience/conversation-tool-list-indirectly/what-the-model-sees:
-  en: 3b1fb6c686d294af
-  zh: 98cc7a8e99d89155
+  en: 095612d3f82efb03
+  zh: 2f473eb784698fed
 /artifork-web-deepseek-api/model-experience/conversation-tool-list-indirectly/token-effect:
   en: 4e75bf3d1e75e28c
   zh: 608bfad662133716
 /artifork-web-deepseek-api/model-experience/conversation-tool-list-indirectly/kv-cache-effect:
-  en: 14f9af39f3be4fac
-  zh: 3c7139fba0f17862
+  en: 223cb8a29aeef914
+  zh: 6701e6fd4cde3b4e
 /artifork-web-deepseek-api/known-limitations-and-deferred-work:
   en: 14dbc927803b012a
   zh: 09104e6062d80aa3

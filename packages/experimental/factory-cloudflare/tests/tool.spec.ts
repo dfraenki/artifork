@@ -75,8 +75,8 @@ let workspace: string
 let home: string
 
 beforeAll(async () => {
-  workspace = await mkdtemp(join(tmpdir(), 'dsh-factory-cloudflare-tool-'))
-  home = await mkdtemp(join(tmpdir(), 'dsh-factory-cloudflare-home-'))
+  workspace = await mkdtemp(join(tmpdir(), 'artifork-factory-cloudflare-tool-'))
+  home = await mkdtemp(join(tmpdir(), 'artifork-factory-cloudflare-home-'))
 })
 
 afterAll(async () => {
@@ -151,7 +151,7 @@ describe('apply', () => {
 
 describe('tool executions', () => {
   it('cloudflare_connect verifies and stores the connection in the harness home', async () => {
-    vi.stubEnv('DSH_HOME', home)
+    vi.stubEnv('ARTIFORK_HOME', home)
     vi.stubGlobal('fetch', apiConnection())
     const connect = tool('cloudflare_connect', { repositoryPath: workspace })
     const value = await connect.execute({ apiToken: 'tok-9', accountId: 'acc-9' }, exec())
@@ -161,13 +161,13 @@ describe('tool executions', () => {
   })
 
   it('cloudflare_deploy refuses to run without a stored connection', async () => {
-    vi.stubEnv('DSH_HOME', join(home, 'empty-home'))
+    vi.stubEnv('ARTIFORK_HOME', join(home, 'empty-home'))
     const deploy = tool('cloudflare_deploy', { repositoryPath: workspace })
     await expect(deploy.execute({ appPath: join(workspace, 'any-app') }, exec())).rejects.toThrow('call cloudflare_connect first')
   })
 
   it('cloudflare_deploy runs the pipeline through the injected runner', async () => {
-    vi.stubEnv('DSH_HOME', home)
+    vi.stubEnv('ARTIFORK_HOME', home)
     vi.stubGlobal('fetch', apiConnection())
     const app = join(workspace, 'deploy-tool-app')
     await mkdir(join(app, 'apps', 'web'), { recursive: true })
@@ -238,7 +238,7 @@ describe('tool executions', () => {
   })
 
   it('cloudflare_deploy propagates verification failures without a runner override', async () => {
-    vi.stubEnv('DSH_HOME', home)
+    vi.stubEnv('ARTIFORK_HOME', home)
     vi.stubGlobal('fetch', async (url: RequestInfo | URL): Promise<Response> => {
       if (String(url).endsWith('/user/tokens/verify')) return envelope({ success: true, errors: [], result: { status: 'disabled' } })
       throw new Error(`unexpected request: ${String(url)}`)
@@ -258,7 +258,7 @@ describe('tool executions', () => {
   })
 
   it('factory_remix restructures a complete app', async () => {
-    vi.stubEnv('DSH_HOME', home)
+    vi.stubEnv('ARTIFORK_HOME', home)
     const app = join(workspace, 'remix-tool-app')
     await mkdir(join(app, 'apps', 'web'), { recursive: true })
     await writeFile(join(app, SPAWN_RECORD_NAME), '{}\n')

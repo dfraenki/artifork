@@ -18,7 +18,7 @@ import * as workerFs from '@artifork/experimental-webworker-runtime/src/node/bui
 installAsyncContextHooks()
 installTimerGlobals()
 
-const ROOT = '/dsh/watch-context'
+const ROOT = '/artifork/watch-context'
 let vfs: MemoryVfs
 
 beforeEach(() => {

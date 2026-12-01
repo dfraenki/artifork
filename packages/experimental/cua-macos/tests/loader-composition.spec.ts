@@ -65,7 +65,7 @@ const AuditEvent = z.object({
 
 // The fixture uses a POSIX executable shebang; stream/protocol unit tests run on every host.
 it.skipIf(process.platform === 'win32')('shares one application between retained Agent objects while isolating native handles and releasing each connection', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'dsh-native-composition-'))
+  const root = await mkdtemp(join(tmpdir(), 'artifork-native-composition-'))
   const context = new Context()
   const fixture: { close?: () => Promise<void> } = {}
   onTestFinished(async () => {
@@ -86,7 +86,7 @@ it.skipIf(process.platform === 'win32')('shares one application between retained
   const configPath = join(root, 'cordis.yml')
   await writeFile(configPath, Object.keys(modules).flatMap(name => [
     `- name: 'cordis:${name}'`,
-    ...name === 'attachments' ? ['  config:', `    dshHome: ${JSON.stringify(root)}`] : [],
+    ...name === 'attachments' ? ['  config:', `    artiforkHome: ${JSON.stringify(root)}`] : [],
     ...name === 'cua' ? ['  config:', '    agentPreset: false', `    helperPath: ${JSON.stringify(helperPath)}`, '    allowedApps: [{"id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "name": "Fixture", "executablePath": "/fixture/app"}]'] : [],
   ]).join('\n') + '\n')
   context.baseUrl = pathToFileURL(root).href + '/'
@@ -139,7 +139,7 @@ it.skipIf(process.platform === 'win32')('shares one application between retained
   })
   expect(direct.isError).toBe(false)
   expect(direct.value).toMatchObject({ mimeType: 'image/png', data: png })
-  expect(context.computerUse.providerName).toBe('dsh-cua')
+  expect(context.computerUse.providerName).toBe('artifork-cua')
   for (const [callId, activationRequested, beforePid, beforeWindowId] of [
     ['activate-first', true, 42, 99], ['activate-repeat', false, 9, 7],
   ] as const) {

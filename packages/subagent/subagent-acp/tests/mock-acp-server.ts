@@ -1,6 +1,6 @@
 /**
  * A minimal mock ACP AGENT, run as a subprocess, for the keyless
- * `dsh-subagent-acp` tests. It speaks the agent side of ACP over stdio and is
+ * `artifork-subagent-acp` tests. It speaks the agent side of ACP over stdio and is
  * fully scripted by environment variables — no model, no network:
  *
  * - `MOCK_TEXT`        — the assistant text it streams as one `agent_message_chunk`.
@@ -235,7 +235,7 @@ function makeAgent() {
 }
 
 const implementation = makeAgent()
-createAcpAgentApp({ name: 'dsh-subagent-acp-test-agent' })
+createAcpAgentApp({ name: 'artifork-subagent-acp-test-agent' })
   .onRequest(methods.agent.initialize, ({ params }) => implementation.initialize(params))
   .onRequest(methods.agent.authenticate, async ({ params }) => {
     await implementation.authenticate(params)

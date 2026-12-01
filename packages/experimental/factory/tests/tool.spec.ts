@@ -65,7 +65,7 @@ let workspace: string
 let mother: string
 
 beforeAll(async () => {
-  workspace = await mkdtemp(join(tmpdir(), 'dsh-factory-tool-'))
+  workspace = await mkdtemp(join(tmpdir(), 'artifork-factory-tool-'))
   mother = join(workspace, 'mother')
   await mkdir(mother, { recursive: true })
   await git(mother, ['init'])
@@ -276,9 +276,9 @@ describe('spawn_and_mutate execute', () => {
       port: 4123,
       homePath: '.mutation-home',
       goalSha256: 'b'.repeat(64),
-      rehearsedSkills: ['dsh-rehearsed-synth'],
+      rehearsedSkills: ['artifork-rehearsed-synth'],
     }) as Array<{ type: string; text: string }>
-    expect(withSkills[0].text).toContain('dsh-rehearsed-synth')
+    expect(withSkills[0].text).toContain('artifork-rehearsed-synth')
   })
 
   it('rejects non-object arguments', async () => {
@@ -390,8 +390,8 @@ describe('rehearsal tools', () => {
     expect(() => factory.parseAttemptArgs({ topic: 'synth', approach: 'a', hypothesis: 'h', gates: 'x' })).toThrow('array of command strings')
     expect(() => factory.parseAttemptArgs({ topic: 'synth', approach: 'a', hypothesis: 'h', gates: [42] })).toThrow('array of command strings')
 
-    expect(factory.parseDistillArgs({ topic: 'synth', name: 'dsh-synth', description: 'd', body: 'b' }))
-      .toEqual({ topic: 'synth', name: 'dsh-synth', description: 'd', body: 'b' })
+    expect(factory.parseDistillArgs({ topic: 'synth', name: 'artifork-synth', description: 'd', body: 'b' }))
+      .toEqual({ topic: 'synth', name: 'artifork-synth', description: 'd', body: 'b' })
     expect(() => factory.parseDistillArgs(null)).toThrow('must be an object')
     expect(() => factory.parseDistillArgs({ topic: 1, name: 'n', description: 'd', body: 'b' })).toThrow('requires a topic string')
     expect(() => factory.parseDistillArgs({ topic: 'synth', name: 1, description: 'd', body: 'b' })).toThrow('requires a name string')
@@ -415,15 +415,15 @@ describe('rehearsal tools', () => {
 
     const distill = tool('rehearsal_distill', { repositoryPath: mother })
     const distilled = await distill.execute(
-      { topic: 'engine', name: 'dsh-rehearsed-engine', description: 'How to build the engine', body: '# Engine\n' },
+      { topic: 'engine', name: 'artifork-rehearsed-engine', description: 'How to build the engine', body: '# Engine\n' },
       exec(),
     ) as Record<string, unknown>
     expect(distilled).toMatchObject({ topic: 'engine', attemptSeq: 1, superseded: false })
-    expect((distill.output.render({}, distilled) as Array<{ text: string }>)[0].text).toContain('dsh-rehearsed-engine')
-    await expect(readFile(join(mother, '.rehearsal-home', 'skills', 'engine.md'), 'utf8')).resolves.toContain('name: dsh-rehearsed-engine')
+    expect((distill.output.render({}, distilled) as Array<{ text: string }>)[0].text).toContain('artifork-rehearsed-engine')
+    await expect(readFile(join(mother, '.rehearsal-home', 'skills', 'engine.md'), 'utf8')).resolves.toContain('name: artifork-rehearsed-engine')
 
     const superseded = await distill.execute(
-      { topic: 'engine', name: 'dsh-rehearsed-engine', description: 'Better', body: '# Engine v2\n' },
+      { topic: 'engine', name: 'artifork-rehearsed-engine', description: 'Better', body: '# Engine v2\n' },
       exec(),
     ) as Record<string, unknown>
     expect(superseded.superseded).toBe(true)
@@ -440,7 +440,7 @@ describe('rehearsal tools', () => {
     expect(red).toMatchObject({ verdict: 'red', stuck: false })
     expect((attempt.output.render({}, red) as Array<{ text: string }>)[0].text).toContain('exited 1')
     await expect(tool('rehearsal_distill', { repositoryPath: mother }).execute(
-      { topic: 'sequencer', name: 'dsh-x', description: 'd', body: 'b' },
+      { topic: 'sequencer', name: 'artifork-x', description: 'd', body: 'b' },
       exec(),
     )).rejects.toThrow('no green rehearsal attempt')
 
@@ -501,8 +501,8 @@ describe('rehearsal tools', () => {
     const spawn = tool('spawn_and_mutate', { repositoryPath: mother })
     const target = join(workspace, 'gated-clone')
     const result = await spawn.execute({ goalMarkdown: gatedGoal, targetPath: target, requireRehearsalCoverage: true }, exec()) as Record<string, unknown>
-    expect(result.rehearsedSkills).toEqual(['dsh-rehearsed-engine'])
-    await expect(readFile(join(target, '.agents', 'skills', 'dsh-rehearsed-engine', 'SKILL.md'), 'utf8'))
+    expect(result.rehearsedSkills).toEqual(['artifork-rehearsed-engine'])
+    await expect(readFile(join(target, '.agents', 'skills', 'artifork-rehearsed-engine', 'SKILL.md'), 'utf8'))
       .resolves.toContain('# Engine v2')
   })
 })

@@ -28,9 +28,9 @@ function write(path: string, content: string): void {
 }
 
 function buildFixture(environment: Record<string, string>): string {
-  const root = mkdtempSync(join(tmpdir(), 'dsh-release-build-'))
+  const root = mkdtempSync(join(tmpdir(), 'artifork-release-build-'))
   roots.push(root)
-  write(join(root, 'package.json'), `${JSON.stringify({ version: environment.DSH_CLIENT_VERSION ?? '0.0.1' })}\n`)
+  write(join(root, 'package.json'), `${JSON.stringify({ version: environment.ARTIFORK_CLIENT_VERSION ?? '0.0.1' })}\n`)
   write(join(root, 'apps/web/dist/index.html'), '<main></main>')
   write(join(root, 'packages/client/example/lib/client.js'), 'module.exports = {}\n')
   writeClientBuildRecord(root, environment)
@@ -44,7 +44,7 @@ afterEach(() => {
 
 describe('release families', () => {
   it('publishes all current experimental packages', () => {
-    const members = releaseFamily('dsh').members(resolve(import.meta.dirname, '../..'))
+    const members = releaseFamily('artifork').members(resolve(import.meta.dirname, '../..'))
 
     expect(members
       .filter(member => member.directory.startsWith('packages/experimental/'))
@@ -76,6 +76,17 @@ describe('release families', () => {
       '@artifork/cua-bundle',
       '@artifork/experimental-cua-macos',
       '@artifork/cua',
+      '@artifork/experimental-factory-bundle',
+      '@artifork/experimental-factory-catalog',
+      '@artifork/experimental-factory-cloudflare',
+      '@artifork/experimental-factory-github',
+      '@artifork/experimental-factory-link',
+      '@artifork/experimental-factory-mcp',
+      '@artifork/experimental-factory-metrics',
+      '@artifork/experimental-factory-observers',
+      '@artifork/experimental-factory-preview',
+      '@artifork/experimental-factory-verify-live',
+      '@artifork/experimental-factory',
       '@artifork/experimental-forge-bundle',
       '@artifork/experimental-forge-github',
       '@artifork/experimental-forge-session',
@@ -118,16 +129,16 @@ describe('release families', () => {
   })
 
   it('excludes private applications from the publish set', () => {
-    const root = mkdtempSync(join(tmpdir(), 'dsh-release-private-'))
+    const root = mkdtempSync(join(tmpdir(), 'artifork-release-private-'))
     roots.push(root)
     write(join(root, 'apps/public/package.json'), '{"name":"@artifork/public","version":"0.0.1"}\n')
     write(join(root, 'apps/private/package.json'), '{"name":"@artifork/private","version":"0.0.1","private":true}\n')
 
-    expect(releaseFamily('dsh').members(root).map(entry => entry.name)).toEqual(['@artifork/public'])
+    expect(releaseFamily('artifork').members(root).map(entry => entry.name)).toEqual(['@artifork/public'])
   })
 
   it('publishes unlisted experimental packages while retaining private exclusions', () => {
-    const root = mkdtempSync(join(tmpdir(), 'dsh-release-experimental-'))
+    const root = mkdtempSync(join(tmpdir(), 'artifork-release-experimental-'))
     roots.push(root)
     write(join(root, 'packages/experimental/prototype/package.json'), JSON.stringify({
       name: '@artifork/experimental-prototype',
@@ -140,54 +151,54 @@ describe('release families', () => {
       private: true,
     }))
 
-    expect(releaseFamily('dsh').members(root).map(entry => entry.name)).toEqual([
+    expect(releaseFamily('artifork').members(root).map(entry => entry.name)).toEqual([
       '@artifork/experimental-prototype',
     ])
   })
 
-  it('bumps private dsh workspaces without adding release tags', () => {
-    const root = mkdtempSync(join(tmpdir(), 'dsh-release-version-'))
+  it('bumps private artifork workspaces without adding release tags', () => {
+    const root = mkdtempSync(join(tmpdir(), 'artifork-release-version-'))
     roots.push(root)
     write(join(root, 'package.json'), '{"version":"0.0.1"}\n')
     write(join(root, 'apps/desktop/package.json'), '{"version":"0.0.1","private":true}\n')
     write(join(root, 'packages/experimental/prototype/package.json'), '{"version":"0.0.1","private":true}\n')
     write(join(root, 'packages/core/unselected/package.json'), '{"version":"0.0.1"}\n')
 
-    const dsh = releaseFamily('dsh')
+    const artifork = releaseFamily('artifork')
     const published = member('packages/core/published', '@artifork/published')
-    const { planned } = planShared(dsh, root, [published], '0.0.2')
+    const { planned } = planShared(artifork, root, [published], '0.0.2')
 
     expect(planned.map(entry => ({ path: entry.manifestPath, tag: entry.tag }))).toEqual([
       { path: 'package.json', tag: undefined },
-      { path: 'packages/core/published/package.json', tag: 'dsh-v0.0.2' },
+      { path: 'packages/core/published/package.json', tag: 'artifork-v0.0.2' },
       { path: 'apps/desktop/package.json', tag: undefined },
       { path: 'packages/experimental/prototype/package.json', tag: undefined },
     ])
   })
 
   it.each(['0.0.2-alpha.1', '0.0.2-canary.1', '0.0.2-rc.1'])(
-    'accepts the explicit dsh prerelease version %s',
+    'accepts the explicit artifork prerelease version %s',
     (version) => {
-      const root = mkdtempSync(join(tmpdir(), 'dsh-release-prerelease-'))
+      const root = mkdtempSync(join(tmpdir(), 'artifork-release-prerelease-'))
       roots.push(root)
       write(join(root, 'package.json'), '{"version":"0.0.1"}\n')
 
-      const dsh = releaseFamily('dsh')
+      const artifork = releaseFamily('artifork')
       const published = member('packages/core/published', '@artifork/published')
-      const plan = planShared(dsh, root, [published], version)
+      const plan = planShared(artifork, root, [published], version)
 
       expect(plan.version).toBe(version)
-      expect(plan.planned[1]?.tag).toBe(`dsh-v${version}`)
+      expect(plan.planned[1]?.tag).toBe(`artifork-v${version}`)
     },
   )
 
-  it('names one tag for the whole dsh family and one per vendored package', () => {
-    const dsh = releaseFamily('dsh')
+  it('names one tag for the whole artifork family and one per vendored package', () => {
+    const artifork = releaseFamily('artifork')
     const vendor = releaseFamily('vendor')
     const cli = member('apps/cli', '@artifork/cli')
     const cordis = { ...member('vendor/cordis', '@artifork/cordis'), version: '4.0.1' }
 
-    expect(dsh.tagFor(cli)).toBe('dsh-v0.0.1')
+    expect(artifork.tagFor(cli)).toBe('artifork-v0.0.1')
     expect(vendor.tagFor(cordis)).toBe('vendor-cordis-v4.0.1')
     // The prefix is constructed, not recovered from a tag: a version with a
     // hyphen would defeat any suffix-stripping.
@@ -195,24 +206,24 @@ describe('release families', () => {
     expect(vendor.tagFor({ ...cordis, version: '4.0.0-rc.7' })).toBe('vendor-cordis-v4.0.0-rc.7')
   })
 
-  it('assigns alpha and canary dist-tags only to dsh releases', () => {
-    const dsh = releaseFamily('dsh')
+  it('assigns alpha and canary dist-tags only to artifork releases', () => {
+    const artifork = releaseFamily('artifork')
     const vendor = releaseFamily('vendor')
 
-    expect(dsh.distTagForVersion('0.0.2-alpha.1')).toBe('alpha')
-    expect(dsh.distTagForVersion('0.0.2-canary.1')).toBe('canary')
-    expect(dsh.distTagForVersion('0.0.2-rc.1')).toBe('next')
-    expect(dsh.distTagForVersion('0.0.2')).toBeUndefined()
+    expect(artifork.distTagForVersion('0.0.2-alpha.1')).toBe('alpha')
+    expect(artifork.distTagForVersion('0.0.2-canary.1')).toBe('canary')
+    expect(artifork.distTagForVersion('0.0.2-rc.1')).toBe('next')
+    expect(artifork.distTagForVersion('0.0.2')).toBeUndefined()
     expect(vendor.distTagForVersion('4.0.1-alpha.1')).toBe('next')
     expect(vendor.distTagForVersion('4.0.1-canary.1')).toBe('next')
   })
 
   it('rejects a family whose members disagree on the shared version', () => {
-    const dsh = releaseFamily('dsh')
+    const artifork = releaseFamily('artifork')
     const members = [member('apps/cli', '@artifork/cli'), { ...member('apps/web', '@artifork/web-frontend'), version: '0.0.2' }]
 
-    expect(() => { dsh.verifyVersions(members) }).toThrow(/must share one version/)
-    expect(() => { dsh.verifyVersions([members[0]!]) }).not.toThrow()
+    expect(() => { artifork.verifyVersions(members) }).toThrow(/must share one version/)
+    expect(() => { artifork.verifyVersions([members[0]!]) }).not.toThrow()
   })
 
   it('accepts independent vendored versions and rejects an unpublishable one', () => {
@@ -226,68 +237,68 @@ describe('release families', () => {
     expect(() => { vendor.verifyVersions([{ ...members[0]!, version: 'latest' }]) }).toThrow(/unpublishable version/)
   })
 
-  it('requires a current official client build only for dsh artifacts', () => {
-    const dsh = releaseFamily('dsh')
+  it('requires a current official client build only for artifork artifacts', () => {
+    const artifork = releaseFamily('artifork')
     const vendor = releaseFamily('vendor')
     const officialEnvironment = officialClientBuildEnvironment(resolve(import.meta.dirname, '../..'))
-    vi.stubEnv('DSH_CLIENT_COMMIT_HASH', officialEnvironment.DSH_CLIENT_COMMIT_HASH)
+    vi.stubEnv('ARTIFORK_CLIENT_COMMIT_HASH', officialEnvironment.ARTIFORK_CLIENT_COMMIT_HASH)
     const official = buildFixture(officialEnvironment)
     const defaultBuild = buildFixture({})
     const missing = join(defaultBuild, 'missing')
-    write(join(missing, 'package.json'), `${JSON.stringify({ version: officialEnvironment.DSH_CLIENT_VERSION })}\n`)
+    write(join(missing, 'package.json'), `${JSON.stringify({ version: officialEnvironment.ARTIFORK_CLIENT_VERSION })}\n`)
 
-    expect(() => { dsh.verifyBuildArtifacts(official) }).not.toThrow()
-    expect(() => { dsh.verifyBuildArtifacts(defaultBuild) }).toThrow(/DSH_CLIENT_TITLE/)
-    expect(() => { dsh.verifyBuildArtifacts(missing) }).toThrow(/record.*missing/)
+    expect(() => { artifork.verifyBuildArtifacts(official) }).not.toThrow()
+    expect(() => { artifork.verifyBuildArtifacts(defaultBuild) }).toThrow(/ARTIFORK_CLIENT_TITLE/)
+    expect(() => { artifork.verifyBuildArtifacts(missing) }).toThrow(/record.*missing/)
     expect(() => { vendor.verifyBuildArtifacts(missing) }).not.toThrow()
 
     write(join(official, 'packages/client/example/lib/client.js'), 'module.exports = { changed: true }\n')
-    expect(() => { dsh.verifyBuildArtifacts(official) }).toThrow(/artifacts differ/)
+    expect(() => { artifork.verifyBuildArtifacts(official) }).toThrow(/artifacts differ/)
   })
 
   it('publishes a dependency before its consumer, and orders ties by name', () => {
-    const dsh = releaseFamily('dsh')
+    const artifork = releaseFamily('artifork')
     const members = [
       member('packages/a/consumer', '@artifork/consumer', { dependencies: { '@artifork/library': 'workspace:^' } }),
       member('packages/a/library', '@artifork/library'),
       member('packages/a/zebra', '@artifork/zebra'),
     ]
 
-    expect(dsh.publishOrder(members).order.map(entry => entry.name)).toEqual([
+    expect(artifork.publishOrder(members).order.map(entry => entry.name)).toEqual([
       '@artifork/library',
       '@artifork/consumer',
       '@artifork/zebra',
     ])
   })
 
-  it('publishes on-demand catalog members before dsh without adding installed dependencies', () => {
-    const dsh = member('apps/cli', '@artifork/cli')
+  it('publishes on-demand catalog members before artifork without adding installed dependencies', () => {
+    const artifork = member('apps/cli', '@artifork/cli')
     const providers = ON_DEMAND_BUNDLES.map(name => member(`packages/subagent/${name}`, name))
-    const plan = releaseFamily('dsh').publishOrder([dsh, ...providers])
-    expect(plan.order.map(entry => entry.name)).toEqual([...ON_DEMAND_BUNDLES.toSorted(), dsh.name])
-    expect(dsh.manifest).toEqual({})
+    const plan = releaseFamily('artifork').publishOrder([artifork, ...providers])
+    expect(plan.order.map(entry => entry.name)).toEqual([...ON_DEMAND_BUNDLES.toSorted(), artifork.name])
+    expect(artifork.manifest).toEqual({})
     expect(plan.droppedPeerEdges).toEqual([])
   })
 
   it('rejects an advertised provider missing from the public release family', () => {
-    expect(() => releaseFamily('dsh').publishOrder([member('apps/cli', '@artifork/cli')]))
+    expect(() => releaseFamily('artifork').publishOrder([member('apps/cli', '@artifork/cli')]))
       .toThrow('Official catalog prerequisite')
   })
 
-  it('keeps catalog prerequisites ahead of a dsh peer declaration', () => {
-    const dsh = member('apps/cli', '@artifork/cli')
+  it('keeps catalog prerequisites ahead of a artifork peer declaration', () => {
+    const artifork = member('apps/cli', '@artifork/cli')
     const providers = ON_DEMAND_BUNDLES.map(name => member(`packages/subagent/${name}`, name, {
       peerDependencies: { '@artifork/cli': 'workspace:*' },
     }))
-    const plan = releaseFamily('dsh').publishOrder([dsh, ...providers])
-    expect(plan.order.map(entry => entry.name)).toEqual([...ON_DEMAND_BUNDLES.toSorted(), dsh.name])
-    expect(plan.droppedPeerEdges).toEqual(ON_DEMAND_BUNDLES.toSorted().map(name => ({ consumer: name, peer: dsh.name })))
+    const plan = releaseFamily('artifork').publishOrder([artifork, ...providers])
+    expect(plan.order.map(entry => entry.name)).toEqual([...ON_DEMAND_BUNDLES.toSorted(), artifork.name])
+    expect(plan.droppedPeerEdges).toEqual(ON_DEMAND_BUNDLES.toSorted().map(name => ({ consumer: name, peer: artifork.name })))
   })
 
   it.each(['dependencies', 'optionalDependencies', 'peerDependencies'])(
-    'requires exact packed DSH %s while preserving external ranges', (section) => {
+    'requires exact packed ARTIFORK %s while preserving external ranges', (section) => {
       const pkg = member('packages/example/provider', '@artifork/provider')
-      const family = releaseFamily('dsh')
+      const family = releaseFamily('artifork')
       const manifest = { name: pkg.name, version: pkg.version, [section]: { '@artifork/tools': pkg.version, external: '^4.0.0' } }
       expect(() => { family.validatePackedManifest(pkg, manifest) }).not.toThrow()
       for (const range of ['workspace:*', '^0.0.1', '~0.0.1', '0.0.2', '*']) {
@@ -307,31 +318,31 @@ describe('release families', () => {
   })
 
   it('reports a runtime dependency cycle instead of emitting an arbitrary order', () => {
-    const dsh = releaseFamily('dsh')
+    const artifork = releaseFamily('artifork')
     const members = [
       member('packages/a/left', '@artifork/left', { dependencies: { '@artifork/right': 'workspace:^' } }),
       member('packages/a/right', '@artifork/right', { dependencies: { '@artifork/left': 'workspace:^' } }),
     ]
 
-    expect(() => { dsh.publishOrder(members) }).toThrow(/dependency cycle/)
+    expect(() => { artifork.publishOrder(members) }).toThrow(/dependency cycle/)
   })
 
   it('publishes a peer before its consumer', () => {
-    const dsh = releaseFamily('dsh')
+    const artifork = releaseFamily('artifork')
     const members = [
       member('packages/a/consumer', '@artifork/consumer', { peerDependencies: { '@artifork/zebra': 'workspace:^' } }),
       member('packages/a/zebra', '@artifork/zebra'),
     ]
 
     // Name order alone would place the consumer first; the peer edge moves it.
-    expect(dsh.publishOrder(members).order.map(entry => entry.name)).toEqual([
+    expect(artifork.publishOrder(members).order.map(entry => entry.name)).toEqual([
       '@artifork/zebra',
       '@artifork/consumer',
     ])
   })
 
   it('orders around a peer cycle rather than refusing to publish, and reports the edge it dropped', () => {
-    const dsh = releaseFamily('dsh')
+    const artifork = releaseFamily('artifork')
     const members = [
       member('packages/a/left', '@artifork/left', { peerDependencies: { '@artifork/right': 'workspace:^' } }),
       member('packages/a/right', '@artifork/right', { peerDependencies: { '@artifork/left': 'workspace:^' } }),
@@ -339,7 +350,7 @@ describe('release families', () => {
 
     // Sibling packages declare each other as peers, and npm treats an unmet peer
     // as a warning, so this pair has to publish rather than fail the release.
-    const plan = dsh.publishOrder(members)
+    const plan = artifork.publishOrder(members)
     expect(plan.order.map(entry => entry.name)).toEqual([
       '@artifork/right',
       '@artifork/left',
@@ -351,7 +362,7 @@ describe('release families', () => {
   })
 
   it('honours an install edge even when a peer cycle surrounds it', () => {
-    const dsh = releaseFamily('dsh')
+    const artifork = releaseFamily('artifork')
     const members = [
       member('packages/a/base', '@artifork/base', { peerDependencies: { '@artifork/consumer': 'workspace:^' } }),
       member('packages/a/consumer', '@artifork/consumer', {
@@ -362,7 +373,7 @@ describe('release families', () => {
 
     // The install edge is absolute: base publishes first, and the peer edge that
     // would reverse it is the one dropped.
-    const plan = dsh.publishOrder(members)
+    const plan = artifork.publishOrder(members)
     expect(plan.order.map(entry => entry.name)).toEqual([
       '@artifork/base',
       '@artifork/consumer',
@@ -373,7 +384,7 @@ describe('release families', () => {
   })
 
   it('refuses an order that would publish a consumer before a dependency it installs', () => {
-    const dsh = releaseFamily('dsh')
+    const artifork = releaseFamily('artifork')
     const members = [
       member('packages/a/alpha', '@artifork/alpha', { peerDependencies: { '@artifork/bravo': 'workspace:^' } }),
       member('packages/a/bravo', '@artifork/bravo', { peerDependencies: { '@artifork/charlie': 'workspace:^' } }),
@@ -384,11 +395,11 @@ describe('release families', () => {
     // would order this, and the traversal drops the install edge instead. That
     // order would publish charlie before the alpha it installs, so it is refused
     // here rather than published.
-    expect(() => { dsh.publishOrder(members) }).toThrow(/no publish order honours @artifork\/charlie -> @artifork\/alpha/)
+    expect(() => { artifork.publishOrder(members) }).toThrow(/no publish order honours @artifork\/charlie -> @artifork\/alpha/)
   })
 
   it('ignores devDependencies when ordering', () => {
-    const dsh = releaseFamily('dsh')
+    const artifork = releaseFamily('artifork')
     const members = [
       member('packages/a/alpha', '@artifork/alpha', { devDependencies: { '@artifork/zebra': 'workspace:^' } }),
       member('packages/a/zebra', '@artifork/zebra'),
@@ -396,26 +407,26 @@ describe('release families', () => {
 
     // A dev dependency is absent from the published package, so it must not move
     // the consumer behind it.
-    expect(dsh.publishOrder(members).order.map(entry => entry.name)).toEqual([
+    expect(artifork.publishOrder(members).order.map(entry => entry.name)).toEqual([
       '@artifork/alpha',
       '@artifork/zebra',
     ])
   })
 
-  it('applies the harness payload policy to dsh and keeps upstream payloads for vendored packages', () => {
-    const dsh = releaseFamily('dsh')
+  it('applies the harness payload policy to artifork and keeps upstream payloads for vendored packages', () => {
+    const artifork = releaseFamily('artifork')
     const vendor = releaseFamily('vendor')
     const harness = member('packages/a/library', '@artifork/library')
     const vendored = member('vendor/cordis', '@artifork/cordis')
 
-    expect(() => { dsh.validatePayload(harness, ['package/lib/index.js', 'package/src/index.ts']) })
+    expect(() => { artifork.validatePayload(harness, ['package/lib/index.js', 'package/src/index.ts']) })
       .toThrow(/publishes source file/)
     expect(() => { vendor.validatePayload(vendored, ['package/lib/index.js', 'package/src/index.ts']) }).not.toThrow()
     expect(() => { vendor.validatePayload(vendored, []) }).toThrow(/empty tarball/)
   })
 
   it('drives the installed entry only for the family that publishes one', () => {
-    expect(releaseFamily('dsh').installedEntry).toEqual({ packageName: '@artifork/cli', binPath: 'lib/bin.js' })
+    expect(releaseFamily('artifork').installedEntry).toEqual({ packageName: '@artifork/cli', binPath: 'lib/bin.js' })
     expect(releaseFamily('vendor').installedEntry).toBeUndefined()
   })
 

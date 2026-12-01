@@ -59,8 +59,8 @@ export type MarketSource =
 
 /** Runtime requirements of one version. */
 export interface MarketEngines {
-  /** SemVer range of DSH versions the version runs on; absent means any DSH version. */
-  readonly dsh?: string
+  /** SemVer range of ARTIFORK versions the version runs on; absent means any ARTIFORK version. */
+  readonly artifork?: string
 }
 
 /** One installable version of a plugin. */

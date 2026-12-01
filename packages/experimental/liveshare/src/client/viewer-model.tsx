@@ -3,7 +3,7 @@
  *
  * The served page renders the owner's Session, so the model it runs on and the reasoning effort it
  * asks for are facts about that Session rather than choices for the reader. This seat fills the
- * composer's own model position — where a DSH user looks for it — with that model's name, or its id
+ * composer's own model position — where a ARTIFORK user looks for it — with that model's name, or its id
  * before the catalog arrives, and with the effort the next request would use. It renders through
  * {@link ViewerSeat}, whose `readOnly` switch is what keeps it a label.
  *

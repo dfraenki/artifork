@@ -536,7 +536,7 @@ describe('filesFace pane records follow the tabs that drew them', () => {
     h.attach()
     h.face.hold(PANE, ROOT)()
     await h.leave()
-    h.face.bodyDrawn(PANE, 'dsh-resource://file/session/s-1/a.ts', null)
+    h.face.bodyDrawn(PANE, 'artifork-resource://file/session/s-1/a.ts', null)
     h.face.currentDrawn(PANE, null)
     h.face.navigatorDrawn(PANE, null, true)
     h.face.toggleDrawn(PANE, null)

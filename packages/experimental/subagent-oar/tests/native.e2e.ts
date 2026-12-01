@@ -12,11 +12,11 @@ import { externalTestParent, startExternalActivation } from '../../../subagent/s
 import { mountWorkingDirectoryFixture } from '../../../subagent/subagent/tests/working-directory-fixture.ts'
 import * as oar from '../src/index.ts'
 
-it.skipIf(process.env.DSH_OAR_E2E !== '1').for(['codex', 'claude'])(
+it.skipIf(process.env.ARTIFORK_OAR_E2E !== '1').for(['codex', 'claude'])(
   'delegates a file task to installed %s through the registered OAR provider',
   { timeout: 180_000, retry: 0 },
   async (runtime, test) => {
-    const root = await mkdtemp(join(tmpdir(), `dsh-oar-live-${runtime}-`))
+    const root = await mkdtemp(join(tmpdir(), `artifork-oar-live-${runtime}-`))
     const ctx = new Context()
     test.onTestFinished(async () => {
       await ctx.fiber.dispose()

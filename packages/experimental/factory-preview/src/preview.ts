@@ -27,10 +27,10 @@ export const PREVIEW_STATE_NAME = join(PREVIEW_DIR_NAME, 'state.json')
 export const PREVIEW_LOG_NAME = join(PREVIEW_DIR_NAME, 'server.log')
 
 /** Default command: the clone's own CLI, resolved against the clone. */
-export const DEFAULT_DSH_BIN = join('node_modules', '.bin', 'dsh')
+export const DEFAULT_ARTIFORK_BIN = join('node_modules', '.bin', 'artifork')
 
 /** Default launch arguments for the clone's web profile. */
-export const DEFAULT_DSH_ARGS = ['web', '--port'] as const
+export const DEFAULT_ARTIFORK_ARGS = ['web', '--port'] as const
 
 /** Milliseconds to wait for the origin to answer HTTP before failing the start. */
 export const DEFAULT_START_TIMEOUT_MS = 120_000
@@ -66,7 +66,7 @@ export interface PreviewState {
 
 /** Options for one preview launch; command overrides exist for tests and alternative launchers. */
 export interface PreviewOptions {
-  /** Executable to launch; default the clone's `node_modules/.bin/dsh`. */
+  /** Executable to launch; default the clone's `node_modules/.bin/artifork`. */
   readonly command?: string
   /** Arguments before the port; default `web --port`. */
   readonly args?: readonly string[]
@@ -230,12 +230,12 @@ export async function startPreview(clonePath: string, options: PreviewOptions = 
       logTail: await tailPreviewLog(clonePath),
     }
   }
-  const command = options.command ?? join(clonePath, DEFAULT_DSH_BIN)
-  const args = [...(options.args ?? DEFAULT_DSH_ARGS), String(record.port)]
+  const command = options.command ?? join(clonePath, DEFAULT_ARTIFORK_BIN)
+  const args = [...(options.args ?? DEFAULT_ARTIFORK_ARGS), String(record.port)]
   await appendPreviewLog(clonePath, `[preview] launching ${command} ${args.join(' ')}\n`)
   const child = spawn(command, args, {
     cwd: clonePath,
-    env: { ...process.env, DSH_HOME: previewHome(clonePath, record) },
+    env: { ...process.env, ARTIFORK_HOME: previewHome(clonePath, record) },
     stdio: ['ignore', 'pipe', 'pipe'],
   })
   const pid = child.pid

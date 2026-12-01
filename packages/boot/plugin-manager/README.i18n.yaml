@@ -6,8 +6,8 @@
   en: 65283627208ef4c9
   zh: aa3f833ec24bb65a
 /artifork-plugin-manager:
-  en: 97b1b9d81aa81140
-  zh: 7c2afebc6aef4d58
+  en: 60806f9c5ce65005
+  zh: c1c7681badd85ff8
 /artifork-plugin-manager/summary:
   en: d6afcaa1594efcdb
   zh: 459cb6ac0dcb2d46
@@ -15,23 +15,23 @@
   en: 87679c51aa3693f5
   zh: 11684a48a5806afb
 /artifork-plugin-manager/use-this-package:
-  en: faaf3f8e28864811
-  zh: b14f916ec5d2a21e
+  en: ccfdcb9e4a5df590
+  zh: b24316550958ea36
 /artifork-plugin-manager/use-this-package/version-compatibility-and-exemptions:
-  en: 483285658e267dd5
-  zh: 846bec2daac59a96
+  en: fdcfad42b18df2fa
+  zh: 7b31e8e88741c15e
 /artifork-plugin-manager/use-this-package/configuration:
-  en: ccec56c785b3ca28
-  zh: b945f933888fc7cb
+  en: 46b1e606236cc264
+  zh: 143d767e0ab707a6
 /artifork-plugin-manager/use-this-package/bundle-detail-documents:
-  en: 99b084ff497011d2
-  zh: 6c047796c1991784
+  en: 07c05cef75408a60
+  zh: 62c861719a792b8a
 /artifork-plugin-manager/understand-the-implementation:
-  en: 0b322e59f4cc9a7b
-  zh: e8eecf3d50bf6705
+  en: 658aa1008006d4ab
+  zh: 033a1aedaa3274bc
 /artifork-plugin-manager/further-exploration:
-  en: c6538243d8702a0d
-  zh: 04a82d923353c75f
+  en: c5d102188bcc1bb4
+  zh: 4de531365095b77f
 /artifork-plugin-manager/model-experience:
   en: 215e7ba838619b7b
   zh: a311da3843709f90
@@ -39,8 +39,8 @@
   en: 1815ec6ce56c80d4
   zh: 2d7ac75d3b25eb6b
 /artifork-plugin-manager/model-experience/management-tool/what-the-model-sees:
-  en: b1dae91f98350290
-  zh: 802ae86d923ac6ce
+  en: b61fe824233fbc98
+  zh: 0806a67b0e6af38d
 /artifork-plugin-manager/model-experience/management-tool/token-effect:
   en: bc70208bd361dbcd
   zh: bb651d6066066c6c
@@ -48,11 +48,11 @@
   en: c29f60be7f3edc1a
   zh: d9b9388b96ef95cc
 /artifork-plugin-manager/known-limitations-and-deferred-work:
-  en: d26075545fe1e990
-  zh: 068c07d642843c94
+  en: 18f3c8d6959cbb74
+  zh: d70396194a1b126c
 /artifork-plugin-manager/known-limitations-and-deferred-work/failure-behavior:
-  en: 3fde425e82bbd0f4
-  zh: 531e2365e7d67480
+  en: a5ca2386fe51f535
+  zh: b2fc7be4f33fa49d
 /artifork-plugin-manager/known-limitations-and-deferred-work/dev-note:
   en: e67f633dc6fe7773
   zh: 3bb0c20c93f16f98

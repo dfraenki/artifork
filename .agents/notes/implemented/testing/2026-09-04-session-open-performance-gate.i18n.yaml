@@ -3,14 +3,14 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write .agents/notes/implemented/testing/2026-09-04-session-open-performance-gate.md
 /agent-note-required-ci-performance-gate-for-opening-large-sessions:
-  en: 3e87960dd29e5814
-  zh: 7abaea0b9397e16d
+  en: 7f81033ba732faf1
+  zh: 46097097dec2e0b8
 /agent-note-required-ci-performance-gate-for-opening-large-sessions/problem:
   en: 00ba1f66195351e2
   zh: a738b81adceda351
 /agent-note-required-ci-performance-gate-for-opening-large-sessions/decision:
-  en: 5be49de2148919d8
-  zh: 25408fc47029bfc3
+  en: 7a0961e3327212f7
+  zh: 14ac8a12f191ec11
 /agent-note-required-ci-performance-gate-for-opening-large-sessions/calibration-evidence:
   en: f1001a139470f6b7
   zh: b7b46f96b84b1271
@@ -21,5 +21,5 @@
   en: 5debbc2a0382ed13
   zh: 415d11776f73f871
 /agent-note-required-ci-performance-gate-for-opening-large-sessions/consequences:
-  en: 845730942e93aa38
-  zh: f8d6cd2a8e5e6859
+  en: a7652f23cfec44ba
+  zh: 501191cb0071436d

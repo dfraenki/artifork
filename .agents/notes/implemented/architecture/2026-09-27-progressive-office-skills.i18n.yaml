@@ -3,14 +3,14 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write .agents/notes/implemented/architecture/2026-09-27-progressive-office-skills.md
 /agent-note-progressive-office-skills-with-ordinary-shell-execution:
-  en: 42e2f062c37e9ef1
-  zh: 5cd3d421adec1cac
+  en: 7195b7abc66dc21c
+  zh: 43c6f0e2da506a03
 /agent-note-progressive-office-skills-with-ordinary-shell-execution/problem:
   en: a9984a594cdac98d
   zh: 38768e7699bc8d39
 /agent-note-progressive-office-skills-with-ordinary-shell-execution/decision:
-  en: d057c558d6b9803c
-  zh: acf3fdbc4cd7cee3
+  en: 32238d3bcad7fb92
+  zh: 43d1f381f2a24898
 /agent-note-progressive-office-skills-with-ordinary-shell-execution/alternatives-considered:
   en: 8bca955255e6d982
   zh: bc313a4bcab3f6f9

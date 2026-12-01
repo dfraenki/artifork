@@ -46,7 +46,7 @@ interface StoredEntry extends TaskTabTarget {
 }
 
 /** Storage prefix; one key per Session holds that Session's entries. */
-const PREFIX = 'dsh.schedule.task-tab.v1.'
+const PREFIX = 'artifork.schedule.task-tab.v1.'
 
 /**
  * The committed tab ids of one Session, read when an entry is stored so a closed

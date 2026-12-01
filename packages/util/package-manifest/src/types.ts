@@ -5,7 +5,7 @@
  */
 
 /** Package identity and metadata; local profile readers may accept a partial declaration. */
-export interface DshPackageManifest {
+export interface ArtiforkPackageManifest {
   /** Published npm package name. */
   name: string
   /** Published npm package version. */
@@ -22,22 +22,22 @@ export interface DshPackageManifest {
   optionalDependencies?: Record<string, string>
   /** Compatible versions of packages supplied by the consuming project. */
   peerDependencies?: Record<string, string>
-  /** Runtime requirements; DSH compatibility is declarative until a reader enforces it. */
-  engines?: DshEnginesManifest
-  /** DSH-specific author declarations. */
-  dsh?: DshManifest
+  /** Runtime requirements; ARTIFORK compatibility is declarative until a reader enforces it. */
+  engines?: ArtiforkEnginesManifest
+  /** ARTIFORK-specific author declarations. */
+  artifork?: ArtiforkManifest
 }
 
-/** Public author fields under `package.json.dsh`; a package may declare several roles. */
-export interface DshManifest {
+/** Public author fields under `package.json.artifork`; a package may declare several roles. */
+export interface ArtiforkManifest {
   /** Manifest format version, independent of the npm package and Session format versions. */
   manifestVersion?: 1
   /** Bundle metadata consumed by the profile launcher. */
-  bundle?: DshBundleManifest
+  bundle?: ArtiforkBundleManifest
   /** Profile metadata consumed by the profile launcher. */
-  profile?: DshProfileManifest
+  profile?: ArtiforkProfileManifest
   /** Client module loading and build metadata. */
-  client?: DshClientManifest
+  client?: ArtiforkClientManifest
 }
 
 /** Literal text or translations indexed by lowercase language id, with a required English fallback. */
@@ -56,9 +56,9 @@ export interface PluginLocalizedMeta {
 }
 
 /** Runtime version requirements under `package.json.engines`. */
-export interface DshEnginesManifest {
-  /** Compatible DSH versions as a SemVer range, including an exact version. */
-  dsh?: string
+export interface ArtiforkEnginesManifest {
+  /** Compatible ARTIFORK versions as a SemVer range, including an exact version. */
+  artifork?: string
   /** Compatible Node.js versions. */
   node?: string
   /** Compatible npm versions. */
@@ -68,7 +68,7 @@ export interface DshEnginesManifest {
 }
 
 /** The configuration layer exported by a bundle package. */
-export interface DshBundleManifest {
+export interface ArtiforkBundleManifest {
   /** Supported Node Host platform names; omission allows every operating system. */
   platforms?: string[]
   /** One patch file path, or an ordered list applied in sequence, each relative to the declaring package root. */
@@ -78,13 +78,13 @@ export interface DshBundleManifest {
 }
 
 /** The bundle composition declared by a profile directory. */
-export interface DshProfileManifest {
+export interface ArtiforkProfileManifest {
   /** Ordered bundle layer list, using installed package names. */
   bundles?: string[]
 }
 
 /** Client module declaration read by client-modules and the client build. */
-export interface DshClientManifest {
+export interface ArtiforkClientManifest {
   /** Client platform identifier; the Web consumer selects `web`. */
   platform: string
   /** Informational package-name dependencies, not Cordis service injection. */

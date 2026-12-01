@@ -6,8 +6,8 @@
   en: d88f75fc0178ba53
   zh: 52bc7ae9551ab1cf
 /artifork-client-ui-chat:
-  en: 935b47b26afbf9b7
-  zh: f09a00b2fbb5fb72
+  en: a8b8d6f84aa94010
+  zh: d34a4ff12d179918
 /artifork-client-ui-chat/summary:
   en: 4f2d50107db6c4f8
   zh: ea7ccfcce8f1849e
@@ -15,29 +15,29 @@
   en: 41cd21266011d571
   zh: 3172d1a2acbb27b7
 /artifork-client-ui-chat/reference-previews:
-  en: 9386791a9e5efa00
-  zh: 7cb9f3bbc42319d6
+  en: 172d78919ff7213a
+  zh: d691267fcc412383
 /artifork-client-ui-chat/hidden-chat-rows:
   en: b0c4e6711d69d2f8
   zh: 09add0ea1a243922
 /artifork-client-ui-chat/command-and-failure-rows:
-  en: be90c24392fb021b
-  zh: 992b8745b385f9ab
+  en: a22b95d0cfe1fd82
+  zh: cc93920ed0010938
 /artifork-client-ui-chat/turn-token-usage:
-  en: cfdfe3d99d3f4e09
-  zh: 9330bad3d3f7a689
+  en: 85cf9f7c7302b2f7
+  zh: 21360e767c0478b0
 /artifork-client-ui-chat/completed-turn-footer:
   en: 382821ca3ffa60dd
   zh: 9840ffa07c13082a
 /artifork-client-ui-chat/turn-process-folding:
-  en: b0d806604bc17006
-  zh: 18dabe5dc2d0d419
+  en: 95a6ff1336a24687
+  zh: 82b0ebd7499f9b76
 /artifork-client-ui-chat/grouped-rendering:
-  en: b1630d93a52f483e
-  zh: 59cb81ca50ecffc4
+  en: f71a7f69501c8843
+  zh: 9cc8ea68e8328824
 /artifork-client-ui-chat/scroll-ownership:
-  en: dd4e69828096c3a0
-  zh: 2a9bc370f44efcd7
+  en: 7b7fc2e5d225a6f0
+  zh: b9cfdad10526c0bd
 /artifork-client-ui-chat/model-experience:
   en: c17b4dd43a61c569
   zh: f7414309810c3a08
@@ -45,8 +45,8 @@
   en: 15a7151ff9268f15
   zh: 6eae68c718be579b
 /artifork-client-ui-chat/known-limitations-and-deferred-work:
-  en: 811787a5d2feaa90
-  zh: 3f1697bbc1fc7691
+  en: c740fa0986991a6b
+  zh: 5048fd1d6b738b75
 /artifork-client-ui-chat/known-limitations-and-deferred-work/dev-note:
   en: e67f633dc6fe7773
   zh: e88aeb617ffb74ea

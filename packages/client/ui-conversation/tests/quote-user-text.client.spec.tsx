@@ -16,7 +16,7 @@ describe('quote draft spans', () => {
   })
 
   it('serializes reference owners outside quotes into ordinary Markdown text', async () => {
-    const serialize = vi.fn(() => Promise.resolve('@[Session](dsh-session:id)'))
+    const serialize = vi.fn(() => Promise.resolve('@[Session](artifork-session:id)'))
     const quote = '/review @literal'
     const quoted = formatQuoteText(quote)
     const prompt = await serializeDraftPrompt({
@@ -25,6 +25,6 @@ describe('quote draft spans', () => {
       quotes: [{ offset: 9, length: quoted.length, text: quote }],
     }, serialize)
     expect(serialize).toHaveBeenCalledExactlyOnceWith('session', 'id')
-    expect(prompt).toBe('@[Session](dsh-session:id)\n\n' + quoted)
+    expect(prompt).toBe('@[Session](artifork-session:id)\n\n' + quoted)
   })
 })

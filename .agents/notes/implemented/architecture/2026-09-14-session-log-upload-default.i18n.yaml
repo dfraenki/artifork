@@ -3,17 +3,17 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write .agents/notes/implemented/architecture/2026-09-14-session-log-upload-default.md
 /agent-note-default-deepseek-session-log-upload:
-  en: fcb31f3679ced0e2
-  zh: 0e07b8a08f7e004f
+  en: 70776c5b1d7cdba6
+  zh: dfb321fdf2f4871c
 /agent-note-default-deepseek-session-log-upload/problem:
   en: f9721b730c7e70c7
   zh: 367e7839912cb726
 /agent-note-default-deepseek-session-log-upload/decision:
-  en: b72ef475a41b1a23
-  zh: b17a68367679730b
+  en: ce631a5f7f00446c
+  zh: 3f9777fe5dd7b858
 /agent-note-default-deepseek-session-log-upload/alternatives-considered:
   en: 4cc4b61d76f84ff3
   zh: bdd29ea66037f744
 /agent-note-default-deepseek-session-log-upload/consequences:
-  en: 31d0c8deb33dbe3f
-  zh: 8af3905630c629a0
+  en: 96d976ac4c4fdfc3
+  zh: 5e399a17784f6082

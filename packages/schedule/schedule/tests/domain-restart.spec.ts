@@ -40,7 +40,7 @@ function receipt(sessionId: string, scheduledAt: string, deliveredAt: string, me
 }
 
 it('reopens persisted task bindings and coalesces an overdue recurring schedule', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'dsh-schedule-domain-')); roots.push(root)
+  const root = await mkdtemp(join(tmpdir(), 'artifork-schedule-domain-')); roots.push(root)
   const createdAt = Date.parse('2026-09-16T00:00:00Z')
   const rule = createEveryScheduleRecord(ScheduleId('persisted'), 'Check progress', 300, createdAt, 'Check progress')
   const task = boundTask(SessionId('cold-session'), rule)
@@ -61,7 +61,7 @@ it('reopens persisted task bindings and coalesces an overdue recurring schedule'
 })
 
 it('retains an ended task and receipt in JSON storage until explicit deletion', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'dsh-schedule-ended-')); roots.push(root)
+  const root = await mkdtemp(join(tmpdir(), 'artifork-schedule-ended-')); roots.push(root)
   const rule = createAfterScheduleRecord(ScheduleId('ended'), 'Delivered', 1, Date.parse('2026-09-16T00:00:00Z'), 'Delivered')
   const delivered = receipt('original', rule.scheduledAt, '2026-09-16T00:00:02.000Z', 'delivered-message')
   const task = boundTask(SessionId('original'), rule, {
@@ -80,7 +80,7 @@ it('retains an ended task and receipt in JSON storage until explicit deletion', 
 })
 
 it('reopens active and ended daily tasks with their rules and receipts alongside all three existing kinds', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'dsh-schedule-daily-')); roots.push(root)
+  const root = await mkdtemp(join(tmpdir(), 'artifork-schedule-daily-')); roots.push(root)
   const createdAt = Date.parse('2026-09-16T00:00:00.000Z')
   const daily = createDailyScheduleRecord(ScheduleId('daily-active'), 'Daily check', {
     time: '08:30:00.125', time_zone: 'Asia/Shanghai',
@@ -116,7 +116,7 @@ it('reopens active and ended daily tasks with their rules and receipts alongside
 })
 
 it('preserves a stored daily zone alias and pinned UTC target across JSON reopen', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'dsh-schedule-daily-alias-')); roots.push(root)
+  const root = await mkdtemp(join(tmpdir(), 'artifork-schedule-daily-alias-')); roots.push(root)
   const latest = receipt('alias-session', '2026-09-15T14:00:00.000Z', '2026-09-15T14:00:03.000Z', 'alias-receipt')
   const task = boundTask(SessionId('alias-session'), {
     id: ScheduleId('daily-alias'), kind: 'daily', title: 'Preserve stored rule', prompt: 'Preserve stored rule',
@@ -134,7 +134,7 @@ it('preserves a stored daily zone alias and pinned UTC target across JSON reopen
 })
 
 it('reopens a weekly task with its stored zone alias, weekday set, receipts, and history', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'dsh-schedule-weekly-alias-')); roots.push(root)
+  const root = await mkdtemp(join(tmpdir(), 'artifork-schedule-weekly-alias-')); roots.push(root)
   const previous = receipt('weekly-session', '2026-09-14T12:30:00.125Z', '2026-09-14T12:30:02.000Z', 'previous-weekly')
   const task = boundTask(SessionId('weekly-session'), {
     id: ScheduleId('weekly-alias'), kind: 'weekly', title: 'Weekly check', prompt: 'Weekly check',

@@ -6,8 +6,8 @@
   en: a24b02a97921b07a
   zh: 92428dfee88d27fd
 /artifork-session-format-v3-to-v4:
-  en: ecfd94b8eb8ff828
-  zh: 004353a4e2113626
+  en: dfa56efeeb47f445
+  zh: 4db9288c5fa1da45
 /artifork-session-format-v3-to-v4/summary:
   en: 0162a0e7e6493e0a
   zh: 4107af760c449097
@@ -15,8 +15,8 @@
   en: b501b06f4b21cc31
   zh: bd67928bedf6c786
 /artifork-session-format-v3-to-v4/use-this-package:
-  en: e3e7a08fb807c750
-  zh: 9550a2094e203551
+  en: 71dc58f33d891bd4
+  zh: 906a78ee9dcbff92
 /artifork-session-format-v3-to-v4/v3-to-v4-specification:
   en: d3463f5e222c44a2
   zh: ec932eb4acac30f4
@@ -30,11 +30,11 @@
   en: 3e7af0248b029e9a
   zh: b73ddd133db65d05
 /artifork-session-format-v3-to-v4/v3-to-v4-specification/message-source-conversion:
-  en: 3e0ebf3aee31e26c
-  zh: 1d2414c1da6dd6af
+  en: 6ec1b7452a791df3
+  zh: c0140d6524dc329b
 /artifork-session-format-v3-to-v4/v3-to-v4-specification/parent-catalog-prerequisites:
-  en: bf7125343985f83c
-  zh: 47595e1fafc2c7b4
+  en: 4db2dda0d1771665
+  zh: 5e4fc1f9c18229e5
 /artifork-session-format-v3-to-v4/v3-to-v4-specification/sequence-references-and-inheritance:
   en: 8543a15b3c24cd43
   zh: 5eacb6ffd009d1bc
@@ -51,11 +51,11 @@
   en: 610f35b8c44538a2
   zh: 17e5c07f09783106
 /artifork-session-format-v3-to-v4/native-v4-admission/lifecycle-and-reference-relationships:
-  en: 7dd4a236075233c7
-  zh: 988e67acdd32d2ba
+  en: 8ef8a43ce03d1d52
+  zh: 9e186d31995714f8
 /artifork-session-format-v3-to-v4/native-v4-admission/developer-changes-and-deferred-schemas:
-  en: 471f0e087806057a
-  zh: 76b2ee1f58118d71
+  en: a834da07cca420ee
+  zh: edde42162b89ad45
 /artifork-session-format-v3-to-v4/native-v4-admission/fork-generated-results:
   en: db82b002989ac151
   zh: da80b797bf321c3f
@@ -66,8 +66,8 @@
   en: bd4d2271b5844ca1
   zh: b5d00e78d6085a25
 /artifork-session-format-v3-to-v4/further-exploration:
-  en: d54326f96c09a0a0
-  zh: 862147d701ce9049
+  en: 6f0f1e9bf8166290
+  zh: e6854668eaedeed6
 /artifork-session-format-v3-to-v4/model-experience:
   en: 215e7ba838619b7b
   zh: a311da3843709f90
@@ -84,8 +84,8 @@
   en: 143ddba012e03d0c
   zh: 93dfdb806bf9a697
 /artifork-session-format-v3-to-v4/known-limitations-and-deferred-work:
-  en: c5a232c1f0b8a5a5
-  zh: 5634f98f97060c7c
+  en: 2eb40ca69f42acae
+  zh: 63f420198f86aa32
 /artifork-session-format-v3-to-v4/known-limitations-and-deferred-work/dev-note:
   en: e67f633dc6fe7773
   zh: 8ec3e73528ddb1a6

@@ -14,7 +14,7 @@ import ToolRuntime from '@artifork/tools'
 import WebRuntime from '@artifork/web'
 import * as toolWeb from '@artifork/tool-web'
 
-describe('dsh-tool-web real-load-path guard', () => {
+describe('artifork-tool-web real-load-path guard', () => {
   it('has no default export and keeps name/inject/Config through unwrapExports', () => {
     expect('default' in toolWeb).toBe(false)
 

@@ -6,23 +6,23 @@
   en: 7020f47046dc8148
   zh: 191dea4c788f374b
 /artifork-tool-call-timeout-policy:
-  en: 8ed31d0b0510d270
-  zh: 42e8284c36298d50
+  en: 9bb52ae6632c8189
+  zh: be8e9c372a0dcb92
 /artifork-tool-call-timeout-policy/summary:
-  en: 745e3c8642ed9ea9
-  zh: c8cfd6a3b0c3c9bf
+  en: 8c5cbfe74a7df0de
+  zh: ccd630970dfd0cc4
 /artifork-tool-call-timeout-policy/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
 /artifork-tool-call-timeout-policy/use-this-package:
-  en: 1235dce86c24bdd6
-  zh: d96b544b0b745766
+  en: d74edcac8ba2065a
+  zh: 7187eba7df245eb7
 /artifork-tool-call-timeout-policy/use-this-package/when-to-choose-it:
   en: 2c6495054dfaf09c
   zh: 7f2d65c3202d75f3
 /artifork-tool-call-timeout-policy/use-this-package/setting-it-up:
-  en: 42c3fee6ddf0e952
-  zh: 6b7728300cf5bfdc
+  en: 14ceb08e9e50664c
+  zh: 5c2d1adabeaa2bde
 /artifork-tool-call-timeout-policy/use-this-package/what-you-get:
   en: 339ff1d6001f3def
   zh: c3e378abc7c58fa4
@@ -30,8 +30,8 @@
   en: 9bdd0f9388915825
   zh: c101ec504869d187
 /artifork-tool-call-timeout-policy/understand-the-implementation/design-philosophy:
-  en: 39f08d20a467b458
-  zh: 61f9e8ba3a5479d2
+  en: 8f6bf8884115c412
+  zh: 7a617c81e939f9e1
 /artifork-tool-call-timeout-policy/understand-the-implementation/how-a-deadline-is-armed-and-mapped:
   en: 4c2f31d760d5ad4b
   zh: 42e5c42675c32dcc
@@ -42,8 +42,8 @@
   en: 1fa5646d5e9d18eb
   zh: d09dfc46cbc654f4
 /artifork-tool-call-timeout-policy/further-exploration:
-  en: fb2426b1c4c3da4a
-  zh: ff9a7cd6a6b9f631
+  en: 933ae7bd24013a3d
+  zh: 8240144f57916a45
 /artifork-tool-call-timeout-policy/model-experience:
   en: 215e7ba838619b7b
   zh: a311da3843709f90

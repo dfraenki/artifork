@@ -1,13 +1,13 @@
 {
   "name": "@artifork/client-ui-brand-official",
-  "description": "Official DeepSeek Harness brand occupants for the Web client's sidebar slots",
+  "description": "Official Artifork brand occupants for the Web client's sidebar slots",
   "version": "0.2.2-alpha.2",
   "publishConfig": {
     "access": "public"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/dfraenki/artifork-harness.git",
     "directory": "packages/client/ui-brand-official"
   },
   "type": "module",
@@ -26,7 +26,7 @@
     "./package.json": "./package.json",
     "./locale/*.json": "./locale/*.json"
   },
-  "dsh": {
+  "artifork": {
     "client": {
       "inject": [
         "@artifork/client-ui-renderer",

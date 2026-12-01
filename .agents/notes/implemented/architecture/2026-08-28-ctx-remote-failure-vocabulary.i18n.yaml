@@ -3,14 +3,14 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write .agents/notes/implemented/architecture/2026-08-28-ctx-remote-failure-vocabulary.md
 /agent-note-one-remote-failure-vocabulary-for-ctx-remote:
-  en: 3aca057ba2c3ae29
-  zh: 3d54024d40265a2a
+  en: 6264985579280b87
+  zh: a3a466b4070b5078
 /agent-note-one-remote-failure-vocabulary-for-ctx-remote/problem:
   en: fe1720d3dcc7b060
   zh: 790ea3828cc5a022
 /agent-note-one-remote-failure-vocabulary-for-ctx-remote/decision:
-  en: 479f7e2b8bfece8c
-  zh: a9ddb73e5193168f
+  en: c9540b1c769f6381
+  zh: 53a35cc282a023a5
 /agent-note-one-remote-failure-vocabulary-for-ctx-remote/code-ownership:
   en: 4e1b3454f04f805b
   zh: 25642096727b1c8c
@@ -27,5 +27,5 @@
   en: d92f46d0827ad0d1
   zh: 640f223d3a27559b
 /agent-note-one-remote-failure-vocabulary-for-ctx-remote/consequences:
-  en: a528e935a801ff23
-  zh: 13ab38add759574d
+  en: f58f6682c49bf7f7
+  zh: 6d687ba59c3b68fe

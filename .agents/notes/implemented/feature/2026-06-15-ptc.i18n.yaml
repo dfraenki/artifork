@@ -3,29 +3,29 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write .agents/notes/implemented/feature/2026-06-15-ptc.md
 /agent-note-ptc-mode-the-model-writes-typescript-against-the-tool-registry:
-  en: 9506116227b22bd0
-  zh: c2d42a9f483cfbe3
+  en: f271c3331034d6c1
+  zh: 2bb6bd4831f918d5
 /agent-note-ptc-mode-the-model-writes-typescript-against-the-tool-registry/problem:
-  en: 4b312be894531bee
-  zh: d655648ea5843ef5
+  en: aa109fe3b9700f50
+  zh: 1a0265e98aa9416c
 /agent-note-ptc-mode-the-model-writes-typescript-against-the-tool-registry/decision:
-  en: 1d99fecdb5e157ba
-  zh: 9c6137e3d55a1b53
+  en: d68b37a246864c3d
+  zh: 6382e71753762f40
 /agent-note-ptc-mode-the-model-writes-typescript-against-the-tool-registry/decision/per-program-execution-controls:
-  en: da694641e1d009de
-  zh: 9d7492d39039af66
+  en: cf237af4de63dcbb
+  zh: 325f98464de7c74b
 /agent-note-ptc-mode-the-model-writes-typescript-against-the-tool-registry/decision/the-registry-owns-the-mode:
-  en: 4cd76a34f4712e1a
-  zh: 303ef72a18644d7c
+  en: 5b44af435473e67e
+  zh: 65b84287b04581a2
 /agent-note-ptc-mode-the-model-writes-typescript-against-the-tool-registry/decision/the-run-code-tool-and-the-dispatch-bridge:
-  en: 6a0e2698b082978e
-  zh: fbb03503520b30e9
+  en: f0fb7f4d7a591032
+  zh: 258b4b1073ec9e0f
 /agent-note-ptc-mode-the-model-writes-typescript-against-the-tool-registry/decision/observability-tool-ptc-dispatch:
-  en: b8e4cf9433c7ee18
-  zh: e5f4e8d7d03d3a7b
+  en: ee9f8c76a4c59685
+  zh: e23e78347e231e1d
 /agent-note-ptc-mode-the-model-writes-typescript-against-the-tool-registry/decision/the-ptc-runtime-seam:
-  en: 4c423f4e9cef6055
-  zh: 5c23a3637eb420c0
+  en: 8eace52b00b98745
+  zh: a159cfcbc73045ef
 /agent-note-ptc-mode-the-model-writes-typescript-against-the-tool-registry/decision/the-node-process-runtime:
   en: 0b846ed33977e383
   zh: e45158758d657f9a
@@ -39,11 +39,11 @@
   en: 761eb6c1aeb7af18
   zh: 5434456a3d0a1b65
 /agent-note-ptc-mode-the-model-writes-typescript-against-the-tool-registry/testing:
-  en: 6e637b0970682265
-  zh: 7fed6e98f87b5f1a
+  en: acd1ef6db8fa02bd
+  zh: 89f9a8c65d7867cb
 /agent-note-ptc-mode-the-model-writes-typescript-against-the-tool-registry/alternatives-considered:
-  en: e78530994a88d14f
-  zh: 49f64c7f1421f507
+  en: 85e19d5868b1872f
+  zh: ee0ae7b5da823cd9
 /agent-note-ptc-mode-the-model-writes-typescript-against-the-tool-registry/risks:
-  en: d58925bdb912de23
-  zh: d3a70237d656e5a4
+  en: 0123a9de3f8fbc82
+  zh: 3ce3720d8c43fc48

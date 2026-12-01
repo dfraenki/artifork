@@ -1,5 +1,5 @@
 # Standalone minimal SDK application. Unlike the ordinary SDK profile, this
-# bundle does not layer over dsh-base: this insert is the complete Cordis tree.
+# bundle does not layer over artifork-base: this insert is the complete Cordis tree.
 # User profile, home, and invocation patches still apply above it.
 
 - insert:
@@ -27,7 +27,7 @@
       name: '@artifork/llm-deepseek-api-key'
       config:
         apiKeyEnv: DEEPSEEK_API_KEY
-        defaultContextWindow: !!js Number(process.env.DSH_CONTEXT_WINDOW ?? 1000000)
+        defaultContextWindow: !!js Number(process.env.ARTIFORK_CONTEXT_WINDOW ?? 1000000)
         streamIdleTimeoutMs: 172800000
 
     - id: sandbox
@@ -92,7 +92,7 @@
         shellDialect: pwsh
         timeoutMs: 300000
 
-    # Keep the minimal agent kernel explicit: unlike dsh-base, this profile
+    # Keep the minimal agent kernel explicit: unlike artifork-base, this profile
     # owns each service row and omits every optional producer it does not use.
     - id: timer
       name: '@artifork/cordis-plugin-timer'
@@ -115,7 +115,7 @@
       config:
         includeHarnessIdentity: false
         includeRuntimeContext: false
-        personaPrefix: !!js process.env.DSH_SYSTEM_PROMPT ?? 'You are a helpful software engineer assistant.'
+        personaPrefix: !!js process.env.ARTIFORK_SYSTEM_PROMPT ?? 'You are a helpful software engineer assistant.'
 
     - id: tools
       name: '@artifork/tools'
@@ -172,7 +172,7 @@
     - id: sessions
       name: '@artifork/session-persistence-jsonl'
       config:
-        root: !!js dshHomePath('sessions')
+        root: !!js artiforkHomePath('sessions')
         compression: none
 
     - id: session-checkpoint-policy

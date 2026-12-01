@@ -22,7 +22,7 @@ const signal = new AbortController().signal
 const text = (bytes: Uint8Array | undefined): string => new TextDecoder().decode(bytes)
 
 beforeEach(() => {
-  root = mkdtempSync(join(tmpdir(), 'dsh-plugin-market-repositories-'))
+  root = mkdtempSync(join(tmpdir(), 'artifork-plugin-market-repositories-'))
   // Git reads no configuration of the developer running the tests.
   mkdirSync(join(root, 'home'))
   vi.stubEnv('HOME', join(root, 'home'))
@@ -141,8 +141,8 @@ it('reports an unreachable host as a network failure, a failed local command as 
   // A clone whose commit refs cannot be written fails a local command after a successful fetch; that says nothing about
   // the repository, and the clone is deleted.
   const [clone] = readdirSync(join(root, 'cache'))
-  rmSync(join(root, 'cache', clone as string, 'refs', 'dsh'), { recursive: true })
-  writeFileSync(join(root, 'cache', clone as string, 'refs', 'dsh'), 'not a directory')
+  rmSync(join(root, 'cache', clone as string, 'refs', 'artifork'), { recursive: true })
+  writeFileSync(join(root, 'cache', clone as string, 'refs', 'artifork'), 'not a directory')
   writeFileSync(join(source.dir, 'README.md'), 'y')
   git(source.dir, 'commit', '--quiet', '-am', 'next')
   const broken = repositories.read(source.url, git(source.dir, 'rev-parse', 'HEAD'), 'README.md', 100, signal)

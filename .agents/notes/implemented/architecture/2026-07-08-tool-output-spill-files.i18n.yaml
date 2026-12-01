@@ -3,23 +3,23 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write .agents/notes/implemented/architecture/2026-07-08-tool-output-spill-files.md
 /agent-note-tool-output-spill-policy:
-  en: 06b99197145a4080
-  zh: 698a61dcd2385985
+  en: 9bf83e5f52ac1957
+  zh: f298d52d9a4cf4dd
 /agent-note-tool-output-spill-policy/problem:
-  en: fe94bf904e838bad
-  zh: d936ebf9f2ec0ce1
+  en: cc3d4a0adff4b36c
+  zh: 35d5a7c91038b162
 /agent-note-tool-output-spill-policy/decision:
-  en: 0cdfcea1a331c4ee
-  zh: 70c25ddf4e38acd1
+  en: 1eb6c4a2c27e6112
+  zh: 96dbf16af215702a
 /agent-note-tool-output-spill-policy/decision/spill-seam:
-  en: 1e92bc9a0548def9
-  zh: c99cf6878981ba71
+  en: d33989c37d321901
+  zh: 64e2d23834209812
 /agent-note-tool-output-spill-policy/decision/spill-policy:
-  en: 702ec228efeca0b8
-  zh: 0b817f9db08a7aeb
+  en: 6317f50bf697c1fc
+  zh: a32a7ebfa9d2db77
 /agent-note-tool-output-spill-policy/showcase-web-fetch:
-  en: d5c334b50f458925
-  zh: 7631307b5d9fbc55
+  en: db88f79414c89ef9
+  zh: 4ade39ec4973d2f9
 /agent-note-tool-output-spill-policy/relationship-to-retention-and-early-spill:
   en: 0b42713e5bd287c1
   zh: c57b8a8cab840077
@@ -30,11 +30,11 @@
   en: 094f8c71672ea726
   zh: 252dbe825d6e34ca
 /agent-note-tool-output-spill-policy/testing:
-  en: c98759345e1aebfa
-  zh: d1faeadb99bd748a
+  en: 5954205723bf28c1
+  zh: ed69c03acbeeff34
 /agent-note-tool-output-spill-policy/consequences:
-  en: e023260e52a246d6
-  zh: 2e49237e564a83da
+  en: 78887b9047edf203
+  zh: 3501bfb73efaa643
 /agent-note-tool-output-spill-policy/alternatives-considered:
   en: d53fb144141de557
   zh: 1b851eb64c421803

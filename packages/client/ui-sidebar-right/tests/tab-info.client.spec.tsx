@@ -12,7 +12,7 @@ import { TabDomain, type TabOccurrence } from '../src/client/tab-domain.ts'
 import { tabInfoFactory, type TabHookContext } from '../src/client/tab-info.ts'
 
 const SESSION = 's-info' as SessionId
-const ADDRESS = 'dsh-resource://file/session/s-info/a.txt'
+const ADDRESS = 'artifork-resource://file/session/s-info/a.txt'
 const domains: TabDomain[] = []
 
 afterEach(() => {
@@ -144,7 +144,7 @@ describe('tabInfoFactory committed-record relation', () => {
   it('keeps floating panel ids and host changes independent across tabs', () => {
     const h = harness()
     const firstId = h.open()
-    const secondId = h.open(undefined, 'dsh-resource://file/session/s-info/b.txt')
+    const secondId = h.open(undefined, 'artifork-resource://file/session/s-info/b.txt')
     const first = renderHook(h.bind(firstId))
     const second = renderHook(h.bind(secondId))
     const docked = first.result.current.panel.id

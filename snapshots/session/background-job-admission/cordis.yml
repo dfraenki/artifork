@@ -11,8 +11,8 @@
 - id: session-persistence-jsonl
   name: '@artifork/session-persistence-jsonl'
   config:
-    root: !!js dshHomePath('sessions')
-    compression: !!js 'process.env.DSH_SNAPSHOT === undefined ? ''zstd'' : ''none'''
+    root: !!js artiforkHomePath('sessions')
+    compression: !!js 'process.env.ARTIFORK_SNAPSHOT === undefined ? ''zstd'' : ''none'''
 
 - id: agent-instructions
   name: '@artifork/agent-instructions'

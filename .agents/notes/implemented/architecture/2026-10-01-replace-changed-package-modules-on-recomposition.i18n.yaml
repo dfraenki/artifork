@@ -3,11 +3,11 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write .agents/notes/implemented/architecture/2026-10-01-replace-changed-package-modules-on-recomposition.md
 /agent-note-replace-plugins-whose-loaded-package-files-changed-during-profile-recomposition:
-  en: 72fe06d4e304418d
-  zh: bc3c96e957889bc1
+  en: 48e4fb7c164b7d3c
+  zh: a9c76a4921eba361
 /agent-note-replace-plugins-whose-loaded-package-files-changed-during-profile-recomposition/problem:
-  en: c43fb0d2df54b28f
-  zh: 6636548449663fc5
+  en: 96cbc331fd0e6f2c
+  zh: c12e2cc34a6e1b5f
 /agent-note-replace-plugins-whose-loaded-package-files-changed-during-profile-recomposition/decision:
   en: a15c7c13f167e5ac
   zh: a15c7c13f167e5ac
@@ -15,8 +15,8 @@
   en: f2874c3fc946cf7a
   zh: 4c32b9f94e1f9709
 /agent-note-replace-plugins-whose-loaded-package-files-changed-during-profile-recomposition/decision/detecting-changed-modules:
-  en: 1fedf2dde87f41bf
-  zh: c2249267d1c2bc78
+  en: da5bc2555bbd9a47
+  zh: 416b4d24a925e9b9
 /agent-note-replace-plugins-whose-loaded-package-files-changed-during-profile-recomposition/decision/replacing-them:
   en: 6fe2cbe5aa3a9786
   zh: fe30fbf672ea8c21
@@ -27,8 +27,8 @@
   en: a67d0c6bc4957060
   zh: 32e02ab45b8e71cc
 /agent-note-replace-plugins-whose-loaded-package-files-changed-during-profile-recomposition/consequences:
-  en: 2cb3f39c6a910685
-  zh: e14938c868390f39
+  en: 332e1f1640fa21ca
+  zh: 36a05b0b4bccaa53
 /agent-note-replace-plugins-whose-loaded-package-files-changed-during-profile-recomposition/verification:
   en: d4750abb810faac2
   zh: 78c9c4d86d719b9b

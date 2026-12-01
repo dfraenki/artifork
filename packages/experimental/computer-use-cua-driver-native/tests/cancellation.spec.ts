@@ -26,8 +26,8 @@ beforeEach(async () => {
   ctx = new Context()
   await mountAgentLoopTestDependencies(ctx)
   await ctx.plugin(ComputerUseRegistry)
-  root = await mkdtemp(join(tmpdir(), 'dsh-native-cancellation-'))
-  await ctx.plugin(LocalAttachmentStore, { dshHome: root })
+  root = await mkdtemp(join(tmpdir(), 'artifork-native-cancellation-'))
+  await ctx.plugin(LocalAttachmentStore, { artiforkHome: root })
 })
 
 afterEach(async () => {

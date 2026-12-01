@@ -5,75 +5,75 @@
 /:
   en: 0d36989eb614345d
   zh: a0a1a18c07621393
-/deepseek-harness-desktop:
-  en: 69a6e0c6712e463b
-  zh: 84e1d0b09c803704
-/deepseek-harness-desktop/summary:
+/artifork-desktop:
+  en: ca662d91147c7e60
+  zh: 3dae8dda3d5d94f5
+/artifork-desktop/summary:
   en: 7bc8bf30de693222
   zh: e85993d8852b6cab
-/deepseek-harness-desktop/table-of-contents:
-  en: 127ea90553cb6af7
-  zh: 7b1c5aec8558c684
-/deepseek-harness-desktop/application-overview:
-  en: 1667e3d6ffddea4a
-  zh: 4661a42b9ef4f673
-/deepseek-harness-desktop/terminal-command:
-  en: 5f2d25a1d8472647
-  zh: 2acb5c5d7d1917e2
-/deepseek-harness-desktop/closing-the-window-and-quitting:
-  en: bb35a022c37955c9
-  zh: ab2ef22d398d83a0
-/deepseek-harness-desktop/key-technical-decisions:
-  en: 3724c53da4f7647b
-  zh: 76ae549d43c99bb4
-/deepseek-harness-desktop/key-technical-decisions/bundled-workspace-dependencies:
-  en: c4dfa1a011017ee7
-  zh: adee8d1e41fe3e97
-/deepseek-harness-desktop/bundled-command-runtime:
-  en: 372297005b57a08b
-  zh: 074a635ac17e4362
-/deepseek-harness-desktop/installation-ownership:
-  en: 160b500cdcd6a39a
-  zh: 6c267f1762ec3689
-/deepseek-harness-desktop/installation-ownership/runtime-and-plugin-activation:
-  en: 4951cd3ee659eb33
-  zh: 96bdd6358dad587a
-/deepseek-harness-desktop/installation-ownership/host-environment:
-  en: 98cf848762482d48
-  zh: 74f9100a39ec8c2f
-/deepseek-harness-desktop/develop:
-  en: c53f00e35bccae34
-  zh: 56e8cb9d170b1e15
-/deepseek-harness-desktop/develop/startup-onboarding:
-  en: 67dc7ef3e293236a
-  zh: 1b224db684a2d1d7
-/deepseek-harness-desktop/develop/welcome-window-appearance:
-  en: 617a89aeb28131b9
-  zh: 4d84bd5d86501c86
-/deepseek-harness-desktop/package:
-  en: ac31ebdd9de54f34
-  zh: 921e534d5c4b3a16
-/deepseek-harness-desktop/windows-installer-interface:
-  en: 9b90a2651a6d2b52
-  zh: 86d4d9c4358aad80
-/deepseek-harness-desktop/updates:
-  en: 67bf0a18faa7aa76
-  zh: 782e14ce62bb939f
-/deepseek-harness-desktop/updates/local-desktop-settings:
-  en: d447d9b3bdf6e583
-  zh: d76d86ca31f9add5
-/deepseek-harness-desktop/updates/mandatory-update-policy:
-  en: 182a9c6705213e13
-  zh: 681762f83490f4c6
-/deepseek-harness-desktop/updates/local-updater-qualification:
-  en: db5e898140a73d53
-  zh: 80a9d58c74b4bb24
-/deepseek-harness-desktop/low-level-development-overrides:
-  en: 8264b135871e8978
-  zh: 0939aafb1b2961fc
-/deepseek-harness-desktop/known-limitations:
-  en: b1eeadfefb338056
-  zh: 28683fbdf1e98685
-/deepseek-harness-desktop/dev-note:
-  en: 8e26b460ba31f21b
-  zh: fbcd0307b3867125
+/artifork-desktop/table-of-contents:
+  en: 657ca841c62bbf4f
+  zh: 57ece2ab6bbb41a1
+/artifork-desktop/application-overview:
+  en: bd676c95ace5969b
+  zh: 4bf229927c2a27b0
+/artifork-desktop/terminal-command:
+  en: c43016c699b0e5af
+  zh: ca7b0e1a3af3b31d
+/artifork-desktop/closing-the-window-and-quitting:
+  en: 1bcf01aab41801d1
+  zh: 4ede2ff437271927
+/artifork-desktop/key-technical-decisions:
+  en: ce6614674fcb12bb
+  zh: 61d18d241004a25e
+/artifork-desktop/key-technical-decisions/bundled-workspace-dependencies:
+  en: ce46caeaa43c5168
+  zh: e8801726ff66dc8d
+/artifork-desktop/bundled-command-runtime:
+  en: 38dcb7e8fe9387be
+  zh: b22322676f017d8d
+/artifork-desktop/installation-ownership:
+  en: 344900c0ae0d154b
+  zh: ccd647ac96246737
+/artifork-desktop/installation-ownership/runtime-and-plugin-activation:
+  en: d8633d9a5f5afbe6
+  zh: 6ab3c616cb41b39e
+/artifork-desktop/installation-ownership/host-environment:
+  en: 1e434df3ae579580
+  zh: 272f5bdea6669fc4
+/artifork-desktop/develop:
+  en: ac479c3e010cf71b
+  zh: 2d43aca18b630d84
+/artifork-desktop/develop/startup-onboarding:
+  en: 2a59e01263953f02
+  zh: 1e9681509266a0e8
+/artifork-desktop/develop/welcome-window-appearance:
+  en: a60432a4fa37da04
+  zh: b0da0a4fe88110fa
+/artifork-desktop/package:
+  en: ef66e322799c5998
+  zh: de2841e87cb26f36
+/artifork-desktop/windows-installer-interface:
+  en: e04c98a7dc81d107
+  zh: 5f7fc81aade4d50f
+/artifork-desktop/updates:
+  en: 522349231a9398d4
+  zh: 8d71db6abe01cce8
+/artifork-desktop/updates/local-desktop-settings:
+  en: 56c403829c71133f
+  zh: 958a94ee8628372c
+/artifork-desktop/updates/mandatory-update-policy:
+  en: 8bb7b4e5780124dc
+  zh: 3c89104709d7c04d
+/artifork-desktop/updates/local-updater-qualification:
+  en: 4c4a9911c7d8a8cc
+  zh: 0fa0a6ea7d9a4207
+/artifork-desktop/low-level-development-overrides:
+  en: e71c7167ebc1d659
+  zh: e8e7a58872db435c
+/artifork-desktop/known-limitations:
+  en: 1396b94be994b6dd
+  zh: 253545e9f14e9e49
+/artifork-desktop/dev-note:
+  en: d81288dc55e100e9
+  zh: f284ac5b3fc69938

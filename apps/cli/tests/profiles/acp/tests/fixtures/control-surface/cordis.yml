@@ -1,4 +1,4 @@
-# Keyless generic ACP v1 control-surface patch over `dsh --profile acp`.
+# Keyless generic ACP v1 control-surface patch over `artifork --profile acp`.
 
 - id: llm-deepseek
   name: '@artifork/llm-deepseek-api-key'
@@ -13,7 +13,7 @@
 - id: session-persistence-jsonl
   name: '@artifork/session-persistence-jsonl'
   config:
-    root: !!js process.env.DSH_CONFORMANCE_PERSISTENCE_ROOT
+    root: !!js process.env.ARTIFORK_CONFORMANCE_PERSISTENCE_ROOT
     compression: none
 
 - insert:

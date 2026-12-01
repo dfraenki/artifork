@@ -86,7 +86,7 @@ export interface DeepSeekSessionLogExtension {
 
 declare module '@artifork/deepseek-llm-api-extensions/types' {
   interface DeepSeekLlmApiExtensionMap {
-    dsh_session_log: DeepSeekSessionLogExtension
+    artifork_session_log: DeepSeekSessionLogExtension
   }
 }
 

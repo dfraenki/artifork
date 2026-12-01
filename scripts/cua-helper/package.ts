@@ -27,7 +27,7 @@ async function main(): Promise<void> {
   const { version } = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')) as { version: string }
   const commit = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim()
   mkdirSync(output, { recursive: false })
-  const scratch = mkdtempSync(join(tmpdir(), 'dsh-cua-package-'))
+  const scratch = mkdtempSync(join(tmpdir(), 'artifork-cua-package-'))
   const controller = new AbortController()
   const stop = (): void => { controller.abort() }
   process.once('SIGINT', stop)
@@ -37,7 +37,7 @@ async function main(): Promise<void> {
   }
   const verify = async (application: string, architecture: 'arm64' | 'x64'): Promise<void> => {
     verifyMacOSRuntimeCode(application, signing)
-    await run('/usr/bin/lipo', ['-verify_arch', architecture === 'x64' ? 'x86_64' : 'arm64', join(application, 'Contents/MacOS/dsh-cua-native')])
+    await run('/usr/bin/lipo', ['-verify_arch', architecture === 'x64' ? 'x86_64' : 'arm64', join(application, 'Contents/MacOS/artifork-cua-native')])
     await run('/usr/bin/xcrun', ['stapler', 'validate', application])
     await run('/usr/sbin/spctl', ['--assess', '--type', 'execute', '--verbose=4', application])
   }

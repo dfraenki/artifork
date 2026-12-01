@@ -3,29 +3,29 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write .agents/notes/implemented/bug-fix/2026-10-11-process-specific-prompt-values-in-runtime-context.md
 /agent-note-process-specific-checkout-path-and-web-url-move-to-runtime-context:
-  en: 711ce3e3afb1f905
-  zh: 2d4e4aea44043c4a
+  en: e082dd1a6598466d
+  zh: 80662d40555b4f14
 /agent-note-process-specific-checkout-path-and-web-url-move-to-runtime-context/problem:
-  en: f4e050c7dbf645da
-  zh: 722bcdc409d09bec
+  en: 4b97e551fb9f97b9
+  zh: 2cb1586834ce3d5b
 /agent-note-process-specific-checkout-path-and-web-url-move-to-runtime-context/decision:
   en: 5222f00fd05d3801
   zh: fcfa430a0fa5588c
 /agent-note-process-specific-checkout-path-and-web-url-move-to-runtime-context/decision/ownership:
-  en: 91952c04ffd17c10
-  zh: 184943449b873ede
+  en: 784db6e4389ac303
+  zh: b10fed34c9014da5
 /agent-note-process-specific-checkout-path-and-web-url-move-to-runtime-context/decision/new-sessions:
-  en: 1ee144c39905bb89
-  zh: a6669d7ad394e41c
+  en: 2749636b15fee16f
+  zh: eb46c7b83062b6fe
 /agent-note-process-specific-checkout-path-and-web-url-move-to-runtime-context/decision/earlier-format-sessions:
-  en: 27c11e7ced286898
-  zh: 944d051494b1498d
+  en: 7908f61a663edbfd
+  zh: e5b4bef5479ca077
 /agent-note-process-specific-checkout-path-and-web-url-move-to-runtime-context/alternatives-considered:
-  en: c324412be4034c40
-  zh: 923ad612fc884be1
+  en: c657c6c293181745
+  zh: 0832a51fb40ed033
 /agent-note-process-specific-checkout-path-and-web-url-move-to-runtime-context/consequences:
-  en: 8aa41ff08b848916
-  zh: bc1c1647ca0eb86a
+  en: 35f04e289700fe1c
+  zh: f184162eb73e1151
 /agent-note-process-specific-checkout-path-and-web-url-move-to-runtime-context/testing:
-  en: 9667d1749bdf1547
-  zh: 598dc39120c91228
+  en: 9c51cbc766e2c9c2
+  zh: e398919f5dca5629

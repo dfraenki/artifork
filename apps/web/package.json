@@ -1,13 +1,13 @@
 {
   "name": "@artifork/web-frontend",
-  "description": "Web application entry: vite build over the @artifork/client-web shell library; dist/ served by apps/cli's dsh web",
+  "description": "Web application entry: vite build over the @artifork/client-web shell library; dist/ served by apps/cli's artifork web",
   "version": "0.2.2-alpha.2",
   "publishConfig": {
     "access": "public"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/dfraenki/artifork-harness.git",
     "directory": "apps/web"
   },
   "type": "module",
@@ -25,7 +25,7 @@
     "build": "vite build",
     "dev": "vite",
     "watch": "vite build --watch --no-emptyOutDir",
-    "build:preview": "pnpm --filter @artifork/experimental-webworker-runtime exec tsdown && pnpm --filter @artifork/experimental-webworker-packer exec tsdown && vite build && dsh-pack-vfs-image --out dist/preview/vfs-image.tar.gz",
+    "build:preview": "pnpm --filter @artifork/experimental-webworker-runtime exec tsdown && pnpm --filter @artifork/experimental-webworker-packer exec tsdown && vite build && artifork-pack-vfs-image --out dist/preview/vfs-image.tar.gz",
     "serve:preview": "http-server dist -a 0.0.0.0 -p 4173 -c-1",
     "render:app-icons": "tsx scripts/render-app-icons.ts"
   },

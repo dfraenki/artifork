@@ -138,7 +138,7 @@ class SharedNativeChannel implements NativeChannel {
     const helperPath = await realpath(this.config.helperPath)
     const runtimeKey = createHash('sha256').update(await readFile(helperPath, { signal: this.startup.signal })).digest('hex')
     const uid = userInfo().uid
-    const directory = `/tmp/dsh-cua-${uid}`
+    const directory = `/tmp/artifork-cua-${uid}`
     try { await mkdir(directory, { mode: 0o700 }) }
     catch (error) {
       if (!(error instanceof Error && 'code' in error && error.code === 'EEXIST')) throw error

@@ -6,8 +6,8 @@
   en: e969ee395f6b7c28
   zh: f860753b409ba6b3
 /artifork-schedule:
-  en: 15616e84b20a48c2
-  zh: 1383cad50e365af5
+  en: 9370ca46733f4357
+  zh: f203121d0b288b2e
 /artifork-schedule/summary:
   en: 0e2b1edae18118aa
   zh: 97d443780e929856
@@ -15,17 +15,17 @@
   en: d152484eb41ac6b4
   zh: 1db86285abf6c499
 /artifork-schedule/use-this-package:
-  en: bb1b2e7cdb4acda7
-  zh: 16a87c9090b4a414
+  en: 1b5893b3e1dcf726
+  zh: 55d0a78e19b94999
 /artifork-schedule/understand-the-implementation:
   en: 2eff756820c6825c
   zh: df7fab103eeb9545
 /artifork-schedule/understand-the-implementation/configuration-and-management-api:
-  en: 1b728ed2f3128f6f
-  zh: b7aa31c91a65ef34
+  en: a9194754bef86051
+  zh: caeec254548e8a30
 /artifork-schedule/understand-the-implementation/storage-format-and-upgrades:
-  en: b82a5f8e27a0adaa
-  zh: 3b7f212b7852ccea
+  en: 4e0fe66b7f1359d1
+  zh: d4a621982c7f1127
 /artifork-schedule/understand-the-implementation/storage-format-and-upgrades/timing-record-fields:
   en: 93d9eb94a142fc0c
   zh: c997efbe182ab062
@@ -33,14 +33,14 @@
   en: 11bb6b4934f12479
   zh: f84ba5dcd2eee489
 /artifork-schedule/understand-the-implementation/storage-format-and-upgrades/future-versions:
-  en: 3f70e357501fad06
-  zh: 430d24e125268650
+  en: 1d0673a890c51a76
+  zh: 3d598b8d7f818918
 /artifork-schedule/understand-the-implementation/dispatch-and-lifecycle:
-  en: fdf1d2e347420fab
-  zh: fd7257b8e843fc83
+  en: 997d945233fe5edd
+  zh: c23235c6c7c7dcb5
 /artifork-schedule/further-exploration:
-  en: 5c98e7a8bd720560
-  zh: dc1d41e7762b067a
+  en: 34194ec35bacc890
+  zh: 9f5fcaaaf5b618d0
 /artifork-schedule/model-experience:
   en: 215e7ba838619b7b
   zh: a311da3843709f90
@@ -48,8 +48,8 @@
   en: 097a655a88e2a9f2
   zh: 6612c58808186b1e
 /artifork-schedule/model-experience/tool-schemas-in-mounted-presets/what-the-model-sees:
-  en: c0e49b6c5c02fa91
-  zh: eef2abd13254d4d0
+  en: 614875d513363cad
+  zh: 7c3650a2c6c58d3f
 /artifork-schedule/model-experience/tool-schemas-in-mounted-presets/token-effect:
   en: ae0eb4d2609d4329
   zh: 4fe0a26e37c272dc
@@ -60,8 +60,8 @@
   en: 2a940dee68296bc7
   zh: 5ad3f71bd69b3c4c
 /artifork-schedule/model-experience/tool-results-after-management-calls/what-the-model-sees:
-  en: 888f50167c074ba1
-  zh: ddd2643d505c26e0
+  en: c6c9d2c0cd75297f
+  zh: bc0e973b06015ca1
 /artifork-schedule/model-experience/tool-results-after-management-calls/token-effect:
   en: b538367888e60b2a
   zh: 04aa3dd1ba691aec

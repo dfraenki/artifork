@@ -171,7 +171,7 @@ describe('FileNavigator beside a preview', () => {
     const h = mountNavigator(A)
     await revealSrc(h)
     const registry = new SidebarRightTabRegistry(new Context())
-    registry.register({ id: 'text', kind: 'text', patterns: ['dsh-resource://file/**'], title: address => address })
+    registry.register({ id: 'text', kind: 'text', patterns: ['artifork-resource://file/**'], title: address => address })
     const sidebar = createSidebarRightController(registry, () => {}, {
       autoFullscreen: () => false,
       openWithFocus: (_session, open) => { open() },

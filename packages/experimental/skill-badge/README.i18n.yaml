@@ -3,53 +3,53 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write packages/experimental/skill-badge/README.md
 /:
-  en: c32f79a869ebd48a
-  zh: 44e64fb59fa75e57
+  en: c13c74edcd44a03f
+  zh: 19c81d1b2579a0b7
 /artifork-skill-badge:
-  en: 717f6630dc7aa5e7
-  zh: a16a1dadbcdff197
+  en: 91282bb9143c9974
+  zh: ab2658c927bfdea0
 /artifork-skill-badge/summary:
-  en: 49bdd760ee9e4370
-  zh: 2a4e68a7ef28d3e6
+  en: 02e040b15a20389a
+  zh: 6b16bae43c54593b
 /artifork-skill-badge/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
 /artifork-skill-badge/use-this-package:
-  en: 0da087eb29c565b0
-  zh: ec86044ef1255440
+  en: 1737b2203e585bd0
+  zh: 9bd0c775bc2ef093
 /artifork-skill-badge/use-this-package/when-to-choose-it:
-  en: 4e424f3ab2a8b5b1
-  zh: e38162f15f0a8354
+  en: 994b1e1b4bf022eb
+  zh: 389447157fc772f3
 /artifork-skill-badge/use-this-package/enable-the-plugin:
-  en: 23beaba4df7e5069
-  zh: b2ed5c414b71391e
+  en: 8216272f9e40a0d8
+  zh: 6d10bbc963d3e4cd
 /artifork-skill-badge/use-this-package/what-the-badge-skill-provides:
-  en: 7144db5613266a9b
-  zh: d1b7edf6c1253e9a
+  en: 4bbd9b15dee9103d
+  zh: 5926d36eb941627c
 /artifork-skill-badge/use-this-package/observable-success-and-failures:
-  en: dd749b384f657fa8
-  zh: d2ab3f5adf29bd33
+  en: e62a2729271e7949
+  zh: 4d1868e2782b0c75
 /artifork-skill-badge/understand-the-implementation:
   en: 63465b0133f30e85
   zh: 84bebb7c1fe0ceba
 /artifork-skill-badge/understand-the-implementation/design-concept:
-  en: 52ff92fad6d26ee9
-  zh: 071c7859c158513d
+  en: a35a0bd45d51f1d6
+  zh: 46e6ab3f6df5179f
 /artifork-skill-badge/understand-the-implementation/source-map:
-  en: 259b9b2073da8ddd
-  zh: e0d621f0a3b0470c
+  en: 9937c04a5f4e2913
+  zh: 2d874e1c458477c7
 /artifork-skill-badge/further-exploration:
-  en: 1b5434b8bcbd5b0b
-  zh: d170cddf3837e655
+  en: 3f6c4ff6a0d4d24b
+  zh: 32cebc47e769cd35
 /artifork-skill-badge/model-experience:
-  en: b9912bc3f1ba0680
-  zh: e288cc67b6d079f6
+  en: cb8637667d92d6e4
+  zh: c57e336cd4f5abf1
 /artifork-skill-badge/model-experience/kv-cache-effect:
   en: 5b5bcb4fc0513bef
   zh: 67a1d939c6a18c2e
 /artifork-skill-badge/known-limitations-and-deferred-work:
-  en: c7e405ebbc1d4602
-  zh: 05a57fb4359da265
+  en: ba16fd0d9fe470c3
+  zh: a2babcbf4967e1f3
 /artifork-skill-badge/known-limitations-and-deferred-work/dev-note:
   en: e67f633dc6fe7773
   zh: 3bb0c20c93f16f98

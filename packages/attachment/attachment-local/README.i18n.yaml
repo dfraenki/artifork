@@ -3,14 +3,14 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write packages/attachment/attachment-local/README.md
 /:
-  en: 5d8d225549347391
-  zh: 0fc0e5ee73acf917
+  en: 687827d5c52334b6
+  zh: fd8ed8e821e3699e
 /artifork-attachment-local:
-  en: 5b81bd57c4349919
-  zh: 9ab44ceb0efff20d
+  en: 05705bf9fc3089db
+  zh: 7b68e33b7c6e0706
 /artifork-attachment-local/summary:
-  en: 2350024cee2e9954
-  zh: 73a4900b1e40013b
+  en: 8da6b400b4e8090c
+  zh: 2f152e9e254ea146
 /artifork-attachment-local/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
@@ -18,11 +18,11 @@
   en: 912a19be4b59ff8a
   zh: 9c14694cf2ebbaf2
 /artifork-attachment-local/use-this-package/minimal-configuration:
-  en: 9597c3d9779cb93d
-  zh: 900baa94138cc7de
+  en: 908e81da9976f898
+  zh: ba350577babbf4dd
 /artifork-attachment-local/use-this-package/where-your-images-are-stored-and-how-long-they-last:
-  en: 4ee90b8f74baa38c
-  zh: 9c577709ec55eb82
+  en: 820ed7fcd75ffa83
+  zh: 59f025fe7a31999b
 /artifork-attachment-local/use-this-package/what-happens-when-you-attach-an-image:
   en: 75ba799b1e4edba4
   zh: 06c5f76200e8da8a
@@ -36,14 +36,14 @@
   en: dcd9857653645420
   zh: a27259a09f17465d
 /artifork-attachment-local/understand-the-implementation/write-and-read-paths:
-  en: 4cbbe8a1466ed46f
-  zh: 49d2d118501867d3
+  en: 540ed8be33b09d54
+  zh: 3962c991c6fb9f13
 /artifork-attachment-local/understand-the-implementation/source-map:
   en: 05af85aa85934d01
   zh: 1c89e80d496dc0a3
 /artifork-attachment-local/further-exploration:
-  en: f8b09b2542211379
-  zh: 57a8fa44aa76b737
+  en: a9bf36c92028d234
+  zh: 1d6da632164b40ba
 /artifork-attachment-local/model-experience:
   en: 2e18b3dfbc5af126
   zh: aaee1745632c561a
@@ -57,5 +57,5 @@
   en: d56846da29ad869c
   zh: 41e655e01351fd1d
 /artifork-attachment-local/known-limitations-and-deferred-work/dev-note/future-retention-and-remote-storage:
-  en: d4bbda6aadc3c879
-  zh: 97a22323e77affb3
+  en: 8ac1ef589caa21de
+  zh: 981e65a18426bef5

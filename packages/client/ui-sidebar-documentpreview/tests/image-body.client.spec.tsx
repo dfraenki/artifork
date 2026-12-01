@@ -46,7 +46,7 @@ function props(path = 'asset.png', data: Uint8Array<ArrayBuffer> = new Uint8Arra
   return {
     fileDrag,
     useContextMenu: contextMenuHook(vi.fn()),
-    resourceAddress: `dsh-resource://file/session/image/${path}`,
+    resourceAddress: `artifork-resource://file/session/image/${path}`,
     content: { kind: 'bytes', data },
     wrap: false,
     sessionId: 'image' as SessionId,

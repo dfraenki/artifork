@@ -6,11 +6,11 @@
   en: 5c47c9629036f119
   zh: 7730d7468a38b38d
 /artifork-compaction:
-  en: dd987e0cd73278c7
-  zh: a21bb201e146efd6
+  en: 2a5f2ce0d5ddb6c3
+  zh: 7b5125d4b811da4f
 /artifork-compaction/summary:
-  en: 8cde722f68374b24
-  zh: 11f5aff0d0ecd573
+  en: aebc84e9fbb55184
+  zh: 107ce19f65d96de3
 /artifork-compaction/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
@@ -18,17 +18,17 @@
   en: 7d1dad97626dbd2e
   zh: 075fef4e1844ad12
 /artifork-compaction/use-this-package/when-to-choose-it:
-  en: 19c39a458294769b
-  zh: fd7534068f49e2af
+  en: 607358bd7ced6f41
+  zh: fd7531330822d917
 /artifork-compaction/use-this-package/what-condensation-looks-like:
   en: 0abbee3a3b929a90
   zh: 334736dffe93488d
 /artifork-compaction/use-this-package/turning-condensation-on:
-  en: 8213b79c776f1a75
-  zh: 481c0dffd342426a
+  en: cbc40c53c621feee
+  zh: be6aabdfb2887222
 /artifork-compaction/use-this-package/implementing-a-backend:
-  en: 280b5fda4c9b9c8b
-  zh: 764ca79fccf98279
+  en: 9671f9862f12243e
+  zh: aa41038a289cd2f4
 /artifork-compaction/use-this-package/recognizing-condensed-history:
   en: 35502487f2850f05
   zh: 333d2b86cc1d6eb0
@@ -36,20 +36,20 @@
   en: 321c3dc665ea03ff
   zh: f0fa408cde7b0454
 /artifork-compaction/understand-the-implementation/design-philosophy:
-  en: 226e05fde1f7ad54
-  zh: 4b0f671d68aee872
+  en: fcfa7e7f78da2080
+  zh: 684e10011f67da6b
 /artifork-compaction/understand-the-implementation/service-api:
-  en: d742d41c7eb5d406
-  zh: 6ff26c23eba5dd59
+  en: b246bb25bc50ca31
+  zh: 9bac49a652521cba
 /artifork-compaction/understand-the-implementation/manual-failure-taxonomy:
-  en: 81449c88ba52f445
-  zh: 2cdcce236bfbf284
+  en: e65a812ed0bccc20
+  zh: c966c847f1880f55
 /artifork-compaction/understand-the-implementation/tool-pairing-boundaries:
   en: 15dad68a04d6c86b
   zh: 3b95acf1b7e503bf
 /artifork-compaction/understand-the-implementation/the-surface-contract:
-  en: 28980d8259e59700
-  zh: c452e0bb4b778824
+  en: 40303ba98d34a618
+  zh: 8a141ecf3ad547b2
 /artifork-compaction/understand-the-implementation/source-map:
   en: 076448ecc9911baf
   zh: 1b671f96fb217d5e
@@ -57,11 +57,11 @@
   en: 68caa51bed28bada
   zh: 3f8261f9dcba95ed
 /artifork-compaction/understand-the-implementation/events:
-  en: dc5faf71b27cc340
-  zh: 065f8339009c1a3a
+  en: 2841bbfb750872dd
+  zh: d4e79bb686ac70f9
 /artifork-compaction/further-exploration:
-  en: b12341c6424d7960
-  zh: 09fe5b30a599146f
+  en: b5e4903114e818b5
+  zh: 3d72d313339d0bc1
 /artifork-compaction/model-experience:
   en: 215e7ba838619b7b
   zh: a311da3843709f90

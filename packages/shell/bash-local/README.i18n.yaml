@@ -6,11 +6,11 @@
   en: f70a1e0bb1e0d56d
   zh: 927e75bc75573410
 /artifork-bash-local:
-  en: 1918aa016511772b
-  zh: fe18645778d326a7
+  en: 128266e7b3ba69ea
+  zh: c40de9dda7fedbe7
 /artifork-bash-local/summary:
-  en: 518e199306e5cc7d
-  zh: ccfb150038dc4afa
+  en: 14158e315758185a
+  zh: c09c639a4d060958
 /artifork-bash-local/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
@@ -18,8 +18,8 @@
   en: 95ae7843275778ca
   zh: 43b5069075a99625
 /artifork-bash-local/use-this-package/minimal-configuration:
-  en: eaf71726aaf5333d
-  zh: b658e8d0b77db826
+  en: de26d42a116722f9
+  zh: 3cbd9fd1569409f4
 /artifork-bash-local/use-this-package/running-commands:
   en: a27f24e1c9908612
   zh: 4183e0c89aebb96c
@@ -42,20 +42,20 @@
   en: 723bbaedc34e58f3
   zh: d0239dcfdd8a53c6
 /artifork-bash-local/understand-the-implementation/invariants-and-ownership:
-  en: dd0e8349896efbff
-  zh: 15cd675f9806468e
+  en: 1e55594a863a6c55
+  zh: 00cb8d3655314e50
 /artifork-bash-local/further-exploration:
-  en: 02adacff32fe6aaa
-  zh: 985d507298f0d113
+  en: 19e5cdd239dcef2b
+  zh: 6128cb8d1153d0db
 /artifork-bash-local/model-experience:
-  en: 6f1b2f8c867cac58
-  zh: 36ce16f256972e88
+  en: ffdac8589b6f5877
+  zh: 5a0ed0be97631760
 /artifork-bash-local/model-experience/kv-cache-effect:
   en: 40294c1c31b74824
   zh: 788a4799b1d65a8b
 /artifork-bash-local/known-limitations-and-deferred-work:
-  en: f1f98b9ebab7e6d2
-  zh: 803cc5e021de530f
+  en: abd6a7e51408451b
+  zh: 688fe8002faafcd6
 /artifork-bash-local/known-limitations-and-deferred-work/dev-note:
   en: e67f633dc6fe7773
   zh: 3bb0c20c93f16f98

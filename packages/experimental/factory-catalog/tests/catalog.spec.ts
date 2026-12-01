@@ -12,7 +12,7 @@ const run = promisify(execFile)
 let workspace: string
 
 beforeAll(async () => {
-  workspace = await mkdtemp(join(tmpdir(), 'dsh-factory-catalog-'))
+  workspace = await mkdtemp(join(tmpdir(), 'artifork-factory-catalog-'))
 })
 
 afterAll(async () => {

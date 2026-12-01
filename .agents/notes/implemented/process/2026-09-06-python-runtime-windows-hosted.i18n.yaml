@@ -3,14 +3,14 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write .agents/notes/implemented/process/2026-09-06-python-runtime-windows-hosted.md
 /agent-note-windows-python-runtime-ci-stays-on-github-hosted-windows:
-  en: d36b4627e3216a22
-  zh: aabdaed56959936a
+  en: 05b59c8dd48e610e
+  zh: a8c35318d67ef366
 /agent-note-windows-python-runtime-ci-stays-on-github-hosted-windows/problem:
-  en: 81d36185575e6d77
-  zh: 19003ab154d93394
+  en: 96edb654ac259e59
+  zh: 8077d088be9d7206
 /agent-note-windows-python-runtime-ci-stays-on-github-hosted-windows/decision:
-  en: 68aff432bf30d821
-  zh: 6633d254904a39f6
+  en: c579469c37f0db0d
+  zh: 2348f76ed7c20edd
 /agent-note-windows-python-runtime-ci-stays-on-github-hosted-windows/alternatives-considered:
   en: 817e77f011ea35c8
   zh: 2087bc653620a60f

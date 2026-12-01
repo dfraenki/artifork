@@ -23,7 +23,7 @@ export function controllerHarness() {
   const tabs = new SidebarRightTabRegistry(new Context())
   tabs.register(guideDefinition(t))
   tabs.register({
-    id: 'test/text', kind: 'text', patterns: ['dsh-resource://file/**'], priority: 'fallback',
+    id: 'test/text', kind: 'text', patterns: ['artifork-resource://file/**'], priority: 'fallback',
     title: address => address.slice(address.lastIndexOf('/') + 1),
   })
   const pin = vi.fn<(address: string, signal: AbortSignal) => void>()

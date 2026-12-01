@@ -3,8 +3,8 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write .agents/notes/implemented/architecture/2026-09-16-experimental-voice-input.md
 /agent-note-experimental-voice-input-with-explicit-recognition-providers:
-  en: 8d4bb68acfedbb76
-  zh: e2fd06ac5d0d1f21
+  en: b2aea42a8c24c795
+  zh: f105fb7950edf3c7
 /agent-note-experimental-voice-input-with-explicit-recognition-providers/problem:
   en: 098f766687e70ec0
   zh: 5f75407de5357c36

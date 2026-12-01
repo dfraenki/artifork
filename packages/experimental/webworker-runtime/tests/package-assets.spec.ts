@@ -7,7 +7,7 @@ import { packPackageAssets, packageAssetResolver } from '../src/package-assets.t
 import { MemoryVfs } from '../src/storage/memory.ts'
 import { parseTar } from '../src/storage/tar.ts'
 
-const ROOT = '/dsh'
+const ROOT = '/artifork'
 
 afterEach(() => { vi.unstubAllGlobals() })
 

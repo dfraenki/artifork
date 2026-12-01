@@ -3,8 +3,8 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write docs/cookbook/adding-an-llm-adapter.md
 /cookbook-adding-an-llm-adapter:
-  en: 27a78fc5fb65725b
-  zh: c40c4f5848ef0f92
+  en: c2051a2035410331
+  zh: ce77359e851808c7
 /cookbook-adding-an-llm-adapter/the-shape:
   en: 52a0bbb65eaadf28
   zh: 106021dc36e12533
@@ -12,8 +12,8 @@
   en: 2702a60f5670dd27
   zh: 5ac992d0a8a61818
 /cookbook-adding-an-llm-adapter/implementation-structure:
-  en: 00c0560e1cef749b
-  zh: 86af574891125d83
+  en: 92201c5421ac0e58
+  zh: 543e4fcda9577747
 /cookbook-adding-an-llm-adapter/verification:
-  en: 104cc3ad431dc19d
-  zh: cfa5cb6ef7152912
+  en: 265efc99c5a695ae
+  zh: 0556e2d991c89d37

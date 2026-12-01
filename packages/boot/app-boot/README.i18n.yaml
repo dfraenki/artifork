@@ -3,14 +3,14 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write packages/boot/app-boot/README.md
 /:
-  en: 822ef8977098c703
-  zh: c0673e854310840f
+  en: f0a6838fba750812
+  zh: d48b9c7e24058585
 /artifork-app-boot:
-  en: 89ce8ae9eafb2984
-  zh: dbe8118c8c0daab1
+  en: 6c59de538fd1a63b
+  zh: 1ff3bbfbdd92852a
 /artifork-app-boot/summary:
-  en: e5db70f7cdcdbe9c
-  zh: 6852efb61109a349
+  en: 8f658d9bf536c810
+  zh: e70c5d553206b3ed
 /artifork-app-boot/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
@@ -18,32 +18,32 @@
   en: f6fa378225009c8f
   zh: 324c0e4640bb1358
 /artifork-app-boot/use-this-package/when-to-use-it:
-  en: 2fdfe02f2ed4a258
-  zh: d748228ece579c4a
+  en: 0228f33d4fb25079
+  zh: 0df9f200a2a7362a
 /artifork-app-boot/use-this-package/starting-the-app:
   en: 65bf2834b81f87da
   zh: c864ac60a3005b99
 /artifork-app-boot/use-this-package/profiles:
-  en: 1c5df747392a8704
-  zh: f08105d3382f666b
+  en: 711c78d1f4923346
+  zh: b4482712235fbfcd
 /artifork-app-boot/use-this-package/previewing-the-effective-configuration:
   en: 646a0ccdd7881ad1
   zh: e3696acb1573dd7b
 /artifork-app-boot/use-this-package/inspecting-plugin-configuration-schemas:
-  en: c4a301652b851ce9
-  zh: 784871e19cd9db0a
+  en: f7687273081a13f8
+  zh: 9f1ab3d21f065df9
 /artifork-app-boot/use-this-package/reading-plugin-display-metadata:
-  en: 2cac77e706858729
-  zh: 508545eb95e092ec
+  en: 41d28f543b274dc9
+  zh: 5eb40784bea4a659
 /artifork-app-boot/use-this-package/startup-and-reload-failures:
-  en: dc13dfa1f79292e4
-  zh: d51682ced7a18ac2
+  en: 5591efd8baba1a5b
+  zh: 75118ae3e2c4bac0
 /artifork-app-boot/understand-the-implementation:
   en: f4a2695cb4c8a570
   zh: 89837235d2f376cf
 /artifork-app-boot/understand-the-implementation/design-notes:
-  en: 7a21dddc8af824ac
-  zh: 5aca17ae4f2ffeb0
+  en: 5bdedfa6912ae2df
+  zh: 3ca2b314d29eb4c4
 /artifork-app-boot/understand-the-implementation/helper-behavior:
   en: 6fa850d1bb000d0e
   zh: aa83a40a9d3db295
@@ -51,8 +51,8 @@
   en: 541700d5c39e0ab4
   zh: 7522dbd9cd68c930
 /artifork-app-boot/further-exploration:
-  en: 401269cc5ea8593e
-  zh: cd337c356b320565
+  en: c1278b25d97e02ee
+  zh: 728bc816c7b7cbd8
 /artifork-app-boot/model-experience:
   en: d2d0a21502d88c50
   zh: 82a60c7a490a6834
@@ -66,5 +66,5 @@
   en: d2f0d68fe29fb750
   zh: 323d21ee73a9e3f6
 /artifork-app-boot/known-limitations-and-deferred-work/dev-note/open-yaml-config-dump-stability:
-  en: 032f14ed5cd78efa
-  zh: ecc81f819f0bc39b
+  en: f963a99af33ba3bb
+  zh: b27b8f931d8d6099

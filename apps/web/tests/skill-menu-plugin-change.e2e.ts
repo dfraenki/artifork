@@ -13,7 +13,7 @@ import { connectFreshWorkspace, newEnglishPage, PLUGIN_TOGGLE_SETTLE_MS, saveFai
 
 const BUNDLE_DIR = fileURLToPath(new URL('../../../packages/experimental/badge-skill-bundle', import.meta.url))
 const BUNDLE = '@artifork/experimental-badge-skill-bundle'
-const GLOBAL_SKILL = 'dsh-global-skill'
+const GLOBAL_SKILL = 'artifork-global-skill'
 
 describe('web e2e: the slash menu follows plugin switches', () => {
   let scaffold: WebScaffold
@@ -26,7 +26,7 @@ describe('web e2e: the slash menu follows plugin switches', () => {
   beforeAll(async () => {
     scaffold = await launchWebScaffold({ profile: { packages: [{ dir: BUNDLE_DIR }] } })
     // The scaffold pins the skill-filesystem harness home inside its temporary world.
-    const directory = join(scaffold.workspaceCwd, '.dsh-home', 'skills', GLOBAL_SKILL)
+    const directory = join(scaffold.workspaceCwd, '.artifork-home', 'skills', GLOBAL_SKILL)
     await mkdir(directory, { recursive: true })
     await writeFile(join(directory, 'SKILL.md'), [
       '---',
@@ -59,14 +59,14 @@ describe('web e2e: the slash menu follows plugin switches', () => {
 
   /**
    * Retype the query in the open Session and read whether the badge skill is listed.
-   * @returns whether the menu lists `dsh-badge` beside the global skill.
+   * @returns whether the menu lists `artifork-badge` beside the global skill.
    */
   async function badgeListed(): Promise<boolean> {
-    await writeComposerDraft(page, page.locator('[data-composer-input]').first(), '/dsh-')
+    await writeComposerDraft(page, page.locator('[data-composer-input]').first(), '/artifork-')
     const menu = page.getByRole('listbox', { name: 'Trigger suggestions' })
     // The skill source answers with one list, so the global entry marks a settled skill group.
     await menu.getByRole('option', { name: new RegExp(`^${GLOBAL_SKILL} `) }).waitFor({ timeout: 10_000 })
-    return await menu.getByRole('option', { name: /^dsh-badge / }).count() === 1
+    return await menu.getByRole('option', { name: /^artifork-badge / }).count() === 1
   }
 
   /**

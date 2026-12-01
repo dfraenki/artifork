@@ -3,29 +3,29 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write packages/experimental/badge-skill-bundle/README.md
 /:
-  en: fc73b6a11f583014
-  zh: 9b2a3ee017befdd8
+  en: bb0e9f1dc2220a2d
+  zh: 4f7a8342b56ca5a8
 /artifork-experimental-badge-skill-bundle:
-  en: a385653d7449e428
-  zh: 94c797fcfd54ac2e
+  en: 2f0fda9d1f1d3d4a
+  zh: 827f6c646d533084
 /artifork-experimental-badge-skill-bundle/summary:
-  en: 98328e636b0f758a
-  zh: 0d8cf62176fb5e10
+  en: cb41e353ac3947e6
+  zh: bc42a3fe8e4e359c
 /artifork-experimental-badge-skill-bundle/table-of-contents:
   en: d152484eb41ac6b4
   zh: 988e839059414d27
 /artifork-experimental-badge-skill-bundle/use-this-package:
-  en: 21fc43b87f896a26
-  zh: 84c71fa133f0d9a0
+  en: 773e6814c1b06003
+  zh: 5a6f7059594488d6
 /artifork-experimental-badge-skill-bundle/understand-the-implementation:
-  en: e1ce6533996f4fe6
-  zh: 5bf2931419881347
+  en: 5f31296d8546c562
+  zh: ce6f49b657125257
 /artifork-experimental-badge-skill-bundle/further-exploration:
-  en: 20bf055137af811e
-  zh: c1d8ca9c25928650
+  en: d82cfe0651e144a4
+  zh: 1576858afc82229b
 /artifork-experimental-badge-skill-bundle/model-experience:
-  en: 456435472409223d
-  zh: c76499dcbad46745
+  en: f6c285104443f006
+  zh: 10ee380d941c9dd5
 /artifork-experimental-badge-skill-bundle/model-experience/kv-cache-effect:
   en: 1b2209bbbf869b1a
   zh: 5b9de62271343e4e

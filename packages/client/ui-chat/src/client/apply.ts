@@ -168,7 +168,7 @@ export function apply(ctx: Context): void {
       }),
     }, LinkOpeningRow))
   })
-  const transcriptView = new TranscriptViewPolicy(chatSettings, 'dshDesktop' in globalThis ? 'standard' : DEFAULT_TRANSCRIPT_VIEW_MODE)
+  const transcriptView = new TranscriptViewPolicy(chatSettings, 'artiforkDesktop' in globalThis ? 'standard' : DEFAULT_TRANSCRIPT_VIEW_MODE)
   const presentation = derivePresentationPolicy(transcriptView.mode, transcriptView.collapseTiming, transcriptView.foldedReplies)
   const performancePolicy = new PerformanceUsagePolicy(chatSettings)
   ctx.effect(() => () => { transcriptView.dispose(); performancePolicy.dispose() })
@@ -261,7 +261,7 @@ export function apply(ctx: Context): void {
           // at click time, which a directory change can move away from the
           // workspace root; links from earlier Turns follow later changes. A
           // path inside the workspace is addressed under this
-          // session's scope, `dsh-resource://file/session/<id>/<path>`; an
+          // session's scope, `artifork-resource://file/session/<id>/<path>`; an
           // absolute path elsewhere keeps its absolute spelling in the same
           // Session's address. Which tab type claims the address is the
           // Sidebar's decision, not this call site's.

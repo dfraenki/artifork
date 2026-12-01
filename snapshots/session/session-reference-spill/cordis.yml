@@ -1,7 +1,7 @@
 - id: spill-local
   name: '@artifork/spill-local'
   config:
-    root: !!js process.env.DSH_SNAPSHOT_SPILL_ROOT ?? './.spill'
+    root: !!js process.env.ARTIFORK_SNAPSHOT_SPILL_ROOT ?? './.spill'
     cleanupPeriodDays: 0
 
 - insert:
@@ -16,5 +16,5 @@
     - id: snapshot-spill-locators
       name: ../../../scripts/snapshot-spill-locators.ts
       config:
-        root: !!js process.env.DSH_SNAPSHOT_SPILL_ROOT
-        locatorRoot: !!js process.env.DSH_SNAPSHOT_SPILL_LOCATOR_ROOT
+        root: !!js process.env.ARTIFORK_SNAPSHOT_SPILL_ROOT
+        locatorRoot: !!js process.env.ARTIFORK_SNAPSHOT_SPILL_LOCATOR_ROOT

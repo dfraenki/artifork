@@ -56,7 +56,7 @@ Activation reads hold a temporary `goalActivation` Client reference and send `go
 
 Read these pages when the goal surface is not enough. They move from the browser strip to the goal domain and the slots it fills.
 
-- [dsh-goal](../../goal/goal/README.md) — the goal domain, projection, and `/goal` command this surface reads and mutates.
+- [artifork-goal](../../goal/goal/README.md) — the goal domain, projection, and `/goal` command this surface reads and mutates.
 - [ui-conversation](../ui-conversation/README.md) — declares the `conversation.input.dock` slot and owns the composer.
 - [Client package map](../README.md) — adjacent browser UI packages.
 

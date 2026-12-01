@@ -26,7 +26,7 @@ kind: "package-reference"
 
 ## Understand the implementation（理解实现）
 
-目录是派生状态。对每个已生成的应用，它读取目标的最后一个里程碑，并按固定顺序推导状态：教练暂停标志优先（`paused`），脏的 git 树意味着循环正处于尝试之中（`in-progress`），只有包含最后一个里程碑 `Mutation:` 提交的干净树才算 `complete`——因为该检查搜索的是历史而不是信任 HEAD，所以最后一个里程碑之后的发布提交不会破坏完成状态。里程碑编号来自克隆已提交的循环状态，可部署面由应用布局检测：存在 `apps/web` 目录即 `web`，否则为 `headless`。发布先写入带有验证提交的记录，托管目标再写入包含各目标命令块（Cloudflare Pages 用 `wrangler pages deploy`，Hostinger 用 VPS 上传加 `dsh web`，无界面应用用 node 服务配方）以及"本 harness 绝不存储云凭证"说明的清单；每次写入都是一次使用确定性工厂身份的独立提交。
+目录是派生状态。对每个已生成的应用，它读取目标的最后一个里程碑，并按固定顺序推导状态：教练暂停标志优先（`paused`），脏的 git 树意味着循环正处于尝试之中（`in-progress`），只有包含最后一个里程碑 `Mutation:` 提交的干净树才算 `complete`——因为该检查搜索的是历史而不是信任 HEAD，所以最后一个里程碑之后的发布提交不会破坏完成状态。里程碑编号来自克隆已提交的循环状态，可部署面由应用布局检测：存在 `apps/web` 目录即 `web`，否则为 `headless`。发布先写入带有验证提交的记录，托管目标再写入包含各目标命令块（Cloudflare Pages 用 `wrangler pages deploy`，Hostinger 用 VPS 上传加 `artifork web`，无界面应用用 node 服务配方）以及"本 harness 绝不存储云凭证"说明的清单；每次写入都是一次使用确定性工厂身份的独立提交。
 
 ## Model Experience（模型体验）
 

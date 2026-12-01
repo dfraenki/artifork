@@ -67,8 +67,8 @@ describe('submitted plan identity', () => {
       const child = { session: { kind: 'subagent' as const, parentSessionId: target.session.sessionId, childSessionId: 'child / 中文' as SessionId, mode }, callId: plan.callId }
       expect(parsePlanAddress(planAddress(child))).toEqual(child)
     }
-    for (const address of ['file:///plan.md', 'dsh-resource://plan/s/c/extra', 'dsh-resource://plan/s/%XX', 'dsh-resource://plan/s/c?text=x',
-      'dsh-resource://plan//c', 'dsh-resource://plan/subagent/p/c/invalid/call', 'dsh-resource://plan/subagent/p/c/one-shot']) {
+    for (const address of ['file:///plan.md', 'artifork-resource://plan/s/c/extra', 'artifork-resource://plan/s/%XX', 'artifork-resource://plan/s/c?text=x',
+      'artifork-resource://plan//c', 'artifork-resource://plan/subagent/p/c/invalid/call', 'artifork-resource://plan/subagent/p/c/one-shot']) {
       expect(parsePlanAddress(address)).toBeUndefined()
     }
   })

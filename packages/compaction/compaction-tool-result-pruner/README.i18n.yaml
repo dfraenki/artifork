@@ -6,17 +6,17 @@
   en: 9ed7a84c51988fdb
   zh: 4df60a349c2be7dc
 /artifork-compaction-tool-result-pruner:
-  en: dc792136f9779039
-  zh: ff8656b9f7105e1b
+  en: 1c53b8d4d77a3350
+  zh: 09ac6e5c1f1c4f0f
 /artifork-compaction-tool-result-pruner/summary:
-  en: a711510ce8293003
-  zh: 0150d10c05bc2e59
+  en: fd3a68772d0585db
+  zh: 152a77de647dc6c3
 /artifork-compaction-tool-result-pruner/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
 /artifork-compaction-tool-result-pruner/use-this-package:
-  en: 03aed6a1e84dad5f
-  zh: e9a62ff6294041a6
+  en: 4c5f069d253c948a
+  zh: a230c20911b94127
 /artifork-compaction-tool-result-pruner/use-this-package/smallest-working-composition:
   en: 55eadf840a54d2f8
   zh: cc6bf82f58058c7b
@@ -24,11 +24,11 @@
   en: a5cb5c94edcd91e3
   zh: ed95adc91d11bbda
 /artifork-compaction-tool-result-pruner/use-this-package/setting-the-size-limits:
-  en: 9a357040ff261f6e
-  zh: 7434bb64ca9bd094
+  en: f3b9aa3f6ca763c0
+  zh: e2bc82feb482a6b3
 /artifork-compaction-tool-result-pruner/use-this-package/when-trimming-runs:
-  en: d72e0074faebe148
-  zh: dfb484a385a7ebbf
+  en: 116eec9f27a63849
+  zh: 954e0ec743eb1f3b
 /artifork-compaction-tool-result-pruner/understand-the-implementation:
   en: 57aaa53880042873
   zh: 667f54624411c37d
@@ -42,8 +42,8 @@
   en: 4544e91902960a0e
   zh: 0b07cb7e3d96267b
 /artifork-compaction-tool-result-pruner/further-exploration:
-  en: 3253e154e7610bbd
-  zh: ba28c7411fd5c8bb
+  en: cf87aae103de8ce0
+  zh: 997c608f36513c58
 /artifork-compaction-tool-result-pruner/model-experience:
   en: 215e7ba838619b7b
   zh: a311da3843709f90

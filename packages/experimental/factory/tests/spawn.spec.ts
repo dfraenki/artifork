@@ -37,7 +37,7 @@ let workspace: string
 let mother: string
 
 beforeAll(async () => {
-  workspace = await mkdtemp(join(tmpdir(), 'dsh-factory-'))
+  workspace = await mkdtemp(join(tmpdir(), 'artifork-factory-'))
   mother = join(workspace, 'mother')
   await mkdir(mother, { recursive: true })
   await git(mother, ['init'])
@@ -164,10 +164,10 @@ describe('prepareCloneProfile', () => {
     const manifest = JSON.parse(
       await readFile(join(home, MUTATION_HOME_NAME, 'profiles', CLONE_PROFILE_NAME, 'package.json'), 'utf8') as string,
     )
-    expect(manifest.name).toBe(`dsh-profile-${CLONE_PROFILE_NAME}`)
+    expect(manifest.name).toBe(`artifork-profile-${CLONE_PROFILE_NAME}`)
     expect(manifest.private).toBe(true)
     expect(manifest.dependencies).toEqual({})
-    expect(manifest.dsh.profile.bundles).toEqual([
+    expect(manifest.artifork.profile.bundles).toEqual([
       '@artifork/base',
       '@artifork/web-app',
       FACTORY_BUNDLE_NAME,
@@ -212,7 +212,7 @@ describe('spawnClone', () => {
     const profile = JSON.parse(
       await readFile(join(target, MUTATION_HOME_NAME, 'profiles', CLONE_PROFILE_NAME, 'package.json'), 'utf8') as string,
     )
-    expect(profile.dsh.profile.bundles).toContain(FACTORY_BUNDLE_NAME)
+    expect(profile.artifork.profile.bundles).toContain(FACTORY_BUNDLE_NAME)
     await expect(git(target, ['status', '--porcelain'])).resolves.toBe('')
     expect(await git(mother, ['rev-parse', 'HEAD'])).toBe(motherHead)
     await expect(git(mother, ['status', '--porcelain'])).resolves.toBe('')
@@ -267,7 +267,7 @@ describe('spawnClone', () => {
     await excludePathFromGit(mother, REHEARSAL_HOME_NAME)
     const skillsDir = join(mother, REHEARSAL_HOME_NAME, 'skills')
     await mkdir(skillsDir, { recursive: true })
-    await writeFile(join(skillsDir, 'engine.md'), '---\nname: dsh-rehearsed-engine\ndescription: Build the engine.\n---\n\n# Engine\n')
+    await writeFile(join(skillsDir, 'engine.md'), '---\nname: artifork-rehearsed-engine\ndescription: Build the engine.\n---\n\n# Engine\n')
     await writeFile(join(skillsDir, 'broken.md'), 'no frontmatter name here\n')
     const target = join(workspace, 'clone-skills')
     const { record: _record, rehearsedSkills } = await spawnClone({
@@ -275,9 +275,9 @@ describe('spawnClone', () => {
       targetPath: target,
       goalMarkdown: GOAL,
     })
-    expect(rehearsedSkills).toEqual(['dsh-rehearsed-engine'])
-    await expect(readFile(join(target, '.agents', 'skills', 'dsh-rehearsed-engine', 'SKILL.md'), 'utf8'))
-      .resolves.toContain('name: dsh-rehearsed-engine')
+    expect(rehearsedSkills).toEqual(['artifork-rehearsed-engine'])
+    await expect(readFile(join(target, '.agents', 'skills', 'artifork-rehearsed-engine', 'SKILL.md'), 'utf8'))
+      .resolves.toContain('name: artifork-rehearsed-engine')
   })
 })
 
@@ -292,7 +292,7 @@ describe('copyRehearsalSkills', () => {
     const repo = join(workspace, 'rehearsal-eacces')
     const skillsDir = join(repo, REHEARSAL_HOME_NAME, 'skills')
     await mkdir(skillsDir, { recursive: true })
-    await writeFile(join(skillsDir, 'locked.md'), '---\nname: dsh-locked\ndescription: d\n---\n')
+    await writeFile(join(skillsDir, 'locked.md'), '---\nname: artifork-locked\ndescription: d\n---\n')
     await chmod(join(skillsDir, 'locked.md'), 0o000)
     const target = join(workspace, 'clone-locked')
     await mkdir(target, { recursive: true })

@@ -55,7 +55,7 @@ function setup(config: metrics.Config = {}): SetupResult {
 let workspace: string
 
 beforeAll(async () => {
-  workspace = await mkdtemp(join(tmpdir(), 'dsh-factory-metrics-tool-'))
+  workspace = await mkdtemp(join(tmpdir(), 'artifork-factory-metrics-tool-'))
 })
 
 afterAll(async () => {

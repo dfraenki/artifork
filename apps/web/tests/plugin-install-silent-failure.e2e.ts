@@ -11,7 +11,7 @@ import { launchWebScaffold, captureStableAria, compareOrRefreshGolden, webSnapsh
 import { ZH_BROWSER_LOCALE } from './support.ts'
 
 it('reports a failed install whose pnpm printed nothing with its command line, output, and log file', async () => {
-  const scratch = await mkdtemp(join(tmpdir(), 'dsh-install-silent-'))
+  const scratch = await mkdtemp(join(tmpdir(), 'artifork-install-silent-'))
   const overlay = join(scratch, 'cordis.patch.yml')
   await writeFile(overlay, `- id: plugin-manager\n  config: ${JSON.stringify({ pnpmCommand: process.execPath })}\n`)
   let scaffold: WebScaffold | undefined
@@ -19,10 +19,10 @@ it('reports a failed install whose pnpm printed nothing with its command line, o
     scaffold = await launchWebScaffold({ profile: { packages: [] }, extraOverlayPath: overlay })
     const browser = await chromium.launch()
     try {
-      const profile = join(scaffold.harnessHome, 'profiles', 'scaffold')
+      const profile = join(scaffold.artiforkHome, 'profiles', 'scaffold')
       // Node stands in for pnpm: `view` answers the check, and `add` exits unsuccessfully without printing
       // anything, the way a silent or early-crashing package manager leaves a failed run with no terminal output.
-      await writeFile(join(profile, 'view'), 'console.log(JSON.stringify({ name: "silent-package", version: "1.0.0", dsh: { bundle: { patch: "./cordis.patch.yml" } } }))\n')
+      await writeFile(join(profile, 'view'), 'console.log(JSON.stringify({ name: "silent-package", version: "1.0.0", artifork: { bundle: { patch: "./cordis.patch.yml" } } }))\n')
       await writeFile(join(profile, 'add'), 'process.exitCode = 1\n')
       const page = await browser.newPage({ viewport: { width: 1440, height: 1000 }, locale: ZH_BROWSER_LOCALE })
       const tripwire = watchConsole(page)
@@ -45,7 +45,7 @@ it('reports a failed install whose pnpm printed nothing with its command line, o
       expect(await readFile(join(profile, 'package.json'), 'utf8')).not.toContain('silent-package')
       const snapshot = (await captureStableAria(page, '[role="dialog"]', scaffold.workspaceCwd))
         .split(process.execPath).join('{{node}}')
-        .split(scaffold.harnessHome).join('{{harnessHome}}')
+        .split(scaffold.artiforkHome).join('{{artiforkHome}}')
         .replace(/operation-[A-Za-z0-9]+/g, 'operation-{{suffix}}')
       await compareOrRefreshGolden(
         fileURLToPath(new URL('./expected/plugin-install-silent-failure/failed.expected.md', import.meta.url)), snapshot, webSnapshotMode(),

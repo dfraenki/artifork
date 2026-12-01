@@ -3,17 +3,17 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write .agents/notes/implemented/feature/2026-10-22-listed-model-badges.md
 /agent-note-model-selector-badges-come-from-the-model-listing:
-  en: cc4b8fee78e75a98
-  zh: 3cf21a37bea4410c
+  en: 5efce8ac5867883a
+  zh: e55d6d5860c39fca
 /agent-note-model-selector-badges-come-from-the-model-listing/problem:
   en: ed011e743511ef25
   zh: 2389e339f1a6dcbf
 /agent-note-model-selector-badges-come-from-the-model-listing/decision:
-  en: 84b99f80d8824117
-  zh: 94cd96f59caf5b43
+  en: 7bd7474565ba54df
+  zh: 62a471bf7e767cd9
 /agent-note-model-selector-badges-come-from-the-model-listing/alternatives-considered:
-  en: 079466e0dd56584e
-  zh: 8e33049c422d77cb
+  en: c547c048aa3576d9
+  zh: cb3ec886f58d89c5
 /agent-note-model-selector-badges-come-from-the-model-listing/consequences:
-  en: 3ba39c2a109e49cd
-  zh: 3eb16676854230f9
+  en: 0fcca0791fe96313
+  zh: e7b53c15c75c3363

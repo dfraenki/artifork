@@ -25,7 +25,7 @@ declare module '@artifork/client-ui-slots' {
   }
 }
 
-const A = 'dsh-resource://feed/one'
+const A = 'artifork-resource://feed/one'
 let runtime: SlotTestRuntime | undefined
 
 afterEach(async () => {

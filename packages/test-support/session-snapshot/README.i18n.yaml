@@ -6,11 +6,11 @@
   en: 35f64a68381efbd0
   zh: dd2c508ba263d788
 /artifork-session-snapshot:
-  en: a4baf5b5088683ac
-  zh: 991c419cf00c4760
+  en: 7a11dfa18ccca332
+  zh: 7d403c998375cb31
 /artifork-session-snapshot/summary:
-  en: 5d11e1dbbf5dd1cf
-  zh: 7a54089ed26ddd8f
+  en: 08c8a492cb8dc64c
+  zh: 1411a6d362da3b4d
 /artifork-session-snapshot/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
@@ -18,11 +18,11 @@
   en: 594ad1f3e6f02054
   zh: 7ca4f565976704be
 /artifork-session-snapshot/use-this-package/writing-a-snapshot-suite:
-  en: 57ff7c89e7696ee8
-  zh: b885ac1b4edc8c56
+  en: eddbbe5002b86535
+  zh: ef75ca049ccf6bda
 /artifork-session-snapshot/use-this-package/record-replay-and-refresh:
-  en: 9b8515e4f65844d1
-  zh: 39c611219af1797e
+  en: 514498466dc7d20e
+  zh: 49d197941a1aee9c
 /artifork-session-snapshot/use-this-package/pinning-request-headers-and-system-prompts:
   en: 6b11d5111e1a3222
   zh: de4d3889b1a5ebb4
@@ -30,8 +30,8 @@
   en: 64666ea2894acc4a
   zh: 0e78df32bcfd3633
 /artifork-session-snapshot/use-this-package/what-can-go-wrong:
-  en: 0b03592947ca43d6
-  zh: b14a64238c4b5f80
+  en: 3515d53ea0823f57
+  zh: 3c010408e5128afb
 /artifork-session-snapshot/understand-the-implementation:
   en: 18ff76b440fe40da
   zh: 4dbf2eb5f9ee98a2
@@ -45,8 +45,8 @@
   en: a71c8ab2e78798c5
   zh: 419cebed1c023fbf
 /artifork-session-snapshot/further-exploration:
-  en: 84279d50373a156a
-  zh: fcd600bf386f6efe
+  en: 10143930035d304b
+  zh: a16e85c390e50856
 /artifork-session-snapshot/model-experience:
   en: 9f12d94ab5e31ade
   zh: 7c75a17565caca1c
@@ -54,8 +54,8 @@
   en: ca75c51c89c2c9b0
   zh: f57cc48a1b5cbfa9
 /artifork-session-snapshot/known-limitations-and-deferred-work:
-  en: 42e871839dddaf6d
-  zh: b7ab1d313527612b
+  en: 096b9434f12f6633
+  zh: 7ca4eb2595f2e036
 /artifork-session-snapshot/known-limitations-and-deferred-work/dev-note:
   en: e67f633dc6fe7773
   zh: 3bb0c20c93f16f98

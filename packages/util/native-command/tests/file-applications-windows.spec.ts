@@ -13,11 +13,11 @@ function literal(value: string): string {
 }
 
 it.skipIf(process.platform !== 'win32')('queries and invokes a registered Windows handler through the system Shell', async ({ task, signal: testSignal, onTestFailed }) => {
-  const root = await mkdtemp(join(tmpdir(), 'dsh-windows-association-'))
+  const root = await mkdtemp(join(tmpdir(), 'artifork-windows-association-'))
   const suffix = randomUUID().replaceAll('-', '')
-  const extension = `.dsh${suffix}`
-  const progId = `DSH.Test.${suffix}`
-  const appName = `dsh-handler-${suffix}.exe`
+  const extension = `.artifork${suffix}`
+  const progId = `ARTIFORK.Test.${suffix}`
+  const appName = `artifork-handler-${suffix}.exe`
   const executable = join(root, appName)
   const path = join(root, `${String.fromCharCode(0x6d4b, 0x8bd5)} ' audio${extension}`)
   const marker = join(root, 'opened.txt')

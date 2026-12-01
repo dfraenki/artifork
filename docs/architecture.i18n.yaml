@@ -2,36 +2,36 @@
 # section, a hash of its English and Chinese blocks outside code blocks and generated regions.
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write docs/architecture.md
-/deepseek-harness-architecture:
-  en: 20678ed3f962afba
-  zh: 87a2b81675d93346
-/deepseek-harness-architecture/cordis:
-  en: da5060e577578ea7
-  zh: 2e77d570e32d8938
-/deepseek-harness-architecture/profiles-and-bundles:
-  en: 21423f481b18b0be
-  zh: 5343bd7ea0fae5bc
-/deepseek-harness-architecture/application-launch:
-  en: 334b4f390b6e376b
-  zh: ce094f24c6162be3
-/deepseek-harness-architecture/desktop-application:
-  en: b9eeb18645121a8b
-  zh: 70d87a12c43e042a
-/deepseek-harness-architecture/core-packages:
-  en: 20ef882e44b06a10
-  zh: c10c3934ed5570e9
-/deepseek-harness-architecture/events:
-  en: 693407efb233f961
-  zh: 37b9dd0677d4405c
-/deepseek-harness-architecture/turn-flow:
-  en: 1a79a70b62c04cdb
-  zh: c86d765e21430405
-/deepseek-harness-architecture/session-log:
-  en: b3b63d8fe7cab9fe
-  zh: 3703fcf30b1639d0
-/deepseek-harness-architecture/capability-seams:
-  en: a5bc20c3f2a1b370
-  zh: 91773a281410b2f4
-/deepseek-harness-architecture/where-new-behavior-goes:
-  en: ee73b1861378b099
-  zh: 9a182be609485f67
+/artifork-architecture:
+  en: cd623dddaa482103
+  zh: 98ba58304324219f
+/artifork-architecture/cordis:
+  en: 90c9c10ab203318c
+  zh: 822ab774f42ded83
+/artifork-architecture/profiles-and-bundles:
+  en: 18fd1ef401f52ac8
+  zh: 37f351b3c3ace2c4
+/artifork-architecture/application-launch:
+  en: 443065eea309083b
+  zh: 3849c1e3e787fd2c
+/artifork-architecture/desktop-application:
+  en: 106134f54a8b27e1
+  zh: 19d325c3aa0889d5
+/artifork-architecture/core-packages:
+  en: fdebbaaaacb22a9b
+  zh: 33a7d47922a1a1f6
+/artifork-architecture/events:
+  en: 948e4db709399b49
+  zh: 475decd46c7448a6
+/artifork-architecture/turn-flow:
+  en: 8f36739fec85e529
+  zh: a32dc64dba7b464b
+/artifork-architecture/session-log:
+  en: bd611d9d225f1703
+  zh: 72d50ba9740fe939
+/artifork-architecture/capability-seams:
+  en: a7640b203c578b2c
+  zh: cb89fbfd5ad58eac
+/artifork-architecture/where-new-behavior-goes:
+  en: cdd7d632627e6e96
+  zh: ece0f43052d690b3

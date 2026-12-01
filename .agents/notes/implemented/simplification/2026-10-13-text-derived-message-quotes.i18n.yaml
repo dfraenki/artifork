@@ -3,14 +3,14 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write .agents/notes/implemented/simplification/2026-10-13-text-derived-message-quotes.md
 /agent-note-recognize-message-quotes-from-markdown-text:
-  en: a2abd7f693937d51
-  zh: f9e4bb817536dbbe
+  en: 57465ad81e093e59
+  zh: 65f46e9196d4b042
 /agent-note-recognize-message-quotes-from-markdown-text/problem:
   en: d71ebbacbd9bd8a3
   zh: 45c1f7fd1d797f61
 /agent-note-recognize-message-quotes-from-markdown-text/decision:
-  en: 0abb09d5ba396f69
-  zh: dd067b0ca5fd376f
+  en: 0b609a6614958f78
+  zh: bb436d34e0486a0a
 /agent-note-recognize-message-quotes-from-markdown-text/alternatives-considered:
   en: 05c6009796927583
   zh: 9f08229767c07b31

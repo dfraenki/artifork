@@ -3,26 +3,26 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write apps/desktop/tests/README.md
 /desktop-local-verification:
-  en: 5056a9b4d24c1880
-  zh: 4d0c9d8e5f69d153
+  en: 56872a78072aa73f
+  zh: e15a5f05357bba19
 /desktop-local-verification/summary:
-  en: 94559f431b0b2151
-  zh: 1a22166a2bc59686
+  en: eb415ec47909dcc5
+  zh: 7f267fd0e71c89c7
 /desktop-local-verification/table-of-contents:
   en: fa9e3048995c0e3c
   zh: ef30232afa4ba125
 /desktop-local-verification/fault-report-verification:
-  en: a418eb04ce93b1ee
-  zh: 1ec04872a66ce1b7
+  en: 7def932f422a0543
+  zh: b2da2f025b163f01
 /desktop-local-verification/update-dialog-themes:
   en: d086c3b38ce623f1
   zh: 8327c31092f5f174
 /desktop-local-verification/native-overlay-visibility:
-  en: 6f4de4503748f3e2
-  zh: 648370375f16e463
+  en: a5f89b9361516fac
+  zh: 24c110d67bcb6f98
 /desktop-local-verification/manual-walkthrough:
-  en: c4b4ee8763d8464a
-  zh: ee2159bc08966592
+  en: b6ec3d7c1846f639
+  zh: 57e4468b394d0e8d
 /desktop-local-verification/evidence:
   en: dcb2473264c825d4
   zh: cebb2832efa15974

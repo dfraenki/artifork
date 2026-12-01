@@ -3,14 +3,14 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write .agents/notes/implemented/feature/2026-10-09-session-change-request-bindings.md
 /agent-note-session-change-request-bindings:
-  en: 89ec58adddf53fec
-  zh: 919e8557d9923fdb
+  en: 66758e1e5e10da5c
+  zh: af056db69cabcdb0
 /agent-note-session-change-request-bindings/problem:
   en: e736740546fb8219
   zh: 46a16a7a633716ec
 /agent-note-session-change-request-bindings/decision:
-  en: 2bbd058f4edc8bb5
-  zh: 5cc12bb0aa0864e2
+  en: abb93a73900faaeb
+  zh: 3de1b1306425817e
 /agent-note-session-change-request-bindings/alternatives-considered:
   en: 15fdaef4e432fc72
   zh: 8d36c859bd89f403

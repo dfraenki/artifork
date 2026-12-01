@@ -1,4 +1,4 @@
-/** Native startup rejection releases the Codex process before DSH releases its activation slot. */
+/** Native startup rejection releases the Codex process before ARTIFORK releases its activation slot. */
 
 import { existsSync } from 'node:fs'
 import { chmod, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
@@ -28,7 +28,7 @@ function running(pid: number): boolean {
 }
 
 async function fixture(test: TestContext) {
-  const root = await mkdtemp(join(tmpdir(), 'dsh-oar-startup-'))
+  const root = await mkdtemp(join(tmpdir(), 'artifork-oar-startup-'))
   const ctx = new Context()
   const pidPath = join(root, 'pid')
   const stopping = join(root, 'stopping')

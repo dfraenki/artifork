@@ -3,17 +3,17 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write .agents/notes/proposed/feature/2026-10-29-event-triggered-automation-tasks.md
 /agent-note-event-triggered-automation-tasks:
-  en: fe57a78907eab083
-  zh: 4ac96eeb365ac012
+  en: 153b448ba906a220
+  zh: 97b362d38c52bec8
 /agent-note-event-triggered-automation-tasks/problem:
-  en: 491a791a201d0b2c
-  zh: 5a98f693ac4b5e77
+  en: 43c8d70ce19149ec
+  zh: 1a752136556a437f
 /agent-note-event-triggered-automation-tasks/proposal:
   en: 7906d9f791e0ba02
   zh: 3a083d451344f072
 /agent-note-event-triggered-automation-tasks/proposal/layers:
-  en: 8bf2fc8ccb162c59
-  zh: e993b9ae72f8d9a2
+  en: c8dc484bd6df7399
+  zh: 525e372b5864263d
 /agent-note-event-triggered-automation-tasks/proposal/sessions:
   en: 7ec83684c8c19e31
   zh: 27df2725836e5f7b
@@ -27,11 +27,11 @@
   en: c003c908f407ccb2
   zh: 6113569a44d52202
 /agent-note-event-triggered-automation-tasks/proposal/event-triggers-as-infrastructure:
-  en: 4c62e16718896e9b
-  zh: 9c61ea9b6e1f4f22
+  en: 694aff4d4c7f4900
+  zh: 95ccaac74e6e71cd
 /agent-note-event-triggered-automation-tasks/proposal/delivery-order:
-  en: 79cf498bf3566051
-  zh: 4537f1bd3df527b4
+  en: 28b6f19768c3ea24
+  zh: 55c083eaedf0c001
 /agent-note-event-triggered-automation-tasks/alternatives-considered:
   en: 21df079f7d7c3f4d
   zh: 67f4ab221aacf2cf

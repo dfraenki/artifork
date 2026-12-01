@@ -8,7 +8,7 @@
 
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
-import { resolveDshHome } from '@artifork/home-paths'
+import { resolveArtiforkHome } from '@artifork/home-paths'
 
 /** Directory inside the harness home that holds factory-level state. */
 export const CONNECTION_DIR = 'factory'
@@ -79,7 +79,7 @@ export function connectionPath(home: string): string {
 
 /** Resolve the harness home the connection is stored in. */
 export function resolveConnectionHome(configured?: string, env: Record<string, string | undefined> = process.env): string {
-  return resolveDshHome(configured, env)
+  return resolveArtiforkHome(configured, env)
 }
 
 /** Load the stored connection, or undefined when none has been saved. */

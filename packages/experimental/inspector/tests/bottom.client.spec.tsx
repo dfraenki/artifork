@@ -53,7 +53,7 @@ it('opens on Mod+Shift+Period without a Session or Sidebar and retains the ifram
   const frame = body.view.getByTitle('NodeJS inspector')
   expect(frame.getAttribute('src')).toBe('inspector/devtools/devtools_app.html?disableLocaleInfoBar=true&clientSourceId=client-page')
   expect(frame.getAttribute('referrerpolicy')).toBe('no-referrer')
-  expect(frame.getAttribute('name')).toBe('dsh-nodejs-inspector')
+  expect(frame.getAttribute('name')).toBe('artifork-nodejs-inspector')
   const close = body.view.getByRole('button', { name: 'Collapse' })
   expect(close.textContent).toBe('')
   expect(close.querySelector('svg')).not.toBeNull()

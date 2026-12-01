@@ -37,7 +37,7 @@
 ## PDF
 
 - Viewer menu hidden: true
-- Worker: dsh-pdf
+- Worker: artifork-pdf
 - Continuous pages: 2
 - Zoom reveal: hidden -> bottom hover -> delayed hidden
 - Zoom modes: fit width -> 100% -> 150% -> fit width
@@ -83,7 +83,7 @@
 ## Office unavailable
 
 - DOC, DOCX, PPT, PPTX viewer menus: 0 | 0 | 0 | 0
-- Guidance: Read failed: Office previews are unavailable. Enable the document preview service on the computer running DeepSeek Harness.
+- Guidance: Read failed: Office previews are unavailable. Enable the document preview service on the computer running Artifork.
 - Binary text shown: false
 - Plain-text option and viewer picker: hidden
 

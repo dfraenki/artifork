@@ -6,26 +6,26 @@
   en: 51d99b2500db958f
   zh: 91f2b113ba7989fd
 /artifork-system-prompt:
-  en: 091ddcf43c6eb60a
-  zh: 4dd74f094e2c31e6
+  en: 69038423a2d6eb5f
+  zh: cbacd0dff8782bec
 /artifork-system-prompt/summary:
-  en: f5cce6867daddbab
-  zh: 4a1a47623c198207
+  en: c004f5602c5bdefe
+  zh: a65aed50eb666c8d
 /artifork-system-prompt/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
 /artifork-system-prompt/use-this-package:
-  en: 7bea567207cd7e00
-  zh: ffc050b05f07ba7f
+  en: 808f6eda21827050
+  zh: 835782428f6e6bb5
 /artifork-system-prompt/use-this-package/configure-the-prompt:
-  en: 87e28893e6cf58d7
-  zh: 06f476b38c4d2038
+  en: 169977caddd87d6f
+  zh: cbd4ebcd7b314642
 /artifork-system-prompt/use-this-package/contribute-a-prompt-section:
   en: ef415fcd9e1cf8bb
   zh: 6ad4df288f91bdb1
 /artifork-system-prompt/use-this-package/contribute-a-prompt-variable:
-  en: b3e4c9b4ced59488
-  zh: d80c791e72bd5821
+  en: be975ac0012c990b
+  zh: 657609c3b45abb06
 /artifork-system-prompt/use-this-package/contribute-tool-schemas:
   en: 009ef267dac2f270
   zh: e79c24bff5cd836f
@@ -48,8 +48,8 @@
   en: 1100ab1dfe961631
   zh: c510275c893951b4
 /artifork-system-prompt/further-exploration:
-  en: 108d1b4cca466bc7
-  zh: e1275966f83c14f9
+  en: 7a0f9aa69e1fc4b8
+  zh: c670db4b3c7ac7c3
 /artifork-system-prompt/model-experience:
   en: 215e7ba838619b7b
   zh: a311da3843709f90
@@ -66,14 +66,14 @@
   en: 29722e212137deaa
   zh: 92cd0f1a16b10315
 /artifork-system-prompt/model-experience/system-prompt/kv-cache-effect:
-  en: 52fa5a522891ec6b
-  zh: 5c5c18359aaaf3db
+  en: 35b07a917bd1fc68
+  zh: 4a10cd10944d7294
 /artifork-system-prompt/model-experience/tool-schemas:
   en: 3039bc5e7a796b21
   zh: 6b7a9eaf69c9ea53
 /artifork-system-prompt/model-experience/tool-schemas/what-the-model-sees:
-  en: b3bf090cda036432
-  zh: 9c4cf3742c8cd88f
+  en: 22d30f586dc5e890
+  zh: 560af4466b408723
 /artifork-system-prompt/model-experience/tool-schemas/token-effect:
   en: f3a7d374c55e1720
   zh: 0ee48af678cb875f

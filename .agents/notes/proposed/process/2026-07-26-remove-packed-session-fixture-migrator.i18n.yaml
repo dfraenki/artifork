@@ -3,8 +3,8 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write .agents/notes/proposed/process/2026-07-26-remove-packed-session-fixture-migrator.md
 /agent-note-remove-the-packed-session-fixture-branch-migrator:
-  en: 0a308bd6231fb8ad
-  zh: c72bd0f6f327fadd
+  en: ccd8eaf30c7b3e98
+  zh: f21fa4578696384f
 /agent-note-remove-the-packed-session-fixture-branch-migrator/problem:
   en: 26671139b244f2ad
   zh: fb2bbcc283b6f108

@@ -1,0 +1,31 @@
+# Bilingual-pair consistency record for artifork-v0.1.0-rc.7.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/persistence-changes/releases/artifork-v0.1.0-rc.7.md
+/:
+  en: 2ff7fbfe0d186d51
+  zh: 01e0b7bb04011de5
+/persistence-release-artifork-v0-1-0-rc-7:
+  en: 7500bd8f2bce0b17
+  zh: 625f2e42a77bb7b8
+/persistence-release-artifork-v0-1-0-rc-7/summary:
+  en: b9a148bb0637a5e8
+  zh: 41e3d6d3f22535ac
+/persistence-release-artifork-v0-1-0-rc-7/table-of-contents:
+  en: 0ff4a6f3c6af323f
+  zh: f5c7bd70cc1585c7
+/persistence-release-artifork-v0-1-0-rc-7/release-evidence:
+  en: b002184749030084
+  zh: 52665c322e1d9b76
+/persistence-release-artifork-v0-1-0-rc-7/declaration:
+  en: af9cea43334ee692
+  zh: c6c8bd0d6a17718a
+/persistence-release-artifork-v0-1-0-rc-7/structural-changes:
+  en: 1a08248deb5e841c
+  zh: b5dd3c2ac161a100
+/persistence-release-artifork-v0-1-0-rc-7/verification:
+  en: 8ccca317964523b1
+  zh: 2c8b3e70a3320778
+/persistence-release-artifork-v0-1-0-rc-7/dev-note:
+  en: b75c8458928b72b9
+  zh: 003ba4e17b4b5269

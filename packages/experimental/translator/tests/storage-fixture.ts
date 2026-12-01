@@ -51,7 +51,7 @@ function mainEvents(): SessionEvent[] {
  * @returns the real Host composition, restart operation, and Session/storage observations.
  */
 export async function storageFixture(cleanups: Array<() => Promise<void>>, options: StorageFixtureOptions = {}) {
-  const root = await mkdtemp(join(tmpdir(), 'dsh-translator-storage-'))
+  const root = await mkdtemp(join(tmpdir(), 'artifork-translator-storage-'))
   cleanups.push(async () => { await rm(root, { recursive: true, force: true }) })
   const requests: StorageWireCall[] = [], errors: unknown[] = [], handlers = new Set<Promise<void>>()
   const respond = async (request: IncomingMessage, response: ServerResponse): Promise<void> => {

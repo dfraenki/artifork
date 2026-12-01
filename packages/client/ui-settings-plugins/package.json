@@ -1,13 +1,13 @@
 {
   "name": "@artifork/client-ui-settings-plugins",
-  "description": "Built-in plugins settings section for the dsh web client: the Settings navigation entry and the tab chrome feature-owned tabs register into",
+  "description": "Built-in plugins settings section for the artifork web client: the Settings navigation entry and the tab chrome feature-owned tabs register into",
   "version": "0.2.2-alpha.2",
   "publishConfig": {
     "access": "public"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/dfraenki/artifork-harness.git",
     "directory": "packages/client/ui-settings-plugins"
   },
   "type": "module",
@@ -26,7 +26,7 @@
     "./package.json": "./package.json",
     "./locale/*.json": "./locale/*.json"
   },
-  "dsh": {
+  "artifork": {
     "client": {
       "inject": [
         "@artifork/client-locale",

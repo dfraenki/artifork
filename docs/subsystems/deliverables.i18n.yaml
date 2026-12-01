@@ -3,8 +3,8 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write docs/subsystems/deliverables.md
 /deliverables:
-  en: b7a2665f103d3e99
-  zh: ee642ed0d3385f67
+  en: 2e646bab48916af8
+  zh: 028a7db1d4e1f076
 /deliverables/presentedfile-one-declared-delivery:
   en: bf10a8aa233c61d9
   zh: fdab894f8448c843
@@ -24,5 +24,5 @@
   en: d83ba5599b57425a
   zh: 23fdbccf9173221d
 /deliverables/durable-events-and-the-served-summary:
-  en: 138e4540efe09196
-  zh: 3c50c4e650b19194
+  en: 5e95f413706df965
+  zh: 98d1c5e5b9eae946

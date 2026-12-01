@@ -6,8 +6,8 @@
   en: abf71058974a6f37
   zh: 45c76c1d645a0e67
 /artifork-sandbox-policy:
-  en: 041538b90e447b8c
-  zh: 78ce1c13ddeb4038
+  en: 9fd5f1cf7a443eb6
+  zh: ca9b1b4f670b3e85
 /artifork-sandbox-policy/summary:
   en: 62e1a0a017d6bc07
   zh: 1d9f86eb54f51b8e
@@ -21,8 +21,8 @@
   en: 6704447e52ec295b
   zh: 9ed812d9e29d5533
 /artifork-sandbox-policy/use-this-package/minimal-configuration:
-  en: 069de80f17900193
-  zh: 2833f134c8dcb2e4
+  en: 7a3fd05dd1658924
+  zh: d95fdd2961294bbc
 /artifork-sandbox-policy/use-this-package/switching-a-session-s-mode:
   en: 957d72691e470e5c
   zh: c22a3a750af0e4a3
@@ -39,14 +39,14 @@
   en: d13dabff02f2acfd
   zh: f593888b4ffddf36
 /artifork-sandbox-policy/understand-the-implementation/model-visible-text:
-  en: af0d19c6de17a272
-  zh: d90e538f9ac85b77
+  en: fbb855a73479b682
+  zh: 5895a297b9d03d9f
 /artifork-sandbox-policy/understand-the-implementation/source-map:
   en: cc7dd675c9915f7d
   zh: d719c4f9de39873a
 /artifork-sandbox-policy/further-exploration:
-  en: 7b110e18967f2754
-  zh: 823c261edeae750a
+  en: c8138f5a8c6f5094
+  zh: dbd81586cbcbdda8
 /artifork-sandbox-policy/model-experience:
   en: 215e7ba838619b7b
   zh: a311da3843709f90
@@ -54,8 +54,8 @@
   en: 593b59dbbb02bc8c
   zh: 38fa746346e9bc06
 /artifork-sandbox-policy/model-experience/current-file-sandbox-policy/what-the-model-sees:
-  en: 4cd0e0cf93a02d2c
-  zh: 0f8ece0297cf3c0b
+  en: 64f8f2367c9c690d
+  zh: fc4fc96b8d8c7864
 /artifork-sandbox-policy/model-experience/current-file-sandbox-policy/what-the-model-sees/read-only:
   en: 36f15579c9444eb9
   zh: 289f3c4ce040bfe9
@@ -75,8 +75,8 @@
   en: a16a657e0e5145fb
   zh: 4b19263a728990dc
 /artifork-sandbox-policy/known-limitations-and-deferred-work:
-  en: 97f355c35ab69187
-  zh: d64611e9b17e1ae0
+  en: dd3b0f75c3177dc6
+  zh: 44c3266e25c8b397
 /artifork-sandbox-policy/known-limitations-and-deferred-work/dev-note:
   en: e67f633dc6fe7773
   zh: 3bb0c20c93f16f98

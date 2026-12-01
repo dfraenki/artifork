@@ -30,7 +30,7 @@ afterEach(async () => {
 })
 
 function configDir(): string {
-  const dir = mkdtempSync(join(tmpdir(), 'dsh-hooks-codex-'))
+  const dir = mkdtempSync(join(tmpdir(), 'artifork-hooks-codex-'))
   dirs.push(dir)
   return dir
 }

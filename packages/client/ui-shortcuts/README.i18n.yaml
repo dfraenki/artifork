@@ -6,8 +6,8 @@
   en: 425afaf83c04db08
   zh: d9e6db1541ba0911
 /artifork-client-ui-shortcuts:
-  en: ff8fc1730988fcd6
-  zh: 7d15e6ad29daca98
+  en: 6cff57788f7125d8
+  zh: c6aaac0495955841
 /artifork-client-ui-shortcuts/summary:
   en: 17b5fa1a23fa2756
   zh: ec6223b8d2a090f0
@@ -15,14 +15,14 @@
   en: d152484eb41ac6b4
   zh: 0cd57b7b8d8c9b59
 /artifork-client-ui-shortcuts/use-this-package:
-  en: 84a109505e902f0a
-  zh: 87053c34cf4da672
+  en: 278665c8730b60cb
+  zh: 616ece7c072a493b
 /artifork-client-ui-shortcuts/understand-the-implementation:
   en: f56f2610e7258825
   zh: 249d7cdd55c57166
 /artifork-client-ui-shortcuts/further-exploration:
-  en: 8fe02ef5221e434d
-  zh: 3aabfcfeb6d49a0e
+  en: 3d16a7964713d89a
+  zh: e711b96d76dc19e1
 /artifork-client-ui-shortcuts/model-experience:
   en: 3120df665299c634
   zh: e2dc75ed76d271bc
@@ -30,8 +30,8 @@
   en: ca75c51c89c2c9b0
   zh: a0e9f8d52b4b62ee
 /artifork-client-ui-shortcuts/known-limitations-and-deferred-work:
-  en: 4c1ee388c3bbb5b0
-  zh: f3e5d73036a449b5
+  en: f3de3a5a0cc245bd
+  zh: 8cc5ef366bfc5fc0
 /artifork-client-ui-shortcuts/known-limitations-and-deferred-work/dev-note:
   en: e67f633dc6fe7773
   zh: e88aeb617ffb74ea

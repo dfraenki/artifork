@@ -10,7 +10,7 @@ import { downloadAsset } from '../src/runtime.ts'
 const cleanup: Array<() => Promise<void>> = []
 afterEach(async () => { vi.unstubAllGlobals(); for (const close of cleanup.splice(0).reverse()) await close() })
 async function fixture() {
-  const root = await mkdtemp(join(tmpdir(), 'dsh-speech-runtime-'))
+  const root = await mkdtemp(join(tmpdir(), 'artifork-speech-runtime-'))
   cleanup.push(async () => { await rm(root, { recursive: true, force: true }) })
   return root
 }

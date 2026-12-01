@@ -4,7 +4,7 @@ import type { SessionId } from '@artifork/session/types'
 import type { DraftSnapshot } from '../src/client/contract/draft-editor.ts'
 import { createConversationStore, readConversationDraft, readConversationViewPreference } from '../src/client/stores.ts'
 
-const KEY = 'dsh.conversation'
+const KEY = 'artifork.conversation'
 
 beforeEach(() => {
   localStorage.clear()

@@ -12,7 +12,7 @@ import { renderCliFixture } from './render-cli.ts'
 
 const repo = fileURLToPath(new URL('../../../../../', import.meta.url))
 const assetRoot = fileURLToPath(new URL('../../assets/', import.meta.url))
-const runtime = process.env.DSH_PRIMARY_RUNTIME
+const runtime = process.env.ARTIFORK_PRIMARY_RUNTIME
 const python = runtime && join(runtime, 'dependencies/python', process.platform === 'win32' ? 'python.exe' : 'bin/python3')
 
 type DocumentFormat = 'docx' | 'pptx' | 'xlsx'
@@ -67,7 +67,7 @@ export function registerVisualIntentCases(selected: readonly DocumentFormat[], o
   ]
 
   it.skipIf(!process.env.DEEPSEEK_API_KEY || !runtime).each(cases)('$format $kind $intent visual intent', async ({ format, kind, task, seed, verify, intent, suffix }) => {
-    const controlRoot = await mkdtemp(join(tmpdir(), 'dsh-office-control-test-'))
+    const controlRoot = await mkdtemp(join(tmpdir(), 'artifork-office-control-test-'))
     try {
       const previewRoot = join(controlRoot, 'tmp')
       await mkdir(previewRoot)
@@ -76,21 +76,21 @@ export function registerVisualIntentCases(selected: readonly DocumentFormat[], o
       // The model can remove its entire preview directory during cleanup.
       const callLogPath = join(controlRoot, 'cli-calls.jsonl')
       await runLoaderSmoke({
-        label: `Office ${format} ${kind} ${intent} visual intent`, tempDirPrefix: `dsh-office-${format}-${kind}-${intent}-`,
+        label: `Office ${format} ${kind} ${intent} visual intent`, tempDirPrefix: `artifork-office-${format}-${kind}-${intent}-`,
         binScript: join(repo, 'apps/cli/src/bin.ts'), sourceImport: 'tsx/esm', tsconfigPath: join(repo, 'tsconfig.base.json'),
         configPath, processTimeoutMs: 110_000,
         binArgs: ['--profile', 'headless', '--patch', configPath,
           `In input.${format}, ${task}; save result.${format}. ${suffix} Respond briefly in English.`],
         // The CLI fixture and its log live outside the workspace; bwrap's private /tmp hides both.
-        env: { DSH_PRIMARY_RUNTIME: runtime, DSH_PERMISSION_MODE: 'danger-full-access',
-          DSH_HOME: join(controlRoot, 'home'), DSH_AGENTS_HOME: join(controlRoot, 'agents'),
-          DSH_TELEMETRY_DISABLED: '1',
+        env: { ARTIFORK_PRIMARY_RUNTIME: runtime, ARTIFORK_PERMISSION_MODE: 'danger-full-access',
+          ARTIFORK_HOME: join(controlRoot, 'home'), ARTIFORK_AGENTS_HOME: join(controlRoot, 'agents'),
+          ARTIFORK_TELEMETRY_DISABLED: '1',
           TMPDIR: previewRoot, TMP: previewRoot, TEMP: previewRoot,
-          HTTP_PROXY: process.env.DSH_OFFICE_TEST_PROXY, HTTPS_PROXY: process.env.DSH_OFFICE_TEST_PROXY },
+          HTTP_PROXY: process.env.ARTIFORK_OFFICE_TEST_PROXY, HTTPS_PROXY: process.env.ARTIFORK_OFFICE_TEST_PROXY },
         async prepare(cwd) {
           await execa(python!, ['-c', seed], { cwd })
           const fixture = await renderCliFixture(controlRoot, python!, intent === 'blank', callLogPath)
-          const testAssetRoot = process.env.DSH_OFFICE_TEST_ASSET_ROOT ?? assetRoot
+          const testAssetRoot = process.env.ARTIFORK_OFFICE_TEST_ASSET_ROOT ?? assetRoot
           await writeFile(configPath, JSON.stringify([
             { insert: [{ id: 'skill-office', name: '@artifork/skill-office', config: { assetRoot: testAssetRoot, node: process.execPath, cli: fixture.cli } }] },
             { insert: [{ id: 'workspace-dependencies', name: '@artifork/tool-workspace-dependencies', config: { source: runtime! } }] },
@@ -103,7 +103,7 @@ export function registerVisualIntentCases(selected: readonly DocumentFormat[], o
           const log = logs.find(path => path.endsWith('session.v4.jsonl'))
           expect(log, `No recorded session for ${format} ${intent} in ${sessionRoot}`).toBeDefined()
           const bytes = await readFile(join(sessionRoot, log!))
-          const traceDir = process.env.DSH_OFFICE_TRACE_DIR
+          const traceDir = process.env.ARTIFORK_OFFICE_TRACE_DIR
           if (traceDir !== undefined) {
             await mkdir(traceDir, { recursive: true })
             await writeFile(join(traceDir, `${format}-${kind}-${intent}.jsonl`), bytes)

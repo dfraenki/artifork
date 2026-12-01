@@ -6,8 +6,8 @@
   en: 4a173bf52227a3b6
   zh: 76bb85595252765c
 /artifork-shell:
-  en: 2a7c8d6e307e5660
-  zh: b3c2a33132b6d6e0
+  en: a2aee63466a4c37a
+  zh: 615f65b2a3505c22
 /artifork-shell/summary:
   en: bb40932744bc4b80
   zh: 22e2af1327b2f835
@@ -27,11 +27,11 @@
   en: 719b0708bf3cf1cf
   zh: 044f53d543960f42
 /artifork-shell/use-this-package/requests-and-resolved-specs:
-  en: e104e13a7dae9491
-  zh: 1b219491fabf780b
+  en: 576b5586f8826d9c
+  zh: 285b226bc0b7dc36
 /artifork-shell/use-this-package/choosing-and-composing-an-executor:
-  en: ddcf8a0c7a45e8d3
-  zh: e4ee99e2e27234fe
+  en: 3bc05036b5a991bc
+  zh: 0061f8e9f44640b3
 /artifork-shell/use-this-package/the-shared-exit-status-contract:
   en: f4125282c1deab36
   zh: 46b8ee789ae68a9a
@@ -39,8 +39,8 @@
   en: d2192b68c2faf92b
   zh: 7678a2fd356d8587
 /artifork-shell/understand-the-implementation/design-philosophy:
-  en: a6467114855249e8
-  zh: 65b53a2839cb411e
+  en: 558c94506dcaf7ff
+  zh: fcb56e9fecda2394
 /artifork-shell/understand-the-implementation/source-map:
   en: 1e9231bae2662059
   zh: 2bac2b8e8fc08eb9
@@ -51,17 +51,17 @@
   en: 63853c610719e1bb
   zh: 09668e6fd34c9161
 /artifork-shell/further-exploration:
-  en: e1653edf9807c768
-  zh: bac6f0001ca214d6
+  en: 57e249d8fb2fbce4
+  zh: f9bfe6446b6cb351
 /artifork-shell/model-experience:
-  en: 7dec7effc0b15288
-  zh: 6ac73faa9ae252ed
+  en: c8d5f9d06c6507a8
+  zh: ff6c6a21e9386286
 /artifork-shell/model-experience/kv-cache-effect:
   en: 40294c1c31b74824
   zh: 788a4799b1d65a8b
 /artifork-shell/known-limitations-and-deferred-work:
-  en: d45d58f3ac323b73
-  zh: a4a4fe86a4f9f15c
+  en: e89964e134ca521e
+  zh: 196b603284aeb18a
 /artifork-shell/known-limitations-and-deferred-work/dev-note:
   en: e67f633dc6fe7773
   zh: 3c8bbe93d71a3377

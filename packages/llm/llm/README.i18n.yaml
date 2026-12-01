@@ -6,8 +6,8 @@
   en: 860509fb08c860f4
   zh: b2c4448e8afc1f12
 /artifork-llm:
-  en: 2c63210da4153c93
-  zh: 271e4c900a849b72
+  en: 1e123211d5326444
+  zh: d5bed0d57d45875d
 /artifork-llm/summary:
   en: eeae60ee1459a92b
   zh: e296455af0d60480
@@ -18,8 +18,8 @@
   en: b8fbcecd62f6cad0
   zh: d6eb81611ef0f3c5
 /artifork-llm/use-this-package/when-to-choose-it:
-  en: c3ecb5a1421f27db
-  zh: 4bbd3c0e513845e1
+  en: 254818b0688b5da3
+  zh: 595382acff087729
 /artifork-llm/use-this-package/minimal-composition:
   en: 652f89891bd4de36
   zh: 0d01419d35709c12
@@ -27,8 +27,8 @@
   en: dc61eb86585f6e0d
   zh: 9c0d6b240dfd2cda
 /artifork-llm/use-this-package/failures-and-recovery:
-  en: 311d8c92447b7094
-  zh: 68cf5cb1c3853cc1
+  en: 75d70aa7780304fc
+  zh: a05d740a3a6f448b
 /artifork-llm/understand-the-implementation:
   en: 9630d7e26193a512
   zh: 94222c2a487c4b8c
@@ -39,14 +39,14 @@
   en: ae1618577f4e8364
   zh: a6e8ab1563c08dfb
 /artifork-llm/understand-the-implementation/main-flow:
-  en: c95d4947745e39bb
-  zh: ec37b969f27629e2
+  en: 84be33039fef95a4
+  zh: 6894ae4b0dd76f68
 /artifork-llm/understand-the-implementation/invariants:
   en: 0163a050239248e5
   zh: 885c95bedcbe2ff4
 /artifork-llm/further-exploration:
-  en: 37e1d696afef8a88
-  zh: 81f99c4507663cad
+  en: 8738db37c0aa55f1
+  zh: 53712073e4268f0e
 /artifork-llm/model-experience:
   en: fa5677003ad6bc0a
   zh: ba33cfc860d9c37c
@@ -54,11 +54,11 @@
   en: a81634136baef72f
   zh: b92dda883986b0e1
 /artifork-llm/known-limitations-and-deferred-work:
-  en: b2d6d527daf5506a
-  zh: 505b0d0a859d7406
+  en: 8bade937f91e23d6
+  zh: 4ede1bff92375722
 /artifork-llm/known-limitations-and-deferred-work/dev-note:
   en: ecbc333b88e14d88
   zh: 77c725d92efd8646
 /artifork-llm/known-limitations-and-deferred-work/dev-note/open-items:
-  en: 6b1a7e903e13ee21
-  zh: bb62f2b1cc484bd5
+  en: 73f7fce41e2ec603
+  zh: 35d53c9f7f5f4cbf

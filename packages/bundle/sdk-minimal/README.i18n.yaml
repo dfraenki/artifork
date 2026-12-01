@@ -6,26 +6,26 @@
   en: b2fce08b0fa865da
   zh: 97e214d87ded4b54
 /artifork-sdk-minimal:
-  en: c52d3ff99b4e1842
-  zh: a56e239def6a3ac6
+  en: 1ec7158f60a1aeba
+  zh: 81f3c7e5bb30a021
 /artifork-sdk-minimal/summary:
-  en: 31b83af058b212f9
-  zh: 289678ac3738ee5e
+  en: bb8cc56da0e0822f
+  zh: 46ba59e908d44c3f
 /artifork-sdk-minimal/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
 /artifork-sdk-minimal/use-this-package:
-  en: 44072e053b253924
-  zh: fecb1b7986ac05d4
+  en: ac58c693e6b5aba6
+  zh: 87cbfc2c3b92fd21
 /artifork-sdk-minimal/understand-the-implementation:
-  en: 5db5d8f041867958
-  zh: bff5ef3a2e140712
+  en: c937a8a0e1aee84b
+  zh: adfe5fc961ccb9c4
 /artifork-sdk-minimal/understand-the-implementation/source-map:
   en: 3784c554e96ab004
   zh: 0a05d4fe1e26b3b1
 /artifork-sdk-minimal/further-exploration:
-  en: 6909fc128c321153
-  zh: 7d2a0866efdc5a69
+  en: e75d8b7b2f49e518
+  zh: ef813533dd6cdeee
 /artifork-sdk-minimal/model-experience:
   en: 215e7ba838619b7b
   zh: a311da3843709f90
@@ -33,17 +33,17 @@
   en: bd87e16b0c6e0506
   zh: c8ee5e3b4578754e
 /artifork-sdk-minimal/model-experience/minimal-coding-agent-composition/what-the-model-sees:
-  en: df40d9529b566cfa
-  zh: 4678769b4f85120b
+  en: 73efed8f55a7051e
+  zh: 4340c3848baa3af9
 /artifork-sdk-minimal/model-experience/minimal-coding-agent-composition/token-effect:
-  en: 9b7a23c7a447eb22
-  zh: e01bfd06d19b7d18
+  en: 56e5ab2cee5c5311
+  zh: e18ff9e828df66df
 /artifork-sdk-minimal/model-experience/minimal-coding-agent-composition/kv-cache-effect:
   en: dd887b6519f40ab3
   zh: a98e56411fdc79df
 /artifork-sdk-minimal/known-limitations-and-deferred-work:
-  en: 00c4192d6af9f621
-  zh: 460451ab6dc07c3a
+  en: 52b8ab753a86cc3e
+  zh: 827031cc2402c3f3
 /artifork-sdk-minimal/known-limitations-and-deferred-work/dev-note:
   en: e67f633dc6fe7773
   zh: e88aeb617ffb74ea

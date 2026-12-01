@@ -1,13 +1,13 @@
 {
   "name": "@artifork/subprocess-local",
-  "description": "Local-subprocess implementation of the DeepSeek Harness subprocess seam",
+  "description": "Local-subprocess implementation of the Artifork subprocess seam",
   "version": "0.2.2-alpha.2",
   "publishConfig": {
     "access": "public"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/dfraenki/artifork-harness.git",
     "directory": "packages/subprocess/subprocess-local"
   },
   "type": "module",

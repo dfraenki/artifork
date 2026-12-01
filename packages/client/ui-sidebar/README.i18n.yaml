@@ -3,14 +3,14 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write packages/client/ui-sidebar/README.md
 /:
-  en: 7884381c2c554eca
-  zh: e6d7199a9bb2f0f8
+  en: 85d582d07318f0ed
+  zh: 18bb30cb46a4de84
 /artifork-client-ui-sidebar:
-  en: ba3844e61148c7a6
-  zh: eaafb48dec2390d2
+  en: b180977e4629ca3e
+  zh: 97ca1952c6636576
 /artifork-client-ui-sidebar/summary:
-  en: af17f03561e5372b
-  zh: 91a1b9f6c7a51025
+  en: 5c38b82cbf8394db
+  zh: c082c584683c85f8
 /artifork-client-ui-sidebar/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
@@ -18,17 +18,17 @@
   en: bbd3b8e6b9d87124
   zh: 9d387d1925599c13
 /artifork-client-ui-sidebar/use-this-package/brand-and-new-session:
-  en: 6bc49e22f0f73f07
-  zh: 10883997ccb7d145
+  en: 751b58f241a3c6e3
+  zh: 0373f2302fc13a72
 /artifork-client-ui-sidebar/use-this-package/global-panel-entries:
   en: e7f316023445511b
   zh: 6271c8c011533877
 /artifork-client-ui-sidebar/use-this-package/collapse-behavior:
-  en: 10381cbac96069a3
-  zh: c5849741a0be2f00
+  en: 251e4233426f736b
+  zh: 9d691aad69e16aba
 /artifork-client-ui-sidebar/use-this-package/macos-desktop:
-  en: 28e3639ed58492e0
-  zh: 4896acd767287c8a
+  en: 55677e0b5c2a7352
+  zh: bb9a3e4608e0151a
 /artifork-client-ui-sidebar/use-this-package/scrollbars:
   en: 9e7b31acee759f2b
   zh: 3a6beb63b23d26ae
@@ -36,14 +36,14 @@
   en: 8855ad013285a27e
   zh: f19b3e75c38c5b0a
 /artifork-client-ui-sidebar/understand-the-implementation:
-  en: 8cc657bd9b66c93f
-  zh: 47ad4bd9e906ef8e
+  en: c01a83abac08a5d6
+  zh: deda7f535024f485
 /artifork-client-ui-sidebar/understand-the-implementation/slot-discipline:
   en: 6eefc5c45abe8a8f
   zh: 20b651e48a0ea903
 /artifork-client-ui-sidebar/further-exploration:
-  en: 5083bbf74e47bb67
-  zh: 0236e569178756a2
+  en: f7022c9b9b71727f
+  zh: bc94f7e11fca5529
 /artifork-client-ui-sidebar/model-experience:
   en: 3120df665299c634
   zh: 1d9f365d091d0d2a

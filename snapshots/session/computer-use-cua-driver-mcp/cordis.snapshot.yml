@@ -11,7 +11,7 @@
 - id: session-persistence-jsonl
   name: '@artifork/session-persistence-jsonl'
   config:
-    root: !!js dshHomePath('sessions')
+    root: !!js artiforkHomePath('sessions')
     compression: none
 
 - id: agent-instructions
@@ -52,6 +52,6 @@
       name: '@artifork/experimental-computer-use-cua-driver-mcp'
       config:
         command: !!js process.execPath
-        args: [driver.mjs, .dsh/computer-use-fixture]
+        args: [driver.mjs, .artifork/computer-use-fixture]
         reconnect:
           enabled: false

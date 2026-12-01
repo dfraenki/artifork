@@ -20,7 +20,7 @@ import {
 let workspace: string
 
 beforeAll(async () => {
-  workspace = await mkdtemp(join(tmpdir(), 'dsh-observers-channel-'))
+  workspace = await mkdtemp(join(tmpdir(), 'artifork-observers-channel-'))
 })
 
 afterAll(async () => {

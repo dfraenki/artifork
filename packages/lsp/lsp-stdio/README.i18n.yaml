@@ -6,20 +6,20 @@
   en: c9eac4288ae5293a
   zh: fb718ad3c2da3e49
 /artifork-lsp-stdio:
-  en: 77d22c94bd01aa43
-  zh: 417dbf72fa94a1c1
+  en: f57a887ce2edeeee
+  zh: 88e39e155ca0eab0
 /artifork-lsp-stdio/summary:
-  en: 9bb3631289433c95
-  zh: 4b30c9a4aa5186b8
+  en: 1b31dda849944e4b
+  zh: 0cd3704a19f7bc97
 /artifork-lsp-stdio/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
 /artifork-lsp-stdio/use-this-package:
-  en: c632954ac645e57e
-  zh: 646525beedbdb97c
+  en: a18e7ec4372561f5
+  zh: 718ab7aa47a0d559
 /artifork-lsp-stdio/use-this-package/minimal-configuration:
-  en: 3cf011ee27d835e8
-  zh: f1a8fbf0f26b8f98
+  en: 7927c798ad15d384
+  zh: 478f65c0bbf74056
 /artifork-lsp-stdio/use-this-package/what-a-query-does:
   en: 41363baf8fdba020
   zh: d1a6193b1aa813ba
@@ -42,14 +42,14 @@
   en: 0f9bac88ad9448b8
   zh: f5d3a2e61a596003
 /artifork-lsp-stdio/further-exploration:
-  en: 2b280b85054f6b9f
-  zh: 6e609d42db7da87c
+  en: d0c20a13df8805ba
+  zh: eb64c439b0ac9870
 /artifork-lsp-stdio/model-experience:
-  en: b366d0dfbfeb2d91
-  zh: 72a7a8d957b13eb4
+  en: 4f14054902f20128
+  zh: e7cc82e5a64f2408
 /artifork-lsp-stdio/model-experience/kv-cache-effect:
-  en: 64354484a5367fbc
-  zh: aec3e5c7933389b6
+  en: 33094ce12b4a894f
+  zh: 7eb1affaeb87bf1e
 /artifork-lsp-stdio/known-limitations-and-deferred-work:
   en: dc4fc5797b3b2d38
   zh: f04e4159ce280218

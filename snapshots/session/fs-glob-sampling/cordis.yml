@@ -17,8 +17,8 @@
 - id: session-persistence-jsonl
   name: '@artifork/session-persistence-jsonl'
   config:
-    root: !!js dshHomePath('sessions')
-    compression: !!js 'process.env.DSH_SNAPSHOT === undefined ? ''zstd'' : ''none'''
+    root: !!js artiforkHomePath('sessions')
+    compression: !!js 'process.env.ARTIFORK_SNAPSHOT === undefined ? ''zstd'' : ''none'''
 
 - id: agent-instructions
   name: '@artifork/agent-instructions'
@@ -70,11 +70,11 @@
 - id: spill-local
   name: '@artifork/spill-local'
   config:
-    root: !!js process.env.DSH_SNAPSHOT_SPILL_ROOT ?? './.spill'
+    root: !!js process.env.ARTIFORK_SNAPSHOT_SPILL_ROOT ?? './.spill'
 
 - insert:
     - id: snapshot-spill-locators
       name: ../../../scripts/snapshot-spill-locators.ts
       config:
-        root: !!js process.env.DSH_SNAPSHOT_SPILL_ROOT
-        locatorRoot: !!js process.env.DSH_SNAPSHOT_SPILL_LOCATOR_ROOT
+        root: !!js process.env.ARTIFORK_SNAPSHOT_SPILL_ROOT
+        locatorRoot: !!js process.env.ARTIFORK_SNAPSHOT_SPILL_LOCATOR_ROOT

@@ -6,8 +6,8 @@
   en: 117b4d191f773a9c
   zh: 0b9e150f6cd23b04
 /artifork-http-proxy:
-  en: e05a48ef80aea366
-  zh: 18f35b821f205e8f
+  en: 424583a5c65c9daa
+  zh: 82e31e728b3f3c17
 /artifork-http-proxy/summary:
   en: c3b1b32ab36f5f97
   zh: 143b744ab361f0d4
@@ -15,14 +15,14 @@
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
 /artifork-http-proxy/use-this-package:
-  en: bc67087b571aa603
-  zh: 264ac9bb95c8efe8
+  en: 06d6c4a70115d0e9
+  zh: a9b51243834a32fa
 /artifork-http-proxy/use-this-package/writing-a-new-outbound-call:
   en: 6271c8077268fd74
   zh: 53e949034a3a1f0b
 /artifork-http-proxy/use-this-package/what-the-policy-reads:
-  en: a1f74dd3a34ed97e
-  zh: d9440a0666caccb6
+  en: da01cbedd639d37f
+  zh: 8d2f394e69eaf9c0
 /artifork-http-proxy/use-this-package/failures:
   en: 4248bc9a662680ed
   zh: 4150ade9f1aa9287
@@ -30,8 +30,8 @@
   en: ee4615a04fa6503d
   zh: ee2c5fb2204a43cf
 /artifork-http-proxy/understand-the-implementation/design-philosophy:
-  en: 73c3a16dedfe00e2
-  zh: e8d949b479ca3dde
+  en: dd115abe76ecc738
+  zh: 4949f4d372431e96
 /artifork-http-proxy/understand-the-implementation/source-map:
   en: a099f88dd0c7d394
   zh: 7325b7ea973bce13
@@ -39,8 +39,8 @@
   en: e9ad6c2e8ee2fc21
   zh: c10de6995cf594bc
 /artifork-http-proxy/further-exploration:
-  en: 0dd5fcdee64f39f1
-  zh: acc3c6b84021f19e
+  en: fbeec57cb83ad1c7
+  zh: 4bf71491ac6c07b8
 /artifork-http-proxy/model-experience:
   en: e0af6a1073934d5a
   zh: d8bf9c77b54ed5ae
@@ -48,8 +48,8 @@
   en: 7f12ca92e7722f98
   zh: 97fa75de6a3f6a3f
 /artifork-http-proxy/known-limitations-and-deferred-work:
-  en: c19acf259afc1b59
-  zh: ae48892bc1a89233
+  en: dc1fb51db77bc43c
+  zh: 1908440371c6c3b8
 /artifork-http-proxy/known-limitations-and-deferred-work/dev-note:
   en: 8f915ac6f4fc1525
   zh: 29b06e0aae5a30ec

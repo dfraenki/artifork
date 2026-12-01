@@ -6,8 +6,8 @@
   en: c6db6e2344a91be8
   zh: 4febc8331d506a22
 /artifork-tool-subagent:
-  en: e49db94d1483ac13
-  zh: 5bd4d486ae3350f8
+  en: 39cde161d4d54909
+  zh: e848f9a285f02ca2
 /artifork-tool-subagent/summary:
   en: c09d40329253a9d8
   zh: 91c1bbe5557bdda9
@@ -18,17 +18,17 @@
   en: 93f1701f5209ecb5
   zh: 6310fd012400aead
 /artifork-tool-subagent/use-this-package/minimal-configuration:
-  en: 1a23808ca32b8f2d
-  zh: e637a35220da0564
+  en: 9964cce106dd60ce
+  zh: f2ac03f4ddf8e6b3
 /artifork-tool-subagent/use-this-package/managed-delegation:
-  en: bb715d037cde14bd
-  zh: a88e98c07115fbd1
+  en: aa49abf6e3a596ad
+  zh: 1d5349a8f1705b4b
 /artifork-tool-subagent/use-this-package/selecting-a-child-preset:
-  en: e28a206c65151ec0
-  zh: 1372242076549ca4
+  en: 3106176b4cd1a5e8
+  zh: 8de49f590136ed53
 /artifork-tool-subagent/use-this-package/selecting-a-child-llm:
-  en: 5cf892e4acab3f38
-  zh: c282b79620bc3de5
+  en: 7488710a7e98f79c
+  zh: 87b3fa0cae8cc5c0
 /artifork-tool-subagent/understand-the-implementation:
   en: 6ce5f749256a7e6c
   zh: a4f2adb04a70d9cf
@@ -48,8 +48,8 @@
   en: 181b32db8839119a
   zh: a9e8625b236d6fc4
 /artifork-tool-subagent/further-exploration:
-  en: fa3c9a967b636afb
-  zh: a9ce930a9766d5cb
+  en: bcfb35043830d01e
+  zh: e4f35acdef299d39
 /artifork-tool-subagent/model-experience:
   en: 215e7ba838619b7b
   zh: a311da3843709f90
@@ -57,8 +57,8 @@
   en: e4c7376d4f29dbd5
   zh: 6b7a9eaf69c9ea53
 /artifork-tool-subagent/model-experience/tool-schema/what-the-model-sees:
-  en: 2e7844a04f0456ea
-  zh: 7aaaa033b700aa3d
+  en: 905732499b16d519
+  zh: ac9a761beaeb1fa0
 /artifork-tool-subagent/model-experience/tool-schema/token-effect:
   en: c04242443b8fbdb0
   zh: 8779ef72c4eaee35
@@ -81,8 +81,8 @@
   en: cf78b9dd5596495f
   zh: bd44560f8c2435e8
 /artifork-tool-subagent/model-experience/system-prompt/what-the-model-sees:
-  en: 571d1dcec395c549
-  zh: 6e9b6bf1cfa7e915
+  en: 62ac1d9229e56806
+  zh: 2eac4e5ad18edc90
 /artifork-tool-subagent/model-experience/system-prompt/what-the-model-sees/tool-guidance-section:
   en: 82b3cd08b3961c98
   zh: bdc2a34bcea16cac

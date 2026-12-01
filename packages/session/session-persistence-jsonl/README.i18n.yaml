@@ -6,11 +6,11 @@
   en: cc97ed79d262bf09
   zh: 90a141669dc844f3
 /artifork-session-persistence-jsonl:
-  en: 0a691cfb76b32671
-  zh: 7bb1a2d2caca8753
+  en: 5a37b10ee4ec7da4
+  zh: aed66b90c3f36dc8
 /artifork-session-persistence-jsonl/summary:
-  en: 4821bd83813408c7
-  zh: 2e5c721a19f549e7
+  en: dda7d19e983434dd
+  zh: 2395efe855b1f59c
 /artifork-session-persistence-jsonl/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
@@ -21,8 +21,8 @@
   en: 37c10302bbbde268
   zh: 3d5c027bac868efd
 /artifork-session-persistence-jsonl/use-this-package/minimal-configuration:
-  en: b6c2f0f11f2fa9cf
-  zh: 9fac03fcbe5bbad4
+  en: e5c86055f8fd5f3f
+  zh: 2c67d7e92f8ab449
 /artifork-session-persistence-jsonl/use-this-package/on-disk-layout:
   en: e20cf32540d7c785
   zh: 67e182529e9211ca
@@ -30,8 +30,8 @@
   en: 60d1283c07dee8f2
   zh: 7d8d9b93029d5c82
 /artifork-session-persistence-jsonl/use-this-package/reading-the-logs:
-  en: 4cec8a6c9f6e488b
-  zh: 4757440a552db5e3
+  en: 6505dceb0fc4f0be
+  zh: 3088a52273a04f03
 /artifork-session-persistence-jsonl/understand-the-implementation:
   en: a35407bb25671e7e
   zh: 6a00f9510c85adcb
@@ -45,8 +45,8 @@
   en: 2a4fd4bde1da0a1b
   zh: d7a8cbdad7beee09
 /artifork-session-persistence-jsonl/further-exploration:
-  en: 71fbff06a098440a
-  zh: d3c07db42668ea18
+  en: 7e822b7899348dc8
+  zh: 0def58c509601460
 /artifork-session-persistence-jsonl/model-experience:
   en: 215e7ba838619b7b
   zh: a311da3843709f90
@@ -63,8 +63,8 @@
   en: 53ce4da7ce68d21c
   zh: 10f40bc354100f77
 /artifork-session-persistence-jsonl/known-limitations-and-deferred-work:
-  en: c46c91a811abc547
-  zh: 41fb942d4e61e544
+  en: 6f83bc8d46b65afe
+  zh: 6320bced8928c35d
 /artifork-session-persistence-jsonl/known-limitations-and-deferred-work/dev-note:
   en: e67f633dc6fe7773
   zh: 3bb0c20c93f16f98

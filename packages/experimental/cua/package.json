@@ -7,7 +7,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/dfraenki/artifork-harness.git",
     "directory": "packages/experimental/cua"
   },
   "type": "module",
@@ -139,7 +139,7 @@
     "@artifork/client-ui-approval": "workspace:*",
     "@artifork/client-ui-conversation": "workspace:*"
   },
-  "dsh": {
+  "artifork": {
     "client": {
       "inject": [
         "@artifork/api-remotes",

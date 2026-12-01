@@ -3,8 +3,8 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write .agents/notes/implemented/architecture/2026-08-15-client-shells-and-dynamic-packages.md
 /agent-note-client-shell-layering-and-dynamic-package-boundaries:
-  en: c8976de4e5547fdd
-  zh: 3d1bcb3273993af4
+  en: 5b83bccb764cd8b8
+  zh: e7c72836eb59ff34
 /agent-note-client-shell-layering-and-dynamic-package-boundaries/problem:
   en: bd5f38c7aba648dc
   zh: 3c28670556b3b34d
@@ -12,20 +12,20 @@
   en: a15c7c13f167e5ac
   zh: a15c7c13f167e5ac
 /agent-note-client-shell-layering-and-dynamic-package-boundaries/decision/layers-and-build-forms:
-  en: a1750de2d48551af
-  zh: ffea0b75c292f186
+  en: d7d4b9bfc71ac5ee
+  zh: 0e0935c4c2195681
 /agent-note-client-shell-layering-and-dynamic-package-boundaries/decision/shared-module-requests:
-  en: 96661da17622132a
-  zh: dab3424093130c2f
+  en: fc64e415f4f60368
+  zh: ada733e4927f33ed
 /agent-note-client-shell-layering-and-dynamic-package-boundaries/decision/parser-preloading-and-react-handoff:
-  en: 4b503618b271fc28
-  zh: e2148f44efa769d2
+  en: 96ad1140743c5076
+  zh: a855e4f0a628b787
 /agent-note-client-shell-layering-and-dynamic-package-boundaries/decision/dependency-declarations:
-  en: 47c332b836c2933b
-  zh: ed190dbb14b98911
+  en: 6a38109b07734d4a
+  zh: 2debbe8bece38fa3
 /agent-note-client-shell-layering-and-dynamic-package-boundaries/alternatives-considered:
   en: 2257178f8f474757
   zh: 7da85b5899b91520
 /agent-note-client-shell-layering-and-dynamic-package-boundaries/consequences:
-  en: c7653b12059aebd7
-  zh: a79b63f28d18f8c4
+  en: a31f58b7acb1b8f2
+  zh: fb6d524c69464d47

@@ -33,7 +33,7 @@ Open Plugins and enable Artifork software factory in the Official group; shipped
 <details>
 <summary>Maintainer details — click to expand</summary>
 
-The bundle patch inserts one Host row per factory package. Each package registers its tools into the global tool layer, so every preset — standard, ptc, cordis, minimal — receives them without preset edits; switching the bundle registers or removes the tools for live Agents. Role gating is per checkout, not per row: each package's `apply` reads the spawn record and mounts the mother's or the clone's tool set, so one bundle carries both sides. The spawn-side profile preparation writes the clone's profile manifest (`dsh.profile.bundles` = the shipped web template plus this bundle) before the clone's first boot, so `initProfile`'s never-touch rule preserves the selection.
+The bundle patch inserts one Host row per factory package. Each package registers its tools into the global tool layer, so every preset — standard, ptc, cordis, minimal — receives them without preset edits; switching the bundle registers or removes the tools for live Agents. Role gating is per checkout, not per row: each package's `apply` reads the spawn record and mounts the mother's or the clone's tool set, so one bundle carries both sides. The spawn-side profile preparation writes the clone's profile manifest (`artifork.profile.bundles` = the shipped web template plus this bundle) before the clone's first boot, so `initProfile`'s never-touch rule preserves the selection.
 
 </details>
 
@@ -53,4 +53,4 @@ The factory sections add fixed prompt bytes per session while the bundle is enab
 <a id="known-limitations-and-deferred-work"></a>
 
 - The factory packages are experimental; the bundle follows the shipped-optional-bundle policy and stays out of the default product composition.
-- A spawned clone needs its dependencies installed (`pnpm install` inside the clone) before its own `dsh web` can boot; the spawn records the reserved port but does not install.
+- A spawned clone needs its dependencies installed (`pnpm install` inside the clone) before its own `artifork web` can boot; the spawn records the reserved port but does not install.

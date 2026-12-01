@@ -51,7 +51,7 @@ describe('document toolbar', () => {
     if (!supportsText) h.instance.actions.selected(TAB_ID, PLAIN_BODY_ID)
     const view = render(<TextPreview
       {...props}
-      useTabInfo={() => ({ ...info, tab: { ...info.tab, contentId: `dsh-resource://file/session/s-1/${path}` } })}
+      useTabInfo={() => ({ ...info, tab: { ...info.tab, contentId: `artifork-resource://file/session/s-1/${path}` } })}
       useDocumentPreviews={selector => selector(definitions)}
       renderSlot={() => null}
     />)
@@ -233,7 +233,7 @@ describe('document toolbar', () => {
     }
     const base = h.props()
     const info = base.useTabInfo()
-    const address = 'dsh-resource://file/session/s-1/work/photo.png'
+    const address = 'artifork-resource://file/session/s-1/work/photo.png'
     const props: TextPreviewProps = {
       ...base,
       useTabInfo: () => ({ ...info, tab: { ...info.tab, contentId: address, navigation: { ...info.tab.navigation, address } } }),
@@ -258,7 +258,7 @@ describe('document toolbar', () => {
     }
     const base = h.props()
     const info = base.useTabInfo()
-    const address = 'dsh-resource://file/session/s-1/work/logo.svg'
+    const address = 'artifork-resource://file/session/s-1/work/logo.svg'
     const props: TextPreviewProps = {
       ...base,
       useTabInfo: () => ({ ...info, tab: { ...info.tab, contentId: address, navigation: { ...info.tab.navigation, address } } }),
@@ -292,7 +292,7 @@ describe('document toolbar', () => {
     const h = harness()
     const base = h.props()
     const info = base.useTabInfo()
-    const address = 'dsh-resource://file/session/s-1/work/clip.mp4'
+    const address = 'artifork-resource://file/session/s-1/work/clip.mp4'
     const props: TextPreviewProps = {
       ...base,
       useTabInfo: () => ({ ...info, tab: { ...info.tab, contentId: address, navigation: { ...info.tab.navigation, address } } }),
@@ -318,7 +318,7 @@ describe('document toolbar', () => {
     const h = harness({ 1: page(1, ['plain line'], true) })
     const base = h.props()
     const info = base.useTabInfo()
-    const address = 'dsh-resource://file/session/s-1/work/server.log'
+    const address = 'artifork-resource://file/session/s-1/work/server.log'
     const props: TextPreviewProps = {
       ...base,
       useTabInfo: () => ({ ...info, tab: { ...info.tab, contentId: address, navigation: { ...info.tab.navigation, address } } }),

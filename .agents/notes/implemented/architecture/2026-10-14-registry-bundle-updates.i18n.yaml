@@ -3,17 +3,17 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write .agents/notes/implemented/architecture/2026-10-14-registry-bundle-updates.md
 /agent-note-registry-bundle-updates:
-  en: 9b55699b0d5b3c7b
-  zh: 729a564af144048d
+  en: eb8c76d3867ae12b
+  zh: f02243695f064e3b
 /agent-note-registry-bundle-updates/problem:
-  en: 47524f94e08192b5
-  zh: 335104b6fda38f03
+  en: ac0fc44279a918cd
+  zh: 82bfde74df9781b1
 /agent-note-registry-bundle-updates/decision:
-  en: 9201e6cc6cad6b8d
-  zh: be2332897037c43a
+  en: 03910f9565cad900
+  zh: 3f6c0679baddf23d
 /agent-note-registry-bundle-updates/alternatives-considered:
-  en: 299b8e211b9c21bf
-  zh: 72bd106e96b42605
+  en: f8b210932f5b35ed
+  zh: 53d0c5d1dfcccf04
 /agent-note-registry-bundle-updates/consequences:
   en: 57c30a10a233c3e0
   zh: 87cd51e2df8696bd

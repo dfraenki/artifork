@@ -18,15 +18,15 @@ const EXCEL = 'node_modules/@scope/preview/lib/client.excel.js'
 const pdfBytes = encoder.encode('module.exports = "pdf"\n')
 const excelBytes = encoder.encode('module.exports = "excel"\n')
 
-/** One registered archive over `/dsh`, whose loader the caller controls. */
+/** One registered archive over `/artifork`, whose loader the caller controls. */
 function deferred(load: () => Promise<Uint8Array>, files = [
   { path: PDF, size: pdfBytes.length },
   { path: EXCEL, size: excelBytes.length },
 ]): MemoryVfs {
   const vfs = new MemoryVfs()
-  vfs.seedDirectory('/dsh')
-  vfs.seed('/dsh/node_modules/@scope/preview/lib/client.js', 'module.exports = "entry"\n')
-  vfs.deferArchive({ name: 'lazy/abc.tar.gz', root: '/dsh', files, load })
+  vfs.seedDirectory('/artifork')
+  vfs.seed('/artifork/node_modules/@scope/preview/lib/client.js', 'module.exports = "entry"\n')
+  vfs.deferArchive({ name: 'lazy/abc.tar.gz', root: '/artifork', files, load })
   return vfs
 }
 
@@ -36,66 +36,66 @@ describe('registration', () => {
   it('answers existence, stats, and listings before any fetch', () => {
     const load = vi.fn(() => Promise.resolve(archive()))
     const vfs = deferred(load)
-    expect(vfs.existsSync(`/dsh/${PDF}`)).toBe(true)
-    const stats = vfs.statSync(`/dsh/${PDF}`)
+    expect(vfs.existsSync(`/artifork/${PDF}`)).toBe(true)
+    const stats = vfs.statSync(`/artifork/${PDF}`)
     expect(stats.isFile()).toBe(true)
     expect(stats.size).toBe(pdfBytes.length)
-    expect(vfs.readdirSync('/dsh/node_modules/@scope/preview/lib')).toEqual(['client.excel.js', 'client.js', 'client.pdf.js'])
-    expect(vfs.realpathSync(`/dsh/${EXCEL}`)).toBe(`/dsh/${EXCEL}`)
+    expect(vfs.readdirSync('/artifork/node_modules/@scope/preview/lib')).toEqual(['client.excel.js', 'client.js', 'client.pdf.js'])
+    expect(vfs.realpathSync(`/artifork/${EXCEL}`)).toBe(`/artifork/${EXCEL}`)
     expect(load).not.toHaveBeenCalled()
   })
 
   it('refuses synchronous reads and mutations by naming the archive', () => {
     const vfs = deferred(() => Promise.resolve(archive()))
     const refusals = [
-      () => vfs.readFileSync(`/dsh/${PDF}`),
-      () => vfs.openFileSync(`/dsh/${PDF}`),
-      () => { vfs.writeFileSync(`/dsh/${PDF}`, 'x') },
-      () => { vfs.appendFileSync(`/dsh/${PDF}`, 'x') },
-      () => { vfs.truncateSync(`/dsh/${PDF}`) },
-      () => { vfs.chmodSync(`/dsh/${PDF}`, 0o600) },
-      () => { vfs.linkSync(`/dsh/${PDF}`, '/dsh/alias.js') },
-      () => { vfs.renameSync(`/dsh/${PDF}`, '/dsh/moved.js') },
-      () => { vfs.renameSync('/dsh/node_modules/@scope/preview', '/dsh/moved') },
+      () => vfs.readFileSync(`/artifork/${PDF}`),
+      () => vfs.openFileSync(`/artifork/${PDF}`),
+      () => { vfs.writeFileSync(`/artifork/${PDF}`, 'x') },
+      () => { vfs.appendFileSync(`/artifork/${PDF}`, 'x') },
+      () => { vfs.truncateSync(`/artifork/${PDF}`) },
+      () => { vfs.chmodSync(`/artifork/${PDF}`, 0o600) },
+      () => { vfs.linkSync(`/artifork/${PDF}`, '/artifork/alias.js') },
+      () => { vfs.renameSync(`/artifork/${PDF}`, '/artifork/moved.js') },
+      () => { vfs.renameSync('/artifork/node_modules/@scope/preview', '/artifork/moved') },
     ]
     for (const refusal of refusals) {
-      expect(refusal).toThrow(expect.objectContaining({ code: 'ERR_DSH_VFS_DEFERRED' }))
+      expect(refusal).toThrow(expect.objectContaining({ code: 'ERR_ARTIFORK_VFS_DEFERRED' }))
       expect(refusal).toThrow(/lazy archive lazy\/abc\.tar\.gz supplies/)
     }
-    expect(() => { vfs.mkdirSync(`/dsh/${PDF}`) }).toThrow(expect.objectContaining({ code: 'EEXIST' }))
+    expect(() => { vfs.mkdirSync(`/artifork/${PDF}`) }).toThrow(expect.objectContaining({ code: 'EEXIST' }))
   })
 
   it('leaves an empty destination directory in place when a tree with a registered file is refused', () => {
     const vfs = deferred(() => Promise.resolve(archive()))
-    vfs.mkdirSync('/dsh/target')
+    vfs.mkdirSync('/artifork/target')
     const mutations: VfsMutation[] = []
     vfs.subscribe((mutation) => { mutations.push(mutation) })
-    expect(() => { vfs.renameSync('/dsh/node_modules/@scope/preview', '/dsh/target') })
-      .toThrow(expect.objectContaining({ code: 'ERR_DSH_VFS_DEFERRED' }))
-    expect(vfs.statSync('/dsh/target').isDirectory()).toBe(true)
-    expect(vfs.existsSync(`/dsh/${PDF}`)).toBe(true)
+    expect(() => { vfs.renameSync('/artifork/node_modules/@scope/preview', '/artifork/target') })
+      .toThrow(expect.objectContaining({ code: 'ERR_ARTIFORK_VFS_DEFERRED' }))
+    expect(vfs.statSync('/artifork/target').isDirectory()).toBe(true)
+    expect(vfs.existsSync(`/artifork/${PDF}`)).toBe(true)
     expect(mutations).toEqual([])
   })
 
   it('removes a registered file that is unlinked or removed with its directory', async () => {
     const vfs = deferred(() => Promise.resolve(archive()))
-    vfs.unlinkSync(`/dsh/${PDF}`)
-    expect(vfs.existsSync(`/dsh/${PDF}`)).toBe(false)
-    expect(vfs.whenReadable(`/dsh/${PDF}`)).toBeUndefined()
-    await vfs.whenReadable(`/dsh/${EXCEL}`)
-    expect(vfs.existsSync(`/dsh/${PDF}`)).toBe(false)
-    expect(vfs.readFileSync(`/dsh/${EXCEL}`, 'utf8')).toBe('module.exports = "excel"\n')
+    vfs.unlinkSync(`/artifork/${PDF}`)
+    expect(vfs.existsSync(`/artifork/${PDF}`)).toBe(false)
+    expect(vfs.whenReadable(`/artifork/${PDF}`)).toBeUndefined()
+    await vfs.whenReadable(`/artifork/${EXCEL}`)
+    expect(vfs.existsSync(`/artifork/${PDF}`)).toBe(false)
+    expect(vfs.readFileSync(`/artifork/${EXCEL}`, 'utf8')).toBe('module.exports = "excel"\n')
 
     const other = deferred(() => Promise.resolve(archive()))
-    other.rmSync('/dsh/node_modules', { recursive: true })
-    expect(other.existsSync(`/dsh/${EXCEL}`)).toBe(false)
+    other.rmSync('/artifork/node_modules', { recursive: true })
+    expect(other.existsSync(`/artifork/${EXCEL}`)).toBe(false)
   })
 
   it('replaces a registered file that the image or a store seeds again', () => {
     const vfs = deferred(() => Promise.resolve(archive()))
-    vfs.seed(`/dsh/${PDF}`, 'seeded')
-    expect(vfs.readFileSync(`/dsh/${PDF}`, 'utf8')).toBe('seeded')
-    expect(vfs.whenReadable(`/dsh/${PDF}`)).toBeUndefined()
+    vfs.seed(`/artifork/${PDF}`, 'seeded')
+    expect(vfs.readFileSync(`/artifork/${PDF}`, 'utf8')).toBe('seeded')
+    expect(vfs.whenReadable(`/artifork/${PDF}`)).toBeUndefined()
   })
 })
 
@@ -106,18 +106,18 @@ describe('fetch', () => {
     const vfs = deferred(load)
     const mutations: VfsMutation[] = []
     vfs.subscribe((mutation) => { mutations.push(mutation) })
-    const before = (vfs.statSync(`/dsh/${PDF}`, { bigint: true }) as VfsBigIntStats).ino
+    const before = (vfs.statSync(`/artifork/${PDF}`, { bigint: true }) as VfsBigIntStats).ino
     const reads = Promise.all([
-      vfs.promises.readFile(`/dsh/${PDF}`, 'utf8'),
-      vfs.promises.readFile(`/dsh/${EXCEL}`, 'utf8'),
+      vfs.promises.readFile(`/artifork/${PDF}`, 'utf8'),
+      vfs.promises.readFile(`/artifork/${EXCEL}`, 'utf8'),
     ])
     expect(load).toHaveBeenCalledTimes(1)
     resolve?.(archive())
     expect(await reads).toEqual(['module.exports = "pdf"\n', 'module.exports = "excel"\n'])
     expect(load).toHaveBeenCalledTimes(1)
-    expect((vfs.statSync(`/dsh/${PDF}`, { bigint: true }) as VfsBigIntStats).ino).toBe(before)
-    expect(vfs.readFileSync(`/dsh/${PDF}`, 'utf8')).toBe('module.exports = "pdf"\n')
-    expect(vfs.whenReadable(`/dsh/${PDF}`)).toBeUndefined()
+    expect((vfs.statSync(`/artifork/${PDF}`, { bigint: true }) as VfsBigIntStats).ino).toBe(before)
+    expect(vfs.readFileSync(`/artifork/${PDF}`, 'utf8')).toBe('module.exports = "pdf"\n')
+    expect(vfs.whenReadable(`/artifork/${PDF}`)).toBeUndefined()
     // Arrival is hydration, not a runtime write.
     expect(mutations).toEqual([])
   })
@@ -127,12 +127,12 @@ describe('fetch', () => {
       .mockRejectedValueOnce(new Error('offline'))
       .mockResolvedValueOnce(archive())
     const vfs = deferred(load)
-    const failure: unknown = await vfs.promises.readFile(`/dsh/${PDF}`).then(() => undefined, (error: unknown) => error)
+    const failure: unknown = await vfs.promises.readFile(`/artifork/${PDF}`).then(() => undefined, (error: unknown) => error)
     expect(failure).toBeInstanceOf(Error)
     expect((failure as Error).message).toBe('webworker vfs: lazy archive lazy/abc.tar.gz could not be fetched')
     expect(((failure as Error).cause as Error).message).toBe('offline')
-    expect(vfs.existsSync(`/dsh/${PDF}`)).toBe(true)
-    expect(await vfs.promises.readFile(`/dsh/${PDF}`, 'utf8')).toBe('module.exports = "pdf"\n')
+    expect(vfs.existsSync(`/artifork/${PDF}`)).toBe(true)
+    expect(await vfs.promises.readFile(`/artifork/${PDF}`, 'utf8')).toBe('module.exports = "pdf"\n')
     expect(load).toHaveBeenCalledTimes(2)
   })
 
@@ -142,24 +142,24 @@ describe('fetch', () => {
     ['a missing registered file', () => packTar({ [PDF]: pdfBytes }), /lacks registered file/],
   ])('refuses an archive with %s and leaves its files registered', async (_label, contents, message) => {
     const vfs = deferred(() => Promise.resolve(contents()))
-    await expect(vfs.promises.readFile(`/dsh/${PDF}`)).rejects.toThrow(message)
-    expect(() => vfs.readFileSync(`/dsh/${PDF}`)).toThrow(expect.objectContaining({ code: 'ERR_DSH_VFS_DEFERRED' }))
+    await expect(vfs.promises.readFile(`/artifork/${PDF}`)).rejects.toThrow(message)
+    expect(() => vfs.readFileSync(`/artifork/${PDF}`)).toThrow(expect.objectContaining({ code: 'ERR_ARTIFORK_VFS_DEFERRED' }))
   })
 
   it('opens a promise handle only after the archive arrived', async () => {
     const vfs = deferred(() => Promise.resolve(archive()))
-    const handle = await vfs.promises.open(`/dsh/${PDF}`)
+    const handle = await vfs.promises.open(`/artifork/${PDF}`)
     expect(await handle.readFile('utf8')).toBe('module.exports = "pdf"\n')
     await handle.close()
   })
 
   it('refuses to register a file twice or over an existing file', () => {
     const vfs = deferred(() => Promise.resolve(archive()))
-    expect(() => { vfs.deferArchive({ name: 'lazy/other.tar.gz', root: '/dsh', files: [{ path: PDF, size: 1 }], load: () => Promise.resolve(archive()) }) })
+    expect(() => { vfs.deferArchive({ name: 'lazy/other.tar.gz', root: '/artifork', files: [{ path: PDF, size: 1 }], load: () => Promise.resolve(archive()) }) })
       .toThrow(/already registered/)
     expect(() => {
       vfs.deferArchive({
-        name: 'lazy/other.tar.gz', root: '/dsh', files: [{ path: 'node_modules/@scope/preview/lib/client.js', size: 1 }],
+        name: 'lazy/other.tar.gz', root: '/artifork', files: [{ path: 'node_modules/@scope/preview/lib/client.js', size: 1 }],
         load: () => Promise.resolve(archive()),
       })
     }).toThrow(/already registered/)
@@ -170,25 +170,25 @@ describe('node:fs bridge', () => {
   it('serves asynchronous faces after the fetch and refuses synchronous ones before it', async () => {
     const vfs = deferred(() => Promise.resolve(archive()))
     setActiveVfs(vfs)
-    expect(() => fs.readFileSync(`/dsh/${PDF}`)).toThrow(expect.objectContaining({ code: 'ERR_DSH_VFS_DEFERRED' }))
-    expect(fs.existsSync(`/dsh/${PDF}`)).toBe(true)
-    expect(await fsp.readFile(`/dsh/${PDF}`, 'utf8')).toBe('module.exports = "pdf"\n')
+    expect(() => fs.readFileSync(`/artifork/${PDF}`)).toThrow(expect.objectContaining({ code: 'ERR_ARTIFORK_VFS_DEFERRED' }))
+    expect(fs.existsSync(`/artifork/${PDF}`)).toBe(true)
+    expect(await fsp.readFile(`/artifork/${PDF}`, 'utf8')).toBe('module.exports = "pdf"\n')
 
     const streamed: Buffer[] = []
-    for await (const chunk of fs.createReadStream(`/dsh/${EXCEL}`)) streamed.push(chunk as Buffer)
+    for await (const chunk of fs.createReadStream(`/artifork/${EXCEL}`)) streamed.push(chunk as Buffer)
     expect(Buffer.concat(streamed).toString('utf8')).toBe('module.exports = "excel"\n')
   })
 
   it('opens handles and copies trees whose files are still registered', async () => {
     const vfs = deferred(() => Promise.resolve(archive()))
     setActiveVfs(vfs)
-    const handle = await fsp.open(`/dsh/${PDF}`)
+    const handle = await fsp.open(`/artifork/${PDF}`)
     expect(await handle.readFile('utf8')).toBe('module.exports = "pdf"\n')
     await handle.close()
 
     const copied = deferred(() => Promise.resolve(archive()))
     setActiveVfs(copied)
-    await fsp.cp('/dsh/node_modules/@scope/preview', '/dsh/copy')
-    expect(fs.readFileSync('/dsh/copy/lib/client.excel.js', 'utf8')).toBe('module.exports = "excel"\n')
+    await fsp.cp('/artifork/node_modules/@scope/preview', '/artifork/copy')
+    expect(fs.readFileSync('/artifork/copy/lib/client.excel.js', 'utf8')).toBe('module.exports = "excel"\n')
   })
 })

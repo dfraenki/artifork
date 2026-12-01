@@ -6,11 +6,11 @@
   en: 1a8099ab9b557ff7
   zh: 7054b2eab0e1fda8
 /artifork-lsp:
-  en: b4ec90cec99968c0
-  zh: e1a6055f41eb05eb
+  en: 2fcb957b3c9f05b4
+  zh: 6accf2c7f1b6d6c1
 /artifork-lsp/summary:
-  en: bc28d928b7c91cdd
-  zh: cef56a54a4c37fb7
+  en: bfdac7d00adbf01f
+  zh: 3cc7fe817093fd77
 /artifork-lsp/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
@@ -21,8 +21,8 @@
   en: 104953d3732e7d81
   zh: 54acd5d4742bd728
 /artifork-lsp/use-this-package/composing-a-navigation-stack:
-  en: 64b371f995cde1fa
-  zh: 7193378b7500fbc3
+  en: b1d798a8cd80e454
+  zh: 19da825886dfab5d
 /artifork-lsp/use-this-package/the-four-operations:
   en: 201a9b2f8dfb13eb
   zh: c9041adde15602c1
@@ -33,8 +33,8 @@
   en: 1e0acac55fc6c314
   zh: fe4ebe8a86dc480f
 /artifork-lsp/understand-the-implementation/design-philosophy:
-  en: cde960c2cecb7265
-  zh: b6b2b355a68bf2e7
+  en: 1c04d900e35ba151
+  zh: eea2d9725761ce28
 /artifork-lsp/understand-the-implementation/source-map:
   en: 052a99d148619000
   zh: 76624984e9bdbdd2
@@ -42,14 +42,14 @@
   en: 549e97f436b1570c
   zh: df0436c58dd31175
 /artifork-lsp/further-exploration:
-  en: 68ddb41fb1af51fb
-  zh: 6a68fc24a6a06d0c
+  en: ec29aef416cb6786
+  zh: 1ab3ebaba749a3c7
 /artifork-lsp/model-experience:
-  en: c3bcb4f1107907d4
-  zh: 961e245182fac6d7
+  en: 0d52fa1f49b3b77f
+  zh: b6ad294ede87ec42
 /artifork-lsp/model-experience/kv-cache-effect:
-  en: 64354484a5367fbc
-  zh: aec3e5c7933389b6
+  en: 33094ce12b4a894f
+  zh: 7eb1affaeb87bf1e
 /artifork-lsp/known-limitations-and-deferred-work:
   en: e7ba99257e4da9e6
   zh: e384e82d4c707af1

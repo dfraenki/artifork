@@ -3,17 +3,17 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write .agents/notes/rejected/architecture/2026-06-16-typed-event-schemas.md
 /agent-note-runtime-schemas-for-the-event-vocabulary-zod-vs-the-merge-extensible-map-pattern:
-  en: 63685a0c0afc3f07
-  zh: 8f7e06562771ee1d
+  en: ec8ba621ad67743d
+  zh: 074a900c55869ab8
 /agent-note-runtime-schemas-for-the-event-vocabulary-zod-vs-the-merge-extensible-map-pattern/problem:
-  en: 8b2780f7c75a81a9
-  zh: 62525da8b9750f84
+  en: 411c509eb2794a74
+  zh: dcf5d00b3502f781
 /agent-note-runtime-schemas-for-the-event-vocabulary-zod-vs-the-merge-extensible-map-pattern/why-this-is-not-a-persistence-change:
-  en: 42d48e48d694d3de
-  zh: f556f4624b55a480
+  en: 0341a4efad41c19b
+  zh: 00f78b8a000477e1
 /agent-note-runtime-schemas-for-the-event-vocabulary-zod-vs-the-merge-extensible-map-pattern/blast-radius-measured:
-  en: ec70e76b82ba21b5
-  zh: 25fb4a60f8da5cb5
+  en: 1c5d208de0af4696
+  zh: c942e12a22edb29d
 /agent-note-runtime-schemas-for-the-event-vocabulary-zod-vs-the-merge-extensible-map-pattern/alternatives-considered:
   en: 6119e2aff3b6be5a
   zh: 76136ef5249c23eb

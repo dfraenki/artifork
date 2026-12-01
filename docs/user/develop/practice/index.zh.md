@@ -12,13 +12,13 @@
 
 以 Bash 执行能力为例：
 
-- **Service Definition** (`dsh-shell`)：定义 Cordis 服务以及 Bash 请求和结果类型
-- **Service Provider** (`dsh-bash-local`)：在本地计算机上执行命令
-- **Consumer** (`dsh-tool-bash`)：将该能力公开为模型可调用的工具
+- **Service Definition** (`artifork-shell`)：定义 Cordis 服务以及 Bash 请求和结果类型
+- **Service Provider** (`artifork-bash-local`)：在本地计算机上执行命令
+- **Consumer** (`artifork-tool-bash`)：将该能力公开为模型可调用的工具
 
 ```
 ┌─────────────┐     ┌──────────────────┐     ┌──────────────┐
-│  dsh-shell   │────▶│  dsh-bash-local  │     │ dsh-tool-bash│
+│  artifork-shell   │────▶│  artifork-bash-local  │     │ artifork-tool-bash│
 │(definition) │     │    (provider)     │     │(consumer/tool)│
 └─────────────┘     └──────────────────┘     └──────────────┘
        ▲                                            │

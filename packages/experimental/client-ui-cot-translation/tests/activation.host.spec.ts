@@ -29,7 +29,7 @@ afterEach(async () => {
 })
 
 async function fixture(origin?: 'subagent') {
-  const root = await mkdtemp(join(tmpdir(), 'dsh-cot-activation-'))
+  const root = await mkdtemp(join(tmpdir(), 'artifork-cot-activation-'))
   cleanups.push(async () => { await rm(root, { recursive: true, force: true }) })
   const requests: string[] = []
   const server = createServer((request, response) => {

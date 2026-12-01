@@ -6,11 +6,11 @@
   en: f7e65364dfe462b8
   zh: 20d2b8f84f10f681
 /artifork-sdk-protocol:
-  en: 8e3104bd357674f0
-  zh: edf99050d35108d7
+  en: fd54f37ccbcd31c6
+  zh: f711be0587e829a9
 /artifork-sdk-protocol/summary:
-  en: 8813bd2a0bf7a55a
-  zh: 07d880c01d13f904
+  en: 573aa098f65735de
+  zh: 4036b423f86f882c
 /artifork-sdk-protocol/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
@@ -21,14 +21,14 @@
   en: be53c71505c0d1b4
   zh: 6210dee577715539
 /artifork-sdk-protocol/use-this-package/the-sdk-methods:
-  en: 5f739d9a99c579d7
-  zh: 1f58e9123396f68a
+  en: 259bb3b25871ead4
+  zh: 498a07dab4979c3d
 /artifork-sdk-protocol/use-this-package/native-user-questions:
   en: 65ea66231b17b6cf
   zh: 8e1c57d0c27f842f
 /artifork-sdk-protocol/use-this-package/payload-semantics:
-  en: 3cf5d4ffbaf37f69
-  zh: 23c4450e31c91d67
+  en: 07d4f966dca71f3a
+  zh: 2f2d0ab9c535afbc
 /artifork-sdk-protocol/understand-the-implementation:
   en: a11b136d8296deda
   zh: 85081da5be53c9e1
@@ -42,8 +42,8 @@
   en: eaf7d095810481c8
   zh: 92767f908500be5e
 /artifork-sdk-protocol/further-exploration:
-  en: f8c31cd1ed16a4a5
-  zh: 1669ef35992231a5
+  en: 050c0dfc05a38403
+  zh: 60b45b3a84f17545
 /artifork-sdk-protocol/model-experience:
   en: 1c3205c59385b059
   zh: 9198a341567beca0
@@ -51,8 +51,8 @@
   en: ca75c51c89c2c9b0
   zh: 696d26adaf4eda6d
 /artifork-sdk-protocol/known-limitations-and-deferred-work:
-  en: 7146ace77de7e19c
-  zh: 5eb747177357bb54
+  en: 1f044b72625c9f61
+  zh: 364e36aecf13a27c
 /artifork-sdk-protocol/known-limitations-and-deferred-work/dev-note:
   en: 951fa06249790ac1
   zh: da66e7f53df3ab00

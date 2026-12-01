@@ -9,7 +9,7 @@ English | [中文](guide.zh.md)
 
 ## Change
 
-`viewProfilePackage(dir, spec, options)` from `@artifork/plugin-manager/operations` used to print a fixed field list: `name`, `version`, `description`, and `dsh`. `PackageViewOptions` now requires `fields`, the manifest or registry fields `pnpm view` prints, so the same lookup reads version lists and per-version peers. Code that calls `viewProfilePackage` directly no longer type-checks without `fields`, and a JavaScript caller that omits it runs `pnpm view` with no fields.
+`viewProfilePackage(dir, spec, options)` from `@artifork/plugin-manager/operations` used to print a fixed field list: `name`, `version`, `description`, and `artifork`. `PackageViewOptions` now requires `fields`, the manifest or registry fields `pnpm view` prints, so the same lookup reads version lists and per-version peers. Code that calls `viewProfilePackage` directly no longer type-checks without `fields`, and a JavaScript caller that omits it runs `pnpm view` with no fields.
 
 ## Migration
 
@@ -19,7 +19,7 @@ English | [中文](guide.zh.md)
    import { viewProfilePackage } from '@artifork/plugin-manager/operations'
 
    declare const dir: string, spec: string, timeoutMs: number
-   await viewProfilePackage(dir, spec, { fields: ['name', 'version', 'description', 'dsh'], timeoutMs })
+   await viewProfilePackage(dir, spec, { fields: ['name', 'version', 'description', 'artifork'], timeoutMs })
    ```
 
 2. Run your type checker; a missing `fields` property is reported at each call.

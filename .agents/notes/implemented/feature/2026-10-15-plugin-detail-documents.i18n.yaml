@@ -3,14 +3,14 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write .agents/notes/implemented/feature/2026-10-15-plugin-detail-documents.md
 /agent-note-plugin-detail-documents:
-  en: 2cca350bb3d00987
-  zh: 02689ad1893d30fe
+  en: 67b3a375e6dde46f
+  zh: afd62ab2320b6803
 /agent-note-plugin-detail-documents/problem:
-  en: 018296714f6bba40
-  zh: 5926db9dca265dd7
+  en: ebcfe36de06c37b5
+  zh: e77c4b6378e3b67a
 /agent-note-plugin-detail-documents/decision:
-  en: 638ccade77cb14db
-  zh: c70a83e2ed0e72f7
+  en: fb9f4057743f599c
+  zh: d404a647c4d70ab9
 /agent-note-plugin-detail-documents/alternatives-considered:
   en: 791b7839125f9f99
   zh: f75e3abeb9777494

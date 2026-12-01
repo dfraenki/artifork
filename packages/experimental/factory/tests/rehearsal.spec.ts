@@ -18,7 +18,7 @@ import {
 let workspace: string
 
 beforeAll(async () => {
-  workspace = await mkdtemp(join(tmpdir(), 'dsh-rehearsal-'))
+  workspace = await mkdtemp(join(tmpdir(), 'artifork-rehearsal-'))
 })
 
 afterAll(async () => {
@@ -38,7 +38,7 @@ describe('isValidTopic', () => {
 
 describe('isValidSkillName', () => {
   it('accepts kebab slugs up to 60 characters and rejects the rest', () => {
-    expect(isValidSkillName('dsh-rehearsed-engine')).toBe(true)
+    expect(isValidSkillName('artifork-rehearsed-engine')).toBe(true)
     expect(isValidSkillName('')).toBe(false)
     expect(isValidSkillName('With Spaces')).toBe(false)
     expect(isValidSkillName('a'.repeat(61))).toBe(false)
@@ -146,7 +146,7 @@ describe('distillRehearsal', () => {
   it('validates topic, name, description, and body', async () => {
     const repo = join(workspace, 'distill-validate')
     await mkdir(repo, { recursive: true })
-    const options = { repositoryPath: repo, topic: 'engine', name: 'dsh-engine', description: 'd', body: 'b' }
+    const options = { repositoryPath: repo, topic: 'engine', name: 'artifork-engine', description: 'd', body: 'b' }
     await expect(distillRehearsal({ ...options, topic: 'Bad' })).rejects.toThrow('lowercase kebab slug')
     await expect(distillRehearsal({ ...options, name: 'Bad Name' })).rejects.toThrow('skill name must be')
     await expect(distillRehearsal({ ...options, description: '   ' })).rejects.toThrow('non-empty one-line summary')
@@ -157,7 +157,7 @@ describe('distillRehearsal', () => {
     const repo = join(workspace, 'distill-red')
     await mkdir(repo, { recursive: true })
     await runRehearsalAttempt({ repositoryPath: repo, topic: 'engine', approach: 'a', hypothesis: 'h', gates: ['false'] })
-    await expect(distillRehearsal({ repositoryPath: repo, topic: 'engine', name: 'dsh-engine', description: 'd', body: 'b' }))
+    await expect(distillRehearsal({ repositoryPath: repo, topic: 'engine', name: 'artifork-engine', description: 'd', body: 'b' }))
       .rejects.toThrow('no green rehearsal attempt')
   })
 
@@ -170,7 +170,7 @@ describe('distillRehearsal', () => {
     await writeFile(join(skillsDir, 'engine.md'), 'earlier candidate')
     await chmod(skillsDir, 0o000)
     try {
-      await expect(distillRehearsal({ repositoryPath: repo, topic: 'engine', name: 'dsh-engine', description: 'd', body: 'b' }))
+      await expect(distillRehearsal({ repositoryPath: repo, topic: 'engine', name: 'artifork-engine', description: 'd', body: 'b' }))
         .rejects.toThrow()
     } finally {
       await chmod(skillsDir, 0o755)
@@ -181,7 +181,7 @@ describe('distillRehearsal', () => {
     const repo = join(workspace, 'distill-multiline')
     await mkdir(repo, { recursive: true })
     await runRehearsalAttempt({ repositoryPath: repo, topic: 'engine', approach: 'a', hypothesis: 'h', gates: ['true'] })
-    await distillRehearsal({ repositoryPath: repo, topic: 'engine', name: 'dsh-engine', description: 'line one\nline two', body: 'b' })
+    await distillRehearsal({ repositoryPath: repo, topic: 'engine', name: 'artifork-engine', description: 'line one\nline two', body: 'b' })
     const skill = await readFile(join(repo, '.rehearsal-home', 'skills', 'engine.md'), 'utf8')
     expect(skill).toContain('description: line one line two')
   })

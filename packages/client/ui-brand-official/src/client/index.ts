@@ -1,4 +1,4 @@
-/** Official DeepSeek Harness occupants for the generic browser-brand slots. */
+/** Official Artifork occupants for the generic browser-brand slots. */
 import type { Context as ClientContext } from '@artifork/cordis'
 import type {} from '@artifork/client-ui-renderer/client'
 import type {} from '@artifork/client-ui-sidebar/client'
@@ -14,7 +14,7 @@ export const inject = ['slots']
  * @param ctx - Client root context.
  */
 export function apply(ctx: ClientContext): void {
-  if (process.env.DSH_CLIENT_BUILD_PROFILE !== 'official') return
+  if (process.env.ARTIFORK_CLIENT_BUILD_PROFILE !== 'official') return
   ctx.slots.inject('sidebar.brand.mark', () =>
     ctx.slots.inject('sidebar.brand.name', function* () {
       yield ctx.slots.register({ name: 'sidebar.brand.mark' }, OfficialBrandMark)

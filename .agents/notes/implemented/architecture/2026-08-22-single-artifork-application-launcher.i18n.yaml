@@ -1,0 +1,40 @@
+# Bilingual-pair consistency record for 2026-08-22-single-artifork-application-launcher.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write .agents/notes/implemented/architecture/2026-08-22-single-artifork-application-launcher.md
+/agent-note-one-artifork-launcher-for-application-profiles:
+  en: 93293f363249f96c
+  zh: 7e1e8c590f07f4a4
+/agent-note-one-artifork-launcher-for-application-profiles/problem:
+  en: 16a5eb307af09241
+  zh: 3f7a06eb71d040b7
+/agent-note-one-artifork-launcher-for-application-profiles/decision:
+  en: a15c7c13f167e5ac
+  zh: a15c7c13f167e5ac
+/agent-note-one-artifork-launcher-for-application-profiles/decision/launch-scope:
+  en: 82427a53b952cb6b
+  zh: 2dcfac40d6292248
+/agent-note-one-artifork-launcher-for-application-profiles/decision/profile-applications:
+  en: 6cdd003b4843f64e
+  zh: 6dc683e694df5a88
+/agent-note-one-artifork-launcher-for-application-profiles/decision/typescript-sdk-customization:
+  en: 96cbd3cc2ecc5093
+  zh: c5a19fe1d12597ff
+/agent-note-one-artifork-launcher-for-application-profiles/decision/python-runtime:
+  en: a4f6e67c94018b8f
+  zh: f7db396e9a3bda3a
+/agent-note-one-artifork-launcher-for-application-profiles/decision/enforcement:
+  en: 85c0d7dfbba89cba
+  zh: 51e48e08c5ab9845
+/agent-note-one-artifork-launcher-for-application-profiles/existing-decisions-and-supersession:
+  en: 4033ed2b6c477414
+  zh: a1ff7f361da8e69e
+/agent-note-one-artifork-launcher-for-application-profiles/alternatives-considered:
+  en: 516daf8f50ad963f
+  zh: 4b1b1cbd60bf32b8
+/agent-note-one-artifork-launcher-for-application-profiles/verification:
+  en: 5fddf95b30322cdc
+  zh: 56307e94fdf50cfd
+/agent-note-one-artifork-launcher-for-application-profiles/consequences:
+  en: 6324a5acd77132f6
+  zh: 5836772f14c1a44c

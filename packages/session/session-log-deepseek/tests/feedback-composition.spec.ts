@@ -35,8 +35,8 @@ afterEach(async () => {
 async function boot(
   sessionLog: { enabled: boolean; maxBytes?: number }, mock: MockLlmServerOptions,
 ): Promise<{ ctx: Context; server: MockLlmServer }> {
-  root = await mkdtemp(join(tmpdir(), 'dsh-feedback-upload-'))
-  vi.stubEnv('DSH_HOME', root)
+  root = await mkdtemp(join(tmpdir(), 'artifork-feedback-upload-'))
+  vi.stubEnv('ARTIFORK_HOME', root)
   vi.stubEnv('DEEPSEEK_API_KEY', 'feedback-test-key')
   server = await startMockLlmServer(mock)
   const modules = new Map<string, unknown>([
@@ -104,8 +104,8 @@ it('uploads freeform feedback and message put/edit/delete through the unchanged 
     expect(await request()).toMatchObject({ type: 'finish', reason: { kind: 'error' } })
     expect(SessionLogDeepSeek.acceptedThrough(session)).toBe(-1)
     expect(await request()).toMatchObject({ type: 'finish', reason: { kind: 'stop' } })
-    const first = (server.requests[0]!.body as { dsh_session_log: DeepSeekSessionLogExtension }).dsh_session_log
-    const retry = (server.requests[1]!.body as { dsh_session_log: DeepSeekSessionLogExtension }).dsh_session_log
+    const first = (server.requests[0]!.body as { artifork_session_log: DeepSeekSessionLogExtension }).artifork_session_log
+    const retry = (server.requests[1]!.body as { artifork_session_log: DeepSeekSessionLogExtension }).artifork_session_log
     expect(retry).toEqual(first)
     expect(first.events).toEqual(initialPrefix)
     expect(first.events.slice(-2)).toMatchObject([
@@ -123,7 +123,7 @@ it('uploads freeform feedback and message put/edit/delete through the unchanged 
       sessionId: session.id, messageId: assistant.id, ifVersion: edited.value.version,
     })).toEqual({ ok: true, value: { absent: true } })
     expect(await request()).toMatchObject({ type: 'finish', reason: { kind: 'stop' } })
-    const suffix = (server.requests[2]!.body as { dsh_session_log: DeepSeekSessionLogExtension }).dsh_session_log
+    const suffix = (server.requests[2]!.body as { artifork_session_log: DeepSeekSessionLogExtension }).artifork_session_log
     expect(suffix.afterSeq).toBe(first.throughSeq)
     expect(suffix.events).toMatchObject([
       { type: 'session-log-deepseek/delivery-accepted' },
@@ -136,7 +136,7 @@ it('uploads freeform feedback and message put/edit/delete through the unchanged 
     expect(await ctx.messageFeedback.list({ sessionId: session.id })).toEqual({ ok: true, value: { items: [] } })
     for (const wire of server.requests) {
       expect(wire.path).toBe('/v1/messages')
-      expect(wire.body).not.toHaveProperty('dsh_feedback')
+      expect(wire.body).not.toHaveProperty('artifork_feedback')
       expect(wire.body).toMatchObject({ model: 'deepseek-v4-flash', messages: [
         { role: 'user', content: [{ type: 'text', text: 'Question' }] },
         { role: 'assistant', content: [{ type: 'text', text: 'Answer' }] },
@@ -166,7 +166,7 @@ it('drains a Session log above the configured maxBytes across consecutive routed
       for await (const chunk of ctx.llm.stream({ provider: 'deepseek-official', model: 'deepseek-v4-flash', sessionId: session.id, messages: session.deriveMessages() })) chunks.push(chunk)
       expect(chunks.at(-1)).toMatchObject({ type: 'finish', reason: { kind: 'stop' } })
     }
-    const uploads = server.requests.map(request => (request.body as { dsh_session_log: DeepSeekSessionLogExtension }).dsh_session_log)
+    const uploads = server.requests.map(request => (request.body as { artifork_session_log: DeepSeekSessionLogExtension }).artifork_session_log)
     expect(uploads.length).toBeGreaterThan(1)
     expect(uploads.map(upload => upload.afterSeq)).toEqual([-1, ...uploads.slice(0, -1).map(upload => upload.throughSeq)])
     for (const upload of uploads) expect(Buffer.byteLength(JSON.stringify(upload))).toBeLessThanOrEqual(maxBytes)
@@ -196,13 +196,13 @@ it('changes API log upload on the next request without replacing the plugin fibe
   expect(entry.fiber === fiber).toBe(true)
   recordFeedback(session, { text: 'Recorded while API upload is off' })
   await request()
-  expect(server.requests[1]!.body).not.toHaveProperty('dsh_session_log')
+  expect(server.requests[1]!.body).not.toHaveProperty('artifork_session_log')
   expect(SessionLogDeepSeek.acceptedThrough(session)).toBe(accepted)
   await entry.update({ config: { enabled: true } })
   await ctx.loader.await()
   expect(entry.fiber === fiber).toBe(true)
   await request()
-  const resumed = (server.requests[2]!.body as { dsh_session_log: DeepSeekSessionLogExtension }).dsh_session_log
+  const resumed = (server.requests[2]!.body as { artifork_session_log: DeepSeekSessionLogExtension }).artifork_session_log
   expect(resumed.afterSeq).toBe(accepted)
   expect(resumed.events.some(event => event.type === 'feedback/record')).toBe(true)
 })

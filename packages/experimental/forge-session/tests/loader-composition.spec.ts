@@ -147,7 +147,7 @@ afterEach(async () => {
 const suite = process.platform === 'win32' ? describe.skip : describe
 
 async function load() {
-  root = await realpath(await mkdtemp(join(tmpdir(), 'dsh-forge-session-loader-')))
+  root = await realpath(await mkdtemp(join(tmpdir(), 'artifork-forge-session-loader-')))
   const bin = join(root, 'bin')
   await mkdir(bin)
   await writeFile(join(root, 'fake-gh.mjs'), FAKE_GH)
@@ -177,7 +177,7 @@ async function load() {
   ])
   const configs: Record<string, readonly string[]> = {
     '@artifork/agent-loop': ['agents: []'],
-    '@artifork/shell-env': [`dshHome: ${JSON.stringify(join(root, 'dsh-home'))}`],
+    '@artifork/shell-env': [`artiforkHome: ${JSON.stringify(join(root, 'artifork-home'))}`],
     '@artifork/bash-local': ['timeoutMs: 20000'],
     '@artifork/experimental-forge': ['activeIntervalMs: 600000', 'idleIntervalMs: 600000'],
     '@artifork/experimental-forge-github': [`ghCommand: ${JSON.stringify(join(bin, 'gh'))}`],

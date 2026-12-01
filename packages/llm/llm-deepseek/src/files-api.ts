@@ -1,4 +1,4 @@
-/** DeepSeek Files API transport. @module dsh-llm-deepseek/files-api */
+/** DeepSeek Files API transport. @module artifork-llm-deepseek/files-api */
 
 import { attributionHeaders, LlmError } from '@artifork/llm'
 import type { ImageMediaType } from '@artifork/attachment'

@@ -55,7 +55,7 @@ try {
   assert.equal(await completed(ordinary), 'ordinary')
   assert.equal(ordinary.collected.stderr?.readFrom(0).text, 'diagnostic')
   checks.push('managed-process-output')
-  if (process.env.DSH_VERIFY_NO_NODE === '1') {
+  if (process.env.ARTIFORK_VERIFY_NO_NODE === '1') {
     assert.equal(await completed(ctx.subprocess.spawn({ ...options, argv: ['/bin/sh', '-c', 'set -e; if command -v node; then exit 90; fi; test ! -e /usr/bin/node; test ! -e /usr/local/bin/node; printf no-node'] })), 'no-node')
     checks.push('target-has-no-node')
   }
@@ -113,7 +113,7 @@ try {
   checks.push('embedded-ptc-and-deadline')
 
   if (sandbox === 'required') {
-    const runner = process.env.DSH_EXPECT_SANDBOX_RUNNER
+    const runner = process.env.ARTIFORK_EXPECT_SANDBOX_RUNNER
     if (runner !== undefined) {
       const invocation = await ctx.sandbox.confine(['/bin/sh', '-c', 'true'], { mode: 'read-only', workspaceRoot: root })
       assert.equal(basename(invocation.argv[0]!), runner)

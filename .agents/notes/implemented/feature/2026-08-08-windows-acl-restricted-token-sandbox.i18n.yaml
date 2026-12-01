@@ -3,14 +3,14 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write .agents/notes/implemented/feature/2026-08-08-windows-acl-restricted-token-sandbox.md
 /agent-note-windows-sandbox-rung-raw-acl-restricted-tokens-over-mxc-and-appcontainer:
-  en: cfc871213b6d8360
-  zh: 18ff96c2272fee09
+  en: b8568ec7ef1e2a3c
+  zh: c482ab3c860fc81a
 /agent-note-windows-sandbox-rung-raw-acl-restricted-tokens-over-mxc-and-appcontainer/problem:
   en: f62d87b7623a9904
   zh: 48bbb7c35298f96c
 /agent-note-windows-sandbox-rung-raw-acl-restricted-tokens-over-mxc-and-appcontainer/decision:
-  en: 6cec7488caf51884
-  zh: c96252fd077c852e
+  en: c709d987478d8c0d
+  zh: 0976f37443324eee
 /agent-note-windows-sandbox-rung-raw-acl-restricted-tokens-over-mxc-and-appcontainer/acl-diagnosis-and-recovery:
   en: a5bcdf2a6133abfe
   zh: 477d4915d61945e3
@@ -30,14 +30,14 @@
   en: e2c573d90c4ddeb9
   zh: f0259213e1321722
 /agent-note-windows-sandbox-rung-raw-acl-restricted-tokens-over-mxc-and-appcontainer/consequences:
-  en: dd43744417f207a5
-  zh: d7b4fee1e2d87b60
+  en: 2ee97a5834cedc8d
+  zh: ed7b7836bf15723d
 /agent-note-windows-sandbox-rung-raw-acl-restricted-tokens-over-mxc-and-appcontainer/testing:
   en: b223cb2cf13193c9
   zh: 61ddd0a0b99f8f56
 /agent-note-windows-sandbox-rung-raw-acl-restricted-tokens-over-mxc-and-appcontainer/related:
-  en: dd16f0c5815df991
-  zh: df3c1cf511ee52bf
+  en: c7c746e8449d5bd9
+  zh: 34f14da62a88d60d
 /agent-note-windows-sandbox-rung-raw-acl-restricted-tokens-over-mxc-and-appcontainer/follow-up-2026-10-26-lua-token-is-dropped:
   en: 5262178f0035b215
   zh: 10505c394ea33ee3

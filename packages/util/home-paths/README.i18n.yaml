@@ -3,14 +3,14 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write packages/util/home-paths/README.md
 /:
-  en: 412be6dc9650b620
-  zh: 2a8c5a9f8567823e
+  en: f4814bda22a53c01
+  zh: 2e2354050b178a77
 /artifork-home-paths:
-  en: 402fb820b471999c
-  zh: 83dd2541cf4cfda2
+  en: 6dc869824ca12b1a
+  zh: f1b4b95fb964f26e
 /artifork-home-paths/summary:
-  en: 2d1c2f8e3e8900b1
-  zh: eb73ed32e65a947f
+  en: a8c580f8074c5b1d
+  zh: 4492215375e1718c
 /artifork-home-paths/table-of-contents:
   en: 80b31a934611cb4a
   zh: 05f3f7f9cb2fd881
@@ -18,14 +18,14 @@
   en: 5322022224da2f27
   zh: d5cba67f4ea3e429
 /artifork-home-paths/use-this-package/resolving-the-home:
-  en: e681c83a7977404f
-  zh: 618c04e09385c417
+  en: 169489ec7715ab97
+  zh: 01ca7bcdab046e63
 /artifork-home-paths/use-this-package/resolving-the-shared-agents-root:
-  en: 899c53a36b4a77cd
-  zh: 216532c8876d201d
+  en: 8aaa4382d3699302
+  zh: 06efc8b54071bef8
 /artifork-home-paths/use-this-package/displaying-a-home:
-  en: 5296a54cce9be374
-  zh: e408ce14b8be4698
+  en: 2c1a9c28939a7778
+  zh: 67e82c4f70a80ab9
 /artifork-home-paths/use-this-package/expanding-user-paths:
   en: 80bf5dead177c1d8
   zh: 6faf257afbb9c246
@@ -39,14 +39,14 @@
   en: 584610e67c4aa386
   zh: 766f77e35c65193d
 /artifork-home-paths/understand-the-implementation/resolution-rules:
-  en: 0315e0bd66f98ac6
-  zh: ba3a26a19e0bda5c
+  en: 14305fb9d987a032
+  zh: e2349fe8e0434b02
 /artifork-home-paths/understand-the-implementation/canonicalization-mechanics:
   en: a79aecd162317dc2
   zh: 342f9bae0231c3de
 /artifork-home-paths/further-exploration:
-  en: 20c1a7aad2c891e7
-  zh: 66977a9714e6eff8
+  en: a83afc3533213760
+  zh: b65e4e43a434436b
 /artifork-home-paths/known-limitations-and-deferred-work:
   en: aa4aecf31a596da0
   zh: 22dea997610fae2d

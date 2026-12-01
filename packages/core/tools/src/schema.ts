@@ -1,4 +1,4 @@
-/** Unified JSON-value schema DSL, inference, compilation, and tool definition helpers. @module dsh-tools/schema */
+/** Unified JSON-value schema DSL, inference, compilation, and tool definition helpers. @module artifork-tools/schema */
 
 import { HarnessError } from '@artifork/llm'
 import type { ContentBlock, ToolSchema } from '@artifork/llm'

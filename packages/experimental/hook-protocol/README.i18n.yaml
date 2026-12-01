@@ -6,20 +6,20 @@
   en: 7cfe3761eedff848
   zh: 80b0bed5743d0924
 /artifork-hook-protocol:
-  en: 2301259994411fbf
-  zh: c6ed49f98a92b208
+  en: 1fb9ac52608f9daf
+  zh: 334acead75557b36
 /artifork-hook-protocol/summary:
-  en: e8ab847d0db16043
-  zh: 5c1e72f4b4a54fe1
+  en: 46765317aa73a070
+  zh: baa415868d483850
 /artifork-hook-protocol/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
 /artifork-hook-protocol/use-this-package:
-  en: 4b29a18ac60be5bb
-  zh: 4a02b48f9e914101
+  en: 8929e0f79a3bf5a6
+  zh: 56e59d93b6837535
 /artifork-hook-protocol/use-this-package/when-to-choose-it:
-  en: 435c1a335f8dfccf
-  zh: efe58c06dc40d4d9
+  en: adecdba2ec0ed9aa
+  zh: 03288a7f00e0aa15
 /artifork-hook-protocol/use-this-package/what-a-hook-can-do:
   en: 043f54b3a5b518a7
   zh: a4115083a9b1cef1
@@ -30,29 +30,29 @@
   en: 08b3960150e9c5e2
   zh: 6bb2f236d697de01
 /artifork-hook-protocol/understand-the-implementation/processing-pipeline:
-  en: f71878539d98392e
-  zh: 826a0dd95475fff3
+  en: 7305f87f685cd864
+  zh: 5cd8af1fec795186
 /artifork-hook-protocol/understand-the-implementation/hook-session-events:
-  en: f01ab4ab98f052b3
-  zh: 1da25fa50378bd19
+  en: ea688a2e04cfe77a
+  zh: 00cc2d8f6dfb7efb
 /artifork-hook-protocol/understand-the-implementation/design-philosophy:
-  en: 7f9239eaea5a945c
-  zh: 9ba6a2ea955d4934
+  en: 4d3931ed52be7f1c
+  zh: 8e706fca1cd31c51
 /artifork-hook-protocol/understand-the-implementation/source-map:
   en: 0d8956a6d8608ee0
   zh: 9f554284c4c0a36e
 /artifork-hook-protocol/further-exploration:
-  en: 8b585ce73c2be2cc
-  zh: c0270fd001e1352b
+  en: 6be35481c975be11
+  zh: af817bfebe32d967
 /artifork-hook-protocol/model-experience:
-  en: 53d2f59435a4a88f
-  zh: 79c8fc2849b20718
+  en: 0a61a5010261c533
+  zh: 0ec7e0164ffb3785
 /artifork-hook-protocol/model-experience/kv-cache-effect:
   en: e290ccc9b3c92c08
   zh: cb3c8823f41e7afe
 /artifork-hook-protocol/known-limitations-and-deferred-work:
-  en: 1ca6146a077a7d2d
-  zh: 369741569178fc79
+  en: 1b0b426b76c1a4c1
+  zh: b48b28f6f48b0d12
 /artifork-hook-protocol/known-limitations-and-deferred-work/dev-note:
   en: ac1d08360a93382b
   zh: 6c58749bae9a6e65

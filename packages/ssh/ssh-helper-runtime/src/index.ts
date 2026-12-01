@@ -25,10 +25,10 @@ export async function runSshHelperRuntime(): Promise<void> {
     },
   })
 
-  const selection = process.env.DSH_SUBPROCESS_RUNNER
-  Reflect.deleteProperty(process.env, 'DSH_SUBPROCESS_RUNNER')
-  if (process.env.DSH_PTC_RUNTIME_NODE === '1') {
-    Reflect.deleteProperty(process.env, 'DSH_PTC_RUNTIME_NODE')
+  const selection = process.env.ARTIFORK_SUBPROCESS_RUNNER
+  Reflect.deleteProperty(process.env, 'ARTIFORK_SUBPROCESS_RUNNER')
+  if (process.env.ARTIFORK_PTC_RUNTIME_NODE === '1') {
+    Reflect.deleteProperty(process.env, 'ARTIFORK_PTC_RUNTIME_NODE')
     await import('@artifork/ptc-runtime-node/process')
   } else if (selection !== undefined) {
     const { runSelectedSubprocessRunner } = await import('@artifork/subprocess-local/runner')

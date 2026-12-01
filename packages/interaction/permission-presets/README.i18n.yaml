@@ -6,8 +6,8 @@
   en: a4e18d5b27337d71
   zh: 2220eba5dfcdb1f3
 /artifork-permission-presets:
-  en: 24d71cb152b05bb0
-  zh: da2a5f3ed29a6eb2
+  en: 6906fa4cf2532efd
+  zh: 4afc6383b11de4e3
 /artifork-permission-presets/summary:
   en: 75a5c477313feb23
   zh: 9e036411e14edf1b
@@ -18,8 +18,8 @@
   en: 0b93409c92e2a769
   zh: 4b4e10636760bb15
 /artifork-permission-presets/use-this-package/configuring-presets:
-  en: c561222e0c816e45
-  zh: bdab7b277c9564b7
+  en: 952552d66cfa6b40
+  zh: d8d2b99e0a477a50
 /artifork-permission-presets/use-this-package/switching-presets:
   en: ede3169d799a7578
   zh: cb88e3ade597e486
@@ -36,8 +36,8 @@
   en: 172f5c8af5705ada
   zh: b424834e38adb25d
 /artifork-permission-presets/understand-the-implementation/write-path:
-  en: b01849a5fa73aae9
-  zh: cbd7fcf50117502b
+  en: 1bac2c0b6dd253ea
+  zh: f53fe03ff5f324f9
 /artifork-permission-presets/understand-the-implementation/read-side-and-custom:
   en: 76deeb5fbcdf7525
   zh: e96ad7e107947c23
@@ -48,11 +48,11 @@
   en: 341f80202edd66a3
   zh: bd8ebb9d011b547f
 /artifork-permission-presets/further-exploration:
-  en: ca27c3e438cffdc5
-  zh: ae5d25ae55e5d503
+  en: 0527e74bf9d2b872
+  zh: 90aafa33878e2d4d
 /artifork-permission-presets/model-experience:
-  en: e57a5ed554b4e882
-  zh: 6a464902171cb659
+  en: 5488b5d5c4871db5
+  zh: 478e27269264bdd8
 /artifork-permission-presets/model-experience/kv-cache-effect:
   en: 40294c1c31b74824
   zh: ef3368fe16abff21

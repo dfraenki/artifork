@@ -13,7 +13,7 @@ const packages = ['webworker-runtime', 'webworker-packer']
 const packageNames = new Set(packages.map(name => `@artifork/experimental-${name}`))
 
 it('loads both tarballs through plain Node and mounts their base image and overlay', { retry: 0 }, async (test) => {
-  const root = await mkdtemp(join(tmpdir(), 'dsh-webworker-packed-'))
+  const root = await mkdtemp(join(tmpdir(), 'artifork-webworker-packed-'))
   const links: string[] = []
   let pending: Promise<string> = Promise.resolve('')
   test.onTestFinished(async () => {
@@ -105,19 +105,19 @@ it('loads both tarballs through plain Node and mounts their base image and overl
     assert.throws(() => packer.packVfsImage(typedOptions),
       error => error instanceof Error && error.message.includes('does not export "./types"'))
     const vfs = runtime.loadVfsImage(await runtime.inflateImage(base.image, 'packed base'))
-    assert.ok(vfs.existsSync('/dsh/' + packer.MANIFEST_PATH))
+    assert.ok(vfs.existsSync('/artifork/' + packer.MANIFEST_PATH))
     mkdirSync('overlay')
     writeFileSync('overlay/hello.txt', 'packed worker pair\\n')
     const overlay = packer.packVfsOverlay([{ mount: 'workspace', directory: fileURLToPath(new URL('./overlay', import.meta.url)) }])
-    runtime.loadVfsOverlay(await runtime.inflateImage(overlay.image, 'packed overlay'), '/dsh', vfs)
-    assert.equal(vfs.readFileSync('/dsh/workspace/hello.txt', 'utf8'), 'packed worker pair\\n')
+    runtime.loadVfsOverlay(await runtime.inflateImage(overlay.image, 'packed overlay'), '/artifork', vfs)
+    assert.equal(vfs.readFileSync('/artifork/workspace/hello.txt', 'utf8'), 'packed worker pair\\n')
     mkdirSync('home/sessions/project/preview', { recursive: true })
     const historical = JSON.stringify({ type: 'session', version: 3, id: 'preview', createdAt: 1, isSeeded: false, delegationDepth: 0 }) + '\\n'
     writeFileSync('home/sessions/project/preview/session.v3.jsonl', historical)
     const prepared = packer.packPreviewFixture([{ mount: 'home', directory: fileURLToPath(new URL('./home', import.meta.url)) }])
-    runtime.loadVfsOverlay(await runtime.inflateImage(prepared.image, 'prepared preview'), '/dsh', vfs)
-    assert.equal(vfs.readFileSync('/dsh/home/sessions/project/preview/session.v3.jsonl', 'utf8'), historical)
-    const current = JSON.parse(vfs.readFileSync('/dsh/home/sessions/project/preview/session.v' + sessionFormatCatalog.currentVersion + '.jsonl', 'utf8'))
+    runtime.loadVfsOverlay(await runtime.inflateImage(prepared.image, 'prepared preview'), '/artifork', vfs)
+    assert.equal(vfs.readFileSync('/artifork/home/sessions/project/preview/session.v3.jsonl', 'utf8'), historical)
+    const current = JSON.parse(vfs.readFileSync('/artifork/home/sessions/project/preview/session.v' + sessionFormatCatalog.currentVersion + '.jsonl', 'utf8'))
     assert.equal(current.version, sessionFormatCatalog.currentVersion)
     console.log('packed image and overlay mounted')
   `

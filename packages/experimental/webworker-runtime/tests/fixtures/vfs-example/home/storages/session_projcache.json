@@ -10,7 +10,7 @@
         "identity": {
           "formatVersion": 4,
           "createdAt": 1787472000000,
-          "cwd": "/dsh/workspace",
+          "cwd": "/artifork/workspace",
           "isSeeded": false,
           "inheritedEventCount": 0
         },
@@ -26,7 +26,7 @@
         "identity": {
           "formatVersion": 4,
           "createdAt": 1787472300000,
-          "cwd": "/dsh/workspace",
+          "cwd": "/artifork/workspace",
           "isSeeded": false,
           "inheritedEventCount": 0
         },

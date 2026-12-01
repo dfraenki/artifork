@@ -4,14 +4,14 @@
  * managed-environment and captured-output vocabulary is owned by the
  * subprocess seam and re-exported here so bash consumers keep one import
  * root.
- * @module dsh-shell/types
+ * @module artifork-shell/types
  */
 
 import type { SandboxEnforcement, SandboxExecutionPolicy, SandboxMode } from '@artifork/sandbox'
-import type { CollectedOutput, DshEnvironment, SubprocessOutputReader } from '@artifork/subprocess'
+import type { CollectedOutput, ArtiforkEnvironment, SubprocessOutputReader } from '@artifork/subprocess'
 
-export { DSH_ENV_PREFIX } from '@artifork/subprocess'
-export type { CollectedOutput, DshEnvironment, DshEnvironmentKey, SubprocessOutputRead, SubprocessOutputReader } from '@artifork/subprocess'
+export { ARTIFORK_ENV_PREFIX } from '@artifork/subprocess'
+export type { CollectedOutput, ArtiforkEnvironment, ArtiforkEnvironmentKey, SubprocessOutputRead, SubprocessOutputReader } from '@artifork/subprocess'
 
 /**
  * Non-consuming offset readers over a background process's captured streams,
@@ -85,20 +85,20 @@ export interface ShellExecRequest {
   stdin?: string | undefined
   /**
    * Ordinary environment entries for the command, merged after the credential
-   * scrub. Managed facts belong in {@link dshEnv}, which merges after this
+   * scrub. Managed facts belong in {@link artiforkEnv}, which merges after this
    * map, so an entry here can never displace one. Set by in-process plugins
    * (the hooks bridges set `CLAUDE_PROJECT_DIR`, `CLAUDE_PLUGIN_ROOT`, …); the
    * model-facing bash tool does not expose it as a parameter.
    */
   env?: Record<string, string> | undefined
   /**
-   * Harness-owned `DSH_*` variables for this execution (typed to managed
-   * keys). Executors discard ambient `DSH_*` entries before merging this
+   * Harness-owned `ARTIFORK_*` variables for this execution (typed to managed
+   * keys). Executors discard ambient `ARTIFORK_*` entries before merging this
    * snapshot last, so an unavailable current fact cannot inherit a stale
    * value from the harness process and a caller {@link env} entry cannot
    * displace a managed one.
    */
-  dshEnv?: DshEnvironment | undefined
+  artiforkEnv?: ArtiforkEnvironment | undefined
   /** Fully resolved per-call sandbox policy; sandboxing executors default it. */
   sandboxPolicy?: SandboxExecutionPolicy | undefined
 }
@@ -125,13 +125,13 @@ export interface ShellExecSpec {
   stdin?: string | undefined
   /**
    * Ordinary environment entries carried through from
-   * {@link ShellExecRequest.env}; {@link dshEnv} still merges after them.
+   * {@link ShellExecRequest.env}; {@link artiforkEnv} still merges after them.
    * OPTIONAL on the spec for the same reason as `stdin`: absent means no
    * ordinary extra environment.
    */
   env?: Record<string, string> | undefined
-  /** Managed `DSH_*` snapshot (typed to managed keys); merges after {@link env}. */
-  dshEnv?: DshEnvironment | undefined
+  /** Managed `ARTIFORK_*` snapshot (typed to managed keys); merges after {@link env}. */
+  artiforkEnv?: ArtiforkEnvironment | undefined
   /** Resolved sandbox policy; ignored by executors that do not confine. */
   sandboxPolicy: SandboxExecutionPolicy | undefined
 }

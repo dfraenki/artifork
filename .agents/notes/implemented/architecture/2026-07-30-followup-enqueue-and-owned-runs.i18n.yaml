@@ -3,11 +3,11 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write .agents/notes/implemented/architecture/2026-07-30-followup-enqueue-and-owned-runs.md
 /agent-note-follow-up-enqueue-and-owned-run-boundaries:
-  en: 30b533c813f80a2c
-  zh: 5f56ae990ca597f2
+  en: a06fd125e3a9108b
+  zh: 28ad95db16636066
 /agent-note-follow-up-enqueue-and-owned-run-boundaries/problem:
-  en: 33387f4ed29e967b
-  zh: b61ab718327d4cc9
+  en: 814e617e7c477c00
+  zh: 4002c9dc6c37446a
 /agent-note-follow-up-enqueue-and-owned-run-boundaries/decision:
   en: 9d68149d8090d355
   zh: d3efa8ac850603bf
@@ -18,5 +18,5 @@
   en: 4c65688fc0bc1f6c
   zh: 04f1fd160e38a69d
 /agent-note-follow-up-enqueue-and-owned-run-boundaries/consequences:
-  en: 7de608183c0bd34d
-  zh: 598eeb85cfd2993b
+  en: 0b51ddf028b5e562
+  zh: 2d4ef2619e65b626

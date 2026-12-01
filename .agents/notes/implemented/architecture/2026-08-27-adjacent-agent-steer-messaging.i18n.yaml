@@ -3,8 +3,8 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write .agents/notes/implemented/architecture/2026-08-27-adjacent-agent-steer-messaging.md
 /agent-note-adjacent-agents-share-one-steer-send-message-operation:
-  en: 758d31ae04ce0d4f
-  zh: 112475efbd52b9f6
+  en: a06c39830deb3ead
+  zh: cfc2a881e4afcf7d
 /agent-note-adjacent-agents-share-one-steer-send-message-operation/problem:
   en: c988b8a3be4e6f19
   zh: b58011fd8d2e878e
@@ -21,5 +21,5 @@
   en: 1f62d5d938144666
   zh: dec0f30228c5b7a7
 /agent-note-adjacent-agents-share-one-steer-send-message-operation/consequences:
-  en: d55de74742c3af4b
-  zh: d894f9a33c8e4691
+  en: c410970ad3deae4c
+  zh: d9ee2a06c477997d

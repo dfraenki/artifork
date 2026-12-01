@@ -13,7 +13,7 @@
 - id: session-persistence-jsonl
   name: '@artifork/session-persistence-jsonl'
   config:
-    root: !!js dshHomePath('sessions')
+    root: !!js artiforkHomePath('sessions')
     compression: none
 
 - id: agent-instructions
@@ -43,7 +43,7 @@
 - id: sandbox-policy
   name: '@artifork/sandbox-policy'
   config:
-    mode: !!js process.env.DSH_PERMISSION_MODE ?? 'workspace-write'
+    mode: !!js process.env.ARTIFORK_PERMISSION_MODE ?? 'workspace-write'
     workspaceRoot: /tmp
     additionalWritableRoots: !!js "[process.cwd() + '/extra']"
 

@@ -3,20 +3,20 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write .agents/notes/implemented/process/2026-10-14-experimental-dependency-policy.md
 /agent-note-experimental-packages-follow-the-same-dependency-declaration-rules:
-  en: ec44b9c40ce4bb25
-  zh: 2e5731c96fa82ba8
+  en: 4d06a7d3e99d7106
+  zh: d8dd5b18e9599cc4
 /agent-note-experimental-packages-follow-the-same-dependency-declaration-rules/problem:
-  en: ee78aec260872b62
-  zh: 005e4c3c2b54a9ef
+  en: cfabb88cf961cb61
+  zh: 44de53d8ff49d381
 /agent-note-experimental-packages-follow-the-same-dependency-declaration-rules/decision:
-  en: 081508647fade940
-  zh: 496cffe0fba8544f
+  en: 32a9551e6a9eb461
+  zh: 8156f220efcd9edf
 /agent-note-experimental-packages-follow-the-same-dependency-declaration-rules/alternatives-considered:
   en: 28c320fb3547502d
   zh: 9563fd1709ed8b54
 /agent-note-experimental-packages-follow-the-same-dependency-declaration-rules/consequences:
-  en: 11dd69e2098a74b0
-  zh: b9d6252c4dafdc22
+  en: a5af925a913f48e5
+  zh: 2b966fb5f0a85d6a
 /agent-note-experimental-packages-follow-the-same-dependency-declaration-rules/testing:
   en: 9542331ca97ac00a
   zh: 34857e7b85128c7b

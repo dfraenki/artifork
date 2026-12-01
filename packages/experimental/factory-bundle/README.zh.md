@@ -33,7 +33,7 @@ Artifork 软件工厂的组合：一个 bundle 把八个工厂包作为普通 Ho
 <details>
 <summary>维护者详情 — 点击展开</summary>
 
-bundle 的 patch 为每个工厂包插入一条 Host 行。每个包把它的工具注册进全局工具层，因此所有 preset——standard、ptc、cordis、minimal——无需编辑 preset 即可收到；切换 bundle 会为存活的智能体注册或移除这些工具。角色门控按检出划分，而不是按行划分：每个包的 `apply` 读取生成记录并挂载母体或克隆的工具集，因此一个 bundle 同时承载两侧。spawn 侧的配置档准备会在克隆首次启动之前写入克隆的配置档清单（`dsh.profile.bundles` = 随附 web 模板加此 bundle），`initProfile` 的从不覆盖规则会保留这一选择。
+bundle 的 patch 为每个工厂包插入一条 Host 行。每个包把它的工具注册进全局工具层，因此所有 preset——standard、ptc、cordis、minimal——无需编辑 preset 即可收到；切换 bundle 会为存活的智能体注册或移除这些工具。角色门控按检出划分，而不是按行划分：每个包的 `apply` 读取生成记录并挂载母体或克隆的工具集，因此一个 bundle 同时承载两侧。spawn 侧的配置档准备会在克隆首次启动之前写入克隆的配置档清单（`artifork.profile.bundles` = 随附 web 模板加此 bundle），`initProfile` 的从不覆盖规则会保留这一选择。
 
 </details>
 
@@ -53,4 +53,4 @@ bundle 启用期间，工厂各节为每个会话增加固定的提示字节数�
 <a id="known-limitations-and-deferred-work"></a>
 
 - 工厂包是实验性的；该 bundle 遵循随附可选 bundle 政策，保持在产品默认组合之外。
-- 生成的克隆需要先安装其依赖（在克隆内执行 `pnpm install`），克隆自己的 `dsh web` 才能启动；spawn 只记录保留端口，不执行安装。
+- 生成的克隆需要先安装其依赖（在克隆内执行 `pnpm install`），克隆自己的 `artifork web` 才能启动；spawn 只记录保留端口，不执行安装。

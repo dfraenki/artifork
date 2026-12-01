@@ -8,15 +8,15 @@ const root = document.documentElement
 let prior = ''
 
 beforeEach(() => {
-  prior = root.style.getPropertyValue('--dsh-frame-top-clearance')
-  root.style.setProperty('--dsh-frame-top-clearance', '48px')
+  prior = root.style.getPropertyValue('--artifork-frame-top-clearance')
+  root.style.setProperty('--artifork-frame-top-clearance', '48px')
 })
 
 afterEach(() => {
   cleanup()
   vi.restoreAllMocks()
-  if (prior === '') root.style.removeProperty('--dsh-frame-top-clearance')
-  else root.style.setProperty('--dsh-frame-top-clearance', prior)
+  if (prior === '') root.style.removeProperty('--artifork-frame-top-clearance')
+  else root.style.setProperty('--artifork-frame-top-clearance', prior)
 })
 
 /**

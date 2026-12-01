@@ -8,7 +8,7 @@ import { createReadStream } from 'node:fs'
 import { stat } from 'node:fs/promises'
 import { dirname, isAbsolute, join, relative, resolve } from 'node:path'
 import type { FileSystem, FsInfo, FsTarget, FsVersion } from '@artifork/fs'
-import { agentsHomeDisplay, dshHomeDisplay } from '@artifork/home-paths'
+import { agentsHomeDisplay, artiforkHomeDisplay } from '@artifork/home-paths'
 import { assertNever } from '@artifork/util-values'
 import { resolveConfig, resolveDiscoveryConfig, type ResolvedConfig, type ResolvedDiscoveryConfig } from './config.ts'
 import { trimmedInstructionDigest } from './digest.ts'
@@ -57,7 +57,7 @@ interface DiscoverOptions {
    * Already-resolved harness home. The plugin resolves it once at mount and
    * passes it down so reconciliation and baseline loading cannot disagree.
    */
-  dshHome?: string
+  artiforkHome?: string
   /**
    * Already-resolved shared agents root. The plugin resolves it once at mount
    * and passes it down so reconciliation and baseline loading cannot disagree.
@@ -82,7 +82,7 @@ interface UserGlobalRoot {
 /**
  * Ordered user-global instruction roots: the harness home, then the shared
  * agents root. Both contribute the fixed {@link USER_GLOBAL_FILE} candidate and
- * form one candidate group, so a file that matches the harness-home content
+ * form one candidate group, so a file that matches the artifork-home content
  * renders once.
  * @param config - normalized discovery configuration.
  * @returns the roots in model precedence order.
@@ -91,7 +91,7 @@ function userGlobalRoots(config: ResolvedDiscoveryConfig): UserGlobalRoot[] {
   return USER_GLOBAL_DIRECTORIES.map((directory) => {
     switch (directory) {
       case USER_GLOBAL_DIRECTORY:
-        return { directory, home: config.dshHome, display: dshHomeDisplay(config.dshHome) }
+        return { directory, home: config.artiforkHome, display: artiforkHomeDisplay(config.artiforkHome) }
       case AGENTS_GLOBAL_DIRECTORY:
         return { directory, home: config.agentsHome, display: agentsHomeDisplay(config.agentsHome) }
       /* v8 ignore next -- USER_GLOBAL_DIRECTORIES is closed; this arm only makes adding a label a compile error. */
@@ -421,7 +421,7 @@ async function readBounded(
  * the same candidate group. Different groups never collapse even when identical;
  * within one group the earliest candidate in discovery order is kept and its
  * original bytes are rendered. The two user-global roots form one group, so a
- * shared file matching the harness-home content collapses behind it. A candidate
+ * shared file matching the artifork-home content collapses behind it. A candidate
  * that symlinks a sibling resolves to the same content and collapses here like
  * any byte-identical real file.
  * @param files - loaded files in discovery order.

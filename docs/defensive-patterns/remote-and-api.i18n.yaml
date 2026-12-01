@@ -3,14 +3,14 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write docs/defensive-patterns/remote-and-api.md
 /remote-and-api-rules:
-  en: 26fb6e92d16925b0
-  zh: 72d13c0481fc61e9
+  en: a32ae68d12ab3753
+  zh: 5cd643f79c2c8fe7
 /remote-and-api-rules/a-new-remote-capability-gets-its-own-service:
-  en: 5759a7b0f96ea4bc
-  zh: 62465fbe91a4d2af
+  en: 64ea9741da9f8890
+  zh: f64a5b4a8df8c895
 /remote-and-api-rules/remote-marks-capability-methods:
-  en: 86422ee69c63f339
-  zh: 4a5e8d6f5d9a6ae3
+  en: fa246522862daa1e
+  zh: 92c117cfb1413c65
 /remote-and-api-rules/packages-api-carries-generic-orchestration-only:
-  en: 12a964b9c04fccf9
-  zh: cf804f8044535727
+  en: 0c76c393150db0c0
+  zh: 5f0de552f928637e

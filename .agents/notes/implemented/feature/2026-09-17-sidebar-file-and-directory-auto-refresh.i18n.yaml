@@ -3,8 +3,8 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write .agents/notes/implemented/feature/2026-09-17-sidebar-file-and-directory-auto-refresh.md
 /agent-note-on-demand-watching-and-automatic-refresh-for-sidebar-previews-and-file-trees:
-  en: 8dfe4436b064776d
-  zh: acb3f1e2fae231f4
+  en: 65a202d7c6aa3264
+  zh: 1c3e3bb2de6b69e7
 /agent-note-on-demand-watching-and-automatic-refresh-for-sidebar-previews-and-file-trees/problem:
   en: f7e7751fe98be91e
   zh: e1d6c4f042c7d75d
@@ -18,8 +18,8 @@
   en: ca63fb903b447c2d
   zh: 3014adbdb0a890ee
 /agent-note-on-demand-watching-and-automatic-refresh-for-sidebar-previews-and-file-trees/implementation-and-responsibilities/client-and-sidebar:
-  en: 5be003d933357fee
-  zh: 0aec7cea1b06a7ce
+  en: 31b9a9e1d3039c84
+  zh: 3d8660655d3c1e0b
 /agent-note-on-demand-watching-and-automatic-refresh-for-sidebar-previews-and-file-trees/watch-requests-and-notifications:
   en: 025ba83ae78824df
   zh: 264d74d2bdfe3d27
@@ -69,5 +69,5 @@
   en: 8faa05de777dea21
   zh: 2f0b1ff65bdba75b
 /agent-note-on-demand-watching-and-automatic-refresh-for-sidebar-previews-and-file-trees/relationship-to-existing-agent-notes:
-  en: b397ea36155793e9
-  zh: bfe74e82b0256cfa
+  en: d7a1fc7dfd1820fd
+  zh: 3ed981b38af9757e

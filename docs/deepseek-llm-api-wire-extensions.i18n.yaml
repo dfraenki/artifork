@@ -3,32 +3,32 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write docs/deepseek-llm-api-wire-extensions.md
 /official-deepseek-llm-api-wire-extensions:
-  en: e5d8873edf010a4e
-  zh: 8cc63d341f194735
+  en: 1488c7e22d42f5f3
+  zh: 7ecdaf83d4c2a41c
 /official-deepseek-llm-api-wire-extensions/wire-namespaces-and-versioning:
-  en: 1da81051addc4b47
-  zh: 3e8d7cd3f8c1cdba
+  en: 6624b38c217f519d
+  zh: ccd2fd454a006ad7
 /official-deepseek-llm-api-wire-extensions/request-headers:
-  en: d3d6a2c8240b80e9
-  zh: debf42ed01233728
+  en: d7136496bc66e592
+  zh: f482e9396d9dab5b
 /official-deepseek-llm-api-wire-extensions/body-extension-transaction:
   en: 48001cfd1281a23b
   zh: d410530ae8aa2823
-/official-deepseek-llm-api-wire-extensions/dsh-plugin-packages:
-  en: 56ae6bde866cd079
-  zh: 0844efd3405cff3e
-/official-deepseek-llm-api-wire-extensions/dsh-session-log:
-  en: f3a634fc88eb782a
-  zh: 7c9f76a23b269f7e
-/official-deepseek-llm-api-wire-extensions/dsh-session-log/wire-session-header:
-  en: ccd8fcd773df21c4
-  zh: 7ea020068ad093ae
-/official-deepseek-llm-api-wire-extensions/dsh-session-log/canonical-event-envelopes:
+/official-deepseek-llm-api-wire-extensions/artifork-plugin-packages:
+  en: 7934fc40a8fbba3e
+  zh: bcf38a61b16ced25
+/official-deepseek-llm-api-wire-extensions/artifork-session-log:
+  en: c203f33472311269
+  zh: 1fdeeb4f0b53d27b
+/official-deepseek-llm-api-wire-extensions/artifork-session-log/wire-session-header:
+  en: 92a21bdd5679ffe8
+  zh: f51f8f1da6867376
+/official-deepseek-llm-api-wire-extensions/artifork-session-log/canonical-event-envelopes:
   en: 008a21df5e314154
   zh: 8855710a37542ec5
-/official-deepseek-llm-api-wire-extensions/dsh-session-log/acceptance-watermark-and-at-least-once-delivery:
+/official-deepseek-llm-api-wire-extensions/artifork-session-log/acceptance-watermark-and-at-least-once-delivery:
   en: 4d84cb1e61f9cf58
   zh: 8a63ce3069e2f0b3
 /official-deepseek-llm-api-wire-extensions/exposure-and-receiver-requirements:
-  en: ae93d9a44245b12f
-  zh: 8b95fc66c6e653c2
+  en: 60d4db66db47801d
+  zh: 2ffbcca828d48697

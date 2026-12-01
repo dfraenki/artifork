@@ -5,19 +5,19 @@
  */
 
 /** Virtual filesystem root; `process.cwd()` and every absolute path start here. */
-export const DSH_ROOT = '/dsh'
+export const ARTIFORK_ROOT = '/artifork'
 
-/** `$DSH_HOME`: durable-state directory inside the image. */
-export const DSH_HOME = `${DSH_ROOT}/home`
+/** `$ARTIFORK_HOME`: durable-state directory inside the image. */
+export const ARTIFORK_HOME = `${ARTIFORK_ROOT}/home`
 
 /** Flat, symlink-free package tree resolved by the worker module loader. */
-export const DSH_NODE_MODULES = `${DSH_ROOT}/node_modules`
+export const ARTIFORK_NODE_MODULES = `${ARTIFORK_ROOT}/node_modules`
 
 /** Image configuration directory: the VFS manifest and the shipped agent presets. */
-export const DSH_CONFIG = `${DSH_ROOT}/config`
+export const ARTIFORK_CONFIG = `${ARTIFORK_ROOT}/config`
 
 /** Default (empty) workspace directory. */
-export const DSH_WORKSPACE = `${DSH_ROOT}/workspace`
+export const ARTIFORK_WORKSPACE = `${ARTIFORK_ROOT}/workspace`
 
 /** Temporary directory reported by `os.tmpdir()`. */
-export const DSH_TMP = `${DSH_ROOT}/tmp`
+export const ARTIFORK_TMP = `${ARTIFORK_ROOT}/tmp`

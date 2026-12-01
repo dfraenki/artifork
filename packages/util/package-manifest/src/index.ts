@@ -4,12 +4,12 @@
  */
 
 export type {
-  DshBundleManifest,
-  DshClientManifest,
-  DshEnginesManifest,
-  DshManifest,
-  DshPackageManifest,
-  DshProfileManifest,
+  ArtiforkBundleManifest,
+  ArtiforkClientManifest,
+  ArtiforkEnginesManifest,
+  ArtiforkManifest,
+  ArtiforkPackageManifest,
+  ArtiforkProfileManifest,
   LocalizedText,
   PluginLocalizedMeta,
 } from './types.ts'

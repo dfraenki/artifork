@@ -3,26 +3,26 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write .agents/notes/implemented/architecture/2026-07-06-timeout-deadline-library.md
 /agent-note-a-shared-timeout-deadline-primitive-with-hard-kill-left-to-each-capability:
-  en: 4a9921fef5e65cc8
-  zh: 672cd27d68310cb1
+  en: 37787a320012454f
+  zh: dddcac3a091cfea2
 /agent-note-a-shared-timeout-deadline-primitive-with-hard-kill-left-to-each-capability/problem:
-  en: f3fb995aaf40ac76
-  zh: 95bbc4d7d79e558c
+  en: 00440a440f347254
+  zh: 4b15bbfb702c6d06
 /agent-note-a-shared-timeout-deadline-primitive-with-hard-kill-left-to-each-capability/decision:
-  en: c7312158bc36587e
-  zh: b8aed28c8249f72a
+  en: 72b18c33bb7b021a
+  zh: 81a71eb97155aae1
 /agent-note-a-shared-timeout-deadline-primitive-with-hard-kill-left-to-each-capability/decision/the-library-api:
   en: c62681afef60a0db
   zh: 69827b4b3165b3da
 /agent-note-a-shared-timeout-deadline-primitive-with-hard-kill-left-to-each-capability/decision/the-division-of-labor:
-  en: 263c8e17bbc87ba0
-  zh: d75a74f47713e79f
+  en: 1d33af4c484bbbee
+  zh: 0dcef80bf8dca168
 /agent-note-a-shared-timeout-deadline-primitive-with-hard-kill-left-to-each-capability/decision/how-each-capability-consumes-it:
-  en: 333eab4967d753ec
-  zh: dd7537bb82cc717f
+  en: d4f813146bb2dbc3
+  zh: 09185e2e5b0038b0
 /agent-note-a-shared-timeout-deadline-primitive-with-hard-kill-left-to-each-capability/consequences:
-  en: 0f723f16456c343d
-  zh: 52b7aab9a6c4f7be
+  en: f5e04bf7945ee628
+  zh: 6b19e1cf42dbe6a8
 /agent-note-a-shared-timeout-deadline-primitive-with-hard-kill-left-to-each-capability/alternatives-considered:
   en: 0f3e3ecfa399c81a
   zh: 951c2ee71047b11a

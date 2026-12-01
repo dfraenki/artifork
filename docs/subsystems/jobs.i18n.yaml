@@ -3,20 +3,20 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write docs/subsystems/jobs.md
 /background-job-runtime:
-  en: dd515d8548864a91
-  zh: 16a117d39989a373
+  en: 33545d9937e495fa
+  zh: f06cb8b7c0005edb
 /background-job-runtime/ids-and-status:
-  en: 4b286c70e4a83b99
-  zh: 7edbf090e9cb6487
+  en: 2fd28a12635d3701
+  zh: 6462727f78a31428
 /background-job-runtime/session-lifecycle-records:
   en: 5fb99886e0ab2718
   zh: bdea51368c935895
 /background-job-runtime/producer-contract:
-  en: af0be338a0ba5e60
-  zh: fc0eefb8c31f3a98
+  en: e53b445a9bdce096
+  zh: 6492309708aff39f
 /background-job-runtime/the-output-ring:
-  en: eee762c5ae896a2d
-  zh: 93984e2007381ae8
+  en: b5db6cd832873297
+  zh: e3abfc62e7e5681c
 /background-job-runtime/consumer-views:
   en: 8923d586da35964e
   zh: 85437e407856cd5f
@@ -24,5 +24,5 @@
   en: 413216510fce678e
   zh: 18efe733a0b35d0c
 /background-job-runtime/service-behavior:
-  en: b4c51bdf4816f1ef
-  zh: c8f3e872dd988a7b
+  en: c8dee321bc80f6f9
+  zh: 3e3139ada298e67d

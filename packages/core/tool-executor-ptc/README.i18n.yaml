@@ -6,8 +6,8 @@
   en: 93b346254eff025a
   zh: 69aa6364ca2ffa7d
 /artifork-tool-executor-ptc:
-  en: 5485d2c8ffb557f5
-  zh: f818b0e7e9556b46
+  en: e784d3033c1ac4d6
+  zh: 41fb4adf25903707
 /artifork-tool-executor-ptc/summary:
   en: 66e159c308afb6c1
   zh: 29b1a646ae7f918a
@@ -15,17 +15,17 @@
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
 /artifork-tool-executor-ptc/use-this-package:
-  en: 75205ef024e7109d
-  zh: 1141b44618541432
+  en: d6c5e5962594ffd3
+  zh: ba277668f5c17f7f
 /artifork-tool-executor-ptc/understand-the-implementation:
   en: 9d4f61c351945d30
   zh: 1c575526230b0e02
 /artifork-tool-executor-ptc/understand-the-implementation/ptc-mode:
-  en: 48f90d4c78ba69d7
-  zh: 5dcbbf23ebc1b803
+  en: 4cbb29b51c2d743f
+  zh: 3fd942a2569fccba
 /artifork-tool-executor-ptc/further-exploration:
-  en: ee69078c38c655a9
-  zh: fb0873407f23c8c5
+  en: 9fcc903e9c868040
+  zh: 7bc24bed1b33a44d
 /artifork-tool-executor-ptc/model-experience:
   en: 215e7ba838619b7b
   zh: a311da3843709f90
@@ -33,8 +33,8 @@
   en: eaefd7303f22977d
   zh: 9c425f9501128224
 /artifork-tool-executor-ptc/model-experience/ptc-mode-schema-and-system-prompt/what-the-model-sees:
-  en: 52e1437dc292ad3a
-  zh: 43fcfb76a3715f51
+  en: 2e1404baf573e944
+  zh: 45e8ea3640437070
 /artifork-tool-executor-ptc/model-experience/ptc-mode-schema-and-system-prompt/what-the-model-sees/typescript-ptc-mode-sdk-instructions-with-bash:
   en: 3a8df15e4ae32f9e
   zh: fc4a800ba363e835

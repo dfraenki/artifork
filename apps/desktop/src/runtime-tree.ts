@@ -116,7 +116,7 @@ async function inventoryRuntimeConcurrently(root: string): Promise<DesktopRuntim
 /**
  * Seal the final runtime tree after materialization and native signing.
  * @param root - Runtime output directory.
- * @param release - Matching shell, dsh, Host, and executable versions.
+ * @param release - Matching shell, artifork, Host, and executable versions.
  * @param sharedNames - Release-owned packages supplied to plugins.
  * @param target - Platform and architecture selected by runtime preparation.
  * @returns Descriptor written beside the production packages.
@@ -133,7 +133,7 @@ export function writeDesktopRuntime(
 /**
  * Seal a materialized runtime with bounded concurrent reads, draining readers before failure returns.
  * @param root - Runtime output directory.
- * @param release - Matching shell, dsh, Host, and executable versions.
+ * @param release - Matching shell, artifork, Host, and executable versions.
  * @param sharedNames - Release-owned packages supplied to plugins.
  * @param target - Platform and architecture selected by runtime preparation.
  * @returns Descriptor written after every final file has been inventoried.

@@ -46,7 +46,7 @@ describe.each([false, true])('web e2e: selected blank writer held: %s', (held) =
     const page = await newEnglishPage(browser)
     tripwires.push(watchConsole(page))
     await page.addInitScript((id) => {
-      localStorage.setItem('dsh.sessions.current', JSON.stringify({ sessionId: id }))
+      localStorage.setItem('artifork.sessions.current', JSON.stringify({ sessionId: id }))
     }, sessionId)
     await page.goto(scaffold.authenticatedUrl, { waitUntil: 'load' })
     await page.locator('[data-composer-input]').first().waitFor({ timeout: 30_000 })
@@ -55,7 +55,7 @@ describe.each([false, true])('web e2e: selected blank writer held: %s', (held) =
 
   async function selected(page: Page): Promise<string | undefined> {
     return page.evaluate(() => {
-      const value = localStorage.getItem('dsh.sessions.current')
+      const value = localStorage.getItem('artifork.sessions.current')
       return value === null ? undefined : (JSON.parse(value) as { sessionId?: string }).sessionId
     })
   }

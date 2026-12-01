@@ -2,7 +2,7 @@
 import type { SessionId } from '@artifork/session/types'
 import type { WebTerminalId } from '../types.ts'
 
-const PREFIX = 'dsh.terminal.binding.v1.'
+const PREFIX = 'artifork.terminal.binding.v1.'
 
 /** Saved recovery targets keyed by Session and globally unique terminal content identity. */
 export class TerminalBindings {

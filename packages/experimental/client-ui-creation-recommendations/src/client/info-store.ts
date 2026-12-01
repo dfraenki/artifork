@@ -4,5 +4,5 @@ import { createSnapshotStore, type SnapshotStore } from '@artifork/client-store'
  * @returns a plugin-owned preference; unavailable storage only disables persistence.
  */
 export function createCreationInfoStore(): SnapshotStore<boolean> {
-  return createSnapshotStore(false, { persist: { name: 'dsh.creation-recommendations.info-dismissed' } })
+  return createSnapshotStore(false, { persist: { name: 'artifork.creation-recommendations.info-dismissed' } })
 }

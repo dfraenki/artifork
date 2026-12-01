@@ -24,7 +24,7 @@ import ToolRuntime from '@artifork/tools'
 import LocalSubprocessRuntime from '@artifork/subprocess-local'
 import * as toolFsSearch from '@artifork/tool-fs-search'
 
-describe('dsh-tool-fs-search real-load-path guard', () => {
+describe('artifork-tool-fs-search real-load-path guard', () => {
   it('has no default export and keeps name/inject/Config through unwrapExports', () => {
     expect('default' in toolFsSearch).toBe(false)
 

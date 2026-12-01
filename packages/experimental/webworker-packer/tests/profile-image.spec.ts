@@ -49,14 +49,14 @@ describe('platform home patch', () => {
   it('keeps the composed JSONL row config and sets the plaintext compression the Worker requires', () => {
     expect(platformHomePatch(repoRoot, 'web')).toEqual([{
       id: 'session-persistence-jsonl',
-      config: { root: { __jsExpr: "dshHomePath('sessions')" }, compression: 'none' },
+      config: { root: { __jsExpr: "artiforkHomePath('sessions')" }, compression: 'none' },
     }])
   })
 })
 
 describe('image layout', () => {
   function subject(test: TestContext): { root: string; installation: string } {
-    const root = mkdtempSync(join(tmpdir(), 'dsh-image-installation-'))
+    const root = mkdtempSync(join(tmpdir(), 'artifork-image-installation-'))
     test.onTestFinished(() => { rmSync(root, { recursive: true, force: true }) })
     mkdirSync(join(root, 'subject/lib'), { recursive: true })
     writeFileSync(join(root, 'subject/package.json'), JSON.stringify({ name: 'subject', files: ['lib'], exports: { '.': './lib/index.js' } }))
@@ -85,14 +85,14 @@ describe('image layout', () => {
 
   it('writes the home patch the image app-boot reads, keeping expression values', (test) => {
     const { root, installation } = subject(test)
-    const homePatch = [{ id: 'session-persistence-jsonl', config: { root: { __jsExpr: "dshHomePath('sessions')" }, compression: 'none' } }]
+    const homePatch = [{ id: 'session-persistence-jsonl', config: { root: { __jsExpr: "artiforkHomePath('sessions')" }, compression: 'none' } }]
     const result = packVfsImage({
       profile: 'web', roster: ['subject'], installation: { name: '@scope/app', manifest: installation },
       workspaces: new Map([['subject', join(root, 'subject')]]), resolveFrom: root, entries: [], homePatch,
     })
     expect(HOME_PATCH_PATH).toBe('home/cordis.patch.yml')
     const text = new TextDecoder().decode(result.files[HOME_PATCH_PATH])
-    expect(text).toContain("!!js dshHomePath('sessions')")
+    expect(text).toContain("!!js artiforkHomePath('sessions')")
     expect(yaml.load(text, { schema: entryListSchema })).toEqual(homePatch)
   })
 

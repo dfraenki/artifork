@@ -1,13 +1,13 @@
 {
   "name": "@artifork/client-ui-plugin-manager",
-  "description": "Plugin management for the dsh web client: the sidebar Plugins panel installs, enables, disables, retries, and composes installed plugin packages",
+  "description": "Plugin management for the artifork web client: the sidebar Plugins panel installs, enables, disables, retries, and composes installed plugin packages",
   "version": "0.2.2-alpha.2",
   "publishConfig": {
     "access": "public"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/dfraenki/artifork-harness.git",
     "directory": "packages/client/ui-plugin-manager"
   },
   "type": "module",
@@ -34,7 +34,7 @@
     },
     "./locale/*.json": "./locale/*.json"
   },
-  "dsh": {
+  "artifork": {
     "client": {
       "inject": [
         "@artifork/api-remotes",

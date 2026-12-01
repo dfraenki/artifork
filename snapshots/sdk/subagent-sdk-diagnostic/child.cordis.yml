@@ -1,0 +1,39 @@
+# SDK-profile patch for the deterministic diagnostic child runtime.
+
+- id: llm-deepseek
+  name: '@artifork/llm-deepseek-api-key'
+  disabled: true
+
+- id: agent-instructions
+  name: '@artifork/agent-instructions'
+  disabled: true
+
+- id: system-prompt
+  name: '@artifork/system-prompt'
+  config:
+    personaPrefix: 'Return the scripted ARTIFORK SDK failure.'
+
+- insert:
+    - id: child-mock-llm
+      name: '../../../packages/subagent/subagent-sdk/tests/fixtures/loader/child-mock-llm.ts'
+
+# Preserve the explicitly selected pre-desktop recorded compositions.
+# New SDK default-context scenarios do not apply this patch.
+
+- id: present
+  disabled: true
+
+- id: tool-ask-user
+  disabled: true
+
+- id: tool-schedule
+  disabled: true
+
+- id: file-reference-local
+  disabled: true
+
+- id: deliverable-file-references
+  disabled: true
+
+- id: time-context
+  disabled: true

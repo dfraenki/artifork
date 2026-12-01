@@ -83,7 +83,7 @@ export async function apply(ctx: Context, config: HostPluginConfig): Promise<voi
       }))
       disposers.push(ctx.provide('inspector', createInspectorService(handle.source)))
       disposers.push(ctx.on('webserver/index-inject', (table: IndexInjection[]) => {
-        table.push({ kind: 'global', name: '__DSH_INSPECTOR__', value: handle.endpoint.client })
+        table.push({ kind: 'global', name: '__ARTIFORK_INSPECTOR__', value: handle.endpoint.client })
       }))
       const assets = serveStatic(fileURLToPath(new URL('./lib/devtools/',
         import.meta.resolve('@artifork/experimental-inspector/package.json'))), {
@@ -165,7 +165,7 @@ export async function apply(ctx: Context, config: HostPluginConfig): Promise<voi
         },
       }))
       // This readiness URL is emitted while the plugin tree is still loading, before a logger sink is guaranteed.
-      console.log(`dsh inspector: ${handle.endpoint.devtoolsFrontendUrl}`)
+      console.log(`artifork inspector: ${handle.endpoint.devtoolsFrontendUrl}`)
       ready.resolve(handle.endpoint.client)
       if (ctx.get('cmdlineArgs')?.get().includes('--inspect')) {
         const { default: open, apps } = await import('open')

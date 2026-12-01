@@ -6,32 +6,32 @@
   en: aa0f6a31440050d2
   zh: 388fc575115b9a4f
 /artifork-tool-bash:
-  en: 22b57328086ec8f5
-  zh: 7f7bb3c03674d54a
+  en: 9ba9aebc0ad319dc
+  zh: e39942d7fc59c2c9
 /artifork-tool-bash/summary:
-  en: fea9162fe27f9091
-  zh: 267c460b81aeddf6
+  en: aa010b1ac4a5f3cb
+  zh: e47a74903aa2d4f2
 /artifork-tool-bash/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
 /artifork-tool-bash/use-this-package:
-  en: b38c1a304e18185c
-  zh: 05275ff8d127c9c0
+  en: be082ddd566935b8
+  zh: 8844339d873e2078
 /artifork-tool-bash/use-this-package/minimal-configuration:
-  en: 9a16909fc013c6e5
-  zh: ba740dbce3cd2e93
+  en: 18db22f438299926
+  zh: f12c6bf04507d7e4
 /artifork-tool-bash/use-this-package/running-a-command:
   en: 7610fa7c373e339a
   zh: e3001ca072f53734
 /artifork-tool-bash/use-this-package/running-long-commands-in-the-background:
-  en: a5eecea7bb7a75e8
-  zh: fae7f08e0e11594e
+  en: f7d32edb14b68c18
+  zh: f4b1c6474cf1d0bc
 /artifork-tool-bash/use-this-package/foreground-commands-as-jobs:
   en: d6da2d08afdca324
   zh: 606b7b1da7447874
 /artifork-tool-bash/use-this-package/sandboxed-execution-and-escalation:
-  en: 472beeb895ca46cf
-  zh: ba110c9f62f7d5b8
+  en: 6fb2ab657ced6527
+  zh: 14e71fd68b8b4786
 /artifork-tool-bash/use-this-package/what-can-go-wrong:
   en: c441ed84093b6420
   zh: e5daeda1fc63c02d
@@ -39,8 +39,8 @@
   en: 165313776a851b51
   zh: 828f48807036aff0
 /artifork-tool-bash/understand-the-implementation/design-philosophy:
-  en: 9332353fda6ac7be
-  zh: 45c17e5e83478032
+  en: 7e1bf1ed79e23882
+  zh: f0bac557dc5222ad
 /artifork-tool-bash/understand-the-implementation/source-map:
   en: 0547d68864628d08
   zh: 5adb79f945b17a0d
@@ -48,11 +48,11 @@
   en: 56dae7757fab0a79
   zh: 7930235dc0490c73
 /artifork-tool-bash/understand-the-implementation/rendering-story:
-  en: 167c045d6a6278cc
-  zh: 3f17ee8d31e0bbad
+  en: 55dc3dd88dd21333
+  zh: 4481c4763b90553b
 /artifork-tool-bash/further-exploration:
-  en: 15b7464d9a8ddd6a
-  zh: 471dba4b69e29aab
+  en: 37a4e229cdd8343f
+  zh: 48f8d182e307cb52
 /artifork-tool-bash/model-experience:
   en: 215e7ba838619b7b
   zh: a311da3843709f90
@@ -75,8 +75,8 @@
   en: 3039bc5e7a796b21
   zh: 6b7a9eaf69c9ea53
 /artifork-tool-bash/model-experience/tool-schemas/what-the-model-sees:
-  en: d1ac6102f35ec68c
-  zh: 43d7e605b95096c5
+  en: 3ef9dd5e365e5622
+  zh: 374272253351113f
 /artifork-tool-bash/model-experience/tool-schemas/token-effect:
   en: cdbd4262314e6856
   zh: e8c12c0cf5492386
@@ -87,8 +87,8 @@
   en: d83f1f25a3719c54
   zh: 445ca808e28dc936
 /artifork-tool-bash/model-experience/foreground-result/what-the-model-sees:
-  en: 1cf435133078b803
-  zh: 3e7eb766a62b7e77
+  en: 99bbaa2e6ffefd97
+  zh: f9da467ba66fcfd3
 /artifork-tool-bash/model-experience/foreground-result/token-effect:
   en: b2018adbda15b8a7
   zh: 79521073a45c7f80
@@ -99,8 +99,8 @@
   en: 38ce70c1818a5694
   zh: ed3ad10f12ed1b8e
 /artifork-tool-bash/model-experience/background-job-context-and-results/what-the-model-sees:
-  en: b2586ae30256dda7
-  zh: 03000224da9a68d1
+  en: 34a24e5cc0f2aa4f
+  zh: 1c778a8a8698db36
 /artifork-tool-bash/model-experience/background-job-context-and-results/token-effect:
   en: 3a0d2d43640158d6
   zh: 45ae711aedaa1d41
@@ -120,8 +120,8 @@
   en: f5d5f97a153f7c70
   zh: 31911b4f3506d6c8
 /artifork-tool-bash/known-limitations-and-deferred-work:
-  en: ccf18075dcff3d1f
-  zh: 3f4cf9e14465f3d8
+  en: efbe5d6efc6e80e4
+  zh: 40f7b6b8a1534df8
 /artifork-tool-bash/known-limitations-and-deferred-work/dev-note:
   en: e67f633dc6fe7773
   zh: 3bb0c20c93f16f98

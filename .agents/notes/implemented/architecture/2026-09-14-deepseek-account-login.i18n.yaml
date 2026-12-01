@@ -3,8 +3,8 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write .agents/notes/implemented/architecture/2026-09-14-deepseek-account-login.md
 /agent-note-deepseek-account-browser-login:
-  en: 8328647bcdf8a666
-  zh: 445a07c7ec4bcca4
+  en: fdbdc4efbaf1aa81
+  zh: 6ffe9f08a4e5675f
 /agent-note-deepseek-account-browser-login/problem:
   en: 67c00444d9dcf06d
   zh: ef294910952ba052
@@ -15,11 +15,11 @@
   en: 3c2dd2c948ffb51b
   zh: d019197df0ee3dcf
 /agent-note-deepseek-account-browser-login/consequences:
-  en: 3c5681b492cd34cf
-  zh: d7707fed9241f9bc
+  en: 262f59284ff2d8e4
+  zh: d913fbe312f1b2bd
 /agent-note-deepseek-account-browser-login/verification:
   en: 881edcb454b941a6
   zh: 7dc5a9b7a066f623
 /agent-note-deepseek-account-browser-login/related:
-  en: 3efeda0686194f07
-  zh: 9c3ddc3b8baf9381
+  en: 05749258bd4ba42f
+  zh: aff7d14087cf1873

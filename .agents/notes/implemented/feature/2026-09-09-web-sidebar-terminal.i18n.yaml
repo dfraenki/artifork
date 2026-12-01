@@ -3,20 +3,20 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write .agents/notes/implemented/feature/2026-09-09-web-sidebar-terminal.md
 /agent-note-web-sidebar-terminals:
-  en: dfb245f871011059
-  zh: d64c0bd9cbe5f652
+  en: b79c10c3830623db
+  zh: 39351638d3537bc7
 /agent-note-web-sidebar-terminals/problem:
   en: 71813b1cb1f750ba
   zh: 64d2b999933ccd98
 /agent-note-web-sidebar-terminals/decision:
-  en: ef54b8ca31bb71de
-  zh: 0c05685c25010e8c
+  en: 3104366f9fdeb934
+  zh: bfdf62d52120ec07
 /agent-note-web-sidebar-terminals/alternatives-considered:
-  en: b0ffb94cd5033e9c
-  zh: 9294bb76503c858a
+  en: 68bf8d3f041224d2
+  zh: 4f95e024485ed6b8
 /agent-note-web-sidebar-terminals/consequences:
-  en: d710787595b5dc89
-  zh: 4df9518c32698f85
+  en: 2d718ae7f497e5d8
+  zh: f221bcb0c919cd5a
 /agent-note-web-sidebar-terminals/related:
-  en: 2ae8d413f928803f
-  zh: 3075efb83112b130
+  en: e98f187dac96b9c1
+  zh: ae0505a5f111926f

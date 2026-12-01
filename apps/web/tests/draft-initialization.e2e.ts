@@ -55,7 +55,7 @@ async function observeDraftApi(page: Page): Promise<void> {
   // Observe one shipped module's apply, using the page-owned loader interception from default-product-isolation.e2e.ts.
   await page.addInitScript(() => {
     const observation: DraftApiObservation = {}
-    Reflect.set(globalThis, '__dshDraftApiObservation', observation)
+    Reflect.set(globalThis, '__artiforkDraftApiObservation', observation)
     Object.defineProperty(globalThis, '__ModuleLoader__', {
       configurable: true,
       set(target: ClientModuleLoaderTarget) {
@@ -102,7 +102,7 @@ async function observeDraftApi(page: Page): Promise<void> {
 
 async function startSession(page: Page, workspaceId: string | undefined, options: DraftOptions): Promise<void> {
   await page.evaluate(({ workspaceId, options }) => {
-    const observation = Reflect.get(globalThis, '__dshDraftApiObservation') as DraftApiObservation | undefined
+    const observation = Reflect.get(globalThis, '__artiforkDraftApiObservation') as DraftApiObservation | undefined
     if (observation?.startSession === undefined) throw new Error('The shipped Workspace apply has not been observed')
     observation.startSession(workspaceId, options)
   }, { workspaceId, options })
@@ -114,7 +114,7 @@ function composer(page: Page) {
 
 function selectedSession(page: Page): Promise<string | null> {
   return page.evaluate(() => {
-    const raw = localStorage.getItem('dsh.sessions.current')
+    const raw = localStorage.getItem('artifork.sessions.current')
     const value: unknown = raw === null ? null : JSON.parse(raw)
     return typeof value === 'object' && value !== null && 'sessionId' in value
       && typeof value.sessionId === 'string' ? value.sessionId : null
@@ -123,7 +123,7 @@ function selectedSession(page: Page): Promise<string | null> {
 
 function storedDraft(page: Page, sessionId: SessionId): Promise<unknown> {
   return page.evaluate((id) => {
-    const raw = localStorage.getItem(`dsh.conversation.${id}`)
+    const raw = localStorage.getItem(`artifork.conversation.${id}`)
     const value: unknown = raw === null ? null : JSON.parse(raw)
     return typeof value === 'object' && value !== null && 'draft' in value ? value.draft : null
   }, sessionId)
@@ -132,7 +132,7 @@ function storedDraft(page: Page, sessionId: SessionId): Promise<unknown> {
 async function writeStoredDrafts(page: Page, drafts: readonly { sessionId: SessionId; draft: string | DraftSnapshot }[]): Promise<void> {
   await page.evaluate((drafts) => {
     for (const { sessionId, draft } of drafts) {
-      const key = `dsh.conversation.${sessionId}`
+      const key = `artifork.conversation.${sessionId}`
       const raw = localStorage.getItem(key)
       const saved: unknown = raw === null ? { view: null, viewRequest: null } : JSON.parse(raw)
       if (typeof saved !== 'object' || saved === null || Array.isArray(saved)) {
@@ -234,7 +234,7 @@ async function launchDraftFixture(beforeBrowserOpen?: (page: Page, scaffold: Web
   await beforeBrowserOpen?.(page, scaffold)
   await page.goto(scaffold.authenticatedUrl, { waitUntil: 'load' })
   await expect.poll(() => page.evaluate(() => {
-    const observation = Reflect.get(globalThis, '__dshDraftApiObservation') as DraftApiObservation | undefined
+    const observation = Reflect.get(globalThis, '__artiforkDraftApiObservation') as DraftApiObservation | undefined
     return typeof observation?.startSession
   }), SETTLE).toBe('function')
   await composer(page).waitFor()

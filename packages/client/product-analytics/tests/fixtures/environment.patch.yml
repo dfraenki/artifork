@@ -8,8 +8,8 @@
     - id: product-telemetry-otel
       name: '@artifork/host-product-telemetry-otel'
       config:
-        endpoint: !!js process.env.DSH_PRODUCT_TELEMETRY_TEST_ENDPOINT
-        serviceName: dsh-environment-test
+        endpoint: !!js process.env.ARTIFORK_PRODUCT_TELEMETRY_TEST_ENDPOINT
+        serviceName: artifork-environment-test
         serviceVersion: synthetic-release
         compression: none
     - id: product-analytics
@@ -21,5 +21,5 @@
 - id: sandbox-policy
   inject: []
   config:
-    mode: !!js process.env.DSH_PERMISSION_MODE ?? 'workspace-write'
+    mode: !!js process.env.ARTIFORK_PERMISSION_MODE ?? 'workspace-write'
     workspaceRoot: !!js process.cwd()

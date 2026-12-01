@@ -3,8 +3,8 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write .agents/notes/proposed/architecture/2026-07-27-session-projection-and-command-log.md
 /agent-note-session-projections-and-command-lifecycle-logging:
-  en: c4b22a24c549feb8
-  zh: 4e4921326e0cd13a
+  en: db969f83218f9a55
+  zh: 1c47b65fe33d3f8e
 /agent-note-session-projections-and-command-lifecycle-logging/problem:
   en: 017166a86aa35cad
   zh: b6a2e826fbed2474
@@ -14,9 +14,9 @@
 /agent-note-session-projections-and-command-lifecycle-logging/proposal/whole-value-event-rule:
   en: e6c93d89a25f0d03
   zh: 65e1f5842bc74008
-/agent-note-session-projections-and-command-lifecycle-logging/proposal/host-projection-registry-dsh-session-projection-new-package:
-  en: bb52ae77e0302d2d
-  zh: 75e6a76ce7d02342
+/agent-note-session-projections-and-command-lifecycle-logging/proposal/host-projection-registry-artifork-session-projection-new-package:
+  en: 369e03e9a057ceb3
+  zh: e32131d8d22edb8a
 /agent-note-session-projections-and-command-lifecycle-logging/proposal/shipped-consumer-the-subagent-identity-unit:
   en: 10093535660c3cae
   zh: a7f4ff9e71ee6751
@@ -33,11 +33,11 @@
   en: 7b536bd8a51cc5dc
   zh: 1ead63f6358b3799
 /agent-note-session-projections-and-command-lifecycle-logging/proposal/command-lifecycle-in-the-log:
-  en: 41c7f98634d4762f
-  zh: 0f3b85f4c6fa06a3
+  en: 7a88f885cdc8ff5a
+  zh: 9feeb547330096ff
 /agent-note-session-projections-and-command-lifecycle-logging/delivery-plan:
-  en: 64ad8d08a8ab44e0
-  zh: fb0a0f7369d0bd23
+  en: 5d8102aa279b69cf
+  zh: 0d77ad1d402cb11f
 /agent-note-session-projections-and-command-lifecycle-logging/alternatives-considered:
   en: 4776bd01e7ec14f0
   zh: 9b1c2db96e1120f6

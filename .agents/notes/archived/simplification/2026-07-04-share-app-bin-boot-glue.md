@@ -24,5 +24,5 @@ The bins were framed as independently-owned published artifacts, and a new packa
 ## Consequences
 
 - A boot-glue change (a new guard, a resolution fix) lands once and both published bins inherit it; the bins cannot drift apart again.
-- `dsh-app-boot` stays dependency-light (cordis + the loader/include pair) — it is boot machinery, not app surface.
+- `artifork-app-boot` stays dependency-light (cordis + the loader/include pair) — it is boot machinery, not app surface.
 - The bins' own files are near-trivial compositions; everything with branches lives under the coverage gate.

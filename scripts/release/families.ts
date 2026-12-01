@@ -1,7 +1,7 @@
 /**
  * The three independent publish sequences this repository releases from
  * (`packages/` + `apps/`, `vendor/`, and `native/`) and the two this module
- * owns: `dsh` and `vendor`. Each family carries its own version baseline, tag
+ * owns: `artifork` and `vendor`. Each family carries its own version baseline, tag
  * naming, and publish set, so releasing one never republishes another
  * ([rationale](../../.agents/notes/implemented/process/2026-08-10-npm-release-sequences.md)).
  *
@@ -36,6 +36,13 @@ const PEER_SECTIONS = ['peerDependencies'] as const
 
 /** The workspace root manifest, which is never a release member. */
 const WORKSPACE_ROOT_PACKAGE = '@artifork/root'
+
+/**
+ * The vendored and platform packages that keep their own version line and
+ * therefore never share the Artifork release version; the same set
+ * `plugin-compatibility.ts` exempts from the runtime peer-version equality.
+ */
+const PLATFORM_PACKAGE = /^@artifork\/(?:cordis(?:-plugin-(?:group|hmr|include|loader|logger-console|timer))?|cosmokit|schemastery|node-addon-system(?:-.+)?|website|benchmarks)$/u
 
 /** One peer declaration the publish order leaves unordered. */
 interface DroppedPeerEdge {
@@ -345,13 +352,13 @@ export abstract class ReleaseFamily {
 }
 
 /** Release packages and apps: one shared version across the whole family. */
-class DshFamily extends ReleaseFamily {
-  readonly id = 'dsh'
+class ArtiforkFamily extends ReleaseFamily {
+  readonly id = 'artifork'
   readonly patterns = [
     'packages/*/*/package.json',
     'apps/*/package.json',
   ] as const
-  readonly tagPrefix = 'dsh-v'
+  readonly tagPrefix = 'artifork-v'
 
   /** Require current artifacts from a complete official client build. */
   override verifyBuildArtifacts(root: string): void {
@@ -366,13 +373,13 @@ class DshFamily extends ReleaseFamily {
     const versions = new Set(members.map(member => member.version))
     if (versions.size !== 1) {
       const detail = members.map(member => `${member.directory}: ${member.version}`).join('\n')
-      throw new Error(`dsh release members must share one version:\n${detail}`)
+      throw new Error(`artifork release members must share one version:\n${detail}`)
     }
   }
 
   /**
    * The single family prefix: every member shares one version, so one tag names it.
-   * @returns `dsh-v`.
+   * @returns `artifork-v`.
    */
   tagPrefixFor(): string {
     return this.tagPrefix
@@ -400,14 +407,16 @@ class DshFamily extends ReleaseFamily {
     return member.name === '@artifork/cli' ? ON_DEMAND_BUNDLES : []
   }
 
-  /** Require the packed DSH runtime graph to stay on the shared exact release version. */
+  /** Require the packed ARTIFORK runtime graph to stay on the shared exact release version. */
   override validatePackedManifest(member: ReleaseMember, manifest: Readonly<Record<string, unknown>>): void {
     super.validatePackedManifest(member, manifest)
     for (const section of ['dependencies', 'optionalDependencies', 'peerDependencies']) {
       const dependencies = manifest[section]
       if (dependencies === null || typeof dependencies !== 'object' || Array.isArray(dependencies)) continue
       for (const [name, range] of Object.entries(dependencies)) {
-        if (name !== '@artifork/cli' && !name.startsWith('@artifork/')) continue
+        if (!name.startsWith('@artifork/')) continue
+        // Platform packages keep their own version line, so a dependency on one never shares the release version.
+        if (PLATFORM_PACKAGE.test(name)) continue
         if (range !== member.version) {
           throw new Error(`${member.name}: packed ${section}.${name} must equal ${member.version}, got ${String(range)}`)
         }
@@ -467,7 +476,7 @@ class VendorFamily extends ReleaseFamily {
 
 /** Every release family this module owns, in workflow order. */
 function releaseFamilies(): readonly ReleaseFamily[] {
-  return [new DshFamily(), new VendorFamily()]
+  return [new ArtiforkFamily(), new VendorFamily()]
 }
 
 /**

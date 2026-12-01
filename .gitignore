@@ -32,14 +32,14 @@ mise.toml
 dist-exe/
 /dist/
 apps/desktop/.desktop-build/
-python/sdk-runtime/src/deepseek_harness_runtime/runtime/
+python/sdk-runtime/src/artifork_runtime/runtime/
 python/**/__pycache__/
 python/**/.pytest_cache/
 packages/**/__pycache__/
 apps/web/dist/
 .artifacts/
-.dsh-build/
-.dsh-report/
+.artifork-build/
+.artifork-report/
 .playwright-mcp/
 .orig
 .worktrees/

@@ -20,13 +20,13 @@ kind: "package-reference"
 
 ## Use this package
 
-把本包作为插件注册到变更克隆内，它会贡献四个预览工具加一个描述共享实例规则的静态策略小节。插件接受四个配置键：`repositoryPath`，受管理预览所在的克隆（默认进程工作目录，拒绝空值）；`command` 与 `args`，可选的启动器覆盖（默认使用克隆自己的 `node_modules/.bin/dsh web --port`）；`startTimeoutMs`，以毫秒计的启动预算（默认 120000，必须是正的安全整数）。
+把本包作为插件注册到变更克隆内，它会贡献四个预览工具加一个描述共享实例规则的静态策略小节。插件接受四个配置键：`repositoryPath`，受管理预览所在的克隆（默认进程工作目录，拒绝空值）；`command` 与 `args`，可选的启动器覆盖（默认使用克隆自己的 `node_modules/.bin/artifork web --port`）；`startTimeoutMs`，以毫秒计的启动预算（默认 120000，必须是正的安全整数）。
 
 四个工具都拒绝在 spawn 出的变更克隆之外运行：仓库路径下没有 `MUTATION_SPAWN.json` 时会以特定消息失败。`preview_start` 与 `preview_status` 不接受参数；`preview_probe` 接受可选的 `path`（默认 `/`）并报告 HTTP 状态、内容类型和正文摘录；`preview_stop` 先礼貌后强制地停止已记录的进程并保留里程碑状态——`preview_start` 会在同一个保留端口上重新启动。
 
 ## Understand the implementation
 
-状态存放在克隆内的 `.mutation-home/preview/` 下：`state.json` 记录 `running`、`pid`、`port`、`startedAt` 和 `command`，`server.log` 累积应用的 stdout 与 stderr 以及生命周期日志行。做任何事之前，先读取 spawn 记录中的保留端口，并把进程已消失的陈旧状态结算为已停止。启动时以 `DSH_HOME` 指向克隆变更主目录的方式 spawn 克隆的应用；进程 id 缺失或启动失败——中止、spawn 错误、提前退出、或预算时间内无应答——都会放弃本次启动：杀死子进程、记录原因与日志尾部、把状态写为已停止，并抛出诊断性错误。探测向 `http://127.0.0.1:<port>` 发出一次真实请求，超时很短且尊重中止信号。日志写入是故障软化的，坏掉的日志绝不会让一次启动崩溃。
+状态存放在克隆内的 `.mutation-home/preview/` 下：`state.json` 记录 `running`、`pid`、`port`、`startedAt` 和 `command`，`server.log` 累积应用的 stdout 与 stderr 以及生命周期日志行。做任何事之前，先读取 spawn 记录中的保留端口，并把进程已消失的陈旧状态结算为已停止。启动时以 `ARTIFORK_HOME` 指向克隆变更主目录的方式 spawn 克隆的应用；进程 id 缺失或启动失败——中止、spawn 错误、提前退出、或预算时间内无应答——都会放弃本次启动：杀死子进程、记录原因与日志尾部、把状态写为已停止，并抛出诊断性错误。探测向 `http://127.0.0.1:<port>` 发出一次真实请求，超时很短且尊重中止信号。日志写入是故障软化的，坏掉的日志绝不会让一次启动崩溃。
 
 ## Model Experience
 
@@ -34,4 +34,4 @@ kind: "package-reference"
 
 ## Known Limitations and Deferred Work
 
-验证是 HTTP 探测而非浏览器：控制台错误、渲染与交互尚未被观察；基于浏览器的探测与供用户侧边栏使用的工厂侧客户端插件是后续工作。启动器默认使用克隆自己的 `dsh` 二进制，因此需要额外依赖的克隆必须在首次启动前安装好它们——诊断信息会明确说明这一点。状态是单实例的：每个克隆一个预览进程，这是设计使然。
+验证是 HTTP 探测而非浏览器：控制台错误、渲染与交互尚未被观察；基于浏览器的探测与供用户侧边栏使用的工厂侧客户端插件是后续工作。启动器默认使用克隆自己的 `artifork` 二进制，因此需要额外依赖的克隆必须在首次启动前安装好它们——诊断信息会明确说明这一点。状态是单实例的：每个克隆一个预览进程，这是设计使然。

@@ -164,7 +164,7 @@ export interface SidebarRightTabActions {
    * Open a resource from this tab; see `ISidebarRight.openResource`. With
    * `destination`, the open ignores this tab's pane and every placement field,
    * and never closes this tab.
-   * @param address - a `dsh-resource://` address.
+   * @param address - a `artifork-resource://` address.
    * @param options - placement, an explicit host, and the resource's navigation parameters.
    */
   openResource(address: string, options?: SidebarRightTabPlacement & {

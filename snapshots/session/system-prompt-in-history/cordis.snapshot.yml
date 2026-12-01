@@ -13,7 +13,7 @@
 - id: session-persistence-jsonl
   name: '@artifork/session-persistence-jsonl'
   config:
-    root: !!js dshHomePath('sessions')
+    root: !!js artiforkHomePath('sessions')
     compression: none
 
 - insert:

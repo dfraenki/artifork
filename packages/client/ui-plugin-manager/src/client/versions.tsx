@@ -42,7 +42,7 @@ function registryName(registry: Registry, t: Translate): string {
   return registryText(registry, t, null).name
 }
 
-/** The DSH requirements an incompatible version states, as one phrase: `engines.dsh` or DSH peer ranges. */
+/** The ARTIFORK requirements an incompatible version states, as one phrase: `engines.artifork` or ARTIFORK peer ranges. */
 function peersText(incompatible: IncompatiblePlugin): string {
   return Object.entries(incompatible.requirements).map(([name, range]) => `${name} ${range}`).join(', ')
 }
@@ -122,7 +122,7 @@ function VersionRow({ version, installed, t, busy, onUpdate }: {
     )
   }
   const usable = installable(version)
-  const note = version.incompatible !== undefined ? t('versionsNeedsDsh', { peers: peersText(version.incompatible) })
+  const note = version.incompatible !== undefined ? t('versionsNeedsArtifork', { peers: peersText(version.incompatible) })
     : !version.bundle ? t('versionsNotBundle') : version.deprecated
   const date = publishedDate(version)
   return (

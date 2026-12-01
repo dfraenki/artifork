@@ -152,9 +152,9 @@ export function prepareDevelopmentProject(options: DevelopmentProjectOptions): s
     ...mirrorDependencyLinks(options.dependencyDir, destinationModules),
     ...mirrorWorkspaceDependencies([options.cliDir, options.hostDir], destinationModules),
   ]
-  const dshLink = join(destinationModules, '@artifork', 'cli')
-  removeOwnedPath(dshLink)
-  linkDirectory(options.cliDir, dshLink)
+  const artiforkLink = join(destinationModules, '@artifork', 'cli')
+  removeOwnedPath(artiforkLink)
+  linkDirectory(options.cliDir, artiforkLink)
   const hostLink = join(destinationModules, '@artifork', 'desktop-host')
   removeOwnedPath(hostLink)
   linkDirectory(options.hostDir, hostLink)

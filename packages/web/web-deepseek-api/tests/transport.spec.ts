@@ -42,7 +42,7 @@ describe('DeepSeek web account authentication', () => {
     const { url, headers } = first()
     expect(resolveAccountToken).toHaveBeenCalledWith(url)
     expect(resolveApiKey).not.toHaveBeenCalled()
-    expect(headers['x-dsh-auth-token']).toBe('account-token')
+    expect(headers['x-artifork-auth-token']).toBe('account-token')
     expect(headers).not.toHaveProperty('x-api-key')
     expect(headers).not.toHaveProperty('authorization')
   })
@@ -52,7 +52,7 @@ describe('DeepSeek web account authentication', () => {
     await searchProvider({ ...options, resolveAccountToken: async () => token }).search({ query: 'q' })
     const { headers } = first()
     expect(headers['x-api-key']).toBe('ds-key')
-    expect(headers).not.toHaveProperty('x-dsh-auth-token')
+    expect(headers).not.toHaveProperty('x-artifork-auth-token')
   })
 
   it('maps an account resolver rejection to WEB_PROVIDER_ERROR without dispatching', async () => {

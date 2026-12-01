@@ -41,7 +41,7 @@ function apiConnection(options: { verifyStatus?: string; accountName?: string; v
 let home: string
 
 beforeAll(async () => {
-  home = await mkdtemp(join(tmpdir(), 'dsh-factory-cloudflare-connect-'))
+  home = await mkdtemp(join(tmpdir(), 'artifork-factory-cloudflare-connect-'))
 })
 
 afterAll(async () => {
@@ -59,8 +59,8 @@ describe('validateConnection', () => {
 describe('connectionPath and resolveConnectionHome', () => {
   it('resolves under the given home and honors configuration and environment', () => {
     expect(connectionPath('/home/x')).toBe(join('/home/x', 'factory', CONNECTION_FILE_NAME))
-    expect(resolveConnectionHome('/cfg', { DSH_HOME: '/env' })).toBe('/cfg')
-    expect(resolveConnectionHome(undefined, { DSH_HOME: '/env' })).toBe('/env')
+    expect(resolveConnectionHome('/cfg', { ARTIFORK_HOME: '/env' })).toBe('/cfg')
+    expect(resolveConnectionHome(undefined, { ARTIFORK_HOME: '/env' })).toBe('/env')
     expect(resolveConnectionHome(undefined, {})).toBe(resolveConnectionHome())
   })
 })
@@ -78,7 +78,7 @@ describe('loadConnection and saveConnection', () => {
   })
 
   it('rethrows read errors that are not a missing document', async () => {
-    const blocked = await mkdtemp(join(tmpdir(), 'dsh-factory-cloudflare-blocked-'))
+    const blocked = await mkdtemp(join(tmpdir(), 'artifork-factory-cloudflare-blocked-'))
     await mkdir(join(blocked, 'factory', CONNECTION_FILE_NAME), { recursive: true })
     await expect(loadConnection(blocked)).rejects.toThrow()
     await rm(blocked, { recursive: true, force: true })

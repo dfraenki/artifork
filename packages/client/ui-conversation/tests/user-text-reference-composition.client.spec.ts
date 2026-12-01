@@ -38,9 +38,9 @@ describe('original-text reference competition', () => {
 
   it('keeps an earlier complete file instead of a wire Session inside its path', () => {
     const { evaluate } = setup()
-    const text = '@src/@[会话一](dsh-session:x)'
+    const text = '@src/@[会话一](artifork-session:x)'
     expect(references(text, evaluate({ text, facts: {} }))).toEqual([
-      ['file', text, { path: 'src/@[会话一](dsh-session:x)', label: '@[会话一](dsh-session:x)' }],
+      ['file', text, { path: 'src/@[会话一](artifork-session:x)', label: '@[会话一](artifork-session:x)' }],
     ])
   })
 
@@ -96,7 +96,7 @@ describe('original-text reference competition', () => {
     const texts = [
       '🙂 @会话一 @src/@types/react/index.d.ts /review @docs/',
       '/review @"docs /review notes.md" @types/react/index.d.ts',
-      '@会话一@src/a.ts @会话一/plan @src/@[会话一](dsh-session:x)',
+      '@会话一@src/a.ts @会话一/plan @src/@[会话一](artifork-session:x)',
       '@多词 /review @src/a.ts /goal',
     ]
     const factsList: readonly Partial<UserTextFacts>[] = [

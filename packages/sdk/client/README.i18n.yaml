@@ -3,41 +3,41 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write packages/sdk/client/README.md
 /:
-  en: 09cb25e4bcf56851
-  zh: a0a5913941d23eff
+  en: a5173c1a25ee3eb0
+  zh: e0c38b21b64047cd
 /artifork-sdk-client:
-  en: c6faa6ac9081a0a6
-  zh: 90d54f5f8034e166
+  en: d61f662689ce445d
+  zh: 0dab318e10340e78
 /artifork-sdk-client/summary:
-  en: 02f5df9637392bdc
-  zh: 5422ab926a420195
+  en: e7d56037878ef57e
+  zh: e5ef31507891ab97
 /artifork-sdk-client/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
 /artifork-sdk-client/use-this-package:
-  en: e4a67206e52d524e
-  zh: db85694ac394a8ea
-/artifork-sdk-client/use-this-package/running-agent-turns-with-deepseekharness:
-  en: 1a36c54463e17340
-  zh: ad67f9cbccc56def
+  en: 23d5ca9832e83fe3
+  zh: 7555d7fb0a20c3a2
+/artifork-sdk-client/use-this-package/running-agent-turns-with-artifork:
+  en: 1ff34881aabb7934
+  zh: a384f5890982af2d
 /artifork-sdk-client/use-this-package/run-text-and-native-commands:
-  en: 0a0c9f44ccf17841
-  zh: 1f881e22a10dbe49
+  en: cb13f74d611d6bda
+  zh: a2fef39d6162ca7c
 /artifork-sdk-client/use-this-package/lower-level-control-with-harnessclient:
-  en: 93f5f28fa70aa1d8
-  zh: 224b850b2f801bf2
+  en: f6244b2a41675bc0
+  zh: a4aae82ba382be2c
 /artifork-sdk-client/use-this-package/native-user-questions:
-  en: f5b9d6a7363bd9e5
-  zh: f53b3786d22a729d
+  en: 50cbbc19216adfd6
+  zh: 4cfb57aa0a329653
 /artifork-sdk-client/understand-the-implementation:
   en: 8773f50c51da85f0
   zh: 4649ebc69357deb0
 /artifork-sdk-client/understand-the-implementation/design-concept:
-  en: ac3c6eae3f8248fc
-  zh: b929079016396c8e
+  en: 4d3fb00b4eaa3875
+  zh: 85f48b5751371342
 /artifork-sdk-client/understand-the-implementation/source-map:
-  en: ee896439a5c07ca3
-  zh: 1b18751fe2db250e
+  en: 2c27f20a1ef66952
+  zh: cd9636afeb6bbab8
 /artifork-sdk-client/understand-the-implementation/owned-activity-flow:
   en: 94a42babac5f1c7d
   zh: df9e42ed02f7d002
@@ -45,8 +45,8 @@
   en: 165364de2cee0a9f
   zh: c4dc37b44e1e621e
 /artifork-sdk-client/further-exploration:
-  en: 1048b6b2c0954717
-  zh: 7ce29dd1ca545e06
+  en: 3a2a8c395e6eb5f5
+  zh: 40e824bc4762d4ca
 /artifork-sdk-client/model-experience:
   en: e82a55513d3cd30e
   zh: ecd8c0875ff2fb87
@@ -54,8 +54,8 @@
   en: 7abe0be104a791e7
   zh: 445311f78b1069ca
 /artifork-sdk-client/known-limitations-and-deferred-work:
-  en: 6a333cefd2acc6f9
-  zh: f1490d3a13594a5d
+  en: 9d11e511daa1d995
+  zh: 1532dcc7d32ff80c
 /artifork-sdk-client/known-limitations-and-deferred-work/dev-note:
   en: 6177a56f053936a4
   zh: 0f4b20228c2d15da

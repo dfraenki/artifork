@@ -3,17 +3,17 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write .agents/notes/implemented/architecture/2026-09-12-browser-use-provider-registration.md
 /agent-note-browser-use-provider-registration-and-session-ownership:
-  en: 68473a007451cf68
-  zh: f7a8281c5a5a2e11
+  en: c86835e367c51212
+  zh: 0dc70edb6d41d4b1
 /agent-note-browser-use-provider-registration-and-session-ownership/problem:
   en: b3513236c712132d
   zh: df7701029eae9b31
 /agent-note-browser-use-provider-registration-and-session-ownership/decision:
-  en: ffca30883c040835
-  zh: 3bfc6ebae9a1fe55
+  en: f47d24970ac2728e
+  zh: 4e3975c614d1581e
 /agent-note-browser-use-provider-registration-and-session-ownership/alternatives-considered:
-  en: 44408473ef24d8f9
-  zh: 448ca799d905e9a9
+  en: 8a20af19407697fa
+  zh: ee63c2779a232153
 /agent-note-browser-use-provider-registration-and-session-ownership/consequences:
-  en: 8eb33d4073f96236
-  zh: 42c456f778e36485
+  en: 7df84da84a3d7667
+  zh: db996f773a150238

@@ -6,8 +6,8 @@
   en: 3f9127c3981e9453
   zh: b4fcc1468319b9b2
 /artifork-experimental-browser-use-stagehand-native:
-  en: 34be7e6c4fcc068e
-  zh: 254928e3dc1fa671
+  en: 8e68e25a65936d21
+  zh: 8adaaf95ed237fb0
 /artifork-experimental-browser-use-stagehand-native/summary:
   en: 05c2fd0d2d2856a0
   zh: fd90ef7fce885498
@@ -21,14 +21,14 @@
   en: 1554d55fd5be9735
   zh: d39e7dd0b8ff1b7d
 /artifork-experimental-browser-use-stagehand-native/use-this-package/verification:
-  en: fea3ad16a77fc478
-  zh: cf551a8a2d183f93
+  en: b319c5e374d4f659
+  zh: fd9a906b98a6659b
 /artifork-experimental-browser-use-stagehand-native/understand-the-implementation:
-  en: 123351a7c3d46f3e
-  zh: bf1cc2628edeb8d7
+  en: 6289f06cc856afc5
+  zh: c5bf58fcf0b2fcb4
 /artifork-experimental-browser-use-stagehand-native/further-exploration:
-  en: eff8f4541eb26ca7
-  zh: 76a61fe9bd48df2a
+  en: 64f13b8e8a9338ec
+  zh: d84362a00d635a8e
 /artifork-experimental-browser-use-stagehand-native/model-experience:
   en: 215e7ba838619b7b
   zh: a311da3843709f90
@@ -51,17 +51,17 @@
   en: 0295a32030d24cd0
   zh: 65ef3d8920d811c2
 /artifork-experimental-browser-use-stagehand-native/model-experience/native-browser-tools-and-results/what-the-model-sees:
-  en: 615b72f1971846c8
-  zh: d0ec71a9905137df
+  en: f9a9fab0772d0a31
+  zh: f47b7af6f4bd225e
 /artifork-experimental-browser-use-stagehand-native/model-experience/native-browser-tools-and-results/token-effect:
-  en: 8c75c58031e659c8
-  zh: b40294201e358ce3
+  en: aa0fec443b3a9e42
+  zh: 94d88d5ac546bcec
 /artifork-experimental-browser-use-stagehand-native/model-experience/native-browser-tools-and-results/kv-cache-effect:
   en: 2bd36c8da753a1e5
   zh: 172e2151f7c7b0cd
 /artifork-experimental-browser-use-stagehand-native/known-limitations-and-deferred-work:
-  en: 27754d9785e555ae
-  zh: 89fef432cebabef6
+  en: d0219317adc8291d
+  zh: f9522558ea7ed6c9
 /artifork-experimental-browser-use-stagehand-native/known-limitations-and-deferred-work/dev-note:
   en: e67f633dc6fe7773
   zh: e88aeb617ffb74ea

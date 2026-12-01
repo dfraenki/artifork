@@ -5,61 +5,61 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import {
   AGENTS_HOME_DIR_NAME,
   DEFAULT_AGENTS_HOME_DISPLAY,
-  DEFAULT_DSH_HOME_DISPLAY,
-  DSH_HOME_DIR_NAME,
+  DEFAULT_ARTIFORK_HOME_DISPLAY,
+  ARTIFORK_HOME_DIR_NAME,
   agentsHomeDisplay,
   canonicalizeWatchPath,
   defaultAgentsHome,
-  defaultDshHome,
-  dshCachePath,
-  dshHomeDisplay,
-  dshHomePath,
+  defaultArtiforkHome,
+  artiforkCachePath,
+  artiforkHomeDisplay,
+  artiforkHomePath,
   expandHomePath,
   resolveAgentsHome,
-  resolveDshHome,
+  resolveArtiforkHome,
 } from '@artifork/home-paths'
 
 afterEach(() => {
   vi.unstubAllEnvs()
 })
 
-describe('dsh path helpers', () => {
-  it('owns the shared default DSH home directory name', () => {
-    expect(DSH_HOME_DIR_NAME).toBe('.dsh')
-    expect(DEFAULT_DSH_HOME_DISPLAY).toBe('~/.dsh')
-    expect(defaultDshHome()).toBe(join(homedir(), '.dsh'))
+describe('artifork path helpers', () => {
+  it('owns the shared default ARTIFORK home directory name', () => {
+    expect(ARTIFORK_HOME_DIR_NAME).toBe('.artifork')
+    expect(DEFAULT_ARTIFORK_HOME_DISPLAY).toBe('~/.artifork')
+    expect(defaultArtiforkHome()).toBe(join(homedir(), '.artifork'))
   })
 
   it('expands tilde paths without changing non-tilde paths', () => {
     expect(expandHomePath('~')).toBe(homedir())
-    expect(expandHomePath('~/.dsh')).toBe(join(homedir(), '.dsh'))
-    expect(expandHomePath('~\\.dsh')).toBe(join(homedir(), '.dsh'))
-    expect(expandHomePath('/tmp/.dsh')).toBe('/tmp/.dsh')
-    expect(expandHomePath('~other/.dsh')).toBe('~other/.dsh')
+    expect(expandHomePath('~/.artifork')).toBe(join(homedir(), '.artifork'))
+    expect(expandHomePath('~\\.artifork')).toBe(join(homedir(), '.artifork'))
+    expect(expandHomePath('/tmp/.artifork')).toBe('/tmp/.artifork')
+    expect(expandHomePath('~other/.artifork')).toBe('~other/.artifork')
   })
 
-  it('resolves explicit path before DSH_HOME and the default', () => {
-    const envHome = join(homedir(), 'env-dsh')
+  it('resolves explicit path before ARTIFORK_HOME and the default', () => {
+    const envHome = join(homedir(), 'env-artifork')
 
-    expect(resolveDshHome('/tmp/explicit-dsh', { DSH_HOME: '~/env-dsh' })).toBe(resolve('/tmp/explicit-dsh'))
-    expect(resolveDshHome(undefined, { DSH_HOME: '~/env-dsh' })).toBe(envHome)
-    expect(resolveDshHome(undefined, {})).toBe(defaultDshHome())
+    expect(resolveArtiforkHome('/tmp/explicit-artifork', { ARTIFORK_HOME: '~/env-artifork' })).toBe(resolve('/tmp/explicit-artifork'))
+    expect(resolveArtiforkHome(undefined, { ARTIFORK_HOME: '~/env-artifork' })).toBe(envHome)
+    expect(resolveArtiforkHome(undefined, {})).toBe(defaultArtiforkHome())
   })
 
-  it('treats an empty or whitespace-only DSH_HOME as unset', () => {
-    expect(resolveDshHome(undefined, { DSH_HOME: '' })).toBe(defaultDshHome())
-    expect(resolveDshHome(undefined, { DSH_HOME: '   ' })).toBe(defaultDshHome())
+  it('treats an empty or whitespace-only ARTIFORK_HOME as unset', () => {
+    expect(resolveArtiforkHome(undefined, { ARTIFORK_HOME: '' })).toBe(defaultArtiforkHome())
+    expect(resolveArtiforkHome(undefined, { ARTIFORK_HOME: '   ' })).toBe(defaultArtiforkHome())
   })
 
-  it('joins child segments onto the resolved DSH_HOME', () => {
-    vi.stubEnv('DSH_HOME', '~/env-dsh')
-    expect(dshHomePath()).toBe(join(homedir(), 'env-dsh'))
-    expect(dshHomePath('storages', 'cache')).toBe(join(homedir(), 'env-dsh', 'storages', 'cache'))
+  it('joins child segments onto the resolved ARTIFORK_HOME', () => {
+    vi.stubEnv('ARTIFORK_HOME', '~/env-artifork')
+    expect(artiforkHomePath()).toBe(join(homedir(), 'env-artifork'))
+    expect(artiforkHomePath('storages', 'cache')).toBe(join(homedir(), 'env-artifork', 'storages', 'cache'))
   })
 
   it('labels a resolved home by whether it is the default root', () => {
-    expect(dshHomeDisplay(resolve(defaultDshHome()))).toBe('~/.dsh')
-    expect(dshHomeDisplay('/some/other/root')).toBe('$DSH_HOME')
+    expect(artiforkHomeDisplay(resolve(defaultArtiforkHome()))).toBe('~/.artifork')
+    expect(artiforkHomeDisplay('/some/other/root')).toBe('$ARTIFORK_HOME')
   })
 
   it('owns the shared default agents home directory name', () => {
@@ -68,54 +68,54 @@ describe('dsh path helpers', () => {
     expect(defaultAgentsHome()).toBe(join(homedir(), '.agents'))
   })
 
-  it('resolves an explicit agents home before DSH_AGENTS_HOME and the default', () => {
+  it('resolves an explicit agents home before ARTIFORK_AGENTS_HOME and the default', () => {
     const envHome = join(homedir(), 'env-agents')
 
-    expect(resolveAgentsHome('/tmp/explicit-agents', { DSH_AGENTS_HOME: '~/env-agents' })).toBe(resolve('/tmp/explicit-agents'))
-    expect(resolveAgentsHome(undefined, { DSH_AGENTS_HOME: '~/env-agents' })).toBe(envHome)
+    expect(resolveAgentsHome('/tmp/explicit-agents', { ARTIFORK_AGENTS_HOME: '~/env-agents' })).toBe(resolve('/tmp/explicit-agents'))
+    expect(resolveAgentsHome(undefined, { ARTIFORK_AGENTS_HOME: '~/env-agents' })).toBe(envHome)
     expect(resolveAgentsHome(undefined, {})).toBe(defaultAgentsHome())
   })
 
-  it('treats an empty or whitespace-only DSH_AGENTS_HOME as unset', () => {
-    expect(resolveAgentsHome(undefined, { DSH_AGENTS_HOME: '' })).toBe(defaultAgentsHome())
-    expect(resolveAgentsHome(undefined, { DSH_AGENTS_HOME: '   ' })).toBe(defaultAgentsHome())
+  it('treats an empty or whitespace-only ARTIFORK_AGENTS_HOME as unset', () => {
+    expect(resolveAgentsHome(undefined, { ARTIFORK_AGENTS_HOME: '' })).toBe(defaultAgentsHome())
+    expect(resolveAgentsHome(undefined, { ARTIFORK_AGENTS_HOME: '   ' })).toBe(defaultAgentsHome())
   })
 
   it('labels a resolved agents home by whether it is the default root', () => {
     expect(agentsHomeDisplay(resolve(defaultAgentsHome()))).toBe('~/.agents')
-    expect(agentsHomeDisplay('/some/other/root')).toBe('$DSH_AGENTS_HOME')
+    expect(agentsHomeDisplay('/some/other/root')).toBe('$ARTIFORK_AGENTS_HOME')
   })
 
   it.each([
-    [undefined, join(homedir(), '.dsh')],
-    ['', join(homedir(), '.dsh')],
-    ['   ', join(homedir(), '.dsh')],
-    ['~/env-dsh', join(homedir(), 'env-dsh')],
-    ['./relative-dsh', resolve('./relative-dsh')],
-  ] as const)('resolves cache paths with DSH_HOME=%j', (home, expectedHome) => {
-    vi.stubEnv('DSH_HOME', home)
+    [undefined, join(homedir(), '.artifork')],
+    ['', join(homedir(), '.artifork')],
+    ['   ', join(homedir(), '.artifork')],
+    ['~/env-artifork', join(homedir(), 'env-artifork')],
+    ['./relative-artifork', resolve('./relative-artifork')],
+  ] as const)('resolves cache paths with ARTIFORK_HOME=%j', (home, expectedHome) => {
+    vi.stubEnv('ARTIFORK_HOME', home)
     try {
-      expect(dshCachePath()).toBe(join(expectedHome, 'cache'))
-      expect(dshCachePath('models', 'index.json')).toBe(join(expectedHome, 'cache', 'models', 'index.json'))
+      expect(artiforkCachePath()).toBe(join(expectedHome, 'cache'))
+      expect(artiforkCachePath('models', 'index.json')).toBe(join(expectedHome, 'cache', 'models', 'index.json'))
     } finally {
       vi.unstubAllEnvs()
     }
   })
 
   it('resolves configured cache homes before the environment', () => {
-    vi.stubEnv('DSH_HOME', '~/env-dsh')
+    vi.stubEnv('ARTIFORK_HOME', '~/env-artifork')
     try {
-      expect(dshCachePath({ dshHome: '~/explicit-dsh' })).toBe(join(homedir(), 'explicit-dsh', 'cache'))
-      expect(dshCachePath({ dshHome: './explicit-dsh' }, 'attachments', 'request-images'))
-        .toBe(resolve('./explicit-dsh/cache/attachments/request-images'))
-      expect(dshCachePath({}, 'attachments')).toBe(join(homedir(), 'env-dsh', 'cache', 'attachments'))
+      expect(artiforkCachePath({ artiforkHome: '~/explicit-artifork' })).toBe(join(homedir(), 'explicit-artifork', 'cache'))
+      expect(artiforkCachePath({ artiforkHome: './explicit-artifork' }, 'attachments', 'request-images'))
+        .toBe(resolve('./explicit-artifork/cache/attachments/request-images'))
+      expect(artiforkCachePath({}, 'attachments')).toBe(join(homedir(), 'env-artifork', 'cache', 'attachments'))
     } finally {
       vi.unstubAllEnvs()
     }
   })
 
   it('canonicalizes a watcher ancestor while preserving a missing suffix', async () => {
-    const root = await mkdtemp(join(tmpdir(), 'dsh-watch-path-'))
+    const root = await mkdtemp(join(tmpdir(), 'artifork-watch-path-'))
     const target = join(root, 'target')
     const alias = join(root, 'alias')
     try {

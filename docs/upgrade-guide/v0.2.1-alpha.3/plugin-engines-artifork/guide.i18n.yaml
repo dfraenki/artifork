@@ -1,0 +1,16 @@
+# Bilingual-pair consistency record for guide.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/upgrade-guide/v0.2.1-alpha.3/plugin-engines-artifork/guide.md
+/:
+  en: ace980d559ee14f8
+  zh: 0506d7bb894c1ba4
+/plugin-compatibility-reads-engines-artifork-first:
+  en: 9af0d8eaddb917c6
+  zh: e39c1b6dcaba56bf
+/plugin-compatibility-reads-engines-artifork-first/change:
+  en: ec18b450568a7737
+  zh: c6a26896ac14f4c2
+/plugin-compatibility-reads-engines-artifork-first/migration:
+  en: 1d9f78d256f2adb2
+  zh: ff3fcd8aae0d25a2

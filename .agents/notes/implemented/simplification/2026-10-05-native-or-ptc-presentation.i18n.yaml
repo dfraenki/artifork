@@ -3,17 +3,17 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write .agents/notes/implemented/simplification/2026-10-05-native-or-ptc-presentation.md
 /agent-note-one-tool-invocation-form-per-agent:
-  en: d45e87191f6e7667
-  zh: 4350b7a9ff83b310
+  en: 9627da91e2637254
+  zh: 9b27af7ff68b2871
 /agent-note-one-tool-invocation-form-per-agent/problem:
-  en: 55d25e331b37b260
-  zh: d1b091a38d1b106d
+  en: 962d34c08086788d
+  zh: 7f82c6300e98216b
 /agent-note-one-tool-invocation-form-per-agent/decision:
   en: 42e5b09fbab63e84
   zh: 883ab2072a60a138
 /agent-note-one-tool-invocation-form-per-agent/alternatives-considered:
-  en: 62b0c9c4470b241d
-  zh: 4cf40e5dc6eebd63
+  en: cee520c9a0723589
+  zh: 5c43dce76521219c
 /agent-note-one-tool-invocation-form-per-agent/consequences:
   en: a08a45bec640e3f6
   zh: 9f61a47d8133f3ee

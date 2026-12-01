@@ -3,8 +3,8 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write .agents/notes/implemented/architecture/2026-09-09-profile-resolution-generations.md
 /agent-note-add-immutable-profile-resolution-generations:
-  en: 6a4338564c01ad91
-  zh: 241248cff9bd4cfc
+  en: 689a65ed07f89f13
+  zh: 3f9f6b1337bba2cc
 /agent-note-add-immutable-profile-resolution-generations/problem:
   en: 907a40c722a6faff
   zh: a471d7034d8c231f
@@ -18,14 +18,14 @@
   en: f77ef79e2499a0dc
   zh: 4bc28292763a1075
 /agent-note-add-immutable-profile-resolution-generations/decision/source-and-built-module-identity:
-  en: 94dadb91e74260bc
-  zh: 6dfae5e4ea3e565f
+  en: 4660ea37d2ab4022
+  zh: a2843a3ffd1ef3fa
 /agent-note-add-immutable-profile-resolution-generations/decision/immutable-generations:
-  en: e10b224e0e68b701
-  zh: d43fbdf37e6bfc54
+  en: c3a3758582e94011
+  zh: 631c46c11388ccb9
 /agent-note-add-immutable-profile-resolution-generations/decision/shared-esm-and-commonjs-rule:
-  en: 0e0575a04a081b52
-  zh: 94c74334939e6d13
+  en: f95404dc26c09e7d
+  zh: 1455b383a83f7c7e
 /agent-note-add-immutable-profile-resolution-generations/decision/active-plugin-list-and-package-metadata:
   en: 06c193816439f92d
   zh: 1ff1b7c8562632b1
@@ -33,11 +33,11 @@
   en: 99308bd758859e02
   zh: 35f1e7719fe80d2e
 /agent-note-add-immutable-profile-resolution-generations/decision/additive-package-changes:
-  en: 39d27cff0d419259
-  zh: 6cbdc88a450614d0
+  en: 5cbd4ba82164b463
+  zh: 9ca66e3d144738dc
 /agent-note-add-immutable-profile-resolution-generations/decision/filesystem-and-runtime-carriers:
-  en: b0607713102a093d
-  zh: 2de9c33bfaa0e3e2
+  en: fdfb2cf415178ad7
+  zh: 23fce35b3462998f
 /agent-note-add-immutable-profile-resolution-generations/decision/performance-and-verification:
   en: bf7bd2f8371f54f3
   zh: 426c3b33af8874b8
@@ -45,8 +45,8 @@
   en: 2426173c58a17a48
   zh: 0423b3700273accd
 /agent-note-add-immutable-profile-resolution-generations/verification:
-  en: 74cb43ea2ccdb334
-  zh: b966bbed43a83c82
+  en: 1f622b3d60b374d7
+  zh: 17d157a1813d5f2e
 /agent-note-add-immutable-profile-resolution-generations/consequences:
   en: 457a7d1e82b45fe0
   zh: 800036e083a7674c

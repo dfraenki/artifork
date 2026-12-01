@@ -6,32 +6,32 @@
   en: d510765ec1bebc28
   zh: 35efb9f71f05f326
 /artifork-subagent-spawn-in-process:
-  en: bcf014afeda6fb3a
-  zh: ae20cc30a335475c
+  en: 373220b3f638ffce
+  zh: 13193204f61a4fef
 /artifork-subagent-spawn-in-process/summary:
-  en: 84d0a0acfc4251fe
-  zh: 8480ddf68e377522
+  en: 0e2b19978f226fa0
+  zh: 22253980dc949b4d
 /artifork-subagent-spawn-in-process/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
 /artifork-subagent-spawn-in-process/use-this-package:
-  en: ca895c3af2ec6371
-  zh: 51dbe9e2fa79de30
+  en: c63db6adb1690b06
+  zh: 1e8ceeb9ca047478
 /artifork-subagent-spawn-in-process/use-this-package/when-to-choose-it:
   en: 5f14443940e59bb5
   zh: 3e8610aec21c55e8
 /artifork-subagent-spawn-in-process/use-this-package/minimal-configuration:
-  en: 3f53b0d5f4037171
-  zh: e0f2ac931cfbef95
+  en: 37245bc177847e4f
+  zh: 5533eca05a97b903
 /artifork-subagent-spawn-in-process/use-this-package/what-a-delegation-does:
-  en: 0c90404ed53cf451
-  zh: 161e38b7d7c10182
+  en: 231a9cd8794fbd8f
+  zh: 4a2e3c0562879368
 /artifork-subagent-spawn-in-process/understand-the-implementation:
   en: 7f34637751939818
   zh: 2937553168e1aee5
 /artifork-subagent-spawn-in-process/understand-the-implementation/design-concept:
-  en: a5b418fb260e2b9f
-  zh: 06dd949e350e9585
+  en: 9c60eded5854ee0e
+  zh: 7a35dc0f94db481b
 /artifork-subagent-spawn-in-process/understand-the-implementation/source-map:
   en: b7c55a4bff3ae1f0
   zh: 9d0f514f433250c6
@@ -42,8 +42,8 @@
   en: 1288272d1eabfdc1
   zh: 6efde7517f434179
 /artifork-subagent-spawn-in-process/further-exploration:
-  en: c247efa590d8b78a
-  zh: 999f8281df521384
+  en: 683d081e6bb8fbb0
+  zh: 6154f19a8fadb562
 /artifork-subagent-spawn-in-process/model-experience:
   en: 215e7ba838619b7b
   zh: a311da3843709f90
@@ -63,8 +63,8 @@
   en: 75d061c2151624a7
   zh: 71e58e020b60ff90
 /artifork-subagent-spawn-in-process/model-experience/parent-tool-result-indirectly/what-the-model-sees:
-  en: caf11edef2516b8c
-  zh: 25bcb16cceaad06d
+  en: fb98dedeff521d15
+  zh: 1b2389490fb03c78
 /artifork-subagent-spawn-in-process/model-experience/parent-tool-result-indirectly/token-effect:
   en: ff8045aa0f466c2a
   zh: e38fc5c6af2ce076

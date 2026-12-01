@@ -58,7 +58,7 @@ const pendingRpc = new PendingRpc<GatewayConnection>()
 
 /**
  * Run one owner worker that multiplexes every share over IPC. The worker owns
- * one outbound Relay socket per share, but one process and one owner DSH.
+ * one outbound Relay socket per share, but one process and one owner ARTIFORK.
  */
 export function runGatewayWorker(): void {
   const shares = new Map<string, GatewayState>()

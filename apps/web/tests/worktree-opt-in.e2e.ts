@@ -56,10 +56,10 @@ it('persists the Git Worktrees switch and removes its capability while retaining
   const rows = () => [...scaffold.ctx.loader.entries()]
     .filter(entry => ['worktree', 'tool-worktree'].includes(entry.options.id) && entry.fiber?.state === FiberState.ACTIVE)
   const selectedBundles = async (): Promise<string[]> => {
-    const manifest = JSON.parse(await readFile(join(scaffold.harnessHome, 'profiles/scaffold/package.json'), 'utf8')) as {
-      dsh: { profile: { bundles: string[] } }
+    const manifest = JSON.parse(await readFile(join(scaffold.artiforkHome, 'profiles/scaffold/package.json'), 'utf8')) as {
+      artifork: { profile: { bundles: string[] } }
     }
-    return manifest.dsh.profile.bundles
+    return manifest.artifork.profile.bundles
   }
   const openPlugins = async () => {
     await page.getByRole('navigation', { name: 'Global panels' }).getByRole('button', { name: 'Plugins', exact: true }).click()

@@ -55,9 +55,9 @@ describe('experimental Inspector Host plugin', () => {
 
     const rows: IndexInjection[] = []
     context.emit('webserver/index-inject', rows, PAGE_PEER)
-    const bootstrap = rows.find(row => row.kind === 'global' && row.name === '__DSH_INSPECTOR__')
-    expect(bootstrap).toMatchObject({ kind: 'global', name: '__DSH_INSPECTOR__' })
-    expect(log).toHaveBeenCalledWith(expect.stringMatching(/^dsh inspector: devtools:\/\//u))
+    const bootstrap = rows.find(row => row.kind === 'global' && row.name === '__ARTIFORK_INSPECTOR__')
+    expect(bootstrap).toMatchObject({ kind: 'global', name: '__ARTIFORK_INSPECTOR__' })
+    expect(log).toHaveBeenCalledWith(expect.stringMatching(/^artifork inspector: devtools:\/\//u))
     expect(context.inspector).toBeDefined()
     expect(registerRoute).toHaveBeenCalledWith(expect.objectContaining({ kind: 'prefix', path: '/inspector/devtools' }))
     expect(registerUpgrade).toHaveBeenCalledWith(expect.objectContaining({ path: '/inspector/devtools/cdp' }))
@@ -106,7 +106,7 @@ describe('experimental Inspector Host plugin', () => {
         if (message.id === 1) resolve(message)
       })
     })
-    socket.send(JSON.stringify({ id: 1, method: 'DSHInspector.getSources' }))
+    socket.send(JSON.stringify({ id: 1, method: 'ARTIFORKInspector.getSources' }))
     await vi.waitFor(async () => {
       const sources = (await response).result?.sources as Array<{ topics: Record<string, number> }>
       expect(sources.some(source => source.topics['host/plugin-probe'] === 1)).toBe(true)

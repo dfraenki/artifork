@@ -6,17 +6,17 @@
   en: a4a75d423f70c4de
   zh: a60816274b877a80
 /artifork-subagent-fork-in-process:
-  en: a7213e2bca9c5724
-  zh: 007daa5d96d9cc6a
+  en: 8a58badb4f756d74
+  zh: 897d909762722fba
 /artifork-subagent-fork-in-process/summary:
-  en: 97309f84ffe50ba9
-  zh: ce4121b0823b7c7f
+  en: d638eb3dbab0df39
+  zh: ab2c4b3b8d6877f8
 /artifork-subagent-fork-in-process/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
 /artifork-subagent-fork-in-process/use-this-package:
-  en: 71affc798c840594
-  zh: 258a2932c3c04841
+  en: ce4c9146899ec903
+  zh: 36a1673bbbd3b8c7
 /artifork-subagent-fork-in-process/use-this-package/when-to-choose-it:
   en: 05090df7cc302c6a
   zh: bd988019ba062e0a
@@ -24,8 +24,8 @@
   en: f4dfd1ce652f019b
   zh: 9bb75239491f07cc
 /artifork-subagent-fork-in-process/use-this-package/minimal-configuration:
-  en: d6058c358890c64c
-  zh: 93f8cc2b60975d42
+  en: ec0f64c1d5b1e6aa
+  zh: b9d9e3054a65983e
 /artifork-subagent-fork-in-process/use-this-package/what-a-fork-delegation-does:
   en: 461063deda821a1b
   zh: 18d2d41d64884f22
@@ -45,8 +45,8 @@
   en: 8dad0155ed1b32d2
   zh: f4d82d5ede03c4d7
 /artifork-subagent-fork-in-process/further-exploration:
-  en: 29ea6e0669b665a8
-  zh: 46d435e79d356898
+  en: 7018246950045da8
+  zh: 1154a7fc89218083
 /artifork-subagent-fork-in-process/model-experience:
   en: 215e7ba838619b7b
   zh: a311da3843709f90
@@ -60,14 +60,14 @@
   en: 19b588baaa87126b
   zh: 7010e93bbe7d71ba
 /artifork-subagent-fork-in-process/model-experience/child-agent-history-and-envelope/kv-cache-effect:
-  en: 1e8f8bbab3052b39
-  zh: 1efff4da78d60ef9
+  en: 3a4eec6ebec51711
+  zh: d0959b76ba166559
 /artifork-subagent-fork-in-process/model-experience/parent-tool-result-indirectly:
   en: 75d061c2151624a7
   zh: 71e58e020b60ff90
 /artifork-subagent-fork-in-process/model-experience/parent-tool-result-indirectly/what-the-model-sees:
-  en: 54d10ba4da6cdece
-  zh: bb9cb4d685098483
+  en: 64de057f51248c21
+  zh: ffe3b88d80f21fce
 /artifork-subagent-fork-in-process/model-experience/parent-tool-result-indirectly/token-effect:
   en: 8c81bab3c5d6a38a
   zh: 44c798432a4bfdfb
@@ -75,8 +75,8 @@
   en: f5d5f97a153f7c70
   zh: 3d6bc05b9eadfbc2
 /artifork-subagent-fork-in-process/known-limitations-and-deferred-work:
-  en: 193d3fea02c7ec47
-  zh: 8a616bcfb97a99c1
+  en: 6a4b8980ef709b52
+  zh: 9aadca4a7e64a061
 /artifork-subagent-fork-in-process/known-limitations-and-deferred-work/dev-note:
   en: e67f633dc6fe7773
   zh: 3bb0c20c93f16f98

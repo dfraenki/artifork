@@ -1,13 +1,13 @@
 {
   "name": "@artifork/storage-json",
-  "description": "JSON file KV storage backend for the DeepSeek Harness storage hub",
+  "description": "JSON file KV storage backend for the Artifork storage hub",
   "version": "0.2.2-alpha.2",
   "publishConfig": {
     "access": "public"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/dfraenki/artifork-harness.git",
     "directory": "packages/storage/storage-json"
   },
   "type": "module",

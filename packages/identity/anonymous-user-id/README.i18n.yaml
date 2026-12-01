@@ -3,14 +3,14 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write packages/identity/anonymous-user-id/README.md
 /:
-  en: c515895831e237da
+  en: bca6b1d0fb32488a
   zh: 34da7fc7898352e2
 /artifork-anonymous-user-id:
-  en: ad88229715a41c79
-  zh: 31fa3e53c8feefff
+  en: 36329126895139e8
+  zh: a14affd0816b4d5b
 /artifork-anonymous-user-id/summary:
-  en: 5bc241dbf080664f
-  zh: b4bead686a76981b
+  en: ef8e48e7b6fb6127
+  zh: 27fd7064923faaa9
 /artifork-anonymous-user-id/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
@@ -18,11 +18,11 @@
   en: 4437fa00c42fcfb1
   zh: 040a6688deda82d5
 /artifork-anonymous-user-id/use-this-package/what-the-id-does-for-you:
-  en: 0b9b81be195a834e
-  zh: 67338c5efaadae4d
+  en: f8e4f6f08b312b18
+  zh: 2c877120a5b89552
 /artifork-anonymous-user-id/use-this-package/observing-and-resetting-the-id:
-  en: 44ede1e507c5ee38
-  zh: f2a21b86eb6dfe72
+  en: 1bea751dccb98122
+  zh: 74f2d42c2d5c1e3f
 /artifork-anonymous-user-id/use-this-package/using-it-in-your-own-package:
   en: 4318cb0c4a2b41ed
   zh: 6dfae5dc73bcb232
@@ -42,8 +42,8 @@
   en: 7a5ab3467012c0c2
   zh: 4b297e0fba2fe78b
 /artifork-anonymous-user-id/further-exploration:
-  en: 70ecfacbc9d7751b
-  zh: 705cf7bec5fc479b
+  en: 353210c922bfd151
+  zh: 1a45274c873a5d80
 /artifork-anonymous-user-id/model-experience:
   en: 6d953a2296ccc992
   zh: dea7f2642a39d9b5
@@ -51,8 +51,8 @@
   en: d34ef1e86eb2635d
   zh: 0d88f82c5f062249
 /artifork-anonymous-user-id/known-limitations-and-deferred-work:
-  en: bafdb2e72f2179db
-  zh: 0210830ebafeacc5
+  en: 46106becc19c9347
+  zh: 2203b36b2f1b88c0
 /artifork-anonymous-user-id/known-limitations-and-deferred-work/dev-note:
   en: 124d523659df72f1
   zh: 50c25ecb9268109f

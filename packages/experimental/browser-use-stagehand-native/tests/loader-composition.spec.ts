@@ -74,7 +74,7 @@ afterEach(async () => {
 
 it('loads browser tools from cordis.yml, logs browser results, and admits the screenshot', async () => {
   resetFixture()
-  root = await mkdtemp(join(tmpdir(), 'dsh-stagehand-composition-'))
+  root = await mkdtemp(join(tmpdir(), 'artifork-stagehand-composition-'))
   const modules = new Map<string, unknown>([
     ['@artifork/llm', LlmRuntime],
     ['@artifork/session', SessionStore],
@@ -92,7 +92,7 @@ it('loads browser tools from cordis.yml, logs browser results, and admits the sc
   const configPath = join(root, 'cordis.yml')
   await writeFile(configPath, [...modules.keys()].flatMap(name => [
     `- name: '${name}'`,
-    ...name === '@artifork/attachment-local' ? ['  config:', `    dshHome: ${JSON.stringify(root)}`] : [],
+    ...name === '@artifork/attachment-local' ? ['  config:', `    artiforkHome: ${JSON.stringify(root)}`] : [],
     ...name === '@artifork/experimental-browser-use-stagehand-native' ? ['  config:', '    mode: launch', '    model:', '      modelName: openai/gpt-5.4-mini', '      apiKey: fixture-model-key'] : [],
   ]).join('\n') + '\n')
   const context = ctx = new Context()

@@ -10,14 +10,14 @@ import ToolRuntime from '@artifork/tools'
 import { expect, it } from 'vitest'
 import * as Provider from '../src/index.ts'
 
-const executable = process.env.DSH_COMPUTER_USE_MCP_EXECUTABLE
+const executable = process.env.ARTIFORK_COMPUTER_USE_MCP_EXECUTABLE
 
 function driverArguments(): string[] {
-  const raw = process.env.DSH_COMPUTER_USE_MCP_ARGS
+  const raw = process.env.ARTIFORK_COMPUTER_USE_MCP_ARGS
   if (raw === undefined) return ['mcp']
   const args: unknown = JSON.parse(raw)
   if (!Array.isArray(args) || !args.every((arg: unknown): arg is string => typeof arg === 'string')) {
-    throw new Error('DSH_COMPUTER_USE_MCP_ARGS must be a JSON array of strings')
+    throw new Error('ARTIFORK_COMPUTER_USE_MCP_ARGS must be a JSON array of strings')
   }
   return args
 }
@@ -27,7 +27,7 @@ it.skipIf(executable === undefined || executable === '')(
   { retry: 0 },
   async ({ signal }) => {
     if (executable === undefined || !isAbsolute(executable)) {
-      throw new Error('DSH_COMPUTER_USE_MCP_EXECUTABLE must be an absolute executable path')
+      throw new Error('ARTIFORK_COMPUTER_USE_MCP_EXECUTABLE must be an absolute executable path')
     }
     const ctx = new Context()
     try {

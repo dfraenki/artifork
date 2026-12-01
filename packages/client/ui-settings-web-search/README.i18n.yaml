@@ -3,11 +3,11 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write packages/client/ui-settings-web-search/README.md
 /:
-  en: 88147277504a84c5
-  zh: 7262e02458f31515
+  en: 9c3c36db125478e7
+  zh: 9074804dae8881bf
 /artifork-client-ui-settings-web-search:
-  en: 7c7701e8a9687248
-  zh: 0687b54bf0052ad4
+  en: a3a263c834de11be
+  zh: 0d41e058c9001b78
 /artifork-client-ui-settings-web-search/summary:
   en: f0f8d6a8f0f74de3
   zh: 1926ea7e173eea51
@@ -15,14 +15,14 @@
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
 /artifork-client-ui-settings-web-search/use-this-package:
-  en: ba0053e60d4a5e9e
-  zh: 1e79aad162155e9c
+  en: c884165f2369cc26
+  zh: bdd659edff5b6f79
 /artifork-client-ui-settings-web-search/understand-the-implementation:
   en: d200933a35bf4972
   zh: 2484eb9635102357
 /artifork-client-ui-settings-web-search/further-exploration:
-  en: 72585c993e443510
-  zh: 90cf6894ccfe8588
+  en: 4f61989db7c59bcc
+  zh: 98006624e9fb9733
 /artifork-client-ui-settings-web-search/model-experience:
   en: 6b7c6f82ab6c8435
   zh: 4517689c899abcbe

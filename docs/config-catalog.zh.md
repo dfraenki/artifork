@@ -12,7 +12,7 @@
 每个包的条目用三个标识符标注：`inject` 列出插件注入的服务键，其 `cordis.yml` 树还必须加载这些服务的提供者；`refs` 列出声明引用、但未粘贴在此处的类型；`source` 链接到声明配置的源文件。范围限定为 harness 层级（`packages/`）；配置树还可能加载的 vendored cordis 插件（控制台日志记录器等）固定为上游源代码（参见 [vendoring policy](../vendor/README.md)），未收录于此目录。
 
 <!-- BEGIN GENERATED config-catalog:@artifork/acp -->
-<a id="deepseek-aidsh-acp"></a>
+<a id="artifork-acp"></a>
 
 ## `@artifork/acp`
 
@@ -36,7 +36,7 @@ export interface AcpConfig {
 <!-- END GENERATED config-catalog:@artifork/acp -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/action-cards -->
-<a id="deepseek-aidsh-action-cards"></a>
+<a id="artifork-action-cards"></a>
 
 ## `@artifork/action-cards`
 
@@ -51,7 +51,7 @@ export type Config = z.infer<typeof Config>
 <!-- END GENERATED config-catalog:@artifork/action-cards -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/agent-default-model -->
-<a id="deepseek-aidsh-agent-default-model"></a>
+<a id="artifork-agent-default-model"></a>
 
 ## `@artifork/agent-default-model`
 
@@ -72,7 +72,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/agent-default-model -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/agent-instructions -->
-<a id="deepseek-aidsh-agent-instructions"></a>
+<a id="artifork-agent-instructions"></a>
 
 ## `@artifork/agent-instructions`
 
@@ -107,7 +107,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/agent-instructions -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/agent-loop -->
-<a id="deepseek-aidsh-agent-loop"></a>
+<a id="artifork-agent-loop"></a>
 
 ## `@artifork/agent-loop`
 
@@ -139,7 +139,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/agent-loop -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/agent-preset -->
-<a id="deepseek-aidsh-agent-preset"></a>
+<a id="artifork-agent-preset"></a>
 
 ## `@artifork/agent-preset`
 
@@ -154,7 +154,7 @@ export type Config = PresetDefinition
 <!-- END GENERATED config-catalog:@artifork/agent-preset -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/agent-preset-registry -->
-<a id="deepseek-aidsh-agent-preset-registry"></a>
+<a id="artifork-agent-preset-registry"></a>
 
 ## `@artifork/agent-preset-registry`
 
@@ -174,7 +174,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/agent-preset-registry -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/agent-tool-presentation -->
-<a id="deepseek-aidsh-agent-tool-presentation"></a>
+<a id="artifork-agent-tool-presentation"></a>
 
 ## `@artifork/agent-tool-presentation`
 
@@ -200,7 +200,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/agent-tool-presentation -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/api-gateway -->
-<a id="deepseek-aidsh-api-gateway"></a>
+<a id="artifork-api-gateway"></a>
 
 ## `@artifork/api-gateway`
 
@@ -221,7 +221,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/api-gateway -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/api-job-controller -->
-<a id="deepseek-aidsh-api-job-controller"></a>
+<a id="artifork-api-job-controller"></a>
 
 ## `@artifork/api-job-controller`
 
@@ -240,7 +240,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/api-job-controller -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/api-session-controller -->
-<a id="deepseek-aidsh-api-session-controller"></a>
+<a id="artifork-api-session-controller"></a>
 
 ## `@artifork/api-session-controller`
 
@@ -259,7 +259,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/api-session-controller -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/api-settings-controller -->
-<a id="deepseek-aidsh-api-settings-controller"></a>
+<a id="artifork-api-settings-controller"></a>
 
 ## `@artifork/api-settings-controller`
 
@@ -275,7 +275,7 @@ export interface SettingsControllerInternals {
 <!-- END GENERATED config-catalog:@artifork/api-settings-controller -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/api-terminal-controller -->
-<a id="deepseek-aidsh-api-terminal-controller"></a>
+<a id="artifork-api-terminal-controller"></a>
 
 ## `@artifork/api-terminal-controller`
 
@@ -321,7 +321,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/api-terminal-controller -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/api-workspace-controller -->
-<a id="deepseek-aidsh-api-workspace-controller"></a>
+<a id="artifork-api-workspace-controller"></a>
 
 ## `@artifork/api-workspace-controller`
 
@@ -340,7 +340,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/api-workspace-controller -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/api-workspace-files -->
-<a id="deepseek-aidsh-api-workspace-files"></a>
+<a id="artifork-api-workspace-files"></a>
 
 ## `@artifork/api-workspace-files`
 
@@ -369,7 +369,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/api-workspace-files -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/attachment-local -->
-<a id="deepseek-aidsh-attachment-local"></a>
+<a id="artifork-attachment-local"></a>
 
 ## `@artifork/attachment-local`
 
@@ -378,8 +378,8 @@ export interface Config {
 ```ts config-catalog
 /** Local attachment backend configuration. */
 export interface Config {
-  /** Explicit harness home; omitted follows `DSH_HOME`, then `~/.dsh`. */
-  dshHome?: string
+  /** Explicit harness home; omitted follows `ARTIFORK_HOME`, then `~/.artifork`. */
+  artiforkHome?: string
   /** Maximum encoded bytes accepted for one submitted image. Default: 50 MiB. */
   maxImageBytes?: number
   /** Maximum image count accepted in one submitted message. Default: 20. */
@@ -406,7 +406,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/attachment-local -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/bash-local -->
-<a id="deepseek-aidsh-bash-local"></a>
+<a id="artifork-bash-local"></a>
 
 ## `@artifork/bash-local`
 
@@ -434,12 +434,12 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/bash-local -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/bash-sandbox -->
-<a id="deepseek-aidsh-bash-sandbox"></a>
+<a id="artifork-bash-sandbox"></a>
 
 ## `@artifork/bash-sandbox`
 
 - `inject`: `subprocess` · `sandbox` · `sandboxPolicy`
-- `refs`: [`LocalConfig`](#deepseek-aidsh-bash-local)
+- `refs`: [`LocalConfig`](#artifork-bash-local)
 - `source`: [`packages/shell/bash-sandbox/src/index.ts:36`](../packages/shell/bash-sandbox/src/index.ts)
 
 ```ts config-catalog
@@ -455,7 +455,7 @@ export type Config = LocalConfig
 <!-- END GENERATED config-catalog:@artifork/bash-sandbox -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/client-connection -->
-<a id="deepseek-aidsh-client-connection"></a>
+<a id="artifork-client-connection"></a>
 
 ## `@artifork/client-connection`
 
@@ -500,7 +500,7 @@ export interface ConnectionRecoveryConfig {
 <!-- END GENERATED config-catalog:@artifork/client-connection -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/client-hmr -->
-<a id="deepseek-aidsh-client-hmr"></a>
+<a id="artifork-client-hmr"></a>
 
 ## `@artifork/client-hmr`
 
@@ -517,7 +517,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/client-hmr -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/client-product-analytics -->
-<a id="deepseek-aidsh-client-product-analytics"></a>
+<a id="artifork-client-product-analytics"></a>
 
 ## `@artifork/client-product-analytics`
 
@@ -541,7 +541,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/client-product-analytics -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/client-shortcuts -->
-<a id="deepseek-aidsh-client-shortcuts"></a>
+<a id="artifork-client-shortcuts"></a>
 
 ## `@artifork/client-shortcuts`
 
@@ -557,7 +557,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/client-shortcuts -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/client-ui-plugin-manager -->
-<a id="deepseek-aidsh-client-ui-plugin-manager"></a>
+<a id="artifork-client-ui-plugin-manager"></a>
 
 ## `@artifork/client-ui-plugin-manager`
 
@@ -577,7 +577,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/client-ui-plugin-manager -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/client-ui-settings-account -->
-<a id="deepseek-aidsh-client-ui-settings-account"></a>
+<a id="artifork-client-ui-settings-account"></a>
 
 ## `@artifork/client-ui-settings-account`
 
@@ -627,7 +627,7 @@ export type OnboardingProcess = 'compact' | 'standard' | 'detailed'
 <!-- END GENERATED config-catalog:@artifork/client-ui-settings-account -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/client-ui-settings-models -->
-<a id="deepseek-aidsh-client-ui-settings-models"></a>
+<a id="artifork-client-ui-settings-models"></a>
 
 ## `@artifork/client-ui-settings-models`
 
@@ -643,7 +643,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/client-ui-settings-models -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/client-ui-sidebar-documentpreview -->
-<a id="deepseek-aidsh-client-ui-sidebar-documentpreview"></a>
+<a id="artifork-client-ui-sidebar-documentpreview"></a>
 
 ## `@artifork/client-ui-sidebar-documentpreview`
 
@@ -677,7 +677,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/client-ui-sidebar-documentpreview -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/client-ui-theme -->
-<a id="deepseek-aidsh-client-ui-theme"></a>
+<a id="artifork-client-ui-theme"></a>
 
 ## `@artifork/client-ui-theme`
 
@@ -709,7 +709,7 @@ export type ThemePreference = typeof THEME_PREFERENCES[number]
 <!-- END GENERATED config-catalog:@artifork/client-ui-theme -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/client-ui-trajectory -->
-<a id="deepseek-aidsh-client-ui-trajectory"></a>
+<a id="artifork-client-ui-trajectory"></a>
 
 ## `@artifork/client-ui-trajectory`
 
@@ -726,7 +726,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/client-ui-trajectory -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/compaction-basic -->
-<a id="deepseek-aidsh-compaction-basic"></a>
+<a id="artifork-compaction-basic"></a>
 
 ## `@artifork/compaction-basic`
 
@@ -775,7 +775,7 @@ export interface ModelCompactPolicyConfig extends CompactionPolicyConfig {
 <!-- END GENERATED config-catalog:@artifork/compaction-basic -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/compaction-tool-result-pruner -->
-<a id="deepseek-aidsh-compaction-tool-result-pruner"></a>
+<a id="artifork-compaction-tool-result-pruner"></a>
 
 ## `@artifork/compaction-tool-result-pruner`
 
@@ -796,7 +796,7 @@ export interface ToolResultPruneConfig {
 <!-- END GENERATED config-catalog:@artifork/compaction-tool-result-pruner -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/cordis-host-runner -->
-<a id="deepseek-aidsh-cordis-host-runner"></a>
+<a id="artifork-cordis-host-runner"></a>
 
 ## `@artifork/cordis-host-runner`
 
@@ -815,7 +815,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/cordis-host-runner -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/credentials-local -->
-<a id="deepseek-aidsh-credentials-local"></a>
+<a id="artifork-credentials-local"></a>
 
 ## `@artifork/credentials-local`
 
@@ -826,8 +826,8 @@ export interface Config {
 export interface Config {
   /** Credentials document path; defaults to `.credentials.yaml` under the harness home. */
   path?: string
-  /** Harness home used when `path` is omitted; defaults to `$DSH_HOME` or `~/.dsh`. */
-  dshHome?: string
+  /** Harness home used when `path` is omitted; defaults to `$ARTIFORK_HOME` or `~/.artifork`. */
+  artiforkHome?: string
   /** Watch the document and hot-publish external edits; defaults to true. */
   watch?: boolean
   /** Watcher write-settle window in milliseconds; defaults to 100. */
@@ -837,7 +837,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/credentials-local -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/deepseek-account-platform -->
-<a id="deepseek-aidsh-deepseek-account-platform"></a>
+<a id="artifork-deepseek-account-platform"></a>
 
 ## `@artifork/deepseek-account-platform`
 
@@ -878,7 +878,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/deepseek-account-platform -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/experimental-agent-team -->
-<a id="deepseek-aidsh-experimental-agent-team"></a>
+<a id="artifork-experimental-agent-team"></a>
 
 ## `@artifork/experimental-agent-team`
 
@@ -901,7 +901,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/experimental-agent-team -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/experimental-api-speech-to-text -->
-<a id="deepseek-aidsh-experimental-api-speech-to-text"></a>
+<a id="artifork-experimental-api-speech-to-text"></a>
 
 ## `@artifork/experimental-api-speech-to-text`
 
@@ -920,7 +920,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/experimental-api-speech-to-text -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/experimental-browser-use-chrome-devtools-mcp -->
-<a id="deepseek-aidsh-experimental-browser-use-chrome-devtools-mcp"></a>
+<a id="artifork-experimental-browser-use-chrome-devtools-mcp"></a>
 
 ## `@artifork/experimental-browser-use-chrome-devtools-mcp`
 
@@ -935,7 +935,7 @@ export type Config = BrowserMcpConfig
 <!-- END GENERATED config-catalog:@artifork/experimental-browser-use-chrome-devtools-mcp -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/experimental-browser-use-playwright-mcp -->
-<a id="deepseek-aidsh-experimental-browser-use-playwright-mcp"></a>
+<a id="artifork-experimental-browser-use-playwright-mcp"></a>
 
 ## `@artifork/experimental-browser-use-playwright-mcp`
 
@@ -950,7 +950,7 @@ export type Config = BrowserMcpConfig
 <!-- END GENERATED config-catalog:@artifork/experimental-browser-use-playwright-mcp -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/experimental-browser-use-stagehand-native -->
-<a id="deepseek-aidsh-experimental-browser-use-stagehand-native"></a>
+<a id="artifork-experimental-browser-use-stagehand-native"></a>
 
 ## `@artifork/experimental-browser-use-stagehand-native`
 
@@ -992,7 +992,7 @@ export interface StagehandModelConfig {
 <!-- END GENERATED config-catalog:@artifork/experimental-browser-use-stagehand-native -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/experimental-claude-code-mods -->
-<a id="deepseek-aidsh-experimental-claude-code-mods"></a>
+<a id="artifork-experimental-claude-code-mods"></a>
 
 ## `@artifork/experimental-claude-code-mods`
 
@@ -1019,7 +1019,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/experimental-claude-code-mods -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/experimental-client-ui-cot-translation -->
-<a id="deepseek-aidsh-experimental-client-ui-cot-translation"></a>
+<a id="artifork-experimental-client-ui-cot-translation"></a>
 
 ## `@artifork/experimental-client-ui-cot-translation`
 
@@ -1047,7 +1047,7 @@ export interface CotTranslationPreferences {
 <!-- END GENERATED config-catalog:@artifork/experimental-client-ui-cot-translation -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/experimental-client-ui-forge -->
-<a id="deepseek-aidsh-experimental-client-ui-forge"></a>
+<a id="artifork-experimental-client-ui-forge"></a>
 
 ## `@artifork/experimental-client-ui-forge`
 
@@ -1085,7 +1085,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/experimental-client-ui-forge -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/experimental-computer-use-cua-driver-mcp -->
-<a id="deepseek-aidsh-experimental-computer-use-cua-driver-mcp"></a>
+<a id="artifork-experimental-computer-use-cua-driver-mcp"></a>
 
 ## `@artifork/experimental-computer-use-cua-driver-mcp`
 
@@ -1109,7 +1109,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/experimental-computer-use-cua-driver-mcp -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/experimental-cua-macos -->
-<a id="deepseek-aidsh-experimental-cua-macos"></a>
+<a id="artifork-experimental-cua-macos"></a>
 
 ## `@artifork/experimental-cua-macos`
 
@@ -1124,7 +1124,7 @@ export type Config = CuaConfig
 <!-- END GENERATED config-catalog:@artifork/experimental-cua-macos -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/experimental-forge -->
-<a id="deepseek-aidsh-experimental-forge"></a>
+<a id="artifork-experimental-forge"></a>
 
 ## `@artifork/experimental-forge`
 
@@ -1146,7 +1146,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/experimental-forge -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/experimental-forge-github -->
-<a id="deepseek-aidsh-experimental-forge-github"></a>
+<a id="artifork-experimental-forge-github"></a>
 
 ## `@artifork/experimental-forge-github`
 
@@ -1169,7 +1169,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/experimental-forge-github -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/experimental-forge-session -->
-<a id="deepseek-aidsh-experimental-forge-session"></a>
+<a id="artifork-experimental-forge-session"></a>
 
 ## `@artifork/experimental-forge-session`
 
@@ -1186,7 +1186,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/experimental-forge-session -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/experimental-inspector -->
-<a id="deepseek-aidsh-experimental-inspector"></a>
+<a id="artifork-experimental-inspector"></a>
 
 ## `@artifork/experimental-inspector`
 
@@ -1255,7 +1255,7 @@ export interface InspectorOptions {
 <!-- END GENERATED config-catalog:@artifork/experimental-inspector -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/experimental-ptc-runtime-python -->
-<a id="deepseek-aidsh-experimental-ptc-runtime-python"></a>
+<a id="artifork-experimental-ptc-runtime-python"></a>
 
 ## `@artifork/experimental-ptc-runtime-python`
 
@@ -1324,7 +1324,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/experimental-ptc-runtime-python -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/experimental-speech-to-text -->
-<a id="deepseek-aidsh-experimental-speech-to-text"></a>
+<a id="artifork-experimental-speech-to-text"></a>
 
 ## `@artifork/experimental-speech-to-text`
 
@@ -1343,7 +1343,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/experimental-speech-to-text -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/experimental-speech-to-text-sensevoice -->
-<a id="deepseek-aidsh-experimental-speech-to-text-sensevoice"></a>
+<a id="artifork-experimental-speech-to-text-sensevoice"></a>
 
 ## `@artifork/experimental-speech-to-text-sensevoice`
 
@@ -1404,7 +1404,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/experimental-speech-to-text-sensevoice -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/experimental-subagent-oar -->
-<a id="deepseek-aidsh-experimental-subagent-oar"></a>
+<a id="artifork-experimental-subagent-oar"></a>
 
 ## `@artifork/experimental-subagent-oar`
 
@@ -1433,7 +1433,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/experimental-subagent-oar -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/experimental-tool-agent-team -->
-<a id="deepseek-aidsh-experimental-tool-agent-team"></a>
+<a id="artifork-experimental-tool-agent-team"></a>
 
 ## `@artifork/experimental-tool-agent-team`
 
@@ -1454,7 +1454,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/experimental-tool-agent-team -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/experimental-tool-subagent-oar -->
-<a id="deepseek-aidsh-experimental-tool-subagent-oar"></a>
+<a id="artifork-experimental-tool-subagent-oar"></a>
 
 ## `@artifork/experimental-tool-subagent-oar`
 
@@ -1473,7 +1473,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/experimental-tool-subagent-oar -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/experimental-translator -->
-<a id="deepseek-aidsh-experimental-translator"></a>
+<a id="artifork-experimental-translator"></a>
 
 ## `@artifork/experimental-translator`
 
@@ -1512,7 +1512,7 @@ export type PaidTranslationProvider = 'deepseek-account' | 'deepseek-official'
 <!-- END GENERATED config-catalog:@artifork/experimental-translator -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/experimental-worktree -->
-<a id="deepseek-aidsh-experimental-worktree"></a>
+<a id="artifork-experimental-worktree"></a>
 
 ## `@artifork/experimental-worktree`
 
@@ -1541,7 +1541,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/experimental-worktree -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/file-reference-local -->
-<a id="deepseek-aidsh-file-reference-local"></a>
+<a id="artifork-file-reference-local"></a>
 
 ## `@artifork/file-reference-local`
 
@@ -1562,7 +1562,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/file-reference-local -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/fs-local -->
-<a id="deepseek-aidsh-fs-local"></a>
+<a id="artifork-fs-local"></a>
 
 ## `@artifork/fs-local`
 
@@ -1583,12 +1583,12 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/fs-local -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/fs-sandbox -->
-<a id="deepseek-aidsh-fs-sandbox"></a>
+<a id="artifork-fs-sandbox"></a>
 
 ## `@artifork/fs-sandbox`
 
 - `inject`: `sandboxPolicy`
-- `refs`: [`LocalConfig`](#deepseek-aidsh-fs-local)
+- `refs`: [`LocalConfig`](#artifork-fs-local)
 - `source`: [`packages/fs/fs-sandbox/src/index.ts:45`](../packages/fs/fs-sandbox/src/index.ts)
 
 ```ts config-catalog
@@ -1603,7 +1603,7 @@ export type Config = LocalConfig
 <!-- END GENERATED config-catalog:@artifork/fs-sandbox -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/goal -->
-<a id="deepseek-aidsh-goal"></a>
+<a id="artifork-goal"></a>
 
 ## `@artifork/goal`
 
@@ -1620,7 +1620,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/goal -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/headless -->
-<a id="deepseek-aidsh-headless"></a>
+<a id="artifork-headless"></a>
 
 ## `@artifork/headless`
 
@@ -1646,7 +1646,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/headless -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/hmr -->
-<a id="deepseek-aidsh-hmr"></a>
+<a id="artifork-hmr"></a>
 
 ## `@artifork/hmr`
 
@@ -1669,7 +1669,7 @@ export interface HmrConfig extends ChokidarOptions {
 <!-- END GENERATED config-catalog:@artifork/hmr -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/hooks-claude-code -->
-<a id="deepseek-aidsh-hooks-claude-code"></a>
+<a id="artifork-hooks-claude-code"></a>
 
 ## `@artifork/hooks-claude-code`
 
@@ -1708,7 +1708,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/hooks-claude-code -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/hooks-codex -->
-<a id="deepseek-aidsh-hooks-codex"></a>
+<a id="artifork-hooks-codex"></a>
 
 ## `@artifork/hooks-codex`
 
@@ -1736,7 +1736,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/hooks-codex -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/host-directory-picker-browse -->
-<a id="deepseek-aidsh-host-directory-picker-browse"></a>
+<a id="artifork-host-directory-picker-browse"></a>
 
 ## `@artifork/host-directory-picker-browse`
 
@@ -1752,7 +1752,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/host-directory-picker-browse -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/host-frontend-static -->
-<a id="deepseek-aidsh-host-frontend-static"></a>
+<a id="artifork-host-frontend-static"></a>
 
 ## `@artifork/host-frontend-static`
 
@@ -1769,7 +1769,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/host-frontend-static -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/host-open-in-app -->
-<a id="deepseek-aidsh-host-open-in-app"></a>
+<a id="artifork-host-open-in-app"></a>
 
 ## `@artifork/host-open-in-app`
 
@@ -1801,7 +1801,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/host-open-in-app -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/host-product-telemetry-otel -->
-<a id="deepseek-aidsh-host-product-telemetry-otel"></a>
+<a id="artifork-host-product-telemetry-otel"></a>
 
 ## `@artifork/host-product-telemetry-otel`
 
@@ -1838,7 +1838,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/host-product-telemetry-otel -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/host-webserver -->
-<a id="deepseek-aidsh-host-webserver"></a>
+<a id="artifork-host-webserver"></a>
 
 ## `@artifork/host-webserver`
 
@@ -1891,7 +1891,7 @@ export interface TlsConfig {
 <!-- END GENERATED config-catalog:@artifork/host-webserver -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/jobs-local -->
-<a id="deepseek-aidsh-jobs-local"></a>
+<a id="artifork-jobs-local"></a>
 
 ## `@artifork/jobs-local`
 
@@ -1920,7 +1920,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/jobs-local -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/llm-deepseek-account -->
-<a id="deepseek-aidsh-llm-deepseek-account"></a>
+<a id="artifork-llm-deepseek-account"></a>
 
 ## `@artifork/llm-deepseek-account`
 
@@ -1938,7 +1938,7 @@ export interface Config extends Omit<ProtocolConfig, 'models'>, ModelListingConf
 <!-- END GENERATED config-catalog:@artifork/llm-deepseek-account -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/llm-deepseek-api-key -->
-<a id="deepseek-aidsh-llm-deepseek-api-key"></a>
+<a id="artifork-llm-deepseek-api-key"></a>
 
 ## `@artifork/llm-deepseek-api-key`
 
@@ -1956,7 +1956,7 @@ export interface Config extends ProtocolConfig, ModelListingConfig {
 <!-- END GENERATED config-catalog:@artifork/llm-deepseek-api-key -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/llm-pi-ai -->
-<a id="deepseek-aidsh-llm-pi-ai"></a>
+<a id="artifork-llm-pi-ai"></a>
 
 ## `@artifork/llm-pi-ai`
 
@@ -2231,7 +2231,7 @@ export type PiAiThinkingTokenBudgetField = NonNullable<OpenAICompletionsCompat['
 <!-- END GENERATED config-catalog:@artifork/llm-pi-ai -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/llm-replay -->
-<a id="deepseek-aidsh-llm-replay"></a>
+<a id="artifork-llm-replay"></a>
 
 ## `@artifork/llm-replay`
 
@@ -2240,14 +2240,14 @@ export type PiAiThinkingTokenBudgetField = NonNullable<OpenAICompletionsCompat['
 - `source`: [`packages/test-support/llm-replay/src/index.ts:1135`](../packages/test-support/llm-replay/src/index.ts)
 
 ```ts config-catalog
-/** Plugin config: the {@link ReplayConfig} inputs, each defaulting to its `DSH_SNAPSHOT_*` env var in `apply`. */
+/** Plugin config: the {@link ReplayConfig} inputs, each defaulting to its `ARTIFORK_SNAPSHOT_*` env var in `apply`. */
 export interface Config {
-  /** Override the fixture path; defaults to `$DSH_SNAPSHOT_FILE`. */
+  /** Override the fixture path; defaults to `$ARTIFORK_SNAPSHOT_FILE`. */
   file?: string
-  /** Override the sidecar path; defaults to `$DSH_SNAPSHOT_OVERRIDE`. */
+  /** Override the sidecar path; defaults to `$ARTIFORK_SNAPSHOT_OVERRIDE`. */
   overrideFile?: string
   /**
-   * Override the child-log paths; defaults to `$DSH_SNAPSHOT_CHILD_FILES` (a
+   * Override the child-log paths; defaults to `$ARTIFORK_SNAPSHOT_CHILD_FILES` (a
    * path-separator-delimited list). Each is a recorded subagent session log for
    * a nested-agent scenario; absent/empty for a single-session scenario.
    */
@@ -2314,7 +2314,7 @@ export interface ReplayModelConfig {
 <!-- END GENERATED config-catalog:@artifork/llm-replay -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/llm-retry -->
-<a id="deepseek-aidsh-llm-retry"></a>
+<a id="artifork-llm-retry"></a>
 
 ## `@artifork/llm-retry`
 
@@ -2328,7 +2328,7 @@ export type Config = Readonly<Record<string, never>>
 <!-- END GENERATED config-catalog:@artifork/llm-retry -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/lsp-stdio -->
-<a id="deepseek-aidsh-lsp-stdio"></a>
+<a id="artifork-lsp-stdio"></a>
 
 ## `@artifork/lsp-stdio`
 
@@ -2371,7 +2371,7 @@ export interface LspLocalServerConfig {
 <!-- END GENERATED config-catalog:@artifork/lsp-stdio -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/mcp-client -->
-<a id="deepseek-aidsh-mcp-client"></a>
+<a id="artifork-mcp-client"></a>
 
 ## `@artifork/mcp-client`
 
@@ -2449,7 +2449,7 @@ export interface ReconnectConfig {
 <!-- END GENERATED config-catalog:@artifork/mcp-client -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/message-feedback -->
-<a id="deepseek-aidsh-message-feedback"></a>
+<a id="artifork-message-feedback"></a>
 
 ## `@artifork/message-feedback`
 
@@ -2466,7 +2466,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/message-feedback -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/office-to-pdf -->
-<a id="deepseek-aidsh-office-to-pdf"></a>
+<a id="artifork-office-to-pdf"></a>
 
 ## `@artifork/office-to-pdf`
 
@@ -2491,7 +2491,7 @@ export interface Config {
   maxCachedBytes: number
   /** Maximum retained source-version aliases to cached content. */
   maxSourceEntries: number
-  /** Conversion deadline in milliseconds; excludes the DSH queue. */
+  /** Conversion deadline in milliseconds; excludes the ARTIFORK queue. */
   timeoutMs: number
   /** Maximum authorized source bytes. */
   maxInputBytes: number
@@ -2518,7 +2518,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/office-to-pdf -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/permission-presets -->
-<a id="deepseek-aidsh-permission-presets"></a>
+<a id="artifork-permission-presets"></a>
 
 ## `@artifork/permission-presets`
 
@@ -2558,7 +2558,7 @@ export interface PresetSpec {
 <!-- END GENERATED config-catalog:@artifork/permission-presets -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/persona -->
-<a id="deepseek-aidsh-persona"></a>
+<a id="artifork-persona"></a>
 
 ## `@artifork/persona`
 
@@ -2588,7 +2588,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/persona -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/plan-mode -->
-<a id="deepseek-aidsh-plan-mode"></a>
+<a id="artifork-plan-mode"></a>
 
 ## `@artifork/plan-mode`
 
@@ -2605,7 +2605,7 @@ export interface PlanModeConfig {
 <!-- END GENERATED config-catalog:@artifork/plan-mode -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/plugin-manager -->
-<a id="deepseek-aidsh-plugin-manager"></a>
+<a id="artifork-plugin-manager"></a>
 
 ## `@artifork/plugin-manager`
 
@@ -2616,7 +2616,7 @@ export interface PlanModeConfig {
 ```ts config-catalog
 /** The pnpm executable, registries, and limits for diagnostics, lookups and connection checks. */
 export interface Config {
-  /** The pnpm executable name or path; resolved through `PATH` like the `dsh plugin` command. */
+  /** The pnpm executable name or path; resolved through `PATH` like the `artifork plugin` command. */
   pnpmCommand?: string
   /** Maximum retained package-operation diagnostic bytes. */
   outputBytes?: number
@@ -2655,7 +2655,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/plugin-manager -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/plugin-market -->
-<a id="deepseek-aidsh-plugin-market"></a>
+<a id="artifork-plugin-market"></a>
 
 ## `@artifork/plugin-market`
 
@@ -2695,7 +2695,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/plugin-market -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/plugin-package-inventory-deepseek -->
-<a id="deepseek-aidsh-plugin-package-inventory-deepseek"></a>
+<a id="artifork-plugin-package-inventory-deepseek"></a>
 
 ## `@artifork/plugin-package-inventory-deepseek`
 
@@ -2705,14 +2705,14 @@ export interface Config {
 ```ts config-catalog
 /** Plugin-package request contribution configuration. */
 export interface Config {
-  /** Contribute `dsh_plugin_packages` to official DeepSeek requests. Defaults to `true`. */
+  /** Contribute `artifork_plugin_packages` to official DeepSeek requests. Defaults to `true`. */
   enabled?: boolean
 }
 ```
 <!-- END GENERATED config-catalog:@artifork/plugin-package-inventory-deepseek -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/ptc-runtime-node -->
-<a id="deepseek-aidsh-ptc-runtime-node"></a>
+<a id="artifork-ptc-runtime-node"></a>
 
 ## `@artifork/ptc-runtime-node`
 
@@ -2762,7 +2762,7 @@ export type LaunchConfig = {
 <!-- END GENERATED config-catalog:@artifork/ptc-runtime-node -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/pwsh-local -->
-<a id="deepseek-aidsh-pwsh-local"></a>
+<a id="artifork-pwsh-local"></a>
 
 ## `@artifork/pwsh-local`
 
@@ -2797,12 +2797,12 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/pwsh-local -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/pwsh-sandbox -->
-<a id="deepseek-aidsh-pwsh-sandbox"></a>
+<a id="artifork-pwsh-sandbox"></a>
 
 ## `@artifork/pwsh-sandbox`
 
 - `inject`: `subprocess` · `sandbox` · `sandboxPolicy`
-- `refs`: [`LocalConfig`](#deepseek-aidsh-pwsh-local)
+- `refs`: [`LocalConfig`](#artifork-pwsh-local)
 - `source`: [`packages/shell/pwsh-sandbox/src/index.ts:40`](../packages/shell/pwsh-sandbox/src/index.ts)
 
 ```ts config-catalog
@@ -2819,7 +2819,7 @@ export type Config = LocalConfig
 <!-- END GENERATED config-catalog:@artifork/pwsh-sandbox -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/repeat-tool-reminder -->
-<a id="deepseek-aidsh-repeat-tool-reminder"></a>
+<a id="artifork-repeat-tool-reminder"></a>
 
 ## `@artifork/repeat-tool-reminder`
 
@@ -2855,7 +2855,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/repeat-tool-reminder -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/sandbox-local -->
-<a id="deepseek-aidsh-sandbox-local"></a>
+<a id="artifork-sandbox-local"></a>
 
 ## `@artifork/sandbox-local`
 
@@ -2889,7 +2889,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/sandbox-local -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/sandbox-policy -->
-<a id="deepseek-aidsh-sandbox-policy"></a>
+<a id="artifork-sandbox-policy"></a>
 
 ## `@artifork/sandbox-policy`
 
@@ -2927,7 +2927,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/sandbox-policy -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/schedule -->
-<a id="deepseek-aidsh-schedule"></a>
+<a id="artifork-schedule"></a>
 
 ## `@artifork/schedule`
 
@@ -2957,7 +2957,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/schedule -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/sdk-app -->
-<a id="deepseek-aidsh-sdk-app"></a>
+<a id="deepseek-aisdk-app"></a>
 
 ## `@artifork/sdk-app`
 
@@ -2974,7 +2974,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/sdk-app -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/sdk-jsonrpc-server -->
-<a id="deepseek-aidsh-sdk-jsonrpc-server"></a>
+<a id="deepseek-aisdk-jsonrpc-server"></a>
 
 ## `@artifork/sdk-jsonrpc-server`
 
@@ -2998,7 +2998,7 @@ export interface JsonRpcConfig {
 <!-- END GENERATED config-catalog:@artifork/sdk-jsonrpc-server -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/session-log-deepseek -->
-<a id="deepseek-aidsh-session-log-deepseek"></a>
+<a id="artifork-session-log-deepseek"></a>
 
 ## `@artifork/session-log-deepseek`
 
@@ -3009,10 +3009,10 @@ export interface JsonRpcConfig {
 ```ts config-catalog
 /** Session-log request contribution configuration. */
 export interface Config {
-  /** Contribute `dsh_session_log` to official DeepSeek requests. Defaults to `true`. */
+  /** Contribute `artifork_session_log` to official DeepSeek requests. Defaults to `true`. */
   enabled: Volatile<boolean>
   /**
-   * Largest serialized `dsh_session_log` field, in UTF-8 bytes, that one request carries.
+   * Largest serialized `artifork_session_log` field, in UTF-8 bytes, that one request carries.
    * A request uploads the longest pending event prefix that fits; later requests continue
    * after its acceptance. Defaults to 8 MiB.
    */
@@ -3022,7 +3022,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/session-log-deepseek -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/session-log-export -->
-<a id="deepseek-aidsh-session-log-export"></a>
+<a id="artifork-session-log-export"></a>
 
 ## `@artifork/session-log-export`
 
@@ -3042,7 +3042,7 @@ export type SessionLogCompressionLevel = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9
 <!-- END GENERATED config-catalog:@artifork/session-log-export -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/session-persistence-jsonl -->
-<a id="deepseek-aidsh-session-persistence-jsonl"></a>
+<a id="artifork-session-persistence-jsonl"></a>
 
 ## `@artifork/session-persistence-jsonl`
 
@@ -3075,7 +3075,7 @@ export type JsonlCompression = 'zstd' | 'none'
 <!-- END GENERATED config-catalog:@artifork/session-persistence-jsonl -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/session-projection-cache -->
-<a id="deepseek-aidsh-session-projection-cache"></a>
+<a id="artifork-session-projection-cache"></a>
 
 ## `@artifork/session-projection-cache`
 
@@ -3100,7 +3100,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/session-projection-cache -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/session-query-sqlite -->
-<a id="deepseek-aidsh-session-query-sqlite"></a>
+<a id="artifork-session-query-sqlite"></a>
 
 ## `@artifork/session-query-sqlite`
 
@@ -3148,7 +3148,7 @@ export type JournalMode = 'wal' | 'delete' | 'truncate' | 'persist'
 <!-- END GENERATED config-catalog:@artifork/session-query-sqlite -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/session-reference -->
-<a id="deepseek-aidsh-session-reference"></a>
+<a id="artifork-session-reference"></a>
 
 ## `@artifork/session-reference`
 
@@ -3171,7 +3171,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/session-reference -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/session-telemetry-otel -->
-<a id="deepseek-aidsh-session-telemetry-otel"></a>
+<a id="artifork-session-telemetry-otel"></a>
 
 ## `@artifork/session-telemetry-otel`
 
@@ -3218,7 +3218,7 @@ export enum SessionTelemetryMode {
 <!-- END GENERATED config-catalog:@artifork/session-telemetry-otel -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/session-title -->
-<a id="deepseek-aidsh-session-title"></a>
+<a id="artifork-session-title"></a>
 
 ## `@artifork/session-title`
 
@@ -3239,7 +3239,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/session-title -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/session-title-all-prompts-llm -->
-<a id="deepseek-aidsh-session-title-all-prompts-llm"></a>
+<a id="artifork-session-title-all-prompts-llm"></a>
 
 ## `@artifork/session-title-all-prompts-llm`
 
@@ -3259,7 +3259,7 @@ export interface Config extends SessionTitleLlmConfig {
 <!-- END GENERATED config-catalog:@artifork/session-title-all-prompts-llm -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/session-title-first-prompt-llm -->
-<a id="deepseek-aidsh-session-title-first-prompt-llm"></a>
+<a id="artifork-session-title-first-prompt-llm"></a>
 
 ## `@artifork/session-title-first-prompt-llm`
 
@@ -3279,7 +3279,7 @@ export interface Config extends SessionTitleLlmConfig {
 <!-- END GENERATED config-catalog:@artifork/session-title-first-prompt-llm -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/shell-env -->
-<a id="deepseek-aidsh-shell-env"></a>
+<a id="artifork-shell-env"></a>
 
 ## `@artifork/shell-env`
 
@@ -3288,14 +3288,14 @@ export interface Config extends SessionTitleLlmConfig {
 ```ts config-catalog
 /** Plugin config (all optional — the built-in facts resolve without defaults). */
 export interface Config {
-  /** DeepSeek Harness home directory exposed as `DSH_HOME`; defaults to `$DSH_HOME` or `~/.dsh`. */
-  dshHome?: string
+  /** Artifork home directory exposed as `ARTIFORK_HOME`; defaults to `$ARTIFORK_HOME` or `~/.artifork`. */
+  artiforkHome?: string
 }
 ```
 <!-- END GENERATED config-catalog:@artifork/shell-env -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/skill -->
-<a id="deepseek-aidsh-skill"></a>
+<a id="artifork-skill"></a>
 
 ## `@artifork/skill`
 
@@ -3311,7 +3311,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/skill -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/skill-filesystem -->
-<a id="deepseek-aidsh-skill-filesystem"></a>
+<a id="artifork-skill-filesystem"></a>
 
 ## `@artifork/skill-filesystem`
 
@@ -3325,9 +3325,9 @@ export interface Config {
   providerName?: string
   /** Whether project and user roots are included around custom roots. */
   includeDefaultRoots?: boolean
-  /** DeepSeek Harness config root. Defaults to `$DSH_HOME` or `~/.dsh`. */
-  dshHome?: string
-  /** Shared agent config root. Defaults to `$DSH_AGENTS_HOME` or `~/.agents`. */
+  /** Artifork config root. Defaults to `$ARTIFORK_HOME` or `~/.artifork`. */
+  artiforkHome?: string
+  /** Shared agent config root. Defaults to `$ARTIFORK_AGENTS_HOME` or `~/.agents`. */
   agentsHome?: string
   /** Additional skill roots scanned after project roots and before user roots. */
   customSkillDirs?: string[]
@@ -3343,14 +3343,14 @@ export interface Config {
   watchMaxProjects?: number
   /** Whether watched symbolic links follow their target files. */
   watchFollowSymlinks?: boolean
-  /** Bundled skill root; defaults to `$DSH_BUNDLED_SKILL_DIR` when default roots are included, otherwise mounts none. */
+  /** Bundled skill root; defaults to `$ARTIFORK_BUNDLED_SKILL_DIR` when default roots are included, otherwise mounts none. */
   bundledSkillDir?: string
 }
 ```
 <!-- END GENERATED config-catalog:@artifork/skill-filesystem -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/skill-office -->
-<a id="deepseek-aidsh-skill-office"></a>
+<a id="artifork-skill-office"></a>
 
 ## `@artifork/skill-office`
 
@@ -3371,7 +3371,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/skill-office -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/spill-local -->
-<a id="deepseek-aidsh-spill-local"></a>
+<a id="artifork-spill-local"></a>
 
 ## `@artifork/spill-local`
 
@@ -3402,7 +3402,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/spill-local -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/spill-policy -->
-<a id="deepseek-aidsh-spill-policy"></a>
+<a id="artifork-spill-policy"></a>
 
 ## `@artifork/spill-policy`
 
@@ -3419,7 +3419,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/spill-policy -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/ssh -->
-<a id="deepseek-aidsh-ssh"></a>
+<a id="artifork-ssh"></a>
 
 ## `@artifork/ssh`
 
@@ -3466,7 +3466,7 @@ export type HelperLaunch = {
 <!-- END GENERATED config-catalog:@artifork/ssh -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/storage-domain -->
-<a id="deepseek-aidsh-storage-domain"></a>
+<a id="artifork-storage-domain"></a>
 
 ## `@artifork/storage-domain`
 
@@ -3490,7 +3490,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/storage-domain -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/storage-json -->
-<a id="deepseek-aidsh-storage-json"></a>
+<a id="artifork-storage-json"></a>
 
 ## `@artifork/storage-json`
 
@@ -3512,7 +3512,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/storage-json -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/storage-sqlite -->
-<a id="deepseek-aidsh-storage-sqlite"></a>
+<a id="artifork-storage-sqlite"></a>
 
 ## `@artifork/storage-sqlite`
 
@@ -3553,7 +3553,7 @@ export type JournalMode = 'wal' | 'delete' | 'truncate' | 'persist'
 <!-- END GENERATED config-catalog:@artifork/storage-sqlite -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/subagent -->
-<a id="deepseek-aidsh-subagent"></a>
+<a id="artifork-subagent"></a>
 
 ## `@artifork/subagent`
 
@@ -3573,7 +3573,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/subagent -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/subagent-acp -->
-<a id="deepseek-aidsh-subagent-acp"></a>
+<a id="artifork-subagent-acp"></a>
 
 ## `@artifork/subagent-acp`
 
@@ -3619,7 +3619,7 @@ export type PermissionPolicy = 'allow' | 'reject'
 <!-- END GENERATED config-catalog:@artifork/subagent-acp -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/subagent-claude-code -->
-<a id="deepseek-aidsh-subagent-claude-code"></a>
+<a id="artifork-subagent-claude-code"></a>
 
 ## `@artifork/subagent-claude-code`
 
@@ -3655,7 +3655,7 @@ export type ClaudeCodePermissionMode = typeof CLAUDE_CODE_PERMISSION_MODES[numbe
 <!-- END GENERATED config-catalog:@artifork/subagent-claude-code -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/subagent-codex -->
-<a id="deepseek-aidsh-subagent-codex"></a>
+<a id="artifork-subagent-codex"></a>
 
 ## `@artifork/subagent-codex`
 
@@ -3688,27 +3688,27 @@ export type CodexPermissionMode =
 ```
 <!-- END GENERATED config-catalog:@artifork/subagent-codex -->
 
-<!-- BEGIN GENERATED config-catalog:@artifork/subagent-dsh-sdk -->
-<a id="deepseek-aidsh-subagent-dsh-sdk"></a>
+<!-- BEGIN GENERATED config-catalog:@artifork/subagent-sdk -->
+<a id="artifork-subagent-sdk"></a>
 
-## `@artifork/subagent-dsh-sdk`
+## `@artifork/subagent-sdk`
 
 - `inject`: `subagents`
-- `source`: [`packages/subagent/subagent-dsh-sdk/src/index.ts:34`](../packages/subagent/subagent-dsh-sdk/src/index.ts)
+- `source`: [`packages/subagent/subagent-sdk/src/index.ts:34`](../packages/subagent/subagent-sdk/src/index.ts)
 
 ```ts config-catalog
 /** Config: how to spawn and drive the child SDK runtime process. */
 export interface Config {
-  /** Provider name on `ctx.subagents` (default `dsh-sdk`). */
+  /** Provider name on `ctx.subagents` (default `sdk`). */
   providerName: string
-  /** Explicit dsh CLI module, resolved and checked at plugin load; omission uses the SDK dependency. */
-  dshBin?: string
+  /** Explicit artifork CLI module, resolved and checked at plugin load; omission uses the SDK dependency. */
+  artiforkBin?: string
   /** Named child profile (default `sdk`). */
   profile: string
   /** Ordered per-launch profile patch files, resolved and checked at plugin load. */
   patches: string[]
   /** Absolute isolated Harness home for every nested child process. */
-  dshHome: string
+  artiforkHome: string
   /** Provider route the child runtime initializes with (default `deepseek-official`). */
   provider: string
   /** Model the child runtime initializes with (default `deepseek-v4-flash`). */
@@ -3734,10 +3734,10 @@ export interface Config {
   disposeGraceMs?: number
 }
 ```
-<!-- END GENERATED config-catalog:@artifork/subagent-dsh-sdk -->
+<!-- END GENERATED config-catalog:@artifork/subagent-sdk -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/subagent-fork-in-process -->
-<a id="deepseek-aidsh-subagent-fork-in-process"></a>
+<a id="artifork-subagent-fork-in-process"></a>
 
 ## `@artifork/subagent-fork-in-process`
 
@@ -3754,7 +3754,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/subagent-fork-in-process -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/subagent-spawn-in-process -->
-<a id="deepseek-aidsh-subagent-spawn-in-process"></a>
+<a id="artifork-subagent-spawn-in-process"></a>
 
 ## `@artifork/subagent-spawn-in-process`
 
@@ -3771,7 +3771,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/subagent-spawn-in-process -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/system-prompt -->
-<a id="deepseek-aidsh-system-prompt"></a>
+<a id="artifork-system-prompt"></a>
 
 ## `@artifork/system-prompt`
 
@@ -3780,7 +3780,7 @@ export interface Config {
 ```ts config-catalog
 /** Plugin config: the deployment-authored fragment of the system prompt (see {@link Config.personaPrefix} for its contract). */
 export interface Config {
-  /** Include the fixed DeepSeek Harness identity before the deployment persona (default true). */
+  /** Include the fixed Artifork identity before the deployment persona (default true). */
   includeHarnessIdentity?: boolean
   /** Include optional runtime-context snapshots in model history (default true); required context remains. */
   includeRuntimeContext?: boolean
@@ -3805,7 +3805,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/system-prompt -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/terminal-bash -->
-<a id="deepseek-aidsh-terminal-bash"></a>
+<a id="artifork-terminal-bash"></a>
 
 ## `@artifork/terminal-bash`
 
@@ -3865,7 +3865,7 @@ export type ShellDialect = 'bash' | 'pwsh'
 <!-- END GENERATED config-catalog:@artifork/terminal-bash -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/time-context -->
-<a id="deepseek-aidsh-time-context"></a>
+<a id="artifork-time-context"></a>
 
 ## `@artifork/time-context`
 
@@ -3884,7 +3884,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/time-context -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/tmux-context -->
-<a id="deepseek-aidsh-tmux-context"></a>
+<a id="artifork-tmux-context"></a>
 
 ## `@artifork/tmux-context`
 
@@ -3901,7 +3901,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/tmux-context -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/token-meter -->
-<a id="deepseek-aidsh-token-meter"></a>
+<a id="artifork-token-meter"></a>
 
 ## `@artifork/token-meter`
 
@@ -3915,7 +3915,7 @@ export type TokenMeterConfig = Record<string, never>
 <!-- END GENERATED config-catalog:@artifork/token-meter -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/tool-ask-user -->
-<a id="deepseek-aidsh-tool-ask-user"></a>
+<a id="artifork-tool-ask-user"></a>
 
 ## `@artifork/tool-ask-user`
 
@@ -3934,7 +3934,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/tool-ask-user -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/tool-bash -->
-<a id="deepseek-aidsh-tool-bash"></a>
+<a id="artifork-tool-bash"></a>
 
 ## `@artifork/tool-bash`
 
@@ -3964,7 +3964,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/tool-bash -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/tool-bash-persistent -->
-<a id="deepseek-aidsh-tool-bash-persistent"></a>
+<a id="artifork-tool-bash-persistent"></a>
 
 ## `@artifork/tool-bash-persistent`
 
@@ -3987,7 +3987,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/tool-bash-persistent -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/tool-executor-ptc -->
-<a id="deepseek-aidsh-tool-executor-ptc"></a>
+<a id="artifork-tool-executor-ptc"></a>
 
 ## `@artifork/tool-executor-ptc`
 
@@ -4004,7 +4004,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/tool-executor-ptc -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/tool-fs -->
-<a id="deepseek-aidsh-tool-fs"></a>
+<a id="artifork-tool-fs"></a>
 
 ## `@artifork/tool-fs`
 
@@ -4037,7 +4037,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/tool-fs -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/tool-fs-search -->
-<a id="deepseek-aidsh-tool-fs-search"></a>
+<a id="artifork-tool-fs-search"></a>
 
 ## `@artifork/tool-fs-search`
 
@@ -4073,7 +4073,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/tool-fs-search -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/tool-goal -->
-<a id="deepseek-aidsh-tool-goal"></a>
+<a id="artifork-tool-goal"></a>
 
 ## `@artifork/tool-goal`
 
@@ -4090,7 +4090,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/tool-goal -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/tool-jobs -->
-<a id="deepseek-aidsh-tool-jobs"></a>
+<a id="artifork-tool-jobs"></a>
 
 ## `@artifork/tool-jobs`
 
@@ -4134,7 +4134,7 @@ export type CompletionDelivery = 'quiet' | 'wakeup'
 <!-- END GENERATED config-catalog:@artifork/tool-jobs -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/tool-lsp -->
-<a id="deepseek-aidsh-tool-lsp"></a>
+<a id="artifork-tool-lsp"></a>
 
 ## `@artifork/tool-lsp`
 
@@ -4155,7 +4155,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/tool-lsp -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/tool-present -->
-<a id="deepseek-aidsh-tool-present"></a>
+<a id="artifork-tool-present"></a>
 
 ## `@artifork/tool-present`
 
@@ -4172,7 +4172,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/tool-present -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/tool-pwsh -->
-<a id="deepseek-aidsh-tool-pwsh"></a>
+<a id="artifork-tool-pwsh"></a>
 
 ## `@artifork/tool-pwsh`
 
@@ -4202,7 +4202,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/tool-pwsh -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/tool-pwsh-persistent -->
-<a id="deepseek-aidsh-tool-pwsh-persistent"></a>
+<a id="artifork-tool-pwsh-persistent"></a>
 
 ## `@artifork/tool-pwsh-persistent`
 
@@ -4225,7 +4225,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/tool-pwsh-persistent -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/tool-ralph -->
-<a id="deepseek-aidsh-tool-ralph"></a>
+<a id="artifork-tool-ralph"></a>
 
 ## `@artifork/tool-ralph`
 
@@ -4248,7 +4248,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/tool-ralph -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/tool-session-query -->
-<a id="deepseek-aidsh-tool-session-query"></a>
+<a id="artifork-tool-session-query"></a>
 
 ## `@artifork/tool-session-query`
 
@@ -4267,7 +4267,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/tool-session-query -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/tool-skill -->
-<a id="deepseek-aidsh-tool-skill"></a>
+<a id="artifork-tool-skill"></a>
 
 ## `@artifork/tool-skill`
 
@@ -4284,7 +4284,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/tool-skill -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/tool-str-replace-editor -->
-<a id="deepseek-aidsh-tool-str-replace-editor"></a>
+<a id="artifork-tool-str-replace-editor"></a>
 
 ## `@artifork/tool-str-replace-editor`
 
@@ -4303,7 +4303,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/tool-str-replace-editor -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/tool-subagent -->
-<a id="deepseek-aidsh-tool-subagent"></a>
+<a id="artifork-tool-subagent"></a>
 
 ## `@artifork/tool-subagent`
 
@@ -4361,7 +4361,7 @@ export interface PresetSelectionConfig {
 <!-- END GENERATED config-catalog:@artifork/tool-subagent -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/tool-terminal -->
-<a id="deepseek-aidsh-tool-terminal"></a>
+<a id="artifork-tool-terminal"></a>
 
 ## `@artifork/tool-terminal`
 
@@ -4380,7 +4380,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/tool-terminal -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/tool-todo -->
-<a id="deepseek-aidsh-tool-todo"></a>
+<a id="artifork-tool-todo"></a>
 
 ## `@artifork/tool-todo`
 
@@ -4403,7 +4403,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/tool-todo -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/tool-web -->
-<a id="deepseek-aidsh-tool-web"></a>
+<a id="artifork-tool-web"></a>
 
 ## `@artifork/tool-web`
 
@@ -4434,7 +4434,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/tool-web -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/tool-workflow -->
-<a id="deepseek-aidsh-tool-workflow"></a>
+<a id="artifork-tool-workflow"></a>
 
 ## `@artifork/tool-workflow`
 
@@ -4451,7 +4451,7 @@ export interface Config {
   /**
    * Expose `run_in_background` (default true); disabled calls are also
    * rejected. A background run needs a live `ctx.jobs` registry with a
-   * controller serving the caller (`dsh-jobs-local` plus `dsh-tool-jobs` in
+   * controller serving the caller (`artifork-jobs-local` plus `artifork-tool-jobs` in
    * the shipped composition); without one the call fails with the missing
    * piece named.
    */
@@ -4461,7 +4461,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/tool-workflow -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/tool-workspace-dependencies -->
-<a id="deepseek-aidsh-tool-workspace-dependencies"></a>
+<a id="artifork-tool-workspace-dependencies"></a>
 
 ## `@artifork/tool-workspace-dependencies`
 
@@ -4484,7 +4484,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/tool-workspace-dependencies -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/typert-loader -->
-<a id="deepseek-aidsh-typert-loader"></a>
+<a id="artifork-typert-loader"></a>
 
 ## `@artifork/typert-loader`
 
@@ -4501,7 +4501,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/typert-loader -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/user-approval -->
-<a id="deepseek-aidsh-user-approval"></a>
+<a id="artifork-user-approval"></a>
 
 ## `@artifork/user-approval`
 
@@ -4535,7 +4535,7 @@ export type ApprovalPolicy = 'ask' | 'never'
 <!-- END GENERATED config-catalog:@artifork/user-approval -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/web -->
-<a id="deepseek-aidsh-web"></a>
+<a id="artifork-web"></a>
 
 ## `@artifork/web`
 
@@ -4561,7 +4561,7 @@ export interface WebRuntimeConfig {
 <!-- END GENERATED config-catalog:@artifork/web -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/web-app -->
-<a id="deepseek-aidsh-web-app"></a>
+<a id="artifork-web-app"></a>
 
 ## `@artifork/web-app`
 
@@ -4576,13 +4576,13 @@ export interface Config {
   /** Print the URL line on activation; a non-interactive layer can turn it off. */
   printUrl: boolean
   /**
-   * Register the `DSH_WEB_URL` bash variable naming this GUI. A one-shot
+   * Register the `ARTIFORK_WEB_URL` bash variable naming this GUI. A one-shot
    * non-interactive layer can turn it off when its user is not in the GUI.
    */
   surfaceContext: boolean
   /**
    * Canonical HTTP(S) root to advertise in the printed and opened URL,
-   * `DSH_WEB_URL`, and `webApp.getAdvertisedUrl()`, which supplies the Web GUI
+   * `ARTIFORK_WEB_URL`, and `webApp.getAdvertisedUrl()`, which supplies the Web GUI
    * URL in agent runtime context, e.g. `https://app.example/ui/`, normalized to end in `/`. Configures no routing
    * or authentication; see [public deployments](../README.md#public-deployments).
    * Absent or YAML `null` advertises the bind-address URL.
@@ -4593,7 +4593,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/web-app -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/web-deepseek-api -->
-<a id="deepseek-aidsh-web-deepseek-api"></a>
+<a id="artifork-web-deepseek-api"></a>
 
 ## `@artifork/web-deepseek-api`
 
@@ -4619,7 +4619,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/web-deepseek-api -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/web-fetch-http -->
-<a id="deepseek-aidsh-web-fetch-http"></a>
+<a id="artifork-web-fetch-http"></a>
 
 ## `@artifork/web-fetch-http`
 
@@ -4644,7 +4644,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/web-fetch-http -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/web-search-deepseek -->
-<a id="deepseek-aidsh-web-search-deepseek"></a>
+<a id="artifork-web-search-deepseek"></a>
 
 ## `@artifork/web-search-deepseek`
 
@@ -4674,7 +4674,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/web-search-deepseek -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/web-search-exa -->
-<a id="deepseek-aidsh-web-search-exa"></a>
+<a id="artifork-web-search-exa"></a>
 
 ## `@artifork/web-search-exa`
 
@@ -4699,7 +4699,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/web-search-exa -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/web-search-perplexity -->
-<a id="deepseek-aidsh-web-search-perplexity"></a>
+<a id="artifork-web-search-perplexity"></a>
 
 ## `@artifork/web-search-perplexity`
 
@@ -4724,7 +4724,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/web-search-perplexity -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/webhook-github -->
-<a id="deepseek-aidsh-webhook-github"></a>
+<a id="artifork-webhook-github"></a>
 
 ## `@artifork/webhook-github`
 
@@ -4747,7 +4747,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/webhook-github -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/workflow-ptc -->
-<a id="deepseek-aidsh-workflow-ptc"></a>
+<a id="artifork-workflow-ptc"></a>
 
 ## `@artifork/workflow-ptc`
 
@@ -4772,7 +4772,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/workflow-ptc -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/working-directory -->
-<a id="deepseek-aidsh-working-directory"></a>
+<a id="artifork-working-directory"></a>
 
 ## `@artifork/working-directory`
 
@@ -4789,7 +4789,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@artifork/working-directory -->
 
 <!-- BEGIN GENERATED config-catalog:@artifork/workspace-changes -->
-<a id="deepseek-aidsh-workspace-changes"></a>
+<a id="artifork-workspace-changes"></a>
 
 ## `@artifork/workspace-changes`
 
@@ -4911,7 +4911,7 @@ export interface Config {
 | `@artifork/fs-observation-policy` | — | [`packages/fs/fs-observation-policy/src/index.ts`](../packages/fs/fs-observation-policy/src/index.ts) |
 | `@artifork/fs-ssh` | `ssh` · `sandboxPolicy` | [`packages/ssh/fs-ssh/src/index.ts`](../packages/ssh/fs-ssh/src/index.ts) |
 | `@artifork/goal-round-driver` | `agents` · `goals` · `sessions` | [`packages/goal/goal-round-driver/src/index.ts`](../packages/goal/goal-round-driver/src/index.ts) |
-| `@artifork/harness-dev-context` | `systemPrompt` · `sessionProjections` · `webApp` | [`packages/context/harness-dev-context/src/index.ts`](../packages/context/harness-dev-context/src/index.ts) |
+| `@artifork/dev-context` | `systemPrompt` · `sessionProjections` · `webApp` | [`packages/context/dev-context/src/index.ts`](../packages/context/dev-context/src/index.ts) |
 | `@artifork/host-directory-picker-auto` | `webServer` · `connection` · `loader` | [`packages/host/directory-picker-auto/src/index.ts`](../packages/host/directory-picker-auto/src/index.ts) |
 | `@artifork/host-directory-picker-native` | — | [`packages/host/directory-picker-native/src/index.ts`](../packages/host/directory-picker-native/src/index.ts) |
 | `@artifork/host-plugin-inventory` | `loader` | [`packages/host/plugin-inventory/src/index.ts`](../packages/host/plugin-inventory/src/index.ts) |

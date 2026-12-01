@@ -2,30 +2,30 @@
 # section, a hash of its English and Chinese blocks outside code blocks and generated regions.
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write apps/cli/reference/README.md
-/dsh-cli-behavior-reference:
-  en: 5a4f43756dae900e
-  zh: d58c479481cfa5fe
-/dsh-cli-behavior-reference/profile-boot:
-  en: 1db187bf749ed7e6
-  zh: 8a01777c5569f79b
-/dsh-cli-behavior-reference/profile-boot/app-arguments:
-  en: 60b4e6837299427e
-  zh: 88eac566a2e63881
-/dsh-cli-behavior-reference/profile-boot/config-schema-dump:
-  en: a356f8a68f3b3685
-  zh: c718713b5d709295
-/dsh-cli-behavior-reference/startup-diagnostics:
-  en: d6368bf97a02bd57
-  zh: 2ab7888a108961ce
-/dsh-cli-behavior-reference/plugin-management:
-  en: a7261ddcf40cda71
-  zh: efd3bc1451096814
-/dsh-cli-behavior-reference/web-profile:
-  en: 149c5571acd51baf
-  zh: 300e3c2425273a92
-/dsh-cli-behavior-reference/shared-deployment-behavior:
-  en: 0d6247e43ac5b71b
-  zh: 7753dab7feea215f
-/dsh-cli-behavior-reference/source-execution:
-  en: 05c2b23790f7b296
-  zh: 51f809020fb230a1
+/artifork-cli-behavior-reference:
+  en: e9c2c63aab4ca78f
+  zh: d67fe19191a9e402
+/artifork-cli-behavior-reference/profile-boot:
+  en: 65fde8477bffb292
+  zh: c7cdf4c7f41d38ff
+/artifork-cli-behavior-reference/profile-boot/app-arguments:
+  en: 0705b6a0da849a99
+  zh: b11120abc390314a
+/artifork-cli-behavior-reference/profile-boot/config-schema-dump:
+  en: aab9e00f5e6f1316
+  zh: d167ba8b49f2330e
+/artifork-cli-behavior-reference/startup-diagnostics:
+  en: 925db8c989c69165
+  zh: cd4c16a785a61d00
+/artifork-cli-behavior-reference/plugin-management:
+  en: 7304084382230807
+  zh: 7e7b3556c85f1581
+/artifork-cli-behavior-reference/web-profile:
+  en: 672de92271e50dfd
+  zh: fd618ddb28e8f4fb
+/artifork-cli-behavior-reference/shared-deployment-behavior:
+  en: 7a8bad3300a0a3fe
+  zh: c936232d7c098b39
+/artifork-cli-behavior-reference/source-execution:
+  en: 985e229c91bc9caa
+  zh: f9df98c0438dddd0

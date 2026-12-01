@@ -12,7 +12,7 @@ export interface MicrophoneDevice {
  * @returns validated device selection, persisted through the shared Client store.
  */
 export function createMicrophoneDeviceStore(): SnapshotStore<MicrophoneDevice> {
-  const store = createSnapshotStore<MicrophoneDevice>({ id: '', label: '' }, { persist: { name: 'dsh.voice-input.microphone' } })
+  const store = createSnapshotStore<MicrophoneDevice>({ id: '', label: '' }, { persist: { name: 'artifork.voice-input.microphone' } })
   const saved: unknown = store.getSnapshot()
   if (!saved || typeof saved !== 'object' || !('id' in saved) || typeof saved.id !== 'string'
     || !('label' in saved) || typeof saved.label !== 'string') store.set({ id: '', label: '' })

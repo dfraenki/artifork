@@ -217,7 +217,7 @@ describe('anonymous translator', () => {
 
   it('boots a real Loader composition and translates through its configured provider', async () => {
     const { config, requests } = await fixture((_req, res) => { json(res, bingPayload) })
-    const root = await mkdtemp(join(tmpdir(), 'dsh-translator-composition-'))
+    const root = await mkdtemp(join(tmpdir(), 'artifork-translator-composition-'))
     cleanups.push(async () => { await rm(root, { recursive: true, force: true }) })
     const source = await readFile(new URL('./fixtures/cordis.yml', import.meta.url), 'utf8')
     const path = join(root, 'cordis.yml')

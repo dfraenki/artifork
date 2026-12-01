@@ -3,11 +3,11 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write packages/client/ui-settings-plugin-inventory/README.md
 /:
-  en: 9121298d88fe8ea6
-  zh: 5da705491f951d0e
+  en: cdf8040cf59c2bee
+  zh: f6367340e78ea9a8
 /artifork-client-ui-settings-plugin-inventory:
-  en: 6316d9ae30623af9
-  zh: f37426237b89294f
+  en: 9c82b3ace3c0828b
+  zh: 5950c57a62ddacb8
 /artifork-client-ui-settings-plugin-inventory/summary:
   en: f52353cf99816eb8
   zh: e172c1751289882f
@@ -18,8 +18,8 @@
   en: 67637808e7940157
   zh: d4d0716ea4d33e4a
 /artifork-client-ui-settings-plugin-inventory/use-this-package/reading-a-card:
-  en: 3cb7d3a63d5c0fea
-  zh: d127dfbb58e50e4b
+  en: 05a8a8ecd5ef9c0b
+  zh: 13869e1a55711e46
 /artifork-client-ui-settings-plugin-inventory/use-this-package/the-preset-switcher:
   en: 84e5938329199a22
   zh: 6f5cfaac56433e8b
@@ -36,8 +36,8 @@
   en: 779146e3d3732803
   zh: 0dfafa328dfeda75
 /artifork-client-ui-settings-plugin-inventory/further-exploration:
-  en: ae3819f0c5da95bd
-  zh: 40972ab96d5c95e2
+  en: f3b76fc7d607de01
+  zh: d54da483116dc990
 /artifork-client-ui-settings-plugin-inventory/model-experience:
   en: 69fb187ac2361233
   zh: d4d3ec4ed3e3d98d

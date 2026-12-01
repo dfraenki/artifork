@@ -27,9 +27,9 @@ class FilterableTable {
       hidden: element.hidden,
     }))
     this.#controls = doc.createElement('div')
-    this.#controls.className = 'dsh-table-controls'
+    this.#controls.className = 'artifork-table-controls'
     const toolbar = doc.createElement('div')
-    toolbar.className = 'dsh-table-toolbar'
+    toolbar.className = 'artifork-table-toolbar'
     this.#input = doc.createElement('input')
     this.#input.type = 'search'
     this.#clear = doc.createElement('button')
@@ -43,7 +43,7 @@ class FilterableTable {
     toolbar.append(this.#input, this.#clear)
     this.#controls.append(toolbar, this.#status)
     table.before(this.#controls)
-    table.classList.add('dsh-filterable-table')
+    table.classList.add('artifork-filterable-table')
     const options = { signal: this.#events.signal }
     this.#input.addEventListener('input', () => { this.#filter() }, options)
     this.#clear.addEventListener('click', () => {
@@ -88,14 +88,14 @@ class FilterableTable {
 
   positionHeader(offset: number): void {
     // Horizontal overflow makes the table the sticky scroll container; translate its own head to retain column alignment.
-    this.head.style.setProperty('--dsh-table-header-offset', `${offset}px`)
+    this.head.style.setProperty('--artifork-table-header-offset', `${offset}px`)
   }
 
   dispose(): void {
     this.#events.abort()
     this.#controls.remove()
-    this.table.classList.remove('dsh-filterable-table')
-    this.head.style.removeProperty('--dsh-table-header-offset')
+    this.table.classList.remove('artifork-filterable-table')
+    this.head.style.removeProperty('--artifork-table-header-offset')
     for (const row of this.#rows) row.element.hidden = row.hidden
   }
 }

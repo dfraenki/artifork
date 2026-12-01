@@ -3,5 +3,5 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write apps/web/tests/fixtures/plugins/fixture-bundle/README.md
 /fixture-bundle:
-  en: 987d3ae4a4d79382
-  zh: 4b7ce36da8833efe
+  en: 089a8c032ad53855
+  zh: a9940ef21cc78b2c

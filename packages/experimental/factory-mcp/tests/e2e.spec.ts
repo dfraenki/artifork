@@ -17,7 +17,7 @@ const GOAL = '## Milestones\n\n- M1: Engine\n\n## Acceptance criteria\n\n- M1: `
 let workspace: string
 
 beforeAll(async () => {
-  workspace = await mkdtemp(join(tmpdir(), 'dsh-factory-mcp-e2e-'))
+  workspace = await mkdtemp(join(tmpdir(), 'artifork-factory-mcp-e2e-'))
   const app = join(workspace, 'piano')
   await mkdir(app, { recursive: true })
   await writeFile(join(app, 'MUTATION_SPAWN.json'), JSON.stringify({

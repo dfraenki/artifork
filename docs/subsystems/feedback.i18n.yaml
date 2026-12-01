@@ -3,8 +3,8 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write docs/subsystems/feedback.md
 /message-feedback:
-  en: b61317f09b45dbd7
-  zh: 1f7deb311c3b949e
+  en: ca2aed0f53a02c77
+  zh: aa17fb29a97ececa
 /message-feedback/public-types:
   en: 514e3a869e355a86
   zh: 4b6f416f8ff3847f
@@ -18,8 +18,8 @@
   en: 5f27c79e933bec0a
   zh: e9211a24f97e730f
 /message-feedback/persistence-and-remote-contract:
-  en: d30ec3f187959494
-  zh: 3a32859637c492ce
+  en: 3ee0049b4e192708
+  zh: b668c879325160f1
 /message-feedback/web-surface:
   en: 1066127d87070f92
   zh: 18f9f278c46ddce1

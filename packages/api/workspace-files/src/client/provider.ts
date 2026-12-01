@@ -3,11 +3,11 @@
  * `RemoteResult` frames.
  *
  * An address names the file in one of two scopes. A `session` address,
- * `dsh-resource://file/session/<sessionId>/<path>`, carries an absolute path or one
+ * `artifork-resource://file/session/<sessionId>/<path>`, carries an absolute path or one
  * relative to that Session's workspace root: the Host receives the path as-is and
  * resolves it against the root it holds. Only the Host's `stat.absolutePath`
  * selects the change-feed key; no Client Session summary is needed.
- * An `absolute` address, `dsh-resource://file/absolute/<path>`, carries no
+ * An `absolute` address, `artifork-resource://file/absolute/<path>`, carries no
  * Session and cannot authorize a Host call. An address neither scope
  * resolves yields one failure frame — `workspace-file/unsupported-address` for
  * a string outside the grammar, `workspace-file/unknown-workspace` when the
@@ -135,7 +135,7 @@ function resolve(address: string): RemoteResult<HostFile> {
 function unsupportedAddress(address: string): RemoteError<'workspace-file/unsupported-address'> {
   return new RemoteError(
     'workspace-file/unsupported-address',
-    `${address} is not a dsh-resource://file/session/<sessionId>/<path> or dsh-resource://file/absolute/<path> address`,
+    `${address} is not a artifork-resource://file/session/<sessionId>/<path> or artifork-resource://file/absolute/<path> address`,
     { address },
   )
 }
@@ -148,7 +148,7 @@ function unsupportedAddress(address: string): RemoteError<'workspace-file/unsupp
 function unknownWorkspace(address: string): RemoteError<'workspace-file/unknown-workspace'> {
   return new RemoteError(
     'workspace-file/unknown-workspace',
-    `${address} requires a dsh-resource://file/session/<sessionId>/<path> address`,
+    `${address} requires a artifork-resource://file/session/<sessionId>/<path> address`,
     { address },
   )
 }

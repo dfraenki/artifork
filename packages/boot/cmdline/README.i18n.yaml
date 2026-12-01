@@ -3,14 +3,14 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write packages/boot/cmdline/README.md
 /:
-  en: 29e1bbea853a5634
-  zh: ef6bc8af7a8ae1dc
+  en: b81ae28223581ea8
+  zh: 2d20bde68d0da16a
 /artifork-cmdline:
-  en: 2ebedbc58d3b7a65
-  zh: 9bed1671d4b52fce
+  en: 1a5cb163d9b1ad82
+  zh: 3421f22f8743bd52
 /artifork-cmdline/summary:
-  en: cd0cc4458af8f563
-  zh: b2cba42fcf5c810b
+  en: 28d56e2e67dd9a9d
+  zh: 724d6ad619f78166
 /artifork-cmdline/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
@@ -18,11 +18,11 @@
   en: ad6f55231a2cb77d
   zh: 9039fa43deeaa458
 /artifork-cmdline/use-this-package/the-launcher-values:
-  en: 67d2ceaa6b4dd429
-  zh: 632d9396ba760eee
+  en: 491c2b3af708fbe1
+  zh: 7e4aba3ced7a58e8
 /artifork-cmdline/use-this-package/parsing-your-flags:
-  en: e88383d7638cb933
-  zh: 0d0608be857be763
+  en: 13a1cff9fef23422
+  zh: 0426df3a680d1427
 /artifork-cmdline/use-this-package/how-flags-beat-config-values:
   en: 301e1dc64b9ffdce
   zh: d2fbd70267fe7bda
@@ -42,8 +42,8 @@
   en: a5f51481ca8e8751
   zh: c512261b9a3bca74
 /artifork-cmdline/further-exploration:
-  en: 6ea3c827c59aff4c
-  zh: 2977b4cfa7f73942
+  en: 6f0c3c0e50fd9166
+  zh: 41308179987128eb
 /artifork-cmdline/model-experience:
   en: f9f5061b618b962a
   zh: 75c6de06b1d981a0

@@ -63,7 +63,7 @@ export class WorktreeService extends Service {
 
   static Config: z<Config> = z.object({
     directory: z.string().default('.agents/worktrees'),
-    namePrefix: z.string().default('dsh-'),
+    namePrefix: z.string().default('artifork-'),
     gitCommand: z.string().default('git'),
     nodeCommand: z.string().default('node'),
     timeoutMs: z.number().default(60_000),

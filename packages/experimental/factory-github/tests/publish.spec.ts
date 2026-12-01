@@ -79,7 +79,7 @@ describe('sanitizeRepoName', () => {
 
 describe('defaultRunner', () => {
   it('resolves successful commands, failing exit codes, and unresolvable ones', async () => {
-    const workspace = await mkdtemp(join(tmpdir(), 'dsh-factory-github-runner-'))
+    const workspace = await mkdtemp(join(tmpdir(), 'artifork-factory-github-runner-'))
     try {
       const ok = await defaultRunner('node', ['-e', 'console.log("ok")'], workspace, {})
       expect(ok).toEqual({ stdout: 'ok\n', stderr: '', code: 0 })
@@ -94,7 +94,7 @@ describe('defaultRunner', () => {
 
 describe('githubPush', () => {
   it('refuses a directory without a spawn record', async () => {
-    const root = await mkdtemp(join(tmpdir(), 'dsh-factory-github-'))
+    const root = await mkdtemp(join(tmpdir(), 'artifork-factory-github-'))
     workspace = root
     const app = join(root, 'plain')
     await mkdir(app)
@@ -103,7 +103,7 @@ describe('githubPush', () => {
   })
 
   it('falls back to the default runner before refusing a non-app', async () => {
-    const root = await mkdtemp(join(tmpdir(), 'dsh-factory-github-'))
+    const root = await mkdtemp(join(tmpdir(), 'artifork-factory-github-'))
     workspace = root
     const app = join(root, 'plain-fallback')
     await mkdir(app)
@@ -111,7 +111,7 @@ describe('githubPush', () => {
   })
 
   it('refuses a dirty checkout before touching any command', async () => {
-    const root = await mkdtemp(join(tmpdir(), 'dsh-factory-github-'))
+    const root = await mkdtemp(join(tmpdir(), 'artifork-factory-github-'))
     workspace = root
     const app = await spawnedApp(root, 'dirty-app')
     await writeFile(join(app, 'uncommitted.ts'), 'dirty\n')
@@ -121,7 +121,7 @@ describe('githubPush', () => {
   })
 
   it('creates the repository, wires the remote, and pushes', async () => {
-    const root = await mkdtemp(join(tmpdir(), 'dsh-factory-github-'))
+    const root = await mkdtemp(join(tmpdir(), 'artifork-factory-github-'))
     workspace = root
     const app = await spawnedApp(root, 'new-app')
     const { runner, calls } = fakeRunner(ghScript(false))
@@ -133,7 +133,7 @@ describe('githubPush', () => {
   })
 
   it('detects the owner from the gh CLI and pushes an existing repository without recreating', async () => {
-    const root = await mkdtemp(join(tmpdir(), 'dsh-factory-github-'))
+    const root = await mkdtemp(join(tmpdir(), 'artifork-factory-github-'))
     workspace = root
     const app = await spawnedApp(root, 'existing_app')
     const { runner, calls } = fakeRunner(ghScript(true, false, true))
@@ -145,7 +145,7 @@ describe('githubPush', () => {
   })
 
   it('respects an explicit repository name override', async () => {
-    const root = await mkdtemp(join(tmpdir(), 'dsh-factory-github-'))
+    const root = await mkdtemp(join(tmpdir(), 'artifork-factory-github-'))
     workspace = root
     const app = await spawnedApp(root, 'named-app')
     const { runner, calls } = fakeRunner(ghScript(false))
@@ -155,7 +155,7 @@ describe('githubPush', () => {
   })
 
   it('fails loud when the push is rejected', async () => {
-    const root = await mkdtemp(join(tmpdir(), 'dsh-factory-github-'))
+    const root = await mkdtemp(join(tmpdir(), 'artifork-factory-github-'))
     workspace = root
     const app = await spawnedApp(root, 'rejected-app')
     const { runner } = fakeRunner(ghScript(true, true))
@@ -163,7 +163,7 @@ describe('githubPush', () => {
   })
 
   it('fails loud when the gh CLI returns an empty login', async () => {
-    const root = await mkdtemp(join(tmpdir(), 'dsh-factory-github-'))
+    const root = await mkdtemp(join(tmpdir(), 'artifork-factory-github-'))
     workspace = root
     const app = await spawnedApp(root, 'anonymous-app')
     const { runner } = fakeRunner(call => (call.command === 'gh' && call.args[0] === 'api' ? { stdout: '\n' } : undefined))

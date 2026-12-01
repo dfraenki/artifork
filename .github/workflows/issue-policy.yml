@@ -43,10 +43,10 @@ jobs:
         if: ${{ steps.preflight.outputs.needs-project == 'true' }}
         uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1
         with:
-          client-id: ${{ vars.DSH_ISSUE_APP_CLIENT_ID }}
-          private-key: ${{ secrets.DSH_ISSUE_APP_PRIVATE_KEY }}
-          owner: deepseek-harness
-          repositories: deepseek-harness
+          client-id: ${{ vars.ARTIFORK_ISSUE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.ARTIFORK_ISSUE_APP_PRIVATE_KEY }}
+          owner: artifork-harness
+          repositories: artifork-harness
           permission-issues: read
           permission-organization-projects: read
       # Re-read current state even after an exempt preflight; never replace a failure with an edit skip.

@@ -3,11 +3,11 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write packages/client/ui-sidebar-files/README.md
 /:
-  en: d7dbdeee1744fac0
-  zh: 35dc07a9e797f855
+  en: db1b950401492300
+  zh: 71ec2d0481493ada
 /artifork-client-ui-sidebar-files:
-  en: 4796927127bfeba5
-  zh: fe0403027745a565
+  en: 4f2fc53d7aa399f6
+  zh: d53ccdcddb3b3ab4
 /artifork-client-ui-sidebar-files/summary:
   en: 27a736e484be8693
   zh: 4778c310014c2c16
@@ -15,14 +15,14 @@
   en: 94e520881bd8666e
   zh: 869ed79bd370c8b3
 /artifork-client-ui-sidebar-files/what-it-registers:
-  en: 1893e7d5c1bd7ca7
-  zh: 7dafb67c02d6bab4
+  en: fc7c4cbe4676b4bf
+  zh: 3f57b412a8b697da
 /artifork-client-ui-sidebar-files/the-navigator:
-  en: 803d10142360264b
-  zh: 042568a8ba293037
+  en: 2850a04564844d55
+  zh: 99f6a41fa3deb37f
 /artifork-client-ui-sidebar-files/the-tree:
-  en: 6be12dae6b2b3422
-  zh: 59a7fbb923ab512e
+  en: b3c2bb44ba55a80a
+  zh: bf0de0aaf4c3b5f5
 /artifork-client-ui-sidebar-files/reusable-tree-factory:
   en: dc31feae56d01fff
   zh: e808a0bbbea6dfc9

@@ -32,7 +32,7 @@ describe('isTrustedApiRequest', () => {
       expect(isTrustedApiRequest(request({ host }), [], '10.1.2.3')).toBe(true)
     }
     expect(isTrustedApiRequest(request({ host: '10.1.2.4:3080' }), [], '10.1.2.3')).toBe(false)
-    expect(isTrustedApiRequest(request({ host: 'dsh-direct.lan:3080' }), [], '10.1.2.3')).toBe(false)
+    expect(isTrustedApiRequest(request({ host: 'artifork-direct.lan:3080' }), [], '10.1.2.3')).toBe(false)
     expect(isTrustedApiRequest(request({ host: '10.1.2.3:3080' }), [])).toBe(false)
     // IPv6 spellings compare through the same normalization as Host, mapped
     // forms included; a zone id selects the local interface, not the address.
@@ -56,43 +56,43 @@ describe('isTrustedApiRequest', () => {
   it('compares Origin and Host under the Origin scheme, so HTTPS default ports normalize like HTTP ones', () => {
     // A browser omits the default port it dialed, while a proxy or a direct
     // client may still write it in Host: both spellings name one authority.
-    expect(isTrustedApiRequest(request({ host: 'harness.internal:443', origin: 'https://harness.internal' }), ['harness.internal'])).toBe(true)
-    expect(isTrustedApiRequest(request({ host: 'harness.internal:443', origin: 'https://harness.internal:443' }), ['harness.internal'])).toBe(true)
-    expect(isTrustedApiRequest(request({ host: 'harness.internal', origin: 'https://harness.internal:443' }), ['harness.internal'])).toBe(true)
-    expect(isTrustedApiRequest(request({ host: 'harness.internal:80', origin: 'http://harness.internal' }), ['harness.internal'])).toBe(true)
+    expect(isTrustedApiRequest(request({ host: 'artifork.internal:443', origin: 'https://artifork.internal' }), ['artifork.internal'])).toBe(true)
+    expect(isTrustedApiRequest(request({ host: 'artifork.internal:443', origin: 'https://artifork.internal:443' }), ['artifork.internal'])).toBe(true)
+    expect(isTrustedApiRequest(request({ host: 'artifork.internal', origin: 'https://artifork.internal:443' }), ['artifork.internal'])).toBe(true)
+    expect(isTrustedApiRequest(request({ host: 'artifork.internal:80', origin: 'http://artifork.internal' }), ['artifork.internal'])).toBe(true)
     // A TLS-terminating proxy forwards the browser's https Origin to a plain-HTTP upstream.
-    expect(isTrustedApiRequest(request({ host: 'harness.internal', origin: 'https://harness.internal' }), ['harness.internal'])).toBe(true)
+    expect(isTrustedApiRequest(request({ host: 'artifork.internal', origin: 'https://artifork.internal' }), ['artifork.internal'])).toBe(true)
     // A real hostname or port difference still decides, in both directions.
-    expect(isTrustedApiRequest(request({ host: 'harness.internal:443', origin: 'https://harness.internal:444' }), ['harness.internal'])).toBe(false)
-    expect(isTrustedApiRequest(request({ host: 'harness.internal:80', origin: 'https://harness.internal' }), ['harness.internal'])).toBe(false)
-    expect(isTrustedApiRequest(request({ host: 'harness.internal:443', origin: 'http://harness.internal' }), ['harness.internal'])).toBe(false)
-    expect(isTrustedApiRequest(request({ host: 'harness.internal:443', origin: 'https://evil.example' }), ['harness.internal'])).toBe(false)
+    expect(isTrustedApiRequest(request({ host: 'artifork.internal:443', origin: 'https://artifork.internal:444' }), ['artifork.internal'])).toBe(false)
+    expect(isTrustedApiRequest(request({ host: 'artifork.internal:80', origin: 'https://artifork.internal' }), ['artifork.internal'])).toBe(false)
+    expect(isTrustedApiRequest(request({ host: 'artifork.internal:443', origin: 'http://artifork.internal' }), ['artifork.internal'])).toBe(false)
+    expect(isTrustedApiRequest(request({ host: 'artifork.internal:443', origin: 'https://evil.example' }), ['artifork.internal'])).toBe(false)
     // Cross-site labelling outranks a purely spelling-level match.
     expect(isTrustedApiRequest(request({
-      host: 'harness.internal:443',
-      origin: 'https://harness.internal',
+      host: 'artifork.internal:443',
+      origin: 'https://artifork.internal',
       'sec-fetch-site': 'cross-site',
-    }), ['harness.internal'])).toBe(false)
+    }), ['artifork.internal'])).toBe(false)
     // Only http(s) names this listener; opaque and other schemes never compare as an authority.
-    for (const origin of ['ftp://harness.internal', 'file://harness.internal', 'ws://harness.internal', 'null']) {
-      expect(isTrustedApiRequest(request({ host: 'harness.internal', origin }), ['harness.internal']), origin).toBe(false)
+    for (const origin of ['ftp://artifork.internal', 'file://artifork.internal', 'ws://artifork.internal', 'null']) {
+      expect(isTrustedApiRequest(request({ host: 'artifork.internal', origin }), ['artifork.internal']), origin).toBe(false)
     }
   })
 
   it('accepts a declared public authority: exact on host:port entries, any port on port-less entries', () => {
-    const headers = { host: 'harness.internal:3080', origin: 'http://harness.internal:3080' }
-    expect(isTrustedApiRequest(request(headers), ['harness.internal:3080'])).toBe(true)
-    expect(isTrustedApiRequest(request(headers), ['harness.internal'])).toBe(true)
-    expect(isTrustedApiRequest(request(headers), ['harness.internal:9999'])).toBe(false)
+    const headers = { host: 'artifork.internal:3080', origin: 'http://artifork.internal:3080' }
+    expect(isTrustedApiRequest(request(headers), ['artifork.internal:3080'])).toBe(true)
+    expect(isTrustedApiRequest(request(headers), ['artifork.internal'])).toBe(true)
+    expect(isTrustedApiRequest(request(headers), ['artifork.internal:9999'])).toBe(false)
     expect(isTrustedApiRequest(request(headers), [])).toBe(false)
   })
 
   it('matches Host, Origin, and trusted entries through WHATWG normalization (case, default port)', () => {
-    expect(isTrustedApiRequest(request({ host: 'Harness.INTERNAL:3080', origin: 'http://harness.internal:3080' }), ['harness.internal:3080'])).toBe(true)
-    expect(isTrustedApiRequest(request({ host: 'harness.internal', origin: 'http://harness.internal' }), ['HARNESS.internal:80'])).toBe(true)
+    expect(isTrustedApiRequest(request({ host: 'Harness.INTERNAL:3080', origin: 'http://artifork.internal:3080' }), ['artifork.internal:3080'])).toBe(true)
+    expect(isTrustedApiRequest(request({ host: 'artifork.internal', origin: 'http://artifork.internal' }), ['ARTIFORK.internal:80'])).toBe(true)
     // An unparsable entry never matches; it must not poison the rest of the list.
-    expect(isTrustedApiRequest(request({ host: 'harness.internal', origin: 'http://harness.internal' }), ['bad entry', 'harness.internal'])).toBe(true)
-    expect(isTrustedApiRequest(request({ host: 'harness.internal', origin: 'http://harness.internal' }), ['bad entry'])).toBe(false)
+    expect(isTrustedApiRequest(request({ host: 'artifork.internal', origin: 'http://artifork.internal' }), ['bad entry', 'artifork.internal'])).toBe(true)
+    expect(isTrustedApiRequest(request({ host: 'artifork.internal', origin: 'http://artifork.internal' }), ['bad entry'])).toBe(false)
   })
 
   it('refuses cross-origin browser markers even on a loopback Host', () => {
@@ -122,22 +122,22 @@ describe('isTrustedApiRequest', () => {
   })
 
   it('assertTrustedAuthority accepts bare authorities and throws on anything more', () => {
-    for (const entry of ['harness.internal', 'harness.internal:3080', 'HARNESS.internal:80', '10.0.0.9', '[::1]:3080']) {
+    for (const entry of ['artifork.internal', 'artifork.internal:3080', 'ARTIFORK.internal:80', '10.0.0.9', '[::1]:3080']) {
       expect(() => { assertTrustedAuthority(entry) }).not.toThrow()
     }
     // WHATWG parsing would quietly read a hostname out of each of these; the
     // config boundary must refuse them instead of authorizing the prefix.
-    for (const entry of ['harness.internal/path', 'harness.internal/', 'user@harness.internal', 'harness.internal?x', 'harness.internal#f', 'harness.internal\\path', 'bad entry', '']) {
+    for (const entry of ['artifork.internal/path', 'artifork.internal/', 'user@artifork.internal', 'artifork.internal?x', 'artifork.internal#f', 'artifork.internal\\path', 'bad entry', '']) {
       expect(() => { assertTrustedAuthority(entry) }).toThrow(/not a bare host\[:port\] authority/)
     }
     // WHATWG trimming would silently strip these; the entry must fail instead.
-    for (const entry of ['harness.internal:3080 ', ' harness.internal', 'harness.internal:30\t80']) {
+    for (const entry of ['artifork.internal:3080 ', ' artifork.internal', 'artifork.internal:30\t80']) {
       expect(() => { assertTrustedAuthority(entry) }).toThrow(/not a bare host\[:port\] authority/)
     }
     // WHATWG parsing would silently rewrite these — a dangling colon or
     // zero-padded port would broaden an intended exact-port grant to every
     // port, and non-canonical host spellings would not read back as written.
-    for (const entry of ['harness.internal:', '[::1]:', 'harness.internal:0080', '0x7f.0.0.1', '[0:0:0:0:0:0:0:1]']) {
+    for (const entry of ['artifork.internal:', '[::1]:', 'artifork.internal:0080', '0x7f.0.0.1', '[0:0:0:0:0:0:0:1]']) {
       expect(() => { assertTrustedAuthority(entry) }).toThrow(/not a bare host\[:port\] authority/)
     }
   })
@@ -145,9 +145,9 @@ describe('isTrustedApiRequest', () => {
   it('never lets stray whitespace broaden an exact-port entry to every port', () => {
     // Defense in depth below the load-time assert: the explicit-port judgment
     // reads the parsed URL, so a trimmed `host:port ` entry stays exact.
-    const trusted = ['harness.internal:3080 ']
-    expect(isTrustedApiRequest(request({ host: 'harness.internal:9999', origin: 'http://harness.internal:9999' }), trusted)).toBe(false)
-    expect(isTrustedApiRequest(request({ host: 'harness.internal:3080', origin: 'http://harness.internal:3080' }), trusted)).toBe(true)
+    const trusted = ['artifork.internal:3080 ']
+    expect(isTrustedApiRequest(request({ host: 'artifork.internal:9999', origin: 'http://artifork.internal:9999' }), trusted)).toBe(false)
+    expect(isTrustedApiRequest(request({ host: 'artifork.internal:3080', origin: 'http://artifork.internal:3080' }), trusted)).toBe(true)
   })
 
   it('refuses malformed or untrusted authorities on browser requests', () => {

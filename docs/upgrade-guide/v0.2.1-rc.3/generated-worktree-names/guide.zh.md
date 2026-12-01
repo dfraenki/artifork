@@ -1,6 +1,6 @@
 ---
 kind: upgrade-guide
-description: "自动生成的 worktree 名称将 worktree- 前缀和完整 UUID 后缀改为 dsh- 前缀与基于 Session 的名称。"
+description: "自动生成的 worktree 名称将 worktree- 前缀和完整 UUID 后缀改为 artifork- 前缀与基于 Session 的名称。"
 ---
 
 # 更新依赖自动生成 worktree 名称的使用方
@@ -9,7 +9,7 @@ description: "自动生成的 worktree 名称将 worktree- 前缀和完整 UUID 
 
 ## 变更
 
-在 v0.2.1-rc.3 中，调用 `create_worktree` 或 `ctx.worktrees.create` 时省略 `name`，默认生成 `worktree-<UUID>`。下一版本默认生成 `dsh-<Session id 中 UUID 的前八位十六进制数>-<四位随机十六进制数>`，例如 `dsh-6b1f02c4-9a3e`。Session id 不含 UUID 时，生成 `dsh-<八位随机十六进制数>`。
+在 v0.2.1-rc.3 中，调用 `create_worktree` 或 `ctx.worktrees.create` 时省略 `name`，默认生成 `worktree-<UUID>`。下一版本默认生成 `artifork-<Session id 中 UUID 的前八位十六进制数>-<四位随机十六进制数>`，例如 `artifork-6b1f02c4-9a3e`。Session id 不含 UUID 时，生成 `artifork-<八位随机十六进制数>`。
 
 依赖 `worktree-` 前缀或完整 UUID 后缀的脚本和忽略规则需要更新。显式名称、配置的检出父目录以及已有的检出目录和分支保持不变。`namePrefix` 配置项仍然可用，但只控制前缀，不控制后缀格式。
 

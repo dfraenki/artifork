@@ -3,17 +3,17 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write .agents/notes/implemented/architecture/2026-09-27-web-search-offered-by-provider-readiness.md
 /agent-note-offer-web-search-and-web-fetch-only-while-the-selected-provider-is-ready:
-  en: 9163af91ea0e030d
-  zh: 92e44043b999d32f
+  en: de78b0085082e6b3
+  zh: 2cc3aa5641ac61a1
 /agent-note-offer-web-search-and-web-fetch-only-while-the-selected-provider-is-ready/problem:
-  en: 6fac3c73a4415c83
-  zh: f65b61cc1705348b
+  en: 012c7cb32ad1dca4
+  zh: d37a8a20323b72fc
 /agent-note-offer-web-search-and-web-fetch-only-while-the-selected-provider-is-ready/decision:
-  en: 458416ed7e47f644
-  zh: 8b4dd820228e9dfd
+  en: 43cf99e87e447bba
+  zh: 2cef7e14eae73e76
 /agent-note-offer-web-search-and-web-fetch-only-while-the-selected-provider-is-ready/alternatives-considered:
-  en: b731254983be656d
-  zh: 5dee2b09f7faa537
+  en: 4bcfbf4b0293b0ba
+  zh: c48ce81cf12937f2
 /agent-note-offer-web-search-and-web-fetch-only-while-the-selected-provider-is-ready/consequences:
-  en: 798faeaa0b406eac
-  zh: 97bbfdaebc84b1d4
+  en: e4607f4501ebd551
+  zh: 7436488e37825013

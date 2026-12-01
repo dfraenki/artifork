@@ -24,5 +24,5 @@ stdio 和 ACP（Agent Client Protocol）两个 bin 各自重复了环境加载�
 ## 后果
 
 - 启动胶水代码的变更（新增守卫、修复路径解析）只需落地一次，两个已发布 bin 自动继承；bin 之间不会再次漂移。
-- `dsh-app-boot` 保持轻量依赖（cordis + loader/include 对）——它是启动机制，不是应用表面积。
+- `artifork-app-boot` 保持轻量依赖（cordis + loader/include 对）——它是启动机制，不是应用表面积。
 - bin 自身的文件几乎是平凡的组合；所有含分支的逻辑都在覆盖率门禁之下。

@@ -29,10 +29,10 @@
 - id: session-persistence-jsonl
   config:
     root: './.sessions'
-    compression: !!js "process.env.DSH_SNAPSHOT === undefined ? 'zstd' : 'none'"
+    compression: !!js "process.env.ARTIFORK_SNAPSHOT === undefined ? 'zstd' : 'none'"
 
 - id: sandbox-policy
   inject: []
   config:
-    mode: !!js process.env.DSH_PERMISSION_MODE ?? 'workspace-write'
+    mode: !!js process.env.ARTIFORK_PERMISSION_MODE ?? 'workspace-write'
     workspaceRoot: !!js process.cwd()

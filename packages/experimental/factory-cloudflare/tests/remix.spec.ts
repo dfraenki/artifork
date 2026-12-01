@@ -32,7 +32,7 @@ async function completedApp(root: string, name: string, withWeb = true): Promise
 let workspace: string
 
 beforeAll(async () => {
-  workspace = await mkdtemp(join(tmpdir(), 'dsh-factory-cloudflare-remix-'))
+  workspace = await mkdtemp(join(tmpdir(), 'artifork-factory-cloudflare-remix-'))
 })
 
 afterAll(async () => {

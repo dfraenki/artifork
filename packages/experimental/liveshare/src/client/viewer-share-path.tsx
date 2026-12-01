@@ -3,7 +3,7 @@
  *
  * The viewer renders the shipped right Sidebar, which resolves every address through its tab-type
  * registry and refuses one no type claims. A share hands over workspace paths, not file contents, so
- * this page claims `dsh-resource://file/**` itself and says so in the tab: the address is answered by
+ * this page claims `artifork-resource://file/**` itself and says so in the tab: the address is answered by
  * the page that owns the fact, not by Chat's call site.
  *
  * The Liveshare client face mounts this module only on a viewer page.
@@ -62,7 +62,7 @@ function sharePathDefinition(): SidebarRightTabDefinition {
   return {
     id: SHARE_PATH_ID,
     kind: SHARE_PATH_KIND,
-    patterns: ['dsh-resource://file/**'],
+    patterns: ['artifork-resource://file/**'],
     priority: 'builtin',
     title: basenameOf,
   }

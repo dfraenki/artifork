@@ -400,7 +400,7 @@ describe('web e2e: navigation & panes over a rich seeded session', () => {
     const response = await responsePromise
     expect(response.status()).toBe(200)
     const download = await downloadPromise
-    expect(download.suggestedFilename()).toMatch(/^dsh-session-.+\.zip$/)
+    expect(download.suggestedFilename()).toMatch(/^artifork-session-.+\.zip$/)
     const dialog = page.getByRole('dialog', { name: 'Session download started' })
     await dialog.waitFor({ timeout: 30_000 })
     // The real host streamed the ZIP; its root entry is the persisted log
@@ -479,11 +479,11 @@ describe('web e2e: navigation & panes over a rich seeded session', () => {
     await page.evaluate(() => {
       const clipboard = navigator.clipboard
       const originalWrite = clipboard.write.bind(clipboard)
-      Reflect.set(globalThis, '__dshClipboardWrites', 0)
+      Reflect.set(globalThis, '__artiforkClipboardWrites', 0)
       Object.defineProperty(clipboard, 'write', {
         configurable: true,
         value: (...args: Parameters<typeof originalWrite>) => {
-          Reflect.set(globalThis, '__dshClipboardWrites', Number(Reflect.get(globalThis, '__dshClipboardWrites')) + 1)
+          Reflect.set(globalThis, '__artiforkClipboardWrites', Number(Reflect.get(globalThis, '__artiforkClipboardWrites')) + 1)
           return originalWrite(...args)
         },
       })
@@ -498,7 +498,7 @@ describe('web e2e: navigation & panes over a rich seeded session', () => {
     expect(response.status()).toBe(200)
     expect(response.headers()['content-type']).toBe('text/markdown; charset=utf-8')
     await page.getByText('Session copied as Markdown.', { exact: true }).waitFor({ timeout: 30_000 })
-    expect(await page.evaluate(() => Number(Reflect.get(globalThis, '__dshClipboardWrites')))).toBe(1)
+    expect(await page.evaluate(() => Number(Reflect.get(globalThis, '__artiforkClipboardWrites')))).toBe(1)
 
     const sourcePath = (await scaffold.ctx.sessionPersistence.stat(SessionId(SEED_ID)))?.location?.path
     if (sourcePath === undefined) throw new Error('seeded Session has no materialized artifact location')

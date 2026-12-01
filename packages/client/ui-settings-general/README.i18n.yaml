@@ -3,23 +3,23 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write packages/client/ui-settings-general/README.md
 /:
-  en: b12def981d836df5
-  zh: 9d813c1937f22c61
+  en: 74fafb8f022db452
+  zh: d78cf6444d831acd
 /artifork-client-ui-settings-general:
-  en: 0a3c74ad56b5ca38
-  zh: aea992c9643f83dc
+  en: 562f0035063007cd
+  zh: cab9464ff1cdd25c
 /artifork-client-ui-settings-general/summary:
-  en: cd94b4a8dae32670
-  zh: 333b8603e77f92d7
+  en: 0a561c139e9b1593
+  zh: 918cc268223583ed
 /artifork-client-ui-settings-general/table-of-contents:
   en: 83760d53b3ee5fb8
   zh: 30dd8802d4ffdcb7
 /artifork-client-ui-settings-general/use-this-package:
-  en: d427d20b4dab6653
-  zh: 84e80592f0a30a9f
+  en: 3eff08d2b8f4b99d
+  zh: 9c0354964188019b
 /artifork-client-ui-settings-general/use-this-package/the-general-section:
-  en: de35e867b2a56d73
-  zh: 6d4e5c912636f889
+  en: 9c85206b4cb4a963
+  zh: f15306438c3cd63e
 /artifork-client-ui-settings-general/use-this-package/opening-the-configuration-file:
   en: 597df68b5913e8d7
   zh: bc9114f3e877679a
@@ -36,8 +36,8 @@
   en: e37fb7df883ea356
   zh: c972524e56c6d6c2
 /artifork-client-ui-settings-general/understand-the-implementation/host-release-changes:
-  en: d464f726b026c39a
-  zh: c949e5f4d65a639f
+  en: f00f3e3fea1dffd4
+  zh: 682aa5e5ea540dfd
 /artifork-client-ui-settings-general/understand-the-implementation/document-availability:
   en: ff1aec9eb1a87a79
   zh: eb91ab8bef59742d
@@ -45,8 +45,8 @@
   en: 5d722d055516f905
   zh: e7a236f0ff84f7ff
 /artifork-client-ui-settings-general/further-exploration:
-  en: 21348b768f60f587
-  zh: 0c3c5b6a682ae267
+  en: dfe8c6949e6ee322
+  zh: 5d33e0a9d1291eb9
 /artifork-client-ui-settings-general/model-experience:
   en: 3120df665299c634
   zh: 1d9f365d091d0d2a

@@ -50,7 +50,7 @@ it('fetches the macOS optional tarball only for Darwin, with an empty cache for 
     { name: providerName, version, os: native.os, files: native.files },
   ]
   const generation = 'a'.repeat(64)
-  const nativePayload = `native/bin/darwin-arm64/${generation}/DSH Computer Use.app/Contents/MacOS/dsh-cua-native`
+  const nativePayload = `native/bin/darwin-arm64/${generation}/ARTIFORK Computer Use.app/Contents/MacOS/artifork-cua-native`
   const packages = new Map<string, { manifest: Record<string, unknown>; bytes: Buffer }>()
   for (const manifest of manifests) {
     const name = String(manifest.name)

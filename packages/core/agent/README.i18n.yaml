@@ -6,23 +6,23 @@
   en: b6bcf3c8b941d336
   zh: 28b5d2aa43fdd026
 /artifork-agent:
-  en: 9054f359de36950b
-  zh: 00946832ec7938af
+  en: 0c95e3d095e7adbe
+  zh: 29a183a785c2c86e
 /artifork-agent/summary:
-  en: 717e7d19a6f72e56
-  zh: 152c18689fe4f377
+  en: 8aa55402a2eaf5c7
+  zh: cad04b4c2e29c7a7
 /artifork-agent/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
 /artifork-agent/use-this-package:
-  en: 7d1ae2375bd4fbfc
-  zh: b6b4b2e943174cb2
+  en: cdc15ad36a9b9489
+  zh: 573490266b252f7e
 /artifork-agent/use-this-package/create-or-resume-an-agent:
   en: 26d49c76bce41e30
   zh: 9710f54e24b190d1
 /artifork-agent/use-this-package/select-a-model:
-  en: 85b0ff72a187110f
-  zh: 3f61c1568d27b8bc
+  en: d52cd2e495af5157
+  zh: 826f2aa2a1074ccc
 /artifork-agent/use-this-package/drive-an-agent-s-conversation:
   en: 71e258897e2e7d73
   zh: abf0991012faa17e
@@ -30,20 +30,20 @@
   en: 2594a1e02adea801
   zh: cae8860369728efb
 /artifork-agent/use-this-package/intercept-or-observe-work-in-flight:
-  en: 371511fb13093dd2
-  zh: 4be81d246cf299b2
+  en: e8569b62ef06abb4
+  zh: ad1994e8e4680c4c
 /artifork-agent/understand-the-implementation:
   en: ce7e776e9d516bdb
   zh: 59d2751743db7795
 /artifork-agent/understand-the-implementation/design-concept:
-  en: 7c850051d2857bfa
-  zh: 4cab817553114e15
+  en: b5e62616a1943b53
+  zh: 7b8d27c7557003c5
 /artifork-agent/understand-the-implementation/step-admission:
   en: c5ebf07dbc1a883f
   zh: 847735016e1727a3
 /artifork-agent/understand-the-implementation/durable-inbox:
-  en: 8f3fe9303468d735
-  zh: 52162010ae1ed29e
+  en: b07956aa60a7198c
+  zh: aefcae29a27943e2
 /artifork-agent/understand-the-implementation/durable-model-selection:
   en: 692ec951bbb16b33
   zh: 5a650805ae8943c3
@@ -51,17 +51,17 @@
   en: bdeb146a53d8eee6
   zh: 38024efe70a2776f
 /artifork-agent/understand-the-implementation/registry-and-lifecycle:
-  en: 807ea582e55757d1
-  zh: 6a87a64453a61903
+  en: cf3b0a75d35c507c
+  zh: 1a16809fed24c55d
 /artifork-agent/understand-the-implementation/initiator-scope:
-  en: 3ca29c07144b36db
-  zh: 93580213b3de2004
+  en: 49e0108f9883402a
+  zh: 0c47e3e2ddb3a553
 /artifork-agent/understand-the-implementation/ownership-invariants:
   en: e48eae6c7de88cf8
   zh: 1f5b37bdb0e53788
 /artifork-agent/further-exploration:
-  en: 4ef57cfafa344581
-  zh: 73575876bfdc7a18
+  en: defd75804f97617a
+  zh: 81d559c0776359fd
 /artifork-agent/model-experience:
   en: 215e7ba838619b7b
   zh: a311da3843709f90

@@ -2,27 +2,27 @@
 # section, a hash of its English and Chinese blocks outside code blocks and generated regions.
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write python/sdk/README.md
-/deepseek-harness-python-sdk:
-  en: 43f7de064985e731
-  zh: 9ad59629660b1f13
-/deepseek-harness-python-sdk/optional-office-operations:
-  en: ddf4dabea526cef1
-  zh: 6e31cab10d2f3ed8
-/deepseek-harness-python-sdk/start-a-runtime:
-  en: ac793c588b13ce87
-  zh: 502015cda46de3ac
-/deepseek-harness-python-sdk/run-text-and-commands:
-  en: b2c847c1452e137d
-  zh: c595c5e82151d0cb
-/deepseek-harness-python-sdk/client-approvals:
-  en: 1d18c09832dd4a42
-  zh: 6e7260b650a1f987
-/deepseek-harness-python-sdk/customize-plugins:
-  en: 32f6bfc599acf2d5
-  zh: 566f89f9ff239c00
-/deepseek-harness-python-sdk/native-user-questions:
-  en: 979ad00fe498b2be
-  zh: 4b656bd268292a13
-/deepseek-harness-python-sdk/results-and-notifications:
-  en: 6b81899ea865ffd2
-  zh: d9e326a3fb04e696
+/artifork-python-sdk:
+  en: aa562ee9b3df420f
+  zh: dbe2b925c311e12c
+/artifork-python-sdk/optional-office-operations:
+  en: 83ebccc1d8c5cc56
+  zh: c98e5bc6f6554b26
+/artifork-python-sdk/start-a-runtime:
+  en: e8c2de8ddee0419b
+  zh: 00c6c594e26eea53
+/artifork-python-sdk/run-text-and-commands:
+  en: 0160c723f1f02b54
+  zh: 971779d00e9ae991
+/artifork-python-sdk/client-approvals:
+  en: d252d3368c629d01
+  zh: 69f9e4ddc84f86c5
+/artifork-python-sdk/customize-plugins:
+  en: 2394f831c2ca3f61
+  zh: 0b5715afc15aa7f3
+/artifork-python-sdk/native-user-questions:
+  en: 723af4bed7f4f7eb
+  zh: 4d885f37bacd9217
+/artifork-python-sdk/results-and-notifications:
+  en: f7f77666d01bcb3a
+  zh: a0789106ef733726

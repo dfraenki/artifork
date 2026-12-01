@@ -118,7 +118,7 @@ export class DetailReader {
    * Read a package's detail document, sharing concurrent reads and reusing a result, or a failure that reading again
    * would repeat, for `ttlMs`.
    * @param location - the package's sources.
-   * @param languages - the chain from `languageChain` of `dsh-plugin-detail`.
+   * @param languages - the chain from `languageChain` of `artifork-plugin-detail`.
    * @param refresh - read again instead of reusing a cached result.
    * @returns the first document the sources provide, or `none`.
    * @throws {DetailFailure} when a source that should provide a document cannot be read.

@@ -75,9 +75,9 @@ it.each([
   const desktop: DesktopFileDrag = {
     prepare: vi.fn(async () => handle), cancel: vi.fn(), start: vi.fn(() => pending.promise), release: vi.fn(),
   }
-  vi.stubGlobal('dshDesktop', { protocolVersion: 1, fileDrag: desktop })
+  vi.stubGlobal('artiforkDesktop', { protocolVersion: 1, fileDrag: desktop })
   const { service } = await bench(language)
-  vi.stubGlobal('dshDesktop', { protocolVersion: 2 })
+  vi.stubGlobal('artiforkDesktop', { protocolVersion: 2 })
   const file = new File(['image'], 'image.png', { type: 'image/png' })
   const source = render(<DraggableImage fileDrag={service.actions} src="blob:original" name={file.name} original={file} alt="original" />)
   await act(async () => { fireEvent.pointerEnter(source.getByRole('img')) })
@@ -93,7 +93,7 @@ it.each([
 })
 
 it('ignores an unsupported desktop protocol and removes feedback with the plugin', async () => {
-  vi.stubGlobal('dshDesktop', { protocolVersion: 2, fileDrag: {} })
+  vi.stubGlobal('artiforkDesktop', { protocolVersion: 2, fileDrag: {} })
   const { service, owner } = await bench()
   act(() => { service.actions.reportFailure() })
   expect(screen.getByRole('alert')).toBeTruthy()

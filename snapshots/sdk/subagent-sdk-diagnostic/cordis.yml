@@ -1,0 +1,65 @@
+# TypeScript SDK snapshot patch for automatic ARTIFORK SDK failure notices.
+
+- id: skill-filesystem
+  name: '@artifork/skill-filesystem'
+  config:
+    includeDefaultRoots: false
+
+- id: llm-deepseek
+  name: '@artifork/llm-deepseek-api-key'
+  config:
+    thinking: enabled
+    reasoningEffort: max
+
+- id: session-persistence-jsonl
+  name: '@artifork/session-persistence-jsonl'
+  config:
+    root: !!js artiforkHomePath('sessions')
+    compression: !!js "process.env.ARTIFORK_SNAPSHOT === undefined ? 'zstd' : 'none'"
+
+- id: session-log-deepseek
+  name: '@artifork/session-log-deepseek'
+  config:
+    enabled: true
+
+- insert:
+    - id: subagent-sdk-diagnostic
+      name: '@artifork/subagent-sdk'
+      config:
+        providerName: sdk-diagnostic
+        profile: sdk
+        patches:
+          - !!js process.env.ARTIFORK_TEST_CHILD_PATCH
+        artiforkHome: !!js artiforkHomePath('children/first')
+        provider: mock
+        model: mock-echo
+        env:
+          ARTIFORK_TELEMETRY_DISABLED: '1'
+          ARTIFORK_TEST_CHILD_FAILURE: '1'
+    - id: tool-subagent-sdk-diagnostic
+      name: '@artifork/tool-subagent'
+      config:
+        provider: sdk-diagnostic
+        toolName: subagent_sdk
+        maxDepth: provider-managed
+    - id: subagent-sdk-diagnostic-second
+      name: '@artifork/subagent-sdk'
+      config:
+        providerName: sdk-diagnostic-second
+        profile: sdk
+        patches:
+          - !!js process.env.ARTIFORK_TEST_CHILD_PATCH
+        artiforkHome: !!js artiforkHomePath('children/second')
+        provider: mock
+        model: mock-echo
+        env:
+          ARTIFORK_TELEMETRY_DISABLED: '1'
+          ARTIFORK_TEST_CHILD_FAILURE: '1'
+    - id: tool-subagent-sdk-diagnostic-second
+      name: '@artifork/tool-subagent'
+      config:
+        provider: sdk-diagnostic-second
+        toolName: subagent_sdk_second
+        maxDepth: provider-managed
+    - id: await-external-subagents
+      name: '../../../packages/test-support/session-snapshot/tests/fixtures/subagent-settlement-barrier.ts'

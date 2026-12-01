@@ -6,7 +6,7 @@ import { load } from 'js-yaml'
 import { describe, expect, it } from 'vitest'
 
 const root = resolve(import.meta.dirname, '../..')
-const repository = 'deepseek-harness/deepseek-harness'
+const repository = 'artifork-harness/artifork-harness'
 const selfhosted = ['self-hosted', 'linux', 'x64', 'vm-backup']
 const hosted = 'ubuntu-24.04'
 
@@ -57,7 +57,7 @@ function assertSharedPersistentStore(run: string | undefined): void {
 }
 
 const trustedPr = {
-  'vars.DSH_CI_FAILOVER_LINUX': 'selfhosted',
+  'vars.ARTIFORK_CI_FAILOVER_LINUX': 'selfhosted',
   'github.repository': repository,
   'github.actor': 'maintainer',
   'github.event_name': 'pull_request',
@@ -67,16 +67,16 @@ const trustedPr = {
   'github.event.pull_request.user.login': 'contributor',
 }
 const trustedPush = {
-  'vars.DSH_CI_FAILOVER_LINUX': 'selfhosted',
+  'vars.ARTIFORK_CI_FAILOVER_LINUX': 'selfhosted',
   'github.repository': repository,
   'github.actor': 'maintainer',
   'github.event_name': 'push',
   'github.ref': 'refs/heads/master',
 }
 const fallbackCases: Array<[string, Record<string, string | boolean>]> = [
-  ['unset switch', { ...trustedPr, 'vars.DSH_CI_FAILOVER_LINUX': '' }],
-  ['hosted switch', { ...trustedPr, 'vars.DSH_CI_FAILOVER_LINUX': 'hosted' }],
-  ['unknown switch', { ...trustedPr, 'vars.DSH_CI_FAILOVER_LINUX': 'true' }],
+  ['unset switch', { ...trustedPr, 'vars.ARTIFORK_CI_FAILOVER_LINUX': '' }],
+  ['hosted switch', { ...trustedPr, 'vars.ARTIFORK_CI_FAILOVER_LINUX': 'hosted' }],
+  ['unknown switch', { ...trustedPr, 'vars.ARTIFORK_CI_FAILOVER_LINUX': 'true' }],
   ['fork PR', { ...trustedPr, 'github.event.pull_request.head.repo.full_name': 'outsider/fork', 'github.event.pull_request.head.repo.fork': true }],
   ['different head repository', { ...trustedPr, 'github.event.pull_request.head.repo.full_name': 'outsider/repo' }],
   ['fork flag', { ...trustedPr, 'github.event.pull_request.head.repo.fork': true }],
@@ -84,11 +84,11 @@ const fallbackCases: Array<[string, Record<string, string | boolean>]> = [
   ['Dependabot PR actor', { ...trustedPr, 'github.actor': 'dependabot[bot]' }],
   ['Dependabot push actor', { ...trustedPush, 'github.actor': 'dependabot[bot]' }],
   ['non-master push', { ...trustedPush, 'github.ref': 'refs/heads/topic' }],
-  ['tag push', { ...trustedPush, 'github.ref': 'refs/tags/dsh-v1.0.0' }],
+  ['tag push', { ...trustedPush, 'github.ref': 'refs/tags/artifork-v1.0.0' }],
   ['push in another repository', { ...trustedPush, 'github.repository': 'outsider/fork' }],
   ['dispatch on master', { ...trustedPush, 'github.event_name': 'workflow_dispatch' }],
   ['dispatch on topic', { ...trustedPush, 'github.event_name': 'workflow_dispatch', 'github.ref': 'refs/heads/topic' }],
-  ['dispatch on tag', { ...trustedPush, 'github.event_name': 'workflow_dispatch', 'github.ref': 'refs/tags/dsh-v1.0.0' }],
+  ['dispatch on tag', { ...trustedPush, 'github.event_name': 'workflow_dispatch', 'github.ref': 'refs/tags/artifork-v1.0.0' }],
   ['pull_request_target', { ...trustedPr, 'github.event_name': 'pull_request_target' }],
   ['missing PR payload', { ...trustedPush, 'github.event_name': 'pull_request' }],
 ]
@@ -108,7 +108,7 @@ for (const [file, jobIds] of [['release.yml', ['dependencies', 'pack']], ['relea
         it('routes trusted PRs and master pushes onto the existing Linux pool', () => {
           expect(evaluate(job['runs-on'], trustedPr)).toEqual(selfhosted)
           expect(evaluate(job['runs-on'], trustedPush)).toEqual(selfhosted)
-          expect(evaluate(job['runs-on'], { ...trustedPush, 'vars.DSH_CI_FAILOVER_LINUX': '' })).toBe(hosted)
+          expect(evaluate(job['runs-on'], { ...trustedPush, 'vars.ARTIFORK_CI_FAILOVER_LINUX': '' })).toBe(hosted)
         })
         it.each(fallbackCases)('keeps %s hosted', (_name, context) => {
           expect(evaluate(job['runs-on'], context)).toBe(hosted)
@@ -156,16 +156,16 @@ for (const [file, jobIds] of [['release.yml', ['dependencies', 'pack']], ['relea
             expect(combined).toContain('verify-npm-install-layout')
             expect(combined).toContain('wait "$layout_pid"')
           } else {
-            const family = file === 'release.yml' ? 'dsh' : 'vendor'
-            const output = family === 'dsh' ? 'dist/npm' : 'dist/npm-vendor'
+            const family = file === 'release.yml' ? 'artifork' : 'vendor'
+            const output = family === 'artifork' ? 'dist/npm' : 'dist/npm-vendor'
             expect(job.steps[0]?.with?.['fetch-depth']).toBe(0)
             expect(commands).toContain('pnpm run release:verify --family ' + family)
-            expect(commands).toContain(family === 'dsh'
+            expect(commands).toContain(family === 'artifork'
               ? "${{ github.event_name == 'pull_request' && 'pnpm run build:artifacts --profile official' || 'pnpm run build:official' }}"
               : "${{ github.event_name == 'pull_request' && 'pnpm exec tsx scripts/compile-referenced-projects.ts host-libraries' || 'pnpm run build:lib:host' }}")
             expect(commands).toContain('pnpm run release:pack --family ' + family + ' --out ' + output + ' --concurrency 8')
             expect(commands).toContain('pnpm run release:verify-packed-install --family ' + family + ' --from ' + output
-              + (family === 'dsh' ? ' --from dist/npm-vendor --from dist/npm-landlock' : ''))
+              + (family === 'artifork' ? ' --from dist/npm-vendor --from dist/npm-landlock' : ''))
             expect(job.steps.at(-1)).toMatchObject({ uses: 'actions/upload-artifact@v7.0.1', with: { path: output + '/*', 'retention-days': 7 } })
           }
           expect(JSON.stringify(job)).not.toMatch(/secrets\.|release:publish|npm-publish/)
@@ -180,13 +180,13 @@ it('keeps vendor publication manual and entirely hosted', () => {
   expect(Object.keys(publish.on)).toEqual(['workflow_dispatch'])
   for (const job of Object.values(publish.jobs)) expect(job['runs-on']).toBe(hosted)
 })
-it('keeps DSH publication manual with hosted npm jobs and an explicit signed-helper producer', () => {
+it('keeps ARTIFORK publication manual with hosted npm jobs and an explicit signed-helper producer', () => {
   const publish = workflow('release-publish.yml')
   expect(Object.keys(publish.on)).toEqual(['workflow_dispatch'])
   for (const [name, job] of Object.entries(publish.jobs)) {
     if (name === 'cua-helper') {
       expect(job).toEqual({
-        if: "(startsWith(github.ref, 'refs/tags/dsh-v') || inputs.skip-tag-check) && inputs.cua_run_id == '' && inputs.cua_run_attempt == ''",
+        if: "(startsWith(github.ref, 'refs/tags/artifork-v') || inputs.skip-tag-check) && inputs.cua_run_id == '' && inputs.cua_run_attempt == ''",
         uses: './.github/workflows/cua-helper-package.yml',
         with: { source_ref: '${{ github.ref }}', preset: 'production' },
       })
@@ -194,12 +194,12 @@ it('keeps DSH publication manual with hosted npm jobs and an explicit signed-hel
   }
 })
 it.each([
-  ['refs/tags/dsh-v0.2.1-rc.4', false, '', '', true],
+  ['refs/tags/artifork-v0.2.1-rc.4', false, '', '', true],
   ['refs/heads/master', false, '', '', false],
   ['refs/heads/master', true, '', '', true],
-  ['refs/tags/dsh-v0.2.1-rc.4', false, '123', '', false],
+  ['refs/tags/artifork-v0.2.1-rc.4', false, '123', '', false],
   ['refs/heads/master', true, '123', '2', false],
-  ['refs/tags/dsh-v0.2.1-rc.4', false, '', '2', false],
+  ['refs/tags/artifork-v0.2.1-rc.4', false, '', '2', false],
 ] as const)('selects the helper producer for ref %s, skip=%s, run=%s, attempt=%s', (ref, skip, runId, attempt, expected) => {
   const expression = workflow('release-publish.yml').jobs['cua-helper']!.if!
   expect(evaluate(expression, { 'github.ref': ref, 'inputs.skip-tag-check': skip,

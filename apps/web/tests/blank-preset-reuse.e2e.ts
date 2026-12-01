@@ -50,7 +50,7 @@ describe('web e2e: blank Session reuse under the requested preset', () => {
     tripwires.push(watchConsole(page))
     if (saved !== undefined) {
       await page.addInitScript((id) => {
-        localStorage.setItem('dsh.sessions.current', JSON.stringify({ sessionId: id }))
+        localStorage.setItem('artifork.sessions.current', JSON.stringify({ sessionId: id }))
       }, saved)
     }
     await page.goto(scaffold.authenticatedUrl, { waitUntil: 'load' })
@@ -60,7 +60,7 @@ describe('web e2e: blank Session reuse under the requested preset', () => {
 
   async function selected(page: Page): Promise<string | undefined> {
     return page.evaluate(() => {
-      const value = localStorage.getItem('dsh.sessions.current')
+      const value = localStorage.getItem('artifork.sessions.current')
       return value === null ? undefined : (JSON.parse(value) as { sessionId?: string }).sessionId
     })
   }

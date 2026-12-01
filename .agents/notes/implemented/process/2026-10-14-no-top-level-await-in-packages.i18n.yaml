@@ -3,14 +3,14 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write .agents/notes/implemented/process/2026-10-14-no-top-level-await-in-packages.md
 /agent-note-package-sources-must-not-use-top-level-await:
-  en: d7409565b91b608c
-  zh: 855807c10ac7e44a
+  en: 2d34dab34b299be1
+  zh: 1499597d9d47a290
 /agent-note-package-sources-must-not-use-top-level-await/problem:
-  en: 1735c60cec478b06
-  zh: 85ed83b2b804b39e
+  en: 2c377c325f9c86da
+  zh: f1a9dc0a205cedd7
 /agent-note-package-sources-must-not-use-top-level-await/decision:
-  en: 7459c979b58be927
-  zh: 569c68e1476f0129
+  en: 16dca73e4a737cb4
+  zh: 6cc6cb1bb9f8e8b1
 /agent-note-package-sources-must-not-use-top-level-await/alternatives-considered:
   en: 5f19be0393f39abc
   zh: ed0414b54eb17678

@@ -15,13 +15,13 @@ patchedDependencies:
   '@electron/osx-sign@1.3.3': 280e7b2816caf01423097d24e79107a66afeb563a348630ce9928ae8499a5861
   '@fortune-sheet/core@1.0.4': 8791a230763dbf853fd65d627c68c31de37209992851377855e16cf08ea70532
   '@fortune-sheet/react@1.0.4': 2932e52e79afcd4ced08cfa123b5eded786c85043da32f622f3e80af6fc96c37
-  '@yao-pkg/pkg@6.21.0': 236fb467509b18abae4c09b1727bbe0239e05a6fbb4d35f84fff3821ca2f6771
+  '@yao-pkg/pkg@6.21.0': 414eed1421e9d0a290bfc9146fb731288e29a2b0e576117f9783f0aa8d49f878
   app-builder-lib@26.17.0: b70dc2a2a78ffabb80a4f14fafc7c103237f2b0a207e1f296fa1c1387ea29348
   exceljs@4.4.0: c1bf8ac8f319dab382f08e3a669b715e691d46c703ac5a4163eb383fbedd1d48
   lexical@0.49.0: 54c4413db208cf234cb68c6a837f2523d3b319aa17911f1da385af08362e1356
   mdast-util-gfm-autolink-literal@2.0.1: 7fa6fc7927128a45c3f148d31faf388806895e2de39c14a144200edbc1e7aaa0
   micromark-extension-gfm-autolink-literal@2.1.0: 906ae7c0cd1f69e7ee308a41bc0542e0085276ac7517e56e96f0ccaf5a89327d
-  node-pty@1.2.0-beta.15: 9d30053266d0f39d3debe894c675867f6782da6bcadbc94a693b3cfb9eff8ed0
+  node-pty@1.2.0-beta.15: a6e4008ea1f2da97a88311bf4acb25d4184e5875fb3fead90bdcaecd4b5c73ad
 
 importers:
 
@@ -108,9 +108,9 @@ importers:
       '@artifork/skill-office':
         specifier: workspace:*
         version: link:packages/skill/skill-office
-      '@artifork/subagent-dsh-sdk':
+      '@artifork/subagent-sdk':
         specifier: workspace:*
-        version: link:packages/subagent/subagent-dsh-sdk
+        version: link:packages/subagent/subagent-sdk
       '@artifork/tool-executor-native':
         specifier: workspace:*
         version: link:packages/core/tool-executor-native
@@ -179,7 +179,7 @@ importers:
         version: 4.1.11(vitest@4.1.11)
       '@yao-pkg/pkg':
         specifier: 6.21.0
-        version: 6.21.0(patch_hash=236fb467509b18abae4c09b1727bbe0239e05a6fbb4d35f84fff3821ca2f6771)(supports-color@9.4.0)
+        version: 6.21.0(patch_hash=414eed1421e9d0a290bfc9146fb731288e29a2b0e576117f9783f0aa8d49f878)(supports-color@9.4.0)
       '@yarnpkg/cli-dist':
         specifier: 4.18.0
         version: 4.18.0
@@ -3185,15 +3185,15 @@ importers:
       '@artifork/deliverable-file-references':
         specifier: workspace:*
         version: link:../../deliverables/deliverable-file-references
+      '@artifork/dev-context':
+        specifier: workspace:*
+        version: link:../../context/dev-context
       '@artifork/file-reference':
         specifier: workspace:*
         version: link:../../context/file-reference
       '@artifork/file-reference-local':
         specifier: workspace:*
         version: link:../../context/file-reference-local
-      '@artifork/harness-dev-context':
-        specifier: workspace:*
-        version: link:../../context/harness-dev-context
       '@artifork/host-directory-picker-auto':
         specifier: workspace:*
         version: link:../../host/directory-picker-auto
@@ -7414,6 +7414,37 @@ importers:
         specifier: workspace:*
         version: link:../../session/working-directory
 
+  packages/context/dev-context:
+    dependencies:
+      zod:
+        specifier: 4.4.3
+        version: 4.4.3
+    devDependencies:
+      '@artifork/agent':
+        specifier: workspace:*
+        version: link:../../core/agent
+      '@artifork/agent-loop-testkit':
+        specifier: workspace:*
+        version: link:../../test-support/agent-loop-testkit
+      '@artifork/cordis':
+        specifier: workspace:~
+        version: link:../../../vendor/cordis
+      '@artifork/llm':
+        specifier: workspace:*
+        version: link:../../llm/llm
+      '@artifork/session':
+        specifier: workspace:*
+        version: link:../../core/session
+      '@artifork/session-projection':
+        specifier: workspace:*
+        version: link:../../session/session-projection
+      '@artifork/system-prompt':
+        specifier: workspace:*
+        version: link:../../core/system-prompt
+      '@artifork/web-app':
+        specifier: workspace:*
+        version: link:../../bundle/web-app
+
   packages/context/file-reference:
     devDependencies:
       '@artifork/agent':
@@ -7459,37 +7490,6 @@ importers:
       '@artifork/working-directory':
         specifier: workspace:*
         version: link:../../session/working-directory
-
-  packages/context/harness-dev-context:
-    dependencies:
-      zod:
-        specifier: 4.4.3
-        version: 4.4.3
-    devDependencies:
-      '@artifork/agent':
-        specifier: workspace:*
-        version: link:../../core/agent
-      '@artifork/agent-loop-testkit':
-        specifier: workspace:*
-        version: link:../../test-support/agent-loop-testkit
-      '@artifork/cordis':
-        specifier: workspace:~
-        version: link:../../../vendor/cordis
-      '@artifork/llm':
-        specifier: workspace:*
-        version: link:../../llm/llm
-      '@artifork/session':
-        specifier: workspace:*
-        version: link:../../core/session
-      '@artifork/session-projection':
-        specifier: workspace:*
-        version: link:../../session/session-projection
-      '@artifork/system-prompt':
-        specifier: workspace:*
-        version: link:../../core/system-prompt
-      '@artifork/web-app':
-        specifier: workspace:*
-        version: link:../../bundle/web-app
 
   packages/context/session-reference:
     dependencies:
@@ -16748,7 +16748,44 @@ importers:
         specifier: workspace:*
         version: link:../../core/tools
 
-  packages/subagent/subagent-dsh-sdk:
+  packages/subagent/subagent-fork-in-process:
+    dependencies:
+      '@artifork/schemastery':
+        specifier: link:../../../vendor/schemastery
+        version: link:../../../vendor/schemastery
+    devDependencies:
+      '@artifork/agent':
+        specifier: workspace:*
+        version: link:../../core/agent
+      '@artifork/agent-loop':
+        specifier: workspace:*
+        version: link:../../core/agent-loop
+      '@artifork/agent-loop-testkit':
+        specifier: workspace:*
+        version: link:../../test-support/agent-loop-testkit
+      '@artifork/cordis':
+        specifier: workspace:~
+        version: link:../../../vendor/cordis
+      '@artifork/cordis-plugin-loader':
+        specifier: workspace:~
+        version: link:../../../vendor/loader
+      '@artifork/llm':
+        specifier: workspace:*
+        version: link:../../llm/llm
+      '@artifork/session':
+        specifier: workspace:*
+        version: link:../../core/session
+      '@artifork/session-projection':
+        specifier: workspace:*
+        version: link:../../session/session-projection
+      '@artifork/subagent':
+        specifier: workspace:*
+        version: link:../subagent
+      '@artifork/subagent-spawn-in-process':
+        specifier: workspace:*
+        version: link:../subagent-spawn-in-process
+
+  packages/subagent/subagent-sdk:
     dependencies:
       '@artifork/brand':
         specifier: workspace:*
@@ -16817,43 +16854,6 @@ importers:
       '@artifork/tool-subagent':
         specifier: workspace:*
         version: link:../tool-subagent
-
-  packages/subagent/subagent-fork-in-process:
-    dependencies:
-      '@artifork/schemastery':
-        specifier: link:../../../vendor/schemastery
-        version: link:../../../vendor/schemastery
-    devDependencies:
-      '@artifork/agent':
-        specifier: workspace:*
-        version: link:../../core/agent
-      '@artifork/agent-loop':
-        specifier: workspace:*
-        version: link:../../core/agent-loop
-      '@artifork/agent-loop-testkit':
-        specifier: workspace:*
-        version: link:../../test-support/agent-loop-testkit
-      '@artifork/cordis':
-        specifier: workspace:~
-        version: link:../../../vendor/cordis
-      '@artifork/cordis-plugin-loader':
-        specifier: workspace:~
-        version: link:../../../vendor/loader
-      '@artifork/llm':
-        specifier: workspace:*
-        version: link:../../llm/llm
-      '@artifork/session':
-        specifier: workspace:*
-        version: link:../../core/session
-      '@artifork/session-projection':
-        specifier: workspace:*
-        version: link:../../session/session-projection
-      '@artifork/subagent':
-        specifier: workspace:*
-        version: link:../subagent
-      '@artifork/subagent-spawn-in-process':
-        specifier: workspace:*
-        version: link:../subagent-spawn-in-process
 
   packages/subagent/subagent-spawn-in-process:
     dependencies:
@@ -17045,7 +17045,7 @@ importers:
         version: 3.1.1
       node-pty:
         specifier: 1.2.0-beta.15
-        version: 1.2.0-beta.15(patch_hash=9d30053266d0f39d3debe894c675867f6782da6bcadbc94a693b3cfb9eff8ed0)
+        version: 1.2.0-beta.15(patch_hash=a6e4008ea1f2da97a88311bf4acb25d4184e5875fb3fead90bdcaecd4b5c73ad)
     devDependencies:
       '@artifork/cordis':
         specifier: workspace:~
@@ -29701,7 +29701,7 @@ snapshots:
       - bare-buffer
       - react-native-b4a
 
-  '@yao-pkg/pkg@6.21.0(patch_hash=236fb467509b18abae4c09b1727bbe0239e05a6fbb4d35f84fff3821ca2f6771)(supports-color@9.4.0)':
+  '@yao-pkg/pkg@6.21.0(patch_hash=414eed1421e9d0a290bfc9146fb731288e29a2b0e576117f9783f0aa8d49f878)(supports-color@9.4.0)':
     dependencies:
       '@babel/generator': 7.29.7
       '@babel/parser': 7.29.7
@@ -32781,7 +32781,7 @@ snapshots:
 
   node-int64@0.4.0: {}
 
-  node-pty@1.2.0-beta.15(patch_hash=9d30053266d0f39d3debe894c675867f6782da6bcadbc94a693b3cfb9eff8ed0):
+  node-pty@1.2.0-beta.15(patch_hash=a6e4008ea1f2da97a88311bf4acb25d4184e5875fb3fead90bdcaecd4b5c73ad):
     dependencies:
       node-addon-api: 7.1.1
 

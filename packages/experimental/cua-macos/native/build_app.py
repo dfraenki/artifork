@@ -31,14 +31,14 @@ def publish(binary, output, identity, plist):
     """Publish a complete signed bundle before atomically selecting its generation."""
     output.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix=".prepare-", dir=output) as temporary:
-        staged = Path(temporary) / "DSH Computer Use.app"
-        executable = staged / "Contents/MacOS/dsh-cua-native"
+        staged = Path(temporary) / "ARTIFORK Computer Use.app"
+        executable = staged / "Contents/MacOS/artifork-cua-native"
         executable.parent.mkdir(parents=True)
         shutil.copy2(binary, executable)
         shutil.copy2(plist, staged / "Contents/Info.plist")
         resources = staged / "Contents/Resources"
         resources.mkdir()
-        for filename in ["DSHComputerUse.icns", "LICENSE.computer-use-icon", "LICENSE.cua-driver"]:
+        for filename in ["ArtiforkComputerUse.icns", "LICENSE.computer-use-icon", "LICENSE.cua-driver"]:
             shutil.copy2(plist.with_name(filename), resources / filename)
         subprocess.run(["/usr/bin/codesign", "--force", "--sign", identity, "--options", "runtime",
                         "--timestamp=none" if identity == "-" else "--timestamp", str(staged)], check=True)
@@ -60,7 +60,7 @@ def publish(binary, output, identity, plist):
         receipt = Path(temporary) / "current.json"
         receipt.write_text(json.dumps({"bundle": key}) + "\n")
         os.replace(receipt, output / "current.json")
-        return application / "Contents/MacOS/dsh-cua-native"
+        return application / "Contents/MacOS/artifork-cua-native"
 
 
 def main():
@@ -76,8 +76,8 @@ def main():
     output = args.output_directory or root / "bin" / f"darwin-{architecture}"
     subprocess.run(["/usr/bin/xcrun", "swift", "build", "--package-path", str(root),
                     "--scratch-path", str(scratch), "--configuration", "release",
-                    "--product", "dsh-cua-native", "--arch", args.arch], check=True)
-    executable = publish(scratch / "release/dsh-cua-native", output, args.identity, root / "Info.plist")
+                    "--product", "artifork-cua-native", "--arch", args.arch], check=True)
+    executable = publish(scratch / "release/artifork-cua-native", output, args.identity, root / "Info.plist")
     print(executable)
 
 

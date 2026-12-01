@@ -3,17 +3,17 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write .agents/notes/implemented/architecture/2026-09-17-developer-session-changes.md
 /agent-note-developer-messages-for-incremental-session-changes:
-  en: 1460291daf64190e
-  zh: 0456570fdcfbff56
+  en: b6b7fb099e165ebe
+  zh: 8e05d8077a683f32
 /agent-note-developer-messages-for-incremental-session-changes/problem:
   en: 4b02ed98a500205c
   zh: e1a075f6a8251059
 /agent-note-developer-messages-for-incremental-session-changes/decision:
-  en: 986e4806b1d7da88
-  zh: dedecc5248fdd5f3
+  en: 3501119b713f86d3
+  zh: b0504b0f75d97fd3
 /agent-note-developer-messages-for-incremental-session-changes/alternatives-considered:
   en: a9ec42fb650d6cd8
   zh: c748181c603e675f
 /agent-note-developer-messages-for-incremental-session-changes/consequences:
-  en: e98265bb86e38a2d
-  zh: a9749feb7d90c22a
+  en: 2a6e560d571de755
+  zh: 6c1f25f04a6c7ef9

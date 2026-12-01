@@ -1,13 +1,13 @@
 {
   "name": "@artifork/session-telemetry",
-  "description": "SessionTelemetryBackend seam for the DeepSeek Harness: session-event capture, projection, redaction, and handoff to a reporting backend",
+  "description": "SessionTelemetryBackend seam for the Artifork: session-event capture, projection, redaction, and handoff to a reporting backend",
   "version": "0.2.2-alpha.2",
   "publishConfig": {
     "access": "public"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/dfraenki/artifork-harness.git",
     "directory": "packages/session/session-telemetry"
   },
   "type": "module",

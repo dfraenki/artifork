@@ -46,7 +46,7 @@ function InspectorPage({ t, frontendUrl, close, bindFrame, usePanel }:
       </Tooltip>
     </header>
     {state !== 'unopened' && <iframe ref={frameRef} className={css.page} src={frontendUrl} title={t('frameTitle')}
-      name="dsh-nodejs-inspector" referrerPolicy="no-referrer" data-inspector-devtools />}
+      name="artifork-nodejs-inspector" referrerPolicy="no-referrer" data-inspector-devtools />}
   </section>
 }
 

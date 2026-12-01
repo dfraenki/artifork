@@ -3,17 +3,17 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write docs/subsystems/typert.md
 /typert-remote-calls:
-  en: ccc2694e359c2333
-  zh: cd68bf5e74e2d685
+  en: e036350b419f3c13
+  zh: e5b1675b9a775d06
 /typert-remote-calls/lookup-and-context-declarations:
   en: 8725fa62f36364d7
   zh: 0f2ff4bdf13ff55b
 /typert-remote-calls/invocation-descriptors:
-  en: 21e88d68154c2c92
-  zh: 8c9e05c65ef0f34d
+  en: 66b9bea9b53a7d82
+  zh: d3bc0182b585d323
 /typert-remote-calls/remote-access-resources:
-  en: 2e27d0745a4e3eac
-  zh: eb4ad825852c595b
+  en: 6a37f915216444b3
+  zh: 7924e7819bd2ed2f
 /typert-remote-calls/typert-registry:
   en: d891e9390cf890da
   zh: f45a31cc2ce2021e
@@ -21,5 +21,5 @@
   en: 58b923de12e48f18
   zh: d3c2372d8becf65e
 /typert-remote-calls/consumer-remote:
-  en: 324386c600a5fdf5
-  zh: 7963501eb663e228
+  en: a3d627501ced3d35
+  zh: 2a18d216d5e93d2f

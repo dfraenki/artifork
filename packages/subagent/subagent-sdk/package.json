@@ -1,0 +1,66 @@
+{
+  "name": "@artifork/subagent-sdk",
+  "description": "Out-of-process SDK subagent backend: drives a child Artifork runtime subprocess over stdio JSON-RPC through the TypeScript SDK client",
+  "version": "0.2.2-alpha.2",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dfraenki/artifork-harness.git",
+    "directory": "packages/subagent/subagent-sdk"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./src/*": "./src/*",
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "lib/types/**/*.d.ts"
+  ],
+  "license": "MIT",
+  "peerDependencies": {
+    "@artifork/cordis": "workspace:~",
+    "@artifork/agent": "workspace:*",
+    "@artifork/llm": "workspace:*",
+    "@artifork/sdk-client": "workspace:*",
+    "@artifork/session": "workspace:*",
+    "@artifork/subagent": "workspace:*",
+    "@artifork/subprocess": "workspace:*"
+  },
+  "dependencies": {
+    "@artifork/brand": "workspace:*",
+    "@artifork/schemastery": "workspace:~"
+  },
+  "devDependencies": {
+    "@artifork/cordis": "workspace:~",
+    "@artifork/cordis-plugin-loader": "workspace:~",
+    "@artifork/agent": "workspace:*",
+    "@artifork/agent-instructions": "workspace:*",
+    "@artifork/app-boot": "workspace:*",
+    "@artifork/llm": "workspace:*",
+    "@artifork/llm-deepseek": "workspace:*",
+    "@artifork/llm-deepseek-api-key": "workspace:*",
+    "@artifork/loader-smoke": "workspace:*",
+    "@artifork/sdk-client": "workspace:*",
+    "@artifork/sdk-protocol": "workspace:*",
+    "@artifork/session": "workspace:*",
+    "@artifork/session-checkpoint-policy": "workspace:*",
+    "@artifork/session-persistence-jsonl": "workspace:*",
+    "@artifork/session-projection": "workspace:*",
+    "@artifork/skill-filesystem": "workspace:*",
+    "@artifork/subagent": "workspace:*",
+    "@artifork/subprocess": "workspace:*",
+    "@artifork/system-prompt": "workspace:*",
+    "@artifork/tool-subagent": "workspace:*"
+  }
+}

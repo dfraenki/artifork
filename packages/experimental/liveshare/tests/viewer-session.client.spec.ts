@@ -9,12 +9,12 @@ import { openSharedSession } from '../src/client/viewer-session.ts'
 const SHARED = 'fx-shared' as SessionId
 
 interface ViewerTargetWindow {
-  __DSH_LIVESHARE_VIEWER__?: { shareId: string; sessionId: string; basePath: string }
+  __ARTIFORK_LIVESHARE_VIEWER__?: { shareId: string; sessionId: string; basePath: string }
 }
 
 /** The page global one served viewer page installs. */
 function target(sessionId: string): void {
-  ;(globalThis as ViewerTargetWindow).__DSH_LIVESHARE_VIEWER__ = { shareId: 'share-1', sessionId, basePath: '' }
+  ;(globalThis as ViewerTargetWindow).__ARTIFORK_LIVESHARE_VIEWER__ = { shareId: 'share-1', sessionId, basePath: '' }
 }
 
 describe('opening the shared Session', () => {
@@ -65,7 +65,7 @@ describe('opening the shared Session', () => {
     const openSession = vi.fn()
     ctx.provide('uiWorkspace', { openSession } as never)
     // No page global at all.
-    delete (globalThis as ViewerTargetWindow).__DSH_LIVESHARE_VIEWER__
+    delete (globalThis as ViewerTargetWindow).__ARTIFORK_LIVESHARE_VIEWER__
     openSharedSession(ctx)
     // A page global that names no Session.
     target('')

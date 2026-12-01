@@ -6,7 +6,7 @@
  * child's prompt can be refused for a reason the Host can name. It also holds the ceiling the child
  * runs under, and refuses every prompt until that ceiling is installed and verified.
  *
- * One DSH home can be served by several Host processes, so every change is committed as a
+ * One ARTIFORK home can be served by several Host processes, so every change is committed as a
  * read-modify-write under the cross-process writer lock of `@artifork/atomic-write`: the file
  * is re-read inside the lock, this process's own changes are applied to what it holds, and the result
  * replaces the file in one atomic step. A change therefore cannot be dropped by a concurrent write

@@ -48,7 +48,7 @@ function exec(): { signal: AbortSignal } {
 let workspace: string
 
 beforeAll(async () => {
-  workspace = await mkdtemp(join(tmpdir(), 'dsh-observers-tool-'))
+  workspace = await mkdtemp(join(tmpdir(), 'artifork-observers-tool-'))
 })
 
 afterAll(async () => {

@@ -533,17 +533,17 @@ it.each(['initializing', 'waiting-browser', 'exchanging'] as const)('shows %s an
 })
 
 it('opens the authorization link with the active application palette and follows later switches', () => {
-  const authorizeUrl = 'https://platform.deepseek.com/dsh/authorize?state=example'
+  const authorizeUrl = 'https://platform.deepseek.com/artifork/authorize?state=example'
   const operations = operationsOf({ status: 'signed-out', attempt: { id: 'attempt' as SignInAttemptId, phase: 'waiting-browser', authorizeUrl } })
   const element = (theme: ThemeSnapshot) => <AccountSection {...({} as GlobalStandardProps)} {...operations}
     useAccount={selector => selector(operations.hooks.account.getSnapshot())}
     useTheme={selector => selector(theme)} close={() => {}} t={key => key in en ? en[key as AccountKey] : key} />
   const view = render(element(themeOf('dark')))
   expect(screen.getByRole('link', { name: en.open }).getAttribute('href'))
-    .toBe('https://platform.deepseek.com/dsh/authorize?state=example&theme=dark')
+    .toBe('https://platform.deepseek.com/artifork/authorize?state=example&theme=dark')
   view.rerender(element(themeOf('light')))
   expect(screen.getByRole('link', { name: en.open }).getAttribute('href'))
-    .toBe('https://platform.deepseek.com/dsh/authorize?state=example&theme=light')
+    .toBe('https://platform.deepseek.com/artifork/authorize?state=example&theme=light')
 })
 
 it.each(['failed', 'expired'] as const)('allows a new sign-in after the attempt is %s', (phase) => {

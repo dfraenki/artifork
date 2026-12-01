@@ -3,14 +3,14 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write packages/client/ui-slots/README.md
 /:
-  en: 5a5d547e129dd834
-  zh: 40cd5d61ef91e908
+  en: 5dcf1acb9155ca35
+  zh: 6b64c919dfd16a0e
 /artifork-client-ui-slots:
-  en: bfc725cfc56111f3
-  zh: af14f66e8bf3dde3
+  en: 8a018c7543ecb06b
+  zh: 74cf1757ff4405f4
 /artifork-client-ui-slots/summary:
-  en: 486631f9cc7b5d6f
-  zh: 61fdcd066fcd1402
+  en: 8aac1a043ae8902f
+  zh: 858126cc79f12bc6
 /artifork-client-ui-slots/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
@@ -39,8 +39,8 @@
   en: 2b6058e98fb1efe7
   zh: f32e37c8381809b9
 /artifork-client-ui-slots/further-exploration:
-  en: 101dd3b53de52c79
-  zh: 6ccda0a7d0153b21
+  en: 9e62216f19e1a856
+  zh: 0abd49f574f87c98
 /artifork-client-ui-slots/model-experience:
   en: 3120df665299c634
   zh: 67bb5e1fe59dae19

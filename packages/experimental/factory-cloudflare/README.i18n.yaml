@@ -3,14 +3,14 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write packages/experimental/factory-cloudflare/README.md
 /:
-  en: 772c05887a7387de
+  en: 465997ecb4da1c8e
   zh: fdffb3c862ee662b
 /artifork-experimental-factory-cloudflare:
-  en: 238a2a3bd2379499
-  zh: 4eb3337832f45c86
+  en: b5f2751a48786e83
+  zh: b6568f193d918d2d
 /artifork-experimental-factory-cloudflare/summary:
-  en: 772ed14570d1b3f0
-  zh: 5f7eb0598e85b8e7
+  en: 4ae553dff3baf172
+  zh: 9f6d1e4728770c8f
 /artifork-experimental-factory-cloudflare/table-of-contents:
   en: fe1ecb09a73d1c7a
   zh: 1f94b45c908c1a81
@@ -18,8 +18,8 @@
   en: 2ddd9787354e9350
   zh: 8a463835f9f861a2
 /artifork-experimental-factory-cloudflare/understand-the-implementation:
-  en: 2bb29cea6ee94fff
-  zh: cafe20a3c1016bde
+  en: 2be9aefb836ad70e
+  zh: 5f066d29fb02bb15
 /artifork-experimental-factory-cloudflare/model-experience:
   en: 7937148ca788e211
   zh: 2b849d613d971d48

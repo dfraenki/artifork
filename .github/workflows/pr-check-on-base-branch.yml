@@ -23,8 +23,8 @@ jobs:
           node-version: '24'
           package-manager-cache: false
 
-      - uses: deepseek-harness/deepseek-harness-check@master
+      - uses: artifork-harness/artifork-harness-check@master
         with:
           check: recheck
           base-branch: ${{ github.ref_name }}
-          recheck-label-token: ${{ secrets.DSH_RECHECK_LABEL_TOKEN }}
+          recheck-label-token: ${{ secrets.ARTIFORK_RECHECK_LABEL_TOKEN }}

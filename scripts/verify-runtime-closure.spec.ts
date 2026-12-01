@@ -8,7 +8,7 @@ import { verifyRuntimeClosure } from './verify-runtime-closure.ts'
 const roots: string[] = []
 
 function fixture(files: Record<string, string | Record<string, unknown>>): string {
-  const root = mkdtempSync(join(tmpdir(), 'dsh-runtime-closure-'))
+  const root = mkdtempSync(join(tmpdir(), 'artifork-runtime-closure-'))
   roots.push(root)
   for (const [relative, value] of Object.entries(files)) {
     const preset = /^preset:(.+)$/.exec(relative)
@@ -89,7 +89,7 @@ describe('verifyRuntimeClosure', () => {
       'preset:standard': `
 - id: conditional
   name: '@scope/conditional'
-  disabled: !!js process.env.DSH_DISABLE_CONDITIONAL === '1'
+  disabled: !!js process.env.ARTIFORK_DISABLE_CONDITIONAL === '1'
 `,
     })
 

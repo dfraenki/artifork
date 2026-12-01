@@ -3,50 +3,50 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write .agents/notes/implemented/architecture/2026-06-24-web-capability-seam.md
 /agent-note-web-capability-seam-stable-tools-over-multiple-providers:
-  en: ca120635fc40431c
-  zh: 6be7c5ae3c86cdcc
+  en: 0279984b52608112
+  zh: dbf157dd9000f8e7
 /agent-note-web-capability-seam-stable-tools-over-multiple-providers/problem:
-  en: c8b932b02a4e1c80
-  zh: 96c466be1a521f3f
+  en: e524869a4defa8b8
+  zh: 3d65d9f2444d28c6
 /agent-note-web-capability-seam-stable-tools-over-multiple-providers/decision:
-  en: 5c1808a17618f1e1
-  zh: f316c52e940a1731
+  en: 7f75b84d047b75e1
+  zh: 784eff8148fcda27
 /agent-note-web-capability-seam-stable-tools-over-multiple-providers/package-topology:
-  en: 36e9b9c01fb869e8
-  zh: 2fbc481da76a16bb
+  en: 16d47c104551e483
+  zh: d8e2fa06ddfebfa6
 /agent-note-web-capability-seam-stable-tools-over-multiple-providers/ctx-web-contract:
-  en: b432f80a424c3e49
-  zh: faa26925fdd98387
+  en: b16f5e7a18374070
+  zh: 3b4a813237ef5dde
 /agent-note-web-capability-seam-stable-tools-over-multiple-providers/provider-availability-and-selection:
-  en: 4e4ec068c2a22383
-  zh: b7030d0f00bfdb74
+  en: 5e8a4fca8efa2214
+  zh: b3aa7fd7c8b9fac5
 /agent-note-web-capability-seam-stable-tools-over-multiple-providers/search-request-and-result-schema:
-  en: ec3703b7e7c6b23d
-  zh: 325755e6e90092da
+  en: 1342cecaffe14fdb
+  zh: 369c07fd28c9a86e
 /agent-note-web-capability-seam-stable-tools-over-multiple-providers/fetch-request-and-result-schema:
-  en: 6dba3b9a51c28b6d
-  zh: 58a93f6ba2d269ea
+  en: c14a9b28286c3f01
+  zh: 9d446b85dca21201
 /agent-note-web-capability-seam-stable-tools-over-multiple-providers/tool-consumer-behavior:
-  en: 62127883453dd79c
-  zh: 01503a8177a0ddab
+  en: cdf386886f477314
+  zh: 385d7a7bd32fc8cf
 /agent-note-web-capability-seam-stable-tools-over-multiple-providers/errors:
-  en: 3440f2b34b93f4a1
-  zh: 57a8f784c7e26eff
+  en: c535f435b24ded72
+  zh: 3a10830376fb8169
 /agent-note-web-capability-seam-stable-tools-over-multiple-providers/testing:
-  en: 7f73699ac4459432
-  zh: c16be49ac50c34c8
+  en: df07592b5aa9b353
+  zh: 563e0f511cb408d8
 /agent-note-web-capability-seam-stable-tools-over-multiple-providers/alternatives-considered:
   en: 6119e2aff3b6be5a
   zh: 76136ef5249c23eb
 /agent-note-web-capability-seam-stable-tools-over-multiple-providers/alternatives-considered/let-each-provider-register-its-own-model-facing-tool:
   en: e0d84a9b1b9c2123
   zh: 9e116a7b96751563
-/agent-note-web-capability-seam-stable-tools-over-multiple-providers/alternatives-considered/put-provider-dispatch-directly-in-dsh-tool-web:
-  en: dc01d014d03b49d2
-  zh: b956b02f41c62682
-/agent-note-web-capability-seam-stable-tools-over-multiple-providers/alternatives-considered/split-search-and-fetch-into-two-seams-dsh-search-dsh-fetch:
-  en: 3fb72ba3e554f20a
-  zh: aff5f0add5773388
+/agent-note-web-capability-seam-stable-tools-over-multiple-providers/alternatives-considered/put-provider-dispatch-directly-in-artifork-tool-web:
+  en: 6c029516577beea6
+  zh: 901db4cda6f2aef6
+/agent-note-web-capability-seam-stable-tools-over-multiple-providers/alternatives-considered/split-search-and-fetch-into-two-seams-artifork-search-artifork-fetch:
+  en: c2ce49d0cc1397bc
+  zh: e554f0a5881cc2c9
 /agent-note-web-capability-seam-stable-tools-over-multiple-providers/alternatives-considered/choose-the-first-registered-provider:
   en: 1800706ea0f6b90b
   zh: ced985b7657e2d7f
@@ -54,8 +54,8 @@
   en: fc22e6a8bfaeaa20
   zh: 64032ea6ab61b836
 /agent-note-web-capability-seam-stable-tools-over-multiple-providers/alternatives-considered/mirror-claude-code-s-url-prompt-webfetch-shape:
-  en: 56a080de39e96056
-  zh: 937336a73de70518
+  en: b10c0517ab1c67de
+  zh: 440204bca6c24e7d
 /agent-note-web-capability-seam-stable-tools-over-multiple-providers/alternatives-considered/restrict-fetch-to-public-addresses:
   en: af3014c0de7ff66f
   zh: 509040c9183327fe
@@ -66,8 +66,8 @@
   en: 9774448fd6b21c41
   zh: 8411c590ad70d5c4
 /agent-note-web-capability-seam-stable-tools-over-multiple-providers/deferred-work:
-  en: 48b7b8e7310cd56b
-  zh: d406cd6a8a649e58
+  en: f3d9679b8df234d3
+  zh: 1c2e6dbb54245277
 /agent-note-web-capability-seam-stable-tools-over-multiple-providers/open-questions:
   en: 63848c6ef9a6ab44
   zh: 041b340802091e60

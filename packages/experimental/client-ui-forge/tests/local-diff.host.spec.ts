@@ -23,7 +23,7 @@ afterEach(async () => {
 })
 
 async function directory(): Promise<string> {
-  const { path, remove } = await scratch('dsh-forge-diff-')
+  const { path, remove } = await scratch('artifork-forge-diff-')
   cleanups.push(remove)
   return path
 }

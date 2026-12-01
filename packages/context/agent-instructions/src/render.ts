@@ -8,8 +8,8 @@ import { basename, dirname, sep } from 'node:path'
 import {
   AGENTS_HOME_ENV,
   DEFAULT_AGENTS_HOME_DISPLAY,
-  DEFAULT_DSH_HOME_DISPLAY,
-  DSH_HOME_ENV,
+  DEFAULT_ARTIFORK_HOME_DISPLAY,
+  ARTIFORK_HOME_ENV,
 } from '@artifork/home-paths'
 import type { InstructionFile, LoadedInstructionFile } from './files.ts'
 
@@ -101,13 +101,13 @@ function sectionText(file: LoadedInstructionFile): string {
   return `Instructions from: ${file.displayPath}\n\n${file.content}`
 }
 
-/** Directory component that identifies the harness-home user-global instruction scope. */
+/** Directory component that identifies the artifork-home user-global instruction scope. */
 export const USER_GLOBAL_DIRECTORY = 'user-global'
 
 /**
  * Directory component that identifies the shared agents-root user-global scope.
  *
- * It is a distinct scope so the harness-home file keeps the scope key that
+ * It is a distinct scope so the artifork-home file keeps the scope key that
  * earlier sessions recorded, while {@link instructionCandidateGroup} still
  * deduplicates the two roots as one candidate group.
  */
@@ -136,8 +136,8 @@ export const USER_GLOBAL_FILE = 'AGENTS.md'
  * @returns `user-global`, `agents-global`, `.`, or the containing project-relative directory.
  */
 export function scopeForDisplayPath(displayPath: string): string {
-  if (displayPath === `${DEFAULT_DSH_HOME_DISPLAY}/${USER_GLOBAL_FILE}`
-    || displayPath === `$${DSH_HOME_ENV}/${USER_GLOBAL_FILE}`) return USER_GLOBAL_DIRECTORY
+  if (displayPath === `${DEFAULT_ARTIFORK_HOME_DISPLAY}/${USER_GLOBAL_FILE}`
+    || displayPath === `$${ARTIFORK_HOME_ENV}/${USER_GLOBAL_FILE}`) return USER_GLOBAL_DIRECTORY
   if (displayPath === `${DEFAULT_AGENTS_HOME_DISPLAY}/${USER_GLOBAL_FILE}`
     || displayPath === `$${AGENTS_HOME_ENV}/${USER_GLOBAL_FILE}`) return AGENTS_GLOBAL_DIRECTORY
   return dirname(displayPath)
@@ -146,7 +146,7 @@ export function scopeForDisplayPath(displayPath: string): string {
 /**
  * Whether a decoded scope directory is one of the two user-global roots.
  * @param directory - `user-global`, `agents-global`, `.`, or a project-relative directory.
- * @returns true for the harness-home and shared agents-root scopes.
+ * @returns true for the artifork-home and shared agents-root scopes.
  */
 export function isUserGlobalDirectory(directory: string): boolean {
   return directory === USER_GLOBAL_DIRECTORY || directory === AGENTS_GLOBAL_DIRECTORY

@@ -6,11 +6,11 @@
   en: 117a1d8e2f2d3651
   zh: 8a27e703652d670c
 /artifork-tool-fs-search:
-  en: 7bf668d7fd0846ce
-  zh: c451a121b9cff02c
+  en: fd5a400260c5f7d1
+  zh: b65023d1ee3584d1
 /artifork-tool-fs-search/summary:
-  en: a2d8407299a71efe
-  zh: d43338a4c7954a39
+  en: 45bb5f7a362d689a
+  zh: c5a84d2a18021499
 /artifork-tool-fs-search/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
@@ -24,8 +24,8 @@
   en: 1932fbef1abcac77
   zh: 6d8060990b5f2f08
 /artifork-tool-fs-search/use-this-package/configuration:
-  en: 3e84e19a22aeb6c8
-  zh: 8ac44b21eb697f2f
+  en: 566359e20cfbeab6
+  zh: 554d97f0ac006aea
 /artifork-tool-fs-search/use-this-package/deployment-requirement:
   en: 4aa9b74deef586bc
   zh: f855f815829d4e1e
@@ -51,8 +51,8 @@
   en: b7e8c2191f8227dc
   zh: a064e2e03761bfd5
 /artifork-tool-fs-search/further-exploration:
-  en: 602fbbee4ebd695c
-  zh: 448634faeef2f321
+  en: 20ef65cc28d199b6
+  zh: 25b149a83e1cc691
 /artifork-tool-fs-search/model-experience:
   en: 215e7ba838619b7b
   zh: a311da3843709f90
@@ -78,8 +78,8 @@
   en: 3039bc5e7a796b21
   zh: 6b7a9eaf69c9ea53
 /artifork-tool-fs-search/model-experience/tool-schemas/what-the-model-sees:
-  en: ab07aaec26eaa89a
-  zh: 693c46c42ebc3030
+  en: 1a45fb41bade8dd2
+  zh: d64fe6acbe00cd61
 /artifork-tool-fs-search/model-experience/tool-schemas/token-effect:
   en: 023a80f81229887f
   zh: 5410d27cde4fb656

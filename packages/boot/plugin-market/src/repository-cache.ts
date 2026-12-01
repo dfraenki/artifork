@@ -87,7 +87,7 @@ const STAGING_PREFIX = '.init-'
 
 /**
  * The environment of every Git command: the scrubbed parent environment without Git overrides such as `GIT_DIR`, which a
- * hook that launched DSH can leave, and without prompts or LFS downloads.
+ * hook that launched ARTIFORK can leave, and without prompts or LFS downloads.
  */
 function gitEnv(): Record<string, string> {
   const env = Object.fromEntries(Object.entries(scrubbedParentEnv())
@@ -258,10 +258,10 @@ export class RepositoryCache {
     // written after a completed fetch records the commit instead, and eviction removes it with the repository.
     const head = this.heads.get(url)
     const known = commit ?? (head !== undefined && head.expiresAt > Date.now() ? head.value : undefined)
-    if (known !== undefined && !(await this.git(['show-ref', '--verify', '--quiet', `refs/dsh/${known}`], repository, signal)).failed) return known
+    if (known !== undefined && !(await this.git(['show-ref', '--verify', '--quiet', `refs/artifork/${known}`], repository, signal)).failed) return known
     await this.fetch(repository, url, commit ?? 'HEAD', signal)
     const fetched = commit ?? (await this.run(repository, ['rev-parse', 'FETCH_HEAD'], signal)).toString('utf8').trim()
-    await this.run(repository, ['update-ref', `refs/dsh/${fetched}`, fetched], signal)
+    await this.run(repository, ['update-ref', `refs/artifork/${fetched}`, fetched], signal)
     if (commit === undefined) this.heads.set(url, { value: fetched, expiresAt: Date.now() + this.options.ttlMs })
     return fetched
   }

@@ -25,7 +25,7 @@ Use this executor when models should call each visible tool directly. Mount it b
 <a id="use-this-package"></a>
 ## Use this package
 
-Add this row to a composition with `dsh-tools` mounted. The nearest scoped executor selects tool behavior; one scope permits only one executor.
+Add this row to a composition with `artifork-tools` mounted. The nearest scoped executor selects tool behavior; one scope permits only one executor.
 
 ```yaml
 - name: '@artifork/tool-executor-native'

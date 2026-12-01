@@ -3,20 +3,20 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write packages/client/ui-renderer/README.md
 /:
-  en: 06bd9d926c743736
-  zh: 39acdcb577fd8c6d
+  en: d54dea69c4b5fe38
+  zh: cb4d429f9a2e76e4
 /artifork-client-ui-renderer:
-  en: ab87e4011340106b
-  zh: 7e1f4e3a34ed8d38
+  en: d4e2ee446424e31d
+  zh: 0e1952dbfcf7456d
 /artifork-client-ui-renderer/summary:
-  en: 1ba1a4112d222f62
-  zh: c1b7601dfe949711
+  en: 5dc8cd291de7cdf1
+  zh: d2a1f3da106d2e94
 /artifork-client-ui-renderer/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
 /artifork-client-ui-renderer/use-this-package:
-  en: 39d5f36f7cb7d680
-  zh: a61f0aa8b339e06f
+  en: 540e686973569a39
+  zh: 571e749eae490e13
 /artifork-client-ui-renderer/use-this-package/what-mounting-does:
   en: 1d5350799ce072d0
   zh: 942e543fdab51818
@@ -27,8 +27,8 @@
   en: 0de0a8ad857b93f6
   zh: 98a0fae2d6606a7d
 /artifork-client-ui-renderer/understand-the-implementation/activation-and-mount:
-  en: 002496a4609490f6
-  zh: bab3626fbe30ff55
+  en: 6fe2dcd1d07f70c4
+  zh: f82f2e56de9781a4
 /artifork-client-ui-renderer/understand-the-implementation/slot-bindings:
   en: 6ab26cf5744a23d4
   zh: 84a531322a724a84
@@ -36,8 +36,8 @@
   en: 2a349d500ead79cb
   zh: ac49c8b1d73dcd6c
 /artifork-client-ui-renderer/further-exploration:
-  en: 9c13fe9139ad4add
-  zh: 137924a6c57edfd4
+  en: 6beb78d8fa6667cf
+  zh: f45733d6a787f434
 /artifork-client-ui-renderer/model-experience:
   en: ca4e29db08d34e6d
   zh: de6ec680414b1d54

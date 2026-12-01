@@ -17,7 +17,7 @@ export const inject = ['llm']
 
 const PROVIDER = 'deepseek-account'
 /** Header carrying the account token on Messages, Files, and model-listing requests. */
-const TOKEN_HEADER = 'x-dsh-auth-token'
+const TOKEN_HEADER = 'x-artifork-auth-token'
 /** Console tag of listing diagnostics; product profiles mount no console exporter for `ctx.logger`. */
 const LOG_TAG = '[llm-deepseek-account]'
 

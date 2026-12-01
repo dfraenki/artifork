@@ -10,7 +10,7 @@ it('creates from a paused empty state, selects the task, and saves an inline edi
   try {
     browser = await chromium.launch()
     const page = await browser.newPage({ viewport: { width: 1440, height: 960 }, locale: 'zh-CN', timezoneId: 'Asia/Shanghai' })
-    await page.addInitScript(() => { localStorage.setItem('dsh.locale', 'zh') })
+    await page.addInitScript(() => { localStorage.setItem('artifork.locale', 'zh') })
     const tripwire = watchConsole(page)
     await page.goto(scaffold.authenticatedUrl, { waitUntil: 'load' })
     await page.getByRole('button', { name: '自动化任务', exact: true }).click()
@@ -106,7 +106,7 @@ it('creates and edits Custom Cron through the built UI while retaining its expli
   try {
     browser = await chromium.launch()
     const page = await browser.newPage({ viewport: { width: 1440, height: 960 }, locale: 'zh-CN', timezoneId: 'Asia/Shanghai' })
-    await page.addInitScript(() => { localStorage.setItem('dsh.locale', 'zh') })
+    await page.addInitScript(() => { localStorage.setItem('artifork.locale', 'zh') })
     const tripwire = watchConsole(page)
     await page.goto(scaffold.authenticatedUrl, { waitUntil: 'load' })
     await page.getByRole('button', { name: '自动化任务', exact: true }).click()

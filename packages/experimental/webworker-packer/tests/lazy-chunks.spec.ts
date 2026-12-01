@@ -18,7 +18,7 @@ const SUBJECT = '@artifork/lazy-chunk-fixture'
 const PREFIX = `node_modules/${SUBJECT}/lib`
 
 function fixture(test: TestContext, files: Record<string, string>): PackOptions {
-  const root = mkdtempSync(join(tmpdir(), 'dsh-image-lazy-'))
+  const root = mkdtempSync(join(tmpdir(), 'artifork-image-lazy-'))
   test.onTestFinished(() => { rmSync(root, { recursive: true, force: true }) })
   mkdirSync(join(root, 'lib'))
   writeFileSync(join(root, 'package.json'), JSON.stringify({

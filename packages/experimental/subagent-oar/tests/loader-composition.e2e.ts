@@ -8,7 +8,7 @@ const configPath = fileURLToPath(new URL('./fixtures/loader/composition.patch.ym
 it('composes OAR providers and their tool through Loader without probing or starting installed agents', { timeout: 75_000, retry: 0 }, async () => {
   const { stdout, stderr } = await runLoaderSmoke({
     label: 'experimental OAR provider and tool Loader composition',
-    tempDirPrefix: 'dsh-oar-loader-',
+    tempDirPrefix: 'artifork-oar-loader-',
     binScript: driver,
     libBinScript: driver,
     configPath,

@@ -3,20 +3,20 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write .agents/notes/implemented/architecture/2026-09-23-native-https-web-listener.md
 /agent-note-native-https-on-the-web-listener:
-  en: bdb6e7794af113f0
-  zh: b9f325b0cbe8d34d
+  en: 6d8bc4e4d5d62b87
+  zh: b2ff05f2ac3388cb
 /agent-note-native-https-on-the-web-listener/problem:
   en: 685a00e6f84f642d
   zh: 404e463f56ec5a1f
 /agent-note-native-https-on-the-web-listener/decision:
-  en: 7f9ea8a4f2577d2f
-  zh: e9b2a1fc6944428e
+  en: 901d38ec1cc53a2b
+  zh: 50b7ae356995c20c
 /agent-note-native-https-on-the-web-listener/alternatives-considered:
   en: 44c051936dd2529e
   zh: 7588669ec4c302ef
 /agent-note-native-https-on-the-web-listener/consequences:
-  en: 6a8be07b24f957ba
-  zh: fbf48476e092dfc8
+  en: 895a69bde6f5d762
+  zh: cc7e3514eaf02035
 /agent-note-native-https-on-the-web-listener/testing:
   en: f92f7ec224dba94d
   zh: 0f0e0304c834f0af

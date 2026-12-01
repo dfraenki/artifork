@@ -7,7 +7,7 @@ import {
   DESKTOP_PACKAGES_DIR,
   DESKTOP_PACKAGE_SET_FILE,
   desktopCorePackageOverrides,
-  desktopDshPackageSpec,
+  desktopArtiforkPackageSpec,
   parseDesktopCorePackageSet,
   verifyDesktopCoreLockfile,
   verifyDesktopCorePackageSet,
@@ -28,28 +28,28 @@ function record(name: string, file: string, body: Buffer, version = '1.2.3'): De
 
 function packageSetProject(): {
   root: string
-  dsh: DesktopCorePackageRecord
+  artifork: DesktopCorePackageRecord
   base: DesktopCorePackageRecord
   host: DesktopCorePackageRecord
 } {
-  const root = mkdtempSync(join(tmpdir(), 'dsh-desktop-package-set-'))
+  const root = mkdtempSync(join(tmpdir(), 'artifork-desktop-package-set-'))
   roots.push(root)
   const packageDir = join(root, DESKTOP_PACKAGES_DIR)
   mkdirSync(packageDir)
-  const dshBody = Buffer.from('dsh')
+  const artiforkBody = Buffer.from('artifork')
   const baseBody = Buffer.from('base')
   const hostBody = Buffer.from('host')
-  const dsh = record('@artifork/cli', 'dsh.tgz', dshBody)
-  const base = record('@artifork/base', 'dsh-base.tgz', baseBody)
-  const host = record('@artifork/desktop-host', 'dsh-desktop-host.tgz', hostBody)
-  writeFileSync(join(packageDir, dsh.file), dshBody)
+  const artifork = record('@artifork/cli', 'artifork.tgz', artiforkBody)
+  const base = record('@artifork/base', 'artifork-base.tgz', baseBody)
+  const host = record('@artifork/desktop-host', 'artifork-desktop-host.tgz', hostBody)
+  writeFileSync(join(packageDir, artifork.file), artiforkBody)
   writeFileSync(join(packageDir, base.file), baseBody)
   writeFileSync(join(packageDir, host.file), hostBody)
   writeFileSync(join(root, DESKTOP_PACKAGE_SET_FILE), `${JSON.stringify({
     schemaVersion: 1,
-    packages: [dsh, base, host],
+    packages: [artifork, base, host],
   })}\n`)
-  return { root, dsh, base, host }
+  return { root, artifork, base, host }
 }
 
 afterEach(() => {
@@ -57,39 +57,39 @@ afterEach(() => {
 })
 
 describe('desktop core package set', () => {
-  it('pins the direct dsh dependency and every internal package to local tarballs', () => {
+  it('pins the direct artifork dependency and every internal package to local tarballs', () => {
     const { root } = packageSetProject()
     const packageSet = verifyDesktopCorePackageSet(root, '1.2.3')
-    expect(desktopDshPackageSpec(packageSet)).toBe('file:./desktop-packages/dsh.tgz')
+    expect(desktopArtiforkPackageSpec(packageSet)).toBe('file:./desktop-packages/artifork.tgz')
     expect(desktopCorePackageOverrides(packageSet)).toEqual({
-      '@artifork/cli': 'file:./desktop-packages/dsh.tgz',
-      '@artifork/base': 'file:./desktop-packages/dsh-base.tgz',
-      '@artifork/desktop-host': 'file:./desktop-packages/dsh-desktop-host.tgz',
+      '@artifork/cli': 'file:./desktop-packages/artifork.tgz',
+      '@artifork/base': 'file:./desktop-packages/artifork-base.tgz',
+      '@artifork/desktop-host': 'file:./desktop-packages/artifork-desktop-host.tgz',
     })
   })
 
   it('rejects version drift, descriptor disorder, corruption, and extra files', () => {
-    const { root, dsh, base, host } = packageSetProject()
+    const { root, artifork, base, host } = packageSetProject()
     expect(() => verifyDesktopCorePackageSet(root, '2.0.0')).toThrow(/does not match Desktop/u)
     expect(() => parseDesktopCorePackageSet({
       schemaVersion: 1,
-      packages: [dsh, base, { ...host, version: '2.0.0' }],
-    }, '1.2.3')).toThrow(/dsh-desktop-host@2\.0\.0 does not match Desktop 1\.2\.3/u)
-    expect(() => parseDesktopCorePackageSet({ schemaVersion: 1, packages: [base, dsh, host] }))
+      packages: [artifork, base, { ...host, version: '2.0.0' }],
+    }, '1.2.3')).toThrow(/artifork-desktop-host@2\.0\.0 does not match Desktop 1\.2\.3/u)
+    expect(() => parseDesktopCorePackageSet({ schemaVersion: 1, packages: [base, artifork, host] }))
       .toThrow(/sorted by name/u)
-    writeFileSync(join(root, DESKTOP_PACKAGES_DIR, dsh.file), 'changed')
+    writeFileSync(join(root, DESKTOP_PACKAGES_DIR, artifork.file), 'changed')
     expect(() => verifyDesktopCorePackageSet(root, '1.2.3')).toThrow(/integrity check failed/u)
     writeFileSync(join(root, DESKTOP_PACKAGES_DIR, 'extra.tgz'), '')
     expect(() => verifyDesktopCorePackageSet(root, '1.2.3')).toThrow(/does not match its descriptor/u)
   })
 
   it('rejects registry resolutions for names supplied by the local package set', () => {
-    const dsh = record('@artifork/cli', 'dsh.tgz', Buffer.from('dsh'))
+    const artifork = record('@artifork/cli', 'artifork.tgz', Buffer.from('artifork'))
     const host = record('@artifork/desktop-host', 'host.tgz', Buffer.from('host'))
-    const packageSet = parseDesktopCorePackageSet({ schemaVersion: 1, packages: [dsh, host] })
+    const packageSet = parseDesktopCorePackageSet({ schemaVersion: 1, packages: [artifork, host] })
     expect(() => {
       verifyDesktopCoreLockfile(
-        "packages:\n  '@artifork/cli@file:desktop-packages/dsh.tgz':\n    resolution: {}\n",
+        "packages:\n  '@artifork/cli@file:desktop-packages/artifork.tgz':\n    resolution: {}\n",
         packageSet,
       )
     }).not.toThrow()

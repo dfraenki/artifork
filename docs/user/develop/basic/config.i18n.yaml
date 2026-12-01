@@ -3,8 +3,8 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write docs/user/develop/basic/config.md
 /plugin-configuration:
-  en: f605e6e8021b82ba
-  zh: 3f33c4b0afb3f249
+  en: ce4134935b25caf1
+  zh: cddae9f08edf8d72
 /plugin-configuration/define-the-config-type:
   en: a351a086d890f148
   zh: 385803dd9d671391
@@ -18,11 +18,11 @@
   en: da67063750a52b55
   zh: bd2c5978e10b6f79
 /plugin-configuration/design-principles/fail-loudly-on-invalid-configuration:
-  en: 98a4ff7d959783bd
-  zh: cb1410360b03b7a7
+  en: 7a329f98de39a5ff
+  zh: 314f21abe6460815
 /plugin-configuration/work-with-hmr:
   en: 939f750af6fefbd5
   zh: 94fbb3a0d761f098
 /plugin-configuration/next-steps:
-  en: 1151bb8b59577519
-  zh: 47a95340df47d273
+  en: 1fec8cf867245de3
+  zh: b67f88e70f8b33f8

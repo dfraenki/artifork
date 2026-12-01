@@ -40,7 +40,7 @@ const RENAMED_PRODUCERS: Readonly<Record<string, string>> = Object.freeze({
   'compact': 'compact-checkpoint',
   'tools-code-mode': 'ptc-mode',
   'tools-ptc': 'ptc-mode',
-  'dsh-compaction-basic': 'compact-basic',
+  'artifork-compaction-basic': 'compact-basic',
   '@artifork/system-prompt': 'runtime-context',
 })
 
@@ -52,7 +52,7 @@ const RELEASED_SAME_NAME_PRODUCERS: ReadonlySet<string> = new Set([
   'plan-mode', 'time-context', 'tmux-context', 'user-approval',
   'repeat-tool-reminder', 'tool-cordis', 'cordis-host-runner', 'tool-goal',
   'tool-jobs', 'hooks-codex', 'hooks-claude-code', 'schedule',
-  'dsh-session-title-llm',
+  'artifork-session-title-llm',
 ])
 
 /** Resolve the current producer kind for one released V3 plugin string. */

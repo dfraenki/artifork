@@ -15,7 +15,7 @@
 - id: session-persistence-jsonl
   name: '@artifork/session-persistence-jsonl'
   config:
-    root: !!js process.env.DSH_SNAPSHOT_SESSIONS_ROOT ?? dshHomePath('sessions')
+    root: !!js process.env.ARTIFORK_SNAPSHOT_SESSIONS_ROOT ?? artiforkHomePath('sessions')
     compression: none
 
 - id: sandbox
@@ -47,6 +47,6 @@
     - id: snapshot-shell-path
       name: ../../../scripts/snapshot-shell-path.ts
       config:
-        command: "printf 'escalated\\n' > /tmp/dsh-escalated.txt && cat /tmp/dsh-escalated.txt && rm /tmp/dsh-escalated.txt"
-        recordedPath: /tmp/dsh-escalated.txt
-        livePath: !!js process.env.DSH_SNAPSHOT_SPILL_ROOT + '/dsh-escalated.txt'
+        command: "printf 'escalated\\n' > /tmp/artifork-escalated.txt && cat /tmp/artifork-escalated.txt && rm /tmp/artifork-escalated.txt"
+        recordedPath: /tmp/artifork-escalated.txt
+        livePath: !!js process.env.ARTIFORK_SNAPSHOT_SPILL_ROOT + '/artifork-escalated.txt'

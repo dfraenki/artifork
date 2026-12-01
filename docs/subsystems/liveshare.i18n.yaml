@@ -3,11 +3,11 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write docs/subsystems/liveshare.md
 /liveshare:
-  en: 0b6a7635c3f5a294
-  zh: f98259bd66e66d81
+  en: bc92a58e1f0656f2
+  zh: 3c9ceb48ded0935c
 /liveshare/enabling-and-visibility:
-  en: f6144f8e81359a9c
-  zh: 1924869ac7475b59
+  en: b40d606e89d776eb
+  zh: 7bce9ce7d966846d
 /liveshare/share-modes:
   en: 985cb7a5c20c1cbd
   zh: a5f5372dddfefaa3
@@ -18,8 +18,8 @@
   en: 6b1346e73ab6eab9
   zh: 888cfc08c6bc8522
 /liveshare/constraining-a-shared-session:
-  en: 289e8955320935f6
-  zh: 7038c4283a4f33c6
+  en: d79aec5242a6372a
+  zh: 6ece7fdfc777c03b
 /liveshare/viewer-states:
-  en: 0140e3c55f398011
-  zh: b77417b1ba4b4269
+  en: 7e3f611a54958514
+  zh: 32dcbb8d30ba03ec

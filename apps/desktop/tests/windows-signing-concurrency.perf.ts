@@ -52,13 +52,13 @@ export async function runWindowsSigningConcurrencyExperiment(args = process.argv
   const modes = values['pipeline-control'] ? [{ name: 'pipeline4', jobs: 4, hardwareConcurrency: 1 } as const]
     : values.corpus ? CORPUS_MODES : MODES
   const environment = loadDesktopPackageEnvironment('win32', {
-    ...process.env, DSH_PACKAGING_PRESET: 'test', DSH_PACKAGING_CONFIG_DIR: values['config-root'],
+    ...process.env, ARTIFORK_PACKAGING_PRESET: 'test', ARTIFORK_PACKAGING_CONFIG_DIR: values['config-root'],
   })
-  const certificateFile = environment.DSH_DESKTOP_WINDOWS_CER_FILE!
-  const signTool = environment.DSH_DESKTOP_WINDOWS_SIGNTOOL!
+  const certificateFile = environment.ARTIFORK_DESKTOP_WINDOWS_CER_FILE!
+  const signTool = environment.ARTIFORK_DESKTOP_WINDOWS_SIGNTOOL!
   const stripTool = values['strip-tool'] ?? signTool
-  const tokenPin = environment.DSH_DESKTOP_WINDOWS_TOKEN_PIN!
-  const keyContainer = environment.DSH_DESKTOP_WINDOWS_KEY_CONTAINER!.trim()
+  const tokenPin = environment.ARTIFORK_DESKTOP_WINDOWS_TOKEN_PIN!
+  const keyContainer = environment.ARTIFORK_DESKTOP_WINDOWS_KEY_CONTAINER!.trim()
   // Construction validates the same signing inputs; the production serial hook is never invoked here.
   createWindowsTokenSigner({ certificateFile, signTool, tokenPin, keyContainer })
   const certificate = await readFile(certificateFile)
@@ -85,7 +85,7 @@ export async function runWindowsSigningConcurrencyExperiment(args = process.argv
   let success = false
   try {
     await withWindowsSigningStage({ stage: 'operator-signing-concurrency', signal: controller.signal, record }, async () => {
-      if (existsSync(join(homedir(), '.dsh-desktop-signing', 'attempt.json'))) {
+      if (existsSync(join(homedir(), '.artifork-desktop-signing', 'attempt.json'))) {
         throw new Error('Retained signing interlock requires operator inspection; experiment refused')
       }
       const identity = await inspectWindowsTokenIdentity({ certificate, container: keyContainer, environment: safeEnvironment })

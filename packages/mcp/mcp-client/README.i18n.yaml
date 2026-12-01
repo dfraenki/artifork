@@ -6,20 +6,20 @@
   en: 6440e0efb151c0fa
   zh: d767308eb95b9d3f
 /artifork-mcp-client:
-  en: 83d53aa5fd5e42bb
-  zh: a59b826da6c772df
+  en: e1b708c73975f8cd
+  zh: 7f0d016bbc5c1c0b
 /artifork-mcp-client/summary:
-  en: 428cc4078a9d5b53
-  zh: 49b867131f518c0f
+  en: 44b28ac7c9a2c69c
+  zh: 8d877e58d8980f45
 /artifork-mcp-client/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
 /artifork-mcp-client/use-this-package:
-  en: e77871d58566601a
-  zh: c5ef229d22eb3ebf
+  en: 7ddcb7abefad0582
+  zh: 8bf3dbefea04226b
 /artifork-mcp-client/use-this-package/minimal-configuration:
-  en: 4d8b58f6a5e0c3f1
-  zh: 28e1c06aeef33131
+  en: 1b3af65a3727a549
+  zh: 54c4c80ab2b7a1d7
 /artifork-mcp-client/use-this-package/tool-naming-and-coexistence:
   en: 75ae9745d5b04796
   zh: 8ae5b8ca6e73296e
@@ -45,11 +45,11 @@
   en: bb161208cc002746
   zh: 3ab0588ca71effe5
 /artifork-mcp-client/understand-the-implementation/environment-scrubbing-stdio:
-  en: fef482a6f8cc789f
-  zh: 08f4c594ec83b4a1
+  en: ff24ccc6dac844d4
+  zh: 16c7e5d5084a678b
 /artifork-mcp-client/further-exploration:
-  en: 1374f838098f1fc4
-  zh: a8393b3130fd7a72
+  en: 05eb80b987a8f0d6
+  zh: 55e3964ae25ac424
 /artifork-mcp-client/model-experience:
   en: 215e7ba838619b7b
   zh: a311da3843709f90
@@ -60,8 +60,8 @@
   en: 866a129e71634e0e
   zh: b27e4b22a07c2f26
 /artifork-mcp-client/model-experience/discovered-mcp-tools/token-effect:
-  en: ac85a6a5130c6440
-  zh: 9a31229f5355432b
+  en: 0239d88bb2b66b18
+  zh: 3d201fdef3d9dcf9
 /artifork-mcp-client/model-experience/discovered-mcp-tools/kv-cache-effect:
   en: dae97512f6d61027
   zh: 5e6103fab15ab42d
@@ -90,8 +90,8 @@
   en: 189198f7ace2a991
   zh: 00948145a803d614
 /artifork-mcp-client/known-limitations-and-deferred-work:
-  en: 56be94497d0658a1
-  zh: df9bfeee7300a101
+  en: 5e3a2b62e51737a4
+  zh: e35dc8e24da36ffe
 /artifork-mcp-client/known-limitations-and-deferred-work/dev-note:
-  en: 0ef388d17ea82af1
-  zh: e7104aeb4b23c660
+  en: b36accb957327698
+  zh: 91b13ff0eba73a8e

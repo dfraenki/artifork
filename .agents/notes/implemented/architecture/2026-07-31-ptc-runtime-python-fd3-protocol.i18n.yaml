@@ -3,8 +3,8 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write .agents/notes/implemented/architecture/2026-07-31-ptc-runtime-python-fd3-protocol.md
 /agent-note-the-ptc-runtime-python-fd-3-frame-protocol:
-  en: b9eb483e8cdacecd
-  zh: 6379030c5abb5d83
+  en: 06819b75e1ec12c3
+  zh: b4c3e12c35c5a910
 /agent-note-the-ptc-runtime-python-fd-3-frame-protocol/problem:
   en: e8f864f1a51ab015
   zh: e3d32733ea0aeefc

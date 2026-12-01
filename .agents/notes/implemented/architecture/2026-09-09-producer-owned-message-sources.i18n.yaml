@@ -3,14 +3,14 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write .agents/notes/implemented/architecture/2026-09-09-producer-owned-message-sources.md
 /agent-note-producer-owned-message-sources-at-the-v4-edge:
-  en: 57c1c2cecb09ee0f
-  zh: 30b6a2c42ce573ca
+  en: 831e7110f2c6d453
+  zh: 93ecd55418f687ee
 /agent-note-producer-owned-message-sources-at-the-v4-edge/problem:
   en: 4633a3379711846d
   zh: aca05b06105b2683
 /agent-note-producer-owned-message-sources-at-the-v4-edge/decision:
-  en: fdc9d7f196cc49ca
-  zh: f948215e8d555ea9
+  en: 7be490c4e2e60331
+  zh: 18a95ad20ea5b6c1
 /agent-note-producer-owned-message-sources-at-the-v4-edge/alternatives-considered:
   en: 99e30ba3f8782544
   zh: 3b443115115389f8

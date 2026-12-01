@@ -3,20 +3,20 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write apps/cli/README.md
 /artifork-cli:
-  en: 43a3e17b937c2d34
-  zh: ebafa3bfb33d943e
+  en: 51c583644dd502f0
+  zh: 22808559508622a5
 /artifork-cli/entry-modes:
-  en: a1e035a813554366
-  zh: b87053214afe71b6
+  en: 8c8828bed01b1462
+  zh: 8d019e6644beea9e
 /artifork-cli/app-arguments:
-  en: cc03e6b75206661b
-  zh: 99e41f4143198352
+  en: 2b68ac3b4fd4642d
+  zh: d5df558f89d0ef71
 /artifork-cli/profiles:
-  en: 4b896e35dfbec29c
-  zh: 5da6df627e4747e0
+  en: 5c8ddb30b4eee4d9
+  zh: 179e94f74e7516be
 /artifork-cli/optional-overlays:
-  en: 3a40ddc44e55f79c
-  zh: 8d3949132e1ef93c
+  en: a666dc4bfed63e29
+  zh: 122bd122f7400a3b
 /artifork-cli/development:
-  en: bf397962a9892c54
-  zh: 1f4a6a4c435fd1a2
+  en: 5e3b9dff14db70b0
+  zh: fd85f91947a2209c

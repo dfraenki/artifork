@@ -2,7 +2,7 @@
  * Authentication and redirect-rejecting transport shared by the Search and
  * Fetch API providers in this package. Credential resolution and its readiness
  * check, the dispatch call, and the cancellation helpers deliberately repeat
- * `dsh-web-search-deepseek`, so neither plugin depends on the other; the
+ * `artifork-web-search-deepseek`, so neither plugin depends on the other; the
  * `jscpd:ignore` regions mark those repeats
  * ([rationale](../../../../.agents/notes/implemented/feature/2026-10-15-deepseek-search-fetch-api.md)).
  * @module @artifork/web-deepseek-api/transport
@@ -15,7 +15,7 @@ import { launchEnvironmentOf } from '@artifork/launch-environment'
 import { WebError } from '@artifork/web'
 
 const ACCOUNT_PROVIDER = 'deepseek-account'
-const USER_AGENT = 'deepseek-harness/0.0.1'
+const USER_AGENT = 'artifork-harness/0.0.1'
 
 /** Authentication and endpoint values resolved once for an operation. */
 export interface DeepSeekWebAuth {
@@ -282,7 +282,7 @@ async function authHeaders(
   const token = resolveAccountToken === undefined
     ? undefined
     : await resolveCredential(() => resolveAccountToken(request.endpoint), signal)
-  if (token !== undefined && token.length > 0) return { kind: 'account', headers: { 'x-dsh-auth-token': token } }
+  if (token !== undefined && token.length > 0) return { kind: 'account', headers: { 'x-artifork-auth-token': token } }
   const apiKey = await resolveApiKey(options, request.guidance.plugin, signal)
   return { kind: 'api-key', headers: {
     ...request.apiKeyHeaders?.(apiKey),

@@ -150,7 +150,7 @@ describe('Assembled viewer page global configuration privacy', () => {
     const context = input.context()
     expect(context.get('connection')?.isLoopback).toBe(authority === 'loopback')
     expect(context.get('remote')?.$host.isLoopback).toBe(authority === 'loopback')
-    const transport = Reflect.get(globalThis, '__DSH_TRANSPORT__') as { readonly ownsHost?: boolean }
+    const transport = Reflect.get(globalThis, '__ARTIFORK_TRANSPORT__') as { readonly ownsHost?: boolean }
     expect(transport.ownsHost).toBeUndefined()
     const forms = context.get('configForms')
     if (forms === undefined) throw new Error('assembled viewer page configuration forms did not activate')
@@ -192,7 +192,7 @@ describe('Assembled viewer page global configuration privacy', () => {
     expect(context.get('locale')?.getLocale().active).toBe(locale)
     expect(document.documentElement.lang).toBe(locale === 'zh' ? 'zh-CN' : 'en')
     expect(document.documentElement.style.colorScheme).toMatch(/^(light|dark)$/u)
-    expect(document.body.style.getPropertyValue('--dsh-content-font-size')).toBe('14px')
+    expect(document.body.style.getPropertyValue('--artifork-content-font-size')).toBe('14px')
     expect(document.body.textContent).toContain('问题 51：fixture 历史消息')
     expect(document.querySelector('pre.shiki code')).not.toBeNull()
     const delivered = document.querySelector<HTMLElement>('[data-presented-files-row]')

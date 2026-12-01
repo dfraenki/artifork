@@ -15,7 +15,7 @@ let workspace: string
 let apps2: string
 
 beforeAll(async () => {
-  workspace = await mkdtemp(join(tmpdir(), 'dsh-factory-mcp-'))
+  workspace = await mkdtemp(join(tmpdir(), 'artifork-factory-mcp-'))
   apps2 = join(workspace, 'apps2')
   await mkdir(apps2, { recursive: true })
   await mkdir(join(apps2, 'plain'), { recursive: true })

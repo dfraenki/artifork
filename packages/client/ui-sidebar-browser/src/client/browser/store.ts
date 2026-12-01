@@ -20,7 +20,7 @@ type BrowserActions = {
 export function createBrowserStore(): EngineStoreHandle<BrowserState, BrowserActions> {
   return defineStore({
     init: (): BrowserState => ({ byTab: {} }),
-    persist: 'dsh.sidebar-browser.v1',
+    persist: 'artifork.sidebar-browser.v1',
     actions: {
       replace: (draft, tabId: TabId, state: BrowserTabState) => { draft.byTab[tabId] = state },
       forget: (draft, tabId: TabId) => {

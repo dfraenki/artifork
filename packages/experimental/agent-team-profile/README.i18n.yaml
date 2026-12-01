@@ -6,11 +6,11 @@
   en: e263a0edd266210f
   zh: c5779bf7f64631d3
 /artifork-experimental-agent-team-profile:
-  en: 376ff5d70e010774
-  zh: 00b21a278cc19531
+  en: 4db6d91aa3ecf4c7
+  zh: 8bc0a61f0240e3de
 /artifork-experimental-agent-team-profile/summary:
-  en: 3ca34df3ee31841d
-  zh: a413140d89be2d05
+  en: 53c2b3c2444d0d61
+  zh: 2412d273a6b72bd1
 /artifork-experimental-agent-team-profile/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
@@ -18,17 +18,17 @@
   en: bbff250eba0f1b89
   zh: 0a618f05cc88ee2b
 /artifork-experimental-agent-team-profile/use-this-package/install-into-a-profile:
-  en: e5dd739d0d156b83
-  zh: 8e8795a8c137e9b8
+  en: 3f66ac42117f8cac
+  zh: 1ba0e944ec88f094
 /artifork-experimental-agent-team-profile/use-this-package/what-you-get:
-  en: f0e95e60095fc5cb
-  zh: 8c36603b423475d0
+  en: 4a56b3e6ad318c5e
+  zh: c406158cc0075098
 /artifork-experimental-agent-team-profile/understand-the-implementation:
-  en: 1134189d1362aca0
-  zh: 581357c648eb61f7
+  en: 9684b0b45fe8b954
+  zh: e4bd8c36ef877a5c
 /artifork-experimental-agent-team-profile/further-exploration:
-  en: 2513c5cb830db597
-  zh: de3df83cb9fd2340
+  en: 4457d2c4f381cf41
+  zh: 6e6f6b765e10ffa1
 /artifork-experimental-agent-team-profile/model-experience:
   en: 215e7ba838619b7b
   zh: a311da3843709f90
@@ -36,17 +36,17 @@
   en: 8e1e365ff3b0dfb2
   zh: c6c91fbf1e1df934
 /artifork-experimental-agent-team-profile/model-experience/team-policy-and-tools/what-the-model-sees:
-  en: 752eec0e46963a2e
-  zh: a35cdbbde964c4ca
+  en: 9f11c5ba7c592684
+  zh: 48e0abdc4b60e01e
 /artifork-experimental-agent-team-profile/model-experience/team-policy-and-tools/token-effect:
   en: a30ad47fbd59f995
   zh: 9e6fd91c581293ac
 /artifork-experimental-agent-team-profile/model-experience/team-policy-and-tools/kv-cache-effect:
-  en: ac4c8d0ba492fa6a
-  zh: 16d4a05f2e719651
+  en: 57b1d531ad3be37e
+  zh: e37a8c8e80f3148c
 /artifork-experimental-agent-team-profile/known-limitations-and-deferred-work:
-  en: 0413821c2fc20bea
-  zh: 53e135425dd82e12
+  en: 56bee724401fcd70
+  zh: 14dfdb324a092f01
 /artifork-experimental-agent-team-profile/known-limitations-and-deferred-work/dev-note:
   en: e67f633dc6fe7773
   zh: 3bb0c20c93f16f98

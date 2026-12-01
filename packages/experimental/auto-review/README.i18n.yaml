@@ -6,11 +6,11 @@
   en: fdb9237f7c9ddfa6
   zh: 3bb572e4a945183f
 /artifork-experimental-auto-review:
-  en: 41aada5897bfd48c
-  zh: 3264cad782d346d0
+  en: f6b4cf4699d2795c
+  zh: 5e676dd999d3c4a0
 /artifork-experimental-auto-review/summary:
-  en: 10e8e61034f7706a
-  zh: 439e21bcff62a12d
+  en: 9cf526f8fab2bc93
+  zh: a14e82c5388ccd44
 /artifork-experimental-auto-review/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
@@ -18,20 +18,20 @@
   en: 8f9e85817f05aa4d
   zh: f60136fb39abcf29
 /artifork-experimental-auto-review/use-this-package/install-into-a-profile:
-  en: 6198fc176a1e77fc
-  zh: f486661a0658f313
+  en: db04762279d4eafa
+  zh: 4eadfbed368ae56b
 /artifork-experimental-auto-review/use-this-package/headless-supervision:
   en: 599d308cb426b48d
   zh: 946e5d2dae183b2e
 /artifork-experimental-auto-review/use-this-package/what-you-get:
-  en: 68fbe81265de3d55
-  zh: ad41f2353ba94a07
+  en: 93c8def51b5c11d3
+  zh: c355479ad0eb264e
 /artifork-experimental-auto-review/understand-the-implementation:
-  en: 0d76e9a60573ee84
-  zh: 3297ae0898852b7d
+  en: 7755bff451699f28
+  zh: a2a2d5fc51bba729
 /artifork-experimental-auto-review/further-exploration:
-  en: 8b81d32ea370ecd3
-  zh: dc53ff4da78232ac
+  en: d6c7f19af97d6815
+  zh: 9fa2bd9100257de0
 /artifork-experimental-auto-review/model-experience:
   en: 215e7ba838619b7b
   zh: a311da3843709f90
@@ -45,8 +45,8 @@
   en: 9c3e575c061d53fe
   zh: 74db1c5a77b2d2a7
 /artifork-experimental-auto-review/model-experience/per-call-reviewer/kv-cache-effect:
-  en: ec9e16640f1ea1bc
-  zh: 8052d486d61807c6
+  en: 4a474ed8d8017c12
+  zh: 79d10c2964cbcc1a
 /artifork-experimental-auto-review/model-experience/tool-denial:
   en: f9b4d7b686f14fc5
   zh: a2fac9a8eaf5e2a3
@@ -60,8 +60,8 @@
   en: 8da1089dee147f94
   zh: 87361347bfd10c6c
 /artifork-experimental-auto-review/known-limitations-and-deferred-work:
-  en: a48835d5113cbcfd
-  zh: 243ff731c27270b7
+  en: 3de31767de5015c9
+  zh: 3470da1bfed6661a
 /artifork-experimental-auto-review/known-limitations-and-deferred-work/dev-note:
   en: e67f633dc6fe7773
   zh: 3bb0c20c93f16f98

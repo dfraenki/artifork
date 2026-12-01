@@ -1,7 +1,7 @@
 import { spawnSync } from 'node:child_process'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { buildGates, parseBuildArguments } from './build.ts'
+import { buildGates, parseBuildArguments, skipsAggregateChecks } from './build.ts'
 
 const root = resolve(import.meta.dirname, '..')
 
@@ -85,6 +85,20 @@ describe('repository build steps', () => {
     }
   })
 
+  it('omits only the aggregate checks when skipAggregateChecks is selected', () => {
+    const complete = buildGates(root, 'complete')
+    const skipped = buildGates(root, 'complete', {}, false, { skipAggregateChecks: true })
+    expect(skipped.map(gate => gate.id)).toEqual(complete.map(gate => gate.id).filter(id => id !== 'host-check' && id !== 'client-check'))
+    expect(skipped.map(gate => gate.id)).toContain('web')
+    expect(buildGates(root, 'check', {}, false, { skipAggregateChecks: true })).toEqual([])
+  })
+
+  it('reads the aggregate-check skip from the environment', () => {
+    expect(skipsAggregateChecks({})).toBe(false)
+    expect(skipsAggregateChecks({ ARTIFORK_BUILD_SKIP_AGGREGATE_CHECKS: '0' })).toBe(false)
+    expect(skipsAggregateChecks({ ARTIFORK_BUILD_SKIP_AGGREGATE_CHECKS: '1' })).toBe(true)
+  })
+
   it('finishes Host and Desktop readers before Client compilation rewrites shared outputs', () => {
     expect(graph(buildGates(root, 'artifacts'))).toEqual(artifactGraph)
   })
@@ -123,7 +137,7 @@ describe('repository build steps', () => {
   })
 
   it('applies the environment overlay to every step', () => {
-    const environment = { DSH_CLIENT_TITLE: 'Title', DSH_BUILD_CLIENT_PROFILE: undefined }
+    const environment = { ARTIFORK_CLIENT_TITLE: 'Title', ARTIFORK_BUILD_CLIENT_PROFILE: undefined }
     for (const gate of buildGates(root, 'complete', environment)) expect(gate.env).toEqual(environment)
   })
 })

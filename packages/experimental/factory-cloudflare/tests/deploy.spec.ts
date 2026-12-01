@@ -84,7 +84,7 @@ function fakeRunner(options: { failInstall?: boolean; failBuild?: boolean; failD
 let workspace: string
 
 beforeAll(async () => {
-  workspace = await mkdtemp(join(tmpdir(), 'dsh-factory-cloudflare-deploy-'))
+  workspace = await mkdtemp(join(tmpdir(), 'artifork-factory-cloudflare-deploy-'))
 })
 
 afterAll(async () => {

@@ -1,13 +1,13 @@
 {
   "name": "@artifork/agent-tool-presentation",
-  "description": "Deprecated tool presentation selector; use dsh-tool-executor-native or dsh-tool-executor-ptc directly",
+  "description": "Deprecated tool presentation selector; use artifork-tool-executor-native or artifork-tool-executor-ptc directly",
   "version": "0.2.2-alpha.2",
   "publishConfig": {
     "access": "public"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/dfraenki/artifork-harness.git",
     "directory": "packages/core/agent-tool-presentation"
   },
   "type": "module",

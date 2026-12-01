@@ -6,17 +6,17 @@
   en: 3b12a77945c0d1e9
   zh: e9af32047e4f658b
 /artifork-tools:
-  en: a9ce9cedbc1953d4
-  zh: e3de3c26a7c1f7fa
+  en: a84d55d2ce7d42ef
+  zh: e2427246733529b1
 /artifork-tools/summary:
-  en: ad53df5cc542fc32
-  zh: 1ab915da46e01d20
+  en: 45dfd21c400bf3ce
+  zh: 9065dfce8aeb277b
 /artifork-tools/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
 /artifork-tools/use-this-package:
-  en: d382227271bf92ae
-  zh: 1f66b181418c91b9
+  en: 5fa6f49af45a241d
+  zh: c3de949d169e4c77
 /artifork-tools/use-this-package/register-a-tool:
   en: 1808e2a95ee21584
   zh: 40c40da7d1418407
@@ -24,8 +24,8 @@
   en: eb80334754c2493a
   zh: b431635ec1f4664f
 /artifork-tools/use-this-package/select-an-executor:
-  en: bdf27b6f339ea866
-  zh: b89205eedea1db0a
+  en: 4f643a05d45adf13
+  zh: 7c54811dea9f1be9
 /artifork-tools/use-this-package/restrict-tools-per-agent:
   en: c6f98b2283cc2e47
   zh: c2cdce5d13473f15
@@ -33,8 +33,8 @@
   en: cbfe8317565ac62d
   zh: 1e71c66941e50881
 /artifork-tools/use-this-package/host-presentation-descriptors:
-  en: 258e16bb367229e5
-  zh: 7c1eb91062b4e4ad
+  en: 32d8eaaeb7f1fe83
+  zh: ea7ab5d3bc2af3cc
 /artifork-tools/understand-the-implementation:
   en: ce7e776e9d516bdb
   zh: 59d2751743db7795
@@ -48,14 +48,14 @@
   en: dc44a88997777988
   zh: 56454aeace1c8b77
 /artifork-tools/understand-the-implementation/ptc-mode:
-  en: 83cf9a5077158879
-  zh: 80508a70a3674226
+  en: dc752bec52dd8973
+  zh: ecf41ef2458b7878
 /artifork-tools/understand-the-implementation/extension-points:
   en: c2a14d6f22bc9428
   zh: 89c1414fca465931
 /artifork-tools/further-exploration:
-  en: b112e13c7db15bf3
-  zh: 39e726a15ca40f21
+  en: cf77f592c156ebe5
+  zh: 4d4a62181ca17e69
 /artifork-tools/model-experience:
   en: 215e7ba838619b7b
   zh: a311da3843709f90
@@ -63,8 +63,8 @@
   en: 483b01d9bb2cb49a
   zh: 1d95095e76fb0996
 /artifork-tools/model-experience/normal-tool-schemas/what-the-model-sees:
-  en: d6a5c32a421bfe97
-  zh: 542d49df376e70a4
+  en: f3749099e1e688c7
+  zh: 789c9b07651911fc
 /artifork-tools/model-experience/normal-tool-schemas/token-effect:
   en: d594b71ff5e4cc87
   zh: dcec1ea0dd2a0fa6
@@ -84,8 +84,8 @@
   en: 2fbf2175168e8244
   zh: ad59a120b54a0996
 /artifork-tools/known-limitations-and-deferred-work:
-  en: 3ae284f0730a8d76
-  zh: cb36f1a8118f295f
+  en: c539063d9ec43820
+  zh: 16bfea1ff7565e25
 /artifork-tools/known-limitations-and-deferred-work/dev-note:
   en: e67f633dc6fe7773
   zh: 3bb0c20c93f16f98

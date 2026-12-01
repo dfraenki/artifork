@@ -30,19 +30,19 @@ it.skipIf(process.platform !== 'darwin').each([
     const defaults = join(directory, 'script-defaults')
     if (script) {
       await mkdir(defaults)
-      await writeFile(join(defaults, 'package.json'), JSON.stringify({ name: 'cua-script-defaults', version: '1.0.0', dsh: { bundle: { patch: 'cordis.patch.yml' } } }))
+      await writeFile(join(defaults, 'package.json'), JSON.stringify({ name: 'cua-script-defaults', version: '1.0.0', artifork: { bundle: { patch: 'cordis.patch.yml' } } }))
       await writeFile(join(defaults, 'cordis.patch.yml'), '- id: ptc-runtime\n  config:\n    executionMode: vm-script\n    scriptPersistence: false\n')
     }
-    const harnessHome = join(directory, 'home')
+    const artiforkHome = join(directory, 'home')
     const scaffold = ownedScaffold = await launchWebScaffold({
       profile: { packages: script ? [{ dir: defaults, enabled: true }] : [] },
-      harnessHome, extraOverlayPath: [
+      artiforkHome, extraOverlayPath: [
         fileURLToPath(new URL('./pin-browse-picker.overlay.yml', import.meta.url)), patch,
       ] })
     const initialDefault = selectedDefault ?? 'standard'
     if (selectedDefault !== undefined) await scaffold.ctx.settings.update('agent-preset-registry', { selectedDefault })
     await scaffold.ctx.settings.update('ui-settings', { enabled: codingTools })
-    const settingsPath = join(harnessHome, 'profiles/scaffold/cordis.patch.yml')
+    const settingsPath = join(artiforkHome, 'profiles/scaffold/cordis.patch.yml')
     const beforeEnable = await readFile(settingsPath, 'utf8')
     browser = await chromium.launch()
     const page = await browser.newPage({ viewport: { width: 1680, height: 1000 }, locale: ZH_BROWSER_LOCALE })
@@ -83,8 +83,8 @@ it.skipIf(process.platform !== 'darwin').each([
     expect(scaffold.ctx.agentPresets.defaultId).toBe(initialDefault)
     expect(originalRuntime.programFormat).toBe(script ? 'script' : 'function-body')
     expect(scaffold.ctx.get('computerUse')).toBeUndefined()
-    const profileManifest = () => readProfileManifest('scaffold', join(scaffold.harnessHome, 'profiles/scaffold'))
-    const selected = () => profileManifest().dsh?.profile?.bundles
+    const profileManifest = () => readProfileManifest('scaffold', join(scaffold.artiforkHome, 'profiles/scaffold'))
+    const selected = () => profileManifest().artifork?.profile?.bundles
     const dependencies = profileManifest().dependencies
     expect(selected()).not.toContain('@artifork/cua-bundle')
 

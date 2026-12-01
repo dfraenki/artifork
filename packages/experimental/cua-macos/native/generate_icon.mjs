@@ -8,9 +8,9 @@ import sharp from 'sharp'
 
 async function main() {
   const root = dirname(fileURLToPath(import.meta.url))
-  const scratch = await mkdtemp(join(tmpdir(), 'dsh-cua-icon-'))
+  const scratch = await mkdtemp(join(tmpdir(), 'artifork-cua-icon-'))
   try {
-    const iconset = join(scratch, 'DSHComputerUse.iconset')
+    const iconset = join(scratch, 'ArtiforkComputerUse.iconset')
     await mkdir(iconset)
     const source = await readFile(join(root, '../../cua-bundle/icon.svg'))
     for (const points of [16, 32, 128, 256, 512]) {
@@ -20,7 +20,7 @@ async function main() {
           .toFile(join(iconset, `icon_${points}x${points}${scale === 2 ? '@2x' : ''}.png`))
       }
     }
-    execFileSync('/usr/bin/iconutil', ['--convert', 'icns', '--output', join(root, 'DSHComputerUse.icns'), iconset], { stdio: 'inherit' })
+    execFileSync('/usr/bin/iconutil', ['--convert', 'icns', '--output', join(root, 'ArtiforkComputerUse.icns'), iconset], { stdio: 'inherit' })
   } finally { await rm(scratch, { recursive: true, force: true }) }
 }
 

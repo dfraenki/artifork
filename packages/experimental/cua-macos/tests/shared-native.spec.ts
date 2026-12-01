@@ -50,7 +50,7 @@ async function fixture(options: {
   const peerClosures: Promise<void>[] = []
   const channels: NativeChannel[] = []
   const server = createServer({ allowHalfOpen: true })
-  runtime.source = `/tmp/dsh-cua-${userInfo().uid}`
+  runtime.source = `/tmp/artifork-cua-${userInfo().uid}`
   runtime.directory = join(root, 'r')
   runtime.foreignOwner = options.root === 'foreign'
   onTestFinished(async () => {

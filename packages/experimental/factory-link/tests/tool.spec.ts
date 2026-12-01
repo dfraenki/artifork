@@ -62,7 +62,7 @@ const SPAWN_RECORD = JSON.stringify({
 let workspace: string
 
 beforeAll(async () => {
-  workspace = await mkdtemp(join(tmpdir(), 'dsh-factory-link-tool-'))
+  workspace = await mkdtemp(join(tmpdir(), 'artifork-factory-link-tool-'))
   const app = join(workspace, 'apps', 'linked-app')
   await mkdir(app, { recursive: true })
   await writeFile(join(app, SPAWN_RECORD_NAME), `${SPAWN_RECORD}\n`)

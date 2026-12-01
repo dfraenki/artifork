@@ -6,8 +6,8 @@
   en: 19af08decd02015b
   zh: 0aa0ad75105e4e3c
 /artifork-host-product-telemetry-otel:
-  en: 996fde3777406967
-  zh: 4bc56685313c77f7
+  en: c4c62a609c0ed6b5
+  zh: 599774eb3edbf433
 /artifork-host-product-telemetry-otel/summary:
   en: a969cf533f6649b5
   zh: 8401a4263f70a8e0
@@ -15,14 +15,14 @@
   en: d152484eb41ac6b4
   zh: 9aa34fb1dc95d8cf
 /artifork-host-product-telemetry-otel/use-this-package:
-  en: 4e6a118dbf53bb08
-  zh: fcc8b09daaf77eea
+  en: 1313ed333cdc416a
+  zh: 929c955adf1f30cc
 /artifork-host-product-telemetry-otel/understand-the-implementation:
-  en: dde663af2ea10783
-  zh: fde20282265177c3
+  en: 0504ade16fa02a90
+  zh: addb726c5fdf2d00
 /artifork-host-product-telemetry-otel/further-exploration:
-  en: 6bfb5e8a723ff0a9
-  zh: fffc6b02e2c1a3cb
+  en: bac7fc07dca1f69a
+  zh: 7dc975d906da5029
 /artifork-host-product-telemetry-otel/model-experience:
   en: 3bb64ed6517622aa
   zh: 46aa16e88d40bb88

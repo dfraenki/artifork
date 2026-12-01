@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest'
 import SkillRegistry from '@artifork/skill'
 import * as SkillBadge from '@artifork/skill-badge'
 
-describe('dsh-skill-badge', () => {
+describe('artifork-skill-badge', () => {
   it('registers and disposes the bundled badge skill', async () => {
     const ctx = new Context()
     await ctx.plugin(SkillRegistry)
@@ -14,14 +14,14 @@ describe('dsh-skill-badge', () => {
     const resourcePath = fileURLToPath(new URL('../assets/', import.meta.url))
 
     expect(await ctx.skills.list()).toEqual([{
-      name: 'dsh-badge',
-      description: 'Add the official “powered by dsh” badge to documents, pull requests, merge requests, and other content produced with DeepSeek Harness. Use whenever creating a pull request or merge request. Also use when the user asks for a dsh badge, powered-by-dsh attribution, or a reusable dsh badge asset or snippet.',
+      name: 'artifork-badge',
+      description: 'Add the official “powered by artifork” badge to documents, pull requests, merge requests, and other content produced with Artifork. Use whenever creating a pull request or merge request. Also use when the user asks for a artifork badge, powered-by-artifork attribution, or a reusable artifork badge asset or snippet.',
       invocation: { modelInvocable: true, userInvocable: true },
-      provider: 'dsh-badge',
+      provider: 'artifork-badge',
       source: 'bundled',
       resourceBase: { kind: 'directory', path: resourcePath },
     }])
-    const loaded = await ctx.skills.get('dsh-badge')
+    const loaded = await ctx.skills.get('artifork-badge')
     expect(loaded?.content).toContain('Preserve the badge\'s 121×20 dimensions')
     expect(loaded?.resourceBase).toEqual({ kind: 'directory', path: resourcePath })
 
@@ -29,21 +29,21 @@ describe('dsh-skill-badge', () => {
     expect(await ctx.skills.list()).toEqual([])
   })
 
-  it('presents the component as DSH with the bundle tag artwork in both locales', async () => {
+  it('presents the component as ARTIFORK with the bundle tag artwork in both locales', async () => {
     expect(JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'))).toMatchObject({
       icon: './icon.svg',
       exports: { './locale/*.json': './locale/*.json' },
     })
     for (const language of ['en', 'zh']) {
       expect(JSON.parse(await readFile(new URL(`../locale/${language}.json`, import.meta.url), 'utf8')))
-        .toMatchObject({ meta: { title: 'DSH' } })
+        .toMatchObject({ meta: { title: 'ARTIFORK' } })
     }
     expect(await readFile(new URL('../icon.svg', import.meta.url), 'utf8'))
       .toBe(await readFile(new URL('../../badge-skill-bundle/icon.svg', import.meta.url), 'utf8'))
   })
 
   it('ships the official 726×120 PNG unchanged', async () => {
-    const image = await readFile(new URL('../assets/dsh-badge.png', import.meta.url))
+    const image = await readFile(new URL('../assets/artifork-badge.png', import.meta.url))
     expect(image.readUInt32BE(16)).toBe(726)
     expect(image.readUInt32BE(20)).toBe(120)
     expect(createHash('sha256').update(image).digest('hex')).toBe(

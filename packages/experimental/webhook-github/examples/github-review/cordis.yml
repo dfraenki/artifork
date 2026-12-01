@@ -9,8 +9,8 @@
       name: './github-ready-review-rule.mjs'
       config:
         source: primary-github
-        repository: deepseek-ai/deepseek-harness
-        workspacePath: !!js process.env.DSH_GITHUB_REVIEW_WORKSPACE ?? process.cwd()
+        repository: deepseek-ai/artifork-harness
+        workspacePath: !!js process.env.ARTIFORK_GITHUB_REVIEW_WORKSPACE ?? process.cwd()
         agentPreset: standard
         permissionPreset: read-only
 
@@ -24,12 +24,12 @@
           name: '@artifork/host-webserver'
           config:
             host: '127.0.0.1'
-            port: !!js Number(process.env.DSH_GITHUB_WEBHOOK_PORT ?? 3081)
+            port: !!js Number(process.env.ARTIFORK_GITHUB_WEBHOOK_PORT ?? 3081)
 
         - id: github-webhook-adapter
           name: '@artifork/webhook-github'
           config:
             source: primary-github
             path: /github
-            secretEnv: DSH_GITHUB_WEBHOOK_SECRET
+            secretEnv: ARTIFORK_GITHUB_WEBHOOK_SECRET
             maxBodyBytes: 1048576

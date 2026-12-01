@@ -205,7 +205,7 @@ function isPendingRelayRemoval(value: unknown): value is PendingRelayRemoval {
     && typeof value.gatewayToken === 'string' && value.gatewayToken !== ''
 }
 
-/** One owner DSH instance id, minted on first use and kept in the owner state file. */
+/** One owner ARTIFORK instance id, minted on first use and kept in the owner state file. */
 function newInstanceId(): string {
   return base64Url(randomBytes(9))
 }
