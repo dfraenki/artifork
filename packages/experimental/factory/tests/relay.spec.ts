@@ -1,4 +1,4 @@
-import { chmod, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
+import { chmod, mkdir, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
@@ -12,6 +12,7 @@ import {
   drainMotherMessages,
   inspectSibling,
   markMessage,
+  peekRelay,
   safeSiblingFilePath,
   sendCloneReply,
   sendMotherMessage,
@@ -52,6 +53,42 @@ describe('validateMessageText', () => {
     expect(validateMessageText(' steer toward M2 ')).toBe(' steer toward M2 ')
     expect(() => validateMessageText('   ')).toThrow('must not be empty')
     expect(() => validateMessageText('x'.repeat(MAX_MESSAGE_CHARS + 1))).toThrow('exceeds 8000 characters')
+  })
+})
+
+describe('peekRelay', () => {
+  it('sees an untouched tool as two empty mailboxes', async () => {
+    const tool = await toolFixture('peek-empty')
+    await expect(peekRelay(tool, undefined)).resolves.toEqual({ inbox: [], outbox: [] })
+  })
+
+  it('sees pending traffic in both directions without consuming it', async () => {
+    const tool = await toolFixture('peek-both')
+    await sendMotherMessage(tool, 'hello clone', undefined)
+    await sendCloneReply(tool, 'hello mother', undefined)
+    const peek = await peekRelay(tool, undefined)
+    expect(peek.inbox.map(message => message.text)).toEqual(['hello clone'])
+    expect(peek.outbox.map(message => message.text)).toEqual(['hello mother'])
+    // a second look is identical: peeking is not the acknowledgment
+    await expect(peekRelay(tool, undefined)).resolves.toEqual(peek)
+    // and the drain still gets everything afterwards
+    await expect(drainMotherMessages(tool, undefined)).resolves.toEqual(peek.inbox)
+    const after = await peekRelay(tool, undefined)
+    expect(after.inbox).toEqual([])
+    expect(after.outbox.map(message => message.text)).toEqual(['hello mother'])
+  })
+
+  it('lists valid messages around malformed debris without deleting anything', async () => {
+    const tool = await toolFixture('peek-malformed')
+    await mkdir(join(tool, INBOX_DIR_NAME), { recursive: true })
+    await writeFile(join(tool, INBOX_DIR_NAME, '000001.json'), '{not json')
+    await sendMotherMessage(tool, 'valid after the debris', undefined)
+    const peek = await peekRelay(tool, undefined)
+    expect(peek.inbox.map(message => message.text)).toEqual(['valid after the debris'])
+    // peek never cleans: the malformed file stays on disk for the drain to bury
+    await expect(readFile(join(tool, INBOX_DIR_NAME, '000001.json'), { encoding: 'utf8' })).resolves.toBe('{not json')
+    await drainMotherMessages(tool, undefined)
+    await expect(readdir(join(tool, INBOX_DIR_NAME))).resolves.toEqual([])
   })
 })
 

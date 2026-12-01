@@ -3,8 +3,9 @@
  * `webServer`, the plugin serves `GET /factory/projects` (the two-level home:
  * projects, each grouping its spawned tools with live status), the same facts
  * as JSON, the per-tool workshop at `GET /factory/tools/<name>` (chat pane on
- * the left, a Code/Preview toggle on the right), the tool's read-only code
- * tree and file content, and the human-driven birth form `POST /factory/tools`
+ * the left, a Code/Preview/Relay toggle on the right), the tool's read-only
+ * code tree and file content, the tool's pending relay traffic peek, and the
+ * human-driven birth form `POST /factory/tools`
  * that turns the birth question ("what tool shall we build?") into a real
  * `spawn_and_mutate` clone inside the chosen project.
  * @module @artifork/experimental-factory-projects/web
@@ -15,7 +16,7 @@ import { join, resolve, sep } from 'node:path'
 import type { IncomingMessage } from 'node:http'
 import type { Context } from '@artifork/cordis'
 import type {} from '@artifork/host-webserver'
-import { SPAWN_RECORD_NAME, errorMessage, spawnClone, type SpawnOutcome } from '@artifork/experimental-factory'
+import { SPAWN_RECORD_NAME, errorMessage, peekRelay, spawnClone, type SpawnOutcome } from '@artifork/experimental-factory'
 import { existsSync } from 'node:fs'
 import type { AppStatus, PublishRecord, SkippedApp } from '@artifork/experimental-factory-catalog'
 import { projectsView, previewHref, type ProjectView, type ProjectsViewModel, type ToolView } from './projects.ts'
@@ -344,8 +345,12 @@ export function renderWorkshopPage(tool: ToolView, origin: string | undefined, s
     '#toggle button[aria-pressed="true"] { background: currentColor; }',
     '#toggle button[aria-pressed="true"] span { color: canvas; }',
     '#panes { flex: 1; display: flex; min-height: 0; }',
-    '#code, #preview { flex: 1; display: none; min-width: 0; }',
-    '#code.active, #preview.active { display: flex; }',
+    '#code, #preview, #relay { flex: 1; display: none; min-width: 0; }',
+    '#code.active, #preview.active, #relay.active { display: flex; }',
+    '#relay { gap: 0; } .relay-side { flex: 1; overflow: auto; padding: 0.5rem 0.75rem; min-width: 0; } .relay-side + .relay-side { border-left: 1px solid color-mix(in srgb, currentColor 20%, transparent); }',
+    '.relay-side h3 { font-size: 0.8rem; margin: 0 0 0.5rem; opacity: 0.65; text-transform: uppercase; letter-spacing: 0.05em; }',
+    '.relay-side ul { list-style: none; margin: 0; padding: 0; } .relay-side li { padding: 0.4rem 0; border-top: 1px solid color-mix(in srgb, currentColor 15%, transparent); font-size: 0.8rem; }',
+    '.relay-side li .seq { opacity: 0.5; font-size: 0.7rem; display: block; }',
     '#tree { width: 16rem; overflow: auto; border-right: 1px solid color-mix(in srgb, currentColor 20%, transparent); font-size: 0.85rem; }',
     '#tree div { padding: 0.1rem 0.6rem; cursor: pointer; white-space: nowrap; }',
     '#tree div[data-type="dir"] { font-weight: 600; }',
@@ -369,11 +374,16 @@ export function renderWorkshopPage(tool: ToolView, origin: string | undefined, s
     '<nav id="toggle">',
     '<button id="tab-code" aria-pressed="false" type="button"><span>Code</span></button>',
     '<button id="tab-preview" aria-pressed="true" type="button"><span>Preview</span></button>',
+    '<button id="tab-relay" aria-pressed="false" type="button"><span>Relay</span></button>',
     '</nav>',
     '<div id="panes">',
     '<div id="code">',
     '<div id="tree" role="tree" aria-label="Clone files"></div>',
     '<div id="file-pane"><div id="file-name" class="muted">pick a file from the tree</div><pre id="file-content"></pre></div>',
+    '</div>',
+    '<div id="relay">',
+    '<div class="relay-side"><h3>\u2190 mother \u2192 clone</h3><ul id="relay-inbox"></ul></div>',
+    '<div class="relay-side"><h3>\u2190 clone \u2192 mother</h3><ul id="relay-outbox"></ul></div>',
     '</div>',
     '<div id="preview" class="active">',
     previewHrefValue === undefined
@@ -387,20 +397,37 @@ export function renderWorkshopPage(tool: ToolView, origin: string | undefined, s
     `window.__ARTIFORK_TOOL__ = ${JSON.stringify(tool.name)};`,
     `window.__ARTIFORK_TREE_PREFIX__ = ${JSON.stringify(`${WORKSHOP_PREFIX_PATH}${encodeURIComponent(tool.name)}/tree`)};`,
     `window.__ARTIFORK_FILE_PREFIX__ = ${JSON.stringify(`${WORKSHOP_PREFIX_PATH}${encodeURIComponent(tool.name)}/file?path=`)};`,
+    `window.__ARTIFORK_RELAY_URL__ = ${JSON.stringify(`${WORKSHOP_PREFIX_PATH}${encodeURIComponent(tool.name)}/relay`)};`,
     'const tree = document.getElementById("tree");',
     'const fileName = document.getElementById("file-name");',
     'const fileContent = document.getElementById("file-content");',
-    'const codeButton = document.getElementById("tab-code");',
-    'const previewButton = document.getElementById("tab-preview");',
+    'const panes = { code: document.getElementById("tab-code"), preview: document.getElementById("tab-preview"), relay: document.getElementById("tab-relay") };',
     'function press(which) {',
-    '  const code = which === "code";',
-    '  codeButton.setAttribute("aria-pressed", String(code));',
-    '  previewButton.setAttribute("aria-pressed", String(!code));',
-    '  document.getElementById("code").classList.toggle("active", code);',
-    '  document.getElementById("preview").classList.toggle("active", !code);',
+    '  for (const key of Object.keys(panes)) {',
+    '    const active = key === which;',
+    '    panes[key].setAttribute("aria-pressed", String(active));',
+    '    document.getElementById(key).classList.toggle("active", active);',
+    '  }',
     '}',
-    'codeButton.onclick = () => press("code");',
-    'previewButton.onclick = () => press("preview");',
+    'for (const key of Object.keys(panes)) panes[key].onclick = () => press(key);',
+    'function renderSide(listId, messages) {',
+    '  const list = document.getElementById(listId);',
+    '  list.replaceChildren(...messages.map(message => {',
+    '    const item = document.createElement("li");',
+    '    const seq = document.createElement("span");',
+    '    seq.className = "seq";',
+    '    seq.textContent = "#" + message.seq + " \\u00b7 " + message.createdAt;',
+    '    item.append(seq, document.createTextNode(message.text));',
+    '    return item;',
+    '  }));',
+    '}',
+    'async function loadRelay() {',
+    '  const res = await fetch(window.__ARTIFORK_RELAY_URL__);',
+    '  if (!res.ok) return;',
+    '  const model = await res.json();',
+    '  renderSide("relay-inbox", model.inbox);',
+    '  renderSide("relay-outbox", model.outbox);',
+    '}',
     'async function loadTree() {',
     '  const res = await fetch(window.__ARTIFORK_TREE_PREFIX__);',
     '  const model = await res.json();',
@@ -428,6 +455,8 @@ export function renderWorkshopPage(tool: ToolView, origin: string | undefined, s
     '};',
     'press("preview");',
     'void loadTree();',
+    'void loadRelay();',
+    'setInterval(() => { void loadRelay(); }, 5000);',
     '</script>',
     '</body>',
     '</html>',
@@ -513,6 +542,14 @@ async function serveTree(deps: RouteDeps, name: string, request: Request): Promi
   return jsonResponse({ ...tree, name })
 }
 
+/** Serve one tool's pending relay traffic, read-only: peeking consumes nothing. */
+async function serveRelay(deps: RouteDeps, name: string, request: Request): Promise<Response> {
+  const clonePath = resolveToolClone(deps.appsDir, name)
+  if (clonePath === undefined) return jsonResponse({ error: 'no spawned tool with that name' }, 404)
+  const peek = await peekRelay(clonePath, request.signal)
+  return jsonResponse({ tool: name, inbox: peek.inbox, outbox: peek.outbox })
+}
+
 /** Serve one clone file's text content. */
 async function serveFile(deps: RouteDeps, name: string, request: Request): Promise<Response> {
   const clonePath = resolveToolClone(deps.appsDir, name)
@@ -533,6 +570,7 @@ async function serveWorkshopPrefix(deps: RouteDeps, origin: string | undefined, 
   const action = slash === -1 ? undefined : rest.slice(slash + 1)
   if (action === 'tree') return serveTree(deps, name, request)
   if (action === 'file') return serveFile(deps, name, request)
+  if (action === 'relay') return serveRelay(deps, name, request)
   if (action === undefined) return serveWorkshop(deps, name, origin, request)
   return jsonResponse({ error: 'unknown tool action' }, 404)
 }

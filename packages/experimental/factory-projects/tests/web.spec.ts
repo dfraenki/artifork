@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { promisify } from 'node:util'
 import type { Context } from '@artifork/cordis'
-import { GOAL_FILE_NAME, MUTATION_HOME_NAME, SPAWN_RECORD_NAME } from '@artifork/experimental-factory'
+import { GOAL_FILE_NAME, MUTATION_HOME_NAME, SPAWN_RECORD_NAME, sendCloneReply, sendMotherMessage } from '@artifork/experimental-factory'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import type { ToolView } from '../src/projects.ts'
 import {
@@ -300,6 +300,11 @@ describe('renderWorkshopPage', () => {
     expect(page).toContain('<iframe id="chat" src="/" title="Mother chat"></iframe>')
     expect(page).toContain('id="tab-code"')
     expect(page).toContain('id="tab-preview"')
+    expect(page).toContain('id="tab-relay"')
+    expect(page).toContain('id="relay-inbox"')
+    expect(page).toContain('id="relay-outbox"')
+    expect(page).toContain(`${WORKSHOP_PREFIX_PATH}${encodeURIComponent('widget')}/relay`)
+    expect(page).toContain('loadRelay')
     expect(page).toContain('src="http://localhost:34567"')
     expect(page).toContain(`${WORKSHOP_PREFIX_PATH}${encodeURIComponent('widget')}/tree`)
   })
@@ -471,6 +476,30 @@ describe('registerProjectsWeb', () => {
 
     const unknown = await web.routes.get(WORKSHOP_PREFIX_PATH)!.resource(new Request(`http://localhost${WORKSHOP_PREFIX_PATH}served-tool/vibes`))
     expect(unknown.status).toBe(404)
+  })
+
+  it('serves the relay peek without consuming either mailbox', async () => {
+    const apps = join(workspace, 'served-apps')
+    const tool = join(apps, 'served-tool')
+    await sendCloneReply(tool, 'M1 is green', undefined)
+    await sendMotherMessage(tool, 'steer toward M2', undefined)
+    const { web, service } = fakeWebServer()
+    registerProjectsWeb(fakeCtx(service), { repositoryPath: workspace, appsDir: apps })
+    const route = web.routes.get(WORKSHOP_PREFIX_PATH)!
+    const first = await route.resource(new Request(`http://localhost${WORKSHOP_PREFIX_PATH}served-tool/relay`))
+    expect(first.status).toBe(200)
+    const body = await first.json() as { tool: string; inbox: { text: string }[]; outbox: { text: string }[] }
+    expect(body.tool).toBe('served-tool')
+    expect(body.inbox.map(message => message.text)).toEqual(['steer toward M2'])
+    expect(body.outbox.map(message => message.text)).toEqual(['M1 is green'])
+    // peeking never consumes: a second look sees the same pending traffic
+    const second = await route.resource(new Request(`http://localhost${WORKSHOP_PREFIX_PATH}served-tool/relay`))
+    const again = await second.json() as { inbox: unknown[]; outbox: unknown[] }
+    expect(again.inbox.length).toBe(1)
+    expect(again.outbox.length).toBe(1)
+    const unknown = await route.resource(new Request(`http://localhost${WORKSHOP_PREFIX_PATH}ghost/relay`))
+    expect(unknown.status).toBe(404)
+    await rm(join(tool, MUTATION_HOME_NAME, 'relay'), { recursive: true, force: true })
   })
 
   it('serves the workshop on the dedicated session, created once', async () => {

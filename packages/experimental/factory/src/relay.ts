@@ -79,33 +79,53 @@ async function send(clonePath: string, dir: string, from: RelaySender, text: str
   return message
 }
 
-/** Read and consume every message in the given direction, oldest first. */
-async function drain(clonePath: string, dir: string, signal?: AbortSignal): Promise<RelayMessage[]> {
-  const full = join(clonePath, dir)
-  const names = (await readdir(full).catch((error: NodeJS.ErrnoException) => {
+/** Parse one relay message file's text; undefined when it is malformed. */
+function parseMessageFile(raw: string): RelayMessage | undefined {
+  try {
+    const parsed = JSON.parse(raw) as RelayMessage
+    if (typeof parsed.seq !== 'number' || (parsed.from !== 'mother' && parsed.from !== 'clone') || typeof parsed.text !== 'string') {
+      return undefined
+    }
+    return { seq: parsed.seq, from: parsed.from, createdAt: parsed.createdAt, text: parsed.text }
+  } catch {
+    return undefined
+  }
+}
+
+/** One listed message plus the file name it came from, so consumers delete what they read. */
+interface ListedMessage {
+  readonly name: string
+  readonly message: RelayMessage
+}
+
+/** List one direction's messages oldest first without consuming; malformed files are named for the caller to clean. */
+async function listMessages(dir: string, signal?: AbortSignal): Promise<{ found: readonly ListedMessage[]; malformed: string[] }> {
+  const names = (await readdir(dir).catch((error: NodeJS.ErrnoException) => {
     if (error.code === 'ENOENT') return [] as string[]
     throw error
   })).sort()
-  const messages: RelayMessage[] = []
+  const found: ListedMessage[] = []
+  const malformed: string[] = []
   for (const name of names) {
-    const path = join(full, name)
-    try {
-      const raw = await readFile(path, { encoding: 'utf8', ...(signal === undefined ? {} : { signal }) })
-      const parsed = JSON.parse(raw) as RelayMessage
-      if (typeof parsed.seq !== 'number' || (parsed.from !== 'mother' && parsed.from !== 'clone') || typeof parsed.text !== 'string') {
-        throw new Error('malformed relay message')
-      }
-      messages.push({ seq: parsed.seq, from: parsed.from, createdAt: parsed.createdAt, text: parsed.text })
-    } catch (error) {
-      if (error instanceof SyntaxError || (error instanceof Error && error.message === 'malformed relay message')) {
-        await rm(path, { force: true })
-        continue
-      }
-      throw error
+    const raw = await readFile(join(dir, name), { encoding: 'utf8', ...(signal === undefined ? {} : { signal }) })
+    const parsed = parseMessageFile(raw)
+    if (parsed === undefined) {
+      malformed.push(name)
+      continue
     }
-    await rm(path, { force: true })
+    found.push({ name, message: parsed })
   }
-  return messages
+  return { found, malformed }
+}
+
+/** Read and consume every message in the given direction, oldest first. */
+async function drain(clonePath: string, dir: string, signal?: AbortSignal): Promise<RelayMessage[]> {
+  const full = join(clonePath, dir)
+  const { found, malformed } = await listMessages(full, signal)
+  for (const name of [...found.map(entry => entry.name), ...malformed]) {
+    await rm(join(full, name), { force: true })
+  }
+  return found.map(entry => entry.message)
 }
 
 /** The mother sends one marked message into a tool's inbox. */
@@ -126,6 +146,24 @@ export function drainMotherMessages(clonePath: string, signal?: AbortSignal): Pr
 /** The clone leaves one marked reply in its outbox for the mother. */
 export function sendCloneReply(clonePath: string, text: string, signal?: AbortSignal): Promise<RelayMessage> {
   return send(clonePath, OUTBOX_DIR_NAME, 'clone', text, signal)
+}
+
+/** What a non-consuming relay look reports: both directions' pending messages. */
+export interface RelayPeek {
+  /** Pending mother-to-clone messages, oldest first; still waiting for the clone. */
+  readonly inbox: readonly RelayMessage[]
+  /** Pending clone-to-mother replies, oldest first; still waiting for the mother. */
+  readonly outbox: readonly RelayMessage[]
+}
+
+/**
+ * Look at both relay mailboxes without consuming anything — the read-only view
+ * behind the workshop's relay panel. Drain (not peek) is the acknowledgment.
+ */
+export async function peekRelay(clonePath: string, signal?: AbortSignal): Promise<RelayPeek> {
+  const inbox = await listMessages(join(clonePath, INBOX_DIR_NAME), signal)
+  const outbox = await listMessages(join(clonePath, OUTBOX_DIR_NAME), signal)
+  return { inbox: inbox.found.map(entry => entry.message), outbox: outbox.found.map(entry => entry.message) }
 }
 
 /** The read-only facts the sibling inspector reports about one spawned tool. */

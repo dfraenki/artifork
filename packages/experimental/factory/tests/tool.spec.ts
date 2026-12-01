@@ -335,6 +335,7 @@ describe('spawn_and_mutate execute', () => {
     const report = await checkpoint.execute({}, exec()) as Record<string, unknown>
     expect(report.outcome).toBe('committed')
     expect(report.milestone).toBe(1)
+    expect(report.motherMessages).toBe(0)
     expect(await git(clone, ['log', '-1', '--format=%s'])).toBe('Mutation: M1 Engine')
     const rendered = checkpoint.output.render({}, report) as Array<{ type: string; text: string }>
     expect(rendered[0].text).toContain('committed')
@@ -379,6 +380,16 @@ describe('spawn_and_mutate execute', () => {
     const blocks = run.output.render({}, { rounds: 0, stoppedBecause: 'paused' }) as Array<{ type: string; text: string }>
     expect(blocks).toHaveLength(1)
     expect(blocks[0].text).toContain('no checkpoint ran')
+  })
+
+  it('renders the checkpoint heartbeat with and without waiting mother messages', async () => {
+    const clone = await cloneFixture('tool-heartbeat-clone')
+    const checkpoint = tool('mutation_checkpoint', { repositoryPath: clone })
+    const base = { outcome: 'committed', milestone: 1, title: 'Engine', attempts: 0, lastGreenCommit: 'a'.repeat(40), detail: 'gates green' }
+    const quiet = checkpoint.output.render({}, { ...base, motherMessages: 0 }) as Array<{ type: string; text: string }>
+    expect(quiet[0].text).toContain('no mother messages waiting')
+    const loud = checkpoint.output.render({}, { ...base, motherMessages: 2 }) as Array<{ type: string; text: string }>
+    expect(loud[0].text).toContain('2 mother message(s) waiting in the inbox')
   })
 
   it('rejects malformed mutation_run arguments', async () => {

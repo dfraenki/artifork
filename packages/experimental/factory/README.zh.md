@@ -24,7 +24,7 @@ kind: "package-reference"
 
 调用 `spawn_and_mutate` 需要一个非空的 `goalMarkdown` 文档（写入克隆中 `MUTATION_GOAL.md` 的内容）、一个必须不存在的 `targetPath` 目录，以及可选的 `referencePaths` 数组——其中的文件会被原样复制到克隆的 `references/` 目录。传入 `requireRehearsalCoverage: true` 会先检查目标的每个里程碑是否都有绿灯排练尝试，否则拒绝派生并点名未覆盖的里程碑。每次派生都会把母检出已蒸馏的排练技能候选复制到克隆的 `.agents/skills/` 目录。它返回克隆路径、所切出的母提交、保留的端口、克隆相对的主目录、目标文件的 SHA-256，以及它带过去的技能清单。
 
-`rehearsal_attempt` 接受一个 `topic`（不超过 40 个字符的 kebab 短横线小写标识）、一个 `approach` 标签、一个 `hypothesis`、可选的 `milestone`，以及必填的 `gates` shell 命令数组；它按顺序运行各门，在第一次失败处停止，并连同各门证据记录该次尝试。`rehearsal_distill` 接受 `topic`、技能 `name`、`description` 与 Markdown `body`；它要求该主题存在绿灯尝试，写入技能候选，并取代同一主题早先的候选。`rehearsal_report` 不接受参数，返回各主题的覆盖情况：尝试次数、结论、卡住标记与已蒸馏的技能。`mutation_checkpoint` 不接受参数，针对所配置的检出运行；它返回里程碑、其标题、结果（`committed`、`failed`、`rolled-back` 或 `complete`）、尝试次数、最后的绿灯提交、各门的结果以及一行详情。`mutation_run` 接受可选的正整数 `maxRounds`（默认 64），并返回运行了多少个 checkpoint、停止原因（`complete`、`paused` 或 `max-rounds`）以及最后一次 checkpoint 的决策。`message_tool` 接受一个 `tool` 名称（apps 目录下已派生的子目录）和一个 `text` 正文（至多 8000 个字符），并返回分配的序号；`read_tool_replies` 接受 `tool` 名称并从旧到新消费其发件箱。在克隆侧，`read_mother` 不接受参数并消费收件箱，`reply_mother` 接受一个 `text` 正文，而 `inspect_sibling` 接受姐妹工具的 `tool` 名称以及可选的相对姐妹的文件 `path`（有大小上限、拒绝二进制、拒绝一切逃逸）。
+`rehearsal_attempt` 接受一个 `topic`（不超过 40 个字符的 kebab 短横线小写标识）、一个 `approach` 标签、一个 `hypothesis`、可选的 `milestone`，以及必填的 `gates` shell 命令数组；它按顺序运行各门，在第一次失败处停止，并连同各门证据记录该次尝试。`rehearsal_distill` 接受 `topic`、技能 `name`、`description` 与 Markdown `body`；它要求该主题存在绿灯尝试，写入技能候选，并取代同一主题早先的候选。`rehearsal_report` 不接受参数，返回各主题的覆盖情况：尝试次数、结论、卡住标记与已蒸馏的技能。`mutation_checkpoint` 不接受参数，针对所配置的检出运行；它返回里程碑、其标题、结果（`committed`、`failed`、`rolled-back` 或 `complete`）、尝试次数、最后的绿灯提交、各门的结果、一行详情，以及克隆收件箱中等待的母亲消息数量，让循环的每一轮都能注意到待处理的引导。`mutation_run` 接受可选的正整数 `maxRounds`（默认 64），并返回运行了多少个 checkpoint、停止原因（`complete`、`paused` 或 `max-rounds`）以及最后一次 checkpoint 的决策。`message_tool` 接受一个 `tool` 名称（apps 目录下已派生的子目录）和一个 `text` 正文（至多 8000 个字符），并返回分配的序号；`read_tool_replies` 接受 `tool` 名称并从旧到新消费其发件箱。在克隆侧，`read_mother` 不接受参数并消费收件箱，`reply_mother` 接受一个 `text` 正文，而 `inspect_sibling` 接受姐妹工具的 `tool` 名称以及可选的相对姐妹的文件 `path`（有大小上限、拒绝二进制、拒绝一切逃逸）。
 
 ## Understand the implementation
 
@@ -40,6 +40,6 @@ checkpoint 会将目标文件解析为里程碑与可执行验收标准（每条
 
 ## Known Limitations and Deferred Work
 
-中继是基于文件的，位于克隆的 git 排除的 `.mutation-home/relay/` 目录之下：它是传输而不是实时频道——克隆只有在循环的代理下一次调用 `read_mother` 时才会看到母亲的消息，也没有推送通知。`inspect_sibling` 严格只读；设计上不存在跨克隆的写入路径。工坊 UI 尚未把收件箱/发件箱的流量可视化。
+中继是基于文件的，位于克隆的 git 排除的 `.mutation-home/relay/` 目录之下：它是传输而不是实时频道——克隆在循环的代理下一次调用 `read_mother` 时才会看到母亲的消息，或更早地通过每份 checkpoint 报告携带的 `motherMessages` 计数看到（除该心跳之外没有推送）。`peekRelay` 支撑工坊 UI 的只读中继面板，它列出两个邮箱却从不消费它们；只有 drain 才是确认。`inspect_sibling` 严格只读；设计上不存在跨克隆的写入路径。
 
 轮次驱动器只负责排序 checkpoint，不负责监督质量：教练层（观察者、指令与暂停旗）是另一个插件，其传感器正是本包已经写出的门日志与失败日志。目标文档的编写格式由工厂技能定义，除结构化解析外不在此强制执行。端口保留存在固有的探测与使用之间的窗口；重试由克隆的启动器负责。

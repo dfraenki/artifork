@@ -20,7 +20,7 @@ import { parseGoal } from './goal.ts'
 import type { RehearsalAttemptReport, RehearsalCoverageReport, RehearsalDistillReport } from './rehearsal.ts'
 import { distillRehearsal, runRehearsalAttempt, rehearsalCoverage, uncoveredMilestones } from './rehearsal.ts'
 import { GOAL_FILE_NAME, SPAWN_RECORD_NAME, spawnClone } from './spawn.ts'
-import { drainCloneReplies, drainMotherMessages, inspectSibling, markMessage, sendCloneReply, sendMotherMessage, type RelayMessage, type SiblingReport } from './relay.ts'
+import { drainCloneReplies, drainMotherMessages, inspectSibling, markMessage, peekRelay, sendCloneReply, sendMotherMessage, type RelayMessage, type SiblingReport } from './relay.ts'
 
 export {
   INBOX_DIR_NAME,
@@ -31,11 +31,13 @@ export {
   drainMotherMessages,
   inspectSibling,
   markMessage,
+  peekRelay,
   safeSiblingFilePath,
   sendCloneReply,
   sendMotherMessage,
   validateMessageText,
   type RelayMessage,
+  type RelayPeek,
   type RelaySender,
   type SiblingReport,
 } from './relay.ts'
@@ -215,15 +217,17 @@ const CHECKPOINT_OUTPUT_PROPERTIES = {
   attempts: { type: 'number', description: 'Consecutive red attempts after this checkpoint.' },
   lastGreenCommit: { type: 'string', description: 'Last green commit after this checkpoint.' },
   detail: { type: 'string', description: 'Decision rationale with gate evidence.' },
+  motherMessages: { type: 'number', description: 'Mother messages waiting in the inbox; call read_mother when positive.' },
 } as const
 
-function renderCheckpoint(value: CheckpointReport): ContentBlock[] {
+function renderCheckpoint(value: CheckpointReport & { readonly motherMessages: number }): ContentBlock[] {
   return [{
     type: 'text',
     text: [
       `M${value.milestone} (${value.title}) — ${value.outcome}`,
       `attempts ${value.attempts}`,
       `last green commit ${value.lastGreenCommit}`,
+      value.motherMessages > 0 ? `${String(value.motherMessages)} mother message(s) waiting in the inbox — call read_mother` : 'no mother messages waiting',
       value.detail,
     ].join('; '),
   }]
@@ -705,10 +709,12 @@ function registerCloneTools(ctx: Context, resolved: ResolvedConfig): void {
         additionalProperties: false,
         properties: CHECKPOINT_OUTPUT_PROPERTIES,
       },
-      render: (_args, value) => renderCheckpoint(value as unknown as CheckpointReport),
+      render: (_args, value) => renderCheckpoint(value as unknown as CheckpointReport & { readonly motherMessages: number }),
     },
     async execute(_args, exec) {
-      return runCheckpoint({ clonePath: resolved.repositoryPath, signal: exec.signal })
+      const report = await runCheckpoint({ clonePath: resolved.repositoryPath, signal: exec.signal })
+      const peek = await peekRelay(resolved.repositoryPath, exec.signal)
+      return { ...report, motherMessages: peek.inbox.length }
     },
   }))
   ctx.systemPrompt.section({
@@ -746,7 +752,7 @@ function registerCloneTools(ctx: Context, resolved: ResolvedConfig): void {
   ctx.systemPrompt.section({
     name: 'tool:relay-clone',
     order: ctx.systemPrompt.getSectionOrder('TOOL_RELAY_CLONE'),
-    text: "Your mother talks to you through the relay: call read_mother to consume every marked [MOTHER -> CLONE] message she left, before starting a new milestone slice. Answer with reply_mother; her tool chat receives it marked [CLONE -> MOTHER]. When the mother's message asks you to change yourself in a way the frozen goal cannot express, reply asking her to update the plan on her side instead of editing the goal file. inspect_sibling gives you a read-only look at a sibling tool (spawn facts, parsed goal, loop snapshot, one file's text) so your work stays coherent with the project's other tools; never write to a sibling \u2014 to change one, ask the mother through reply_mother and she acts through that sibling's own workshop chat.",
+    text: "Your mother talks to you through the relay: call read_mother to consume every marked [MOTHER -> CLONE] message she left, before starting a new milestone slice. Your checkpoint report counts the mother messages waiting in your inbox; when it is positive, call read_mother before continuing the loop. Answer with reply_mother; her tool chat receives it marked [CLONE -> MOTHER]. When the mother's message asks you to change yourself in a way the frozen goal cannot express, reply asking her to update the plan on her side instead of editing the goal file. inspect_sibling gives you a read-only look at a sibling tool (spawn facts, parsed goal, loop snapshot, one file's text) so your work stays coherent with the project's other tools; never write to a sibling \u2014 to change one, ask the mother through reply_mother and she acts through that sibling's own workshop chat.",
   })
   ctx.tools.register(defineTool({
     name: 'read_mother',
