@@ -72,6 +72,9 @@ function renderToolRow(tool: ToolView): string {
   const publish = tool.publish === undefined
     ? ''
     : ` <span class="muted">${escapeHtml(tool.publish.decision)} (${escapeHtml(tool.publish.target)})</span>`
+  const skills = tool.skills === undefined
+    ? ''
+    : ` <span class="muted" title="${escapeHtml(tool.skills.join(', '))}">\u{1F9E9} ${String(tool.skills.length)}</span>`
   const pending = (tool.pendingInbox ?? 0) + (tool.pendingOutbox ?? 0)
   const relayBadge = pending === 0
     ? ''
@@ -82,7 +85,7 @@ function renderToolRow(tool: ToolView): string {
     `${pulse}${statusGlyph(tool.status)} <a href="${WORKSHOP_PREFIX_PATH}${encodeURIComponent(tool.name)}">\u{1F4AC} <strong>${escapeHtml(tool.name)}</strong></a>`,
     ` <a class="btn" href="${WORKSHOP_PREFIX_PATH}${encodeURIComponent(tool.name)}?tab=code" title="browse the clone's files">&lt;/&gt; code</a>`,
     ` <span class="muted">M${tool.milestone}/${tool.milestonesTotal} \u00b7 green at ${escapeHtml(tool.lastGreenCommit.slice(0, 12))}</span>`,
-    `${publish}${preview}${relayBadge}`,
+    `${skills}${publish}${preview}${relayBadge}`,
     '</li>',
   ].join('')
 }
@@ -253,7 +256,8 @@ export function renderProjectsPage(view: ProjectsViewModel): string {
     '  const publish = tool.publish === undefined ? "" : \' <span class="muted">\' + esc(tool.publish.decision) + " (" + esc(tool.publish.target) + ")</span>";',
     '  const preview = tool.previewHref === undefined ? "" : " <a class=\\"btn\\" href=\\"" + esc(tool.previewHref) + "\\" target=\\"_blank\\" rel=\\"noopener\\">\\u{1F310} preview</a>";',
     '  const badge = pending === 0 ? "" : " <a class=\\"btn badge\\" href=\\"" + href + "\\" title=\\"pending relay messages\\">\\u2709 " + pending + "</a>";',
-    '  return "<li class=\\"tool\\">" + pulse + glyph + " <a href=\\"" + href + "\\">\\u{1F4AC} <strong>" + esc(tool.name) + "</strong></a> <span class=\\"muted\\">M" + tool.milestone + "/" + tool.milestonesTotal + " \\u00b7 green at " + esc(tool.lastGreenCommit.slice(0, 12)) + "</span>" + publish + preview + badge + "</li>";',
+    '  const skills = tool.skills === undefined ? "" : " <span class=\\"muted\\" title=\\"" + esc(tool.skills.join(", ")) + "\\">\\u{1F9E9} " + tool.skills.length + "</span>";',
+    '  return "<li class=\\"tool\\">" + pulse + glyph + " <a href=\\"" + href + "\\">\\u{1F4AC} <strong>" + esc(tool.name) + "</strong></a> <span class=\\"muted\\">M" + tool.milestone + "/" + tool.milestonesTotal + " \\u00b7 green at " + esc(tool.lastGreenCommit.slice(0, 12)) + "</span>" + skills + publish + preview + badge + "</li>";',
     '}',
     'const facts = view => JSON.stringify(view.projects.flatMap(project => project.tools.map(tool => [tool.name, tool.status, tool.milestone, tool.milestonesTotal, tool.lastGreenCommit, tool.pendingInbox ?? 0, tool.pendingOutbox ?? 0])));',
     'let seen = facts(window.__ARTIFORK_VIEW__);',
@@ -601,6 +605,7 @@ export function renderWorkshopPage(tool: ToolView, origin: string | undefined, s
     siblings?.prev === undefined ? '' : `<a class="btn" href="${WORKSHOP_PREFIX_PATH}${encodeURIComponent(siblings.prev)}" title="previous clone in this project">\u2039 ${escapeHtml(siblings.prev)}</a>`,
     siblings?.next === undefined ? '' : `<a class="btn" href="${WORKSHOP_PREFIX_PATH}${encodeURIComponent(siblings.next)}" title="next clone in this project">${escapeHtml(siblings.next)} \u203a</a>`,
     `<span class="chip" title="external agents reach this clone through the factory MCP">mcp: clone_${escapeHtml(mcpToolName(tool.name))}</span>`,
+    `<span class="chip" title="${escapeHtml(tool.skills === undefined ? 'no rehearsed skills at birth' : tool.skills.join(', '))}">\u{1F9E9} skills: ${String(tool.skills?.length ?? 0)}</span>`,
     previewHrefValue === undefined ? '' : `<a class="btn" href="${escapeHtml(previewHrefValue)}" target="_blank" rel="noopener">\u{1F310} open preview</a>`,
     '</header>',
     '<div id="mission-bar">',
@@ -608,6 +613,7 @@ export function renderWorkshopPage(tool: ToolView, origin: string | undefined, s
     '<span class="spacer"></span>',
     '<span id="pause-reason" class="muted"></span>',
     '<button id="pause-btn" type="button"></button>',
+    '<button id="notify-btn" type="button" hidden title="desktop alerts when unread relay traffic lands while this tab is hidden">\u{1F514} notify</button>',
     '</div>',
     '<main>',
     `<iframe id="chat" src="${escapeHtml(chatSrc)}" title="Mother chat"></iframe>`,
@@ -663,6 +669,7 @@ export function renderWorkshopPage(tool: ToolView, origin: string | undefined, s
     'const fileContent = $("file-content");',
     'const panes = { code: $("tab-code"), changes: $("tab-changes"), preview: $("tab-preview"), relay: $("tab-relay") };',
     'let activePane = "preview";',
+    'let lastUnread = 0;',
     'const baseTitle = document.title;',
     'function press(which) {',
     '  activePane = which;',
@@ -745,6 +752,11 @@ export function renderWorkshopPage(tool: ToolView, origin: string | undefined, s
     '  badge.hidden = model.outbox.length === 0;',
     '  badge.textContent = String(model.outbox.length);',
     '  document.title = model.outbox.length === 0 ? baseTitle : "(" + model.outbox.length + ") " + baseTitle;',
+    '  const unread = model.inbox.length + model.outbox.length;',
+    '  if (unread > lastUnread && document.hidden && typeof Notification !== "undefined" && Notification.permission === "granted") {',
+    '    new Notification(baseTitle, { body: unread + " unread relay messages in " + window.__ARTIFORK_TOOL__ });',
+    '  }',
+    '  lastUnread = unread;',
     '}',
     'async function loadRelay() {',
     '  const res = await fetch(window.__ARTIFORK_RELAY_URL__);',
@@ -755,6 +767,14 @@ export function renderWorkshopPage(tool: ToolView, origin: string | undefined, s
     '  applyMission(snapshot.mission);',
     '  applyRelay(snapshot);',
     '  if (activePane === "changes") void loadChanges();',
+    '}',
+    'const notifyBtn = $("notify-btn");',
+    'if (typeof Notification === "undefined") {',
+    '  notifyBtn.hidden = true;',
+    '} else {',
+    '  const syncNotify = () => { notifyBtn.hidden = Notification.permission !== "default"; };',
+    '  notifyBtn.onclick = () => { void Notification.requestPermission().then(syncNotify); };',
+    '  syncNotify();',
     '}',
     '$("relay-send").onclick = async () => {',
     '  const box = $("relay-text");',

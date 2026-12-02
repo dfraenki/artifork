@@ -6,7 +6,7 @@ import { promisify } from 'node:util'
 import { GOAL_FILE_NAME, SPAWN_RECORD_NAME } from '@artifork/experimental-factory'
 import { PUBLISH_RECORD_NAME } from '@artifork/experimental-factory-catalog'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
-import { previewHref, projectsView } from '../src/projects.ts'
+import { previewHref, projectsView, readCloneSkills } from '../src/projects.ts'
 
 const run = promisify(execFile)
 
@@ -86,6 +86,29 @@ describe('projectsView', () => {
     expect(suite?.tools.map(tool => tool.name)).toEqual(['tool-a', 'tool-b'])
     const lone = view.projects.find(project => project.name === 'lone-tool')
     expect(lone?.tools.map(tool => tool.name)).toEqual(['lone-tool'])
+  })
+
+  it('reads the clone\'s birth skills from its own .agents/skills directory', async () => {
+    const app = await appFixture(workspace, 'skilled-tool')
+    await mkdir(join(app, '.agents', 'skills', 'vitest-lane'), { recursive: true })
+    await writeFile(join(app, '.agents', 'skills', 'vitest-lane', 'SKILL.md'), '---\nname: vitest-lane\n---\n')
+    await mkdir(join(app, '.agents', 'skills', '.hidden'), { recursive: true })
+    await mkdir(join(app, '.agents', 'skills', 'git-discipline'), { recursive: true })
+    await writeFile(join(app, '.agents', 'skills', 'git-discipline', 'SKILL.md'), '---\nname: git-discipline\n---\n')
+    const view = await projectsView(workspace)
+    const tool = view.projects.flatMap(project => project.tools).find(entry => entry.name === 'skilled-tool')
+    expect(tool?.skills).toEqual(['git-discipline', 'vitest-lane'])
+  })
+
+  it('answers no skills for a clone without a skills directory', async () => {
+    const app = await appFixture(workspace, 'bare-tool')
+    expect(await readCloneSkills(app)).toBeUndefined()
+    await mkdir(join(app, '.agents', 'skills'), { recursive: true })
+    expect(await readCloneSkills(app)).toBeUndefined()
+  })
+
+  it('rethrows unexpected skills-directory failures', async () => {
+    await expect(readCloneSkills(join(workspace, 'skilled-tool', SPAWN_RECORD_NAME))).rejects.toThrow()
   })
 
   it('carries status, publish, and the preview link with the spawn port', async () => {

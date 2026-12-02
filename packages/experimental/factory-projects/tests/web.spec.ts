@@ -388,6 +388,9 @@ describe('renderProjectsPage badges', () => {
     expect(page).toContain('__ARTIFORK_VIEW__')
     expect(page).toContain('__ARTIFORK_PROJECTS_JSON__')
     expect(page).toContain('?tab=code')
+    const skilled = renderProjectsPage(view(toolView({ name: 'wrench', skills: ['git-discipline', 'vitest-lane'] })))
+    expect(skilled).toContain('title="git-discipline, vitest-lane"')
+    expect(skilled).toContain('\u{1F9E9} 2')
     expect(page).toContain('data-tool=')
     expect(page).toContain('id="birth-error"')
   })
@@ -422,6 +425,18 @@ describe('renderProjectsPage badges', () => {
   it('marks every clone as exposed to external agents through the factory mcp', () => {
     expect(renderWorkshopPage(toolView({ name: 'wrench' }), 'http://localhost:8080')).toContain('mcp: clone_wrench')
     expect(renderWorkshopPage(toolView({ name: 'my.tool' }), 'http://localhost:8080')).toContain('mcp: clone_my_tool')
+  })
+
+  it('shows the clone\'s birth skills and the notify control in the workshop', () => {
+    const skilled = renderWorkshopPage(toolView({ name: 'wrench', skills: ['git-discipline'] }), 'http://localhost:8080')
+    expect(skilled).toContain('skills: 1')
+    expect(skilled).toContain('title="git-discipline"')
+    const bare = renderWorkshopPage(toolView({ name: 'wrench' }), 'http://localhost:8080')
+    expect(bare).toContain('skills: 0')
+    expect(bare).toContain('no rehearsed skills at birth')
+    expect(bare).toContain('id="notify-btn"')
+    expect(bare).toContain('Notification.requestPermission')
+    expect(bare).toContain('new Notification(baseTitle')
   })
 
   it('opens the workshop directly on the requested tab', () => {

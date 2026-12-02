@@ -8,6 +8,8 @@
  * @module @artifork/experimental-factory-projects/projects
  */
 
+import { readdir } from 'node:fs/promises'
+import { join } from 'node:path'
 import { peekRelay, readSpawnRecord } from '@artifork/experimental-factory'
 import { scanApps, type AppStatus, type PublishRecord, type SkippedApp } from '@artifork/experimental-factory-catalog'
 
@@ -35,6 +37,8 @@ export interface ToolView {
   readonly pendingInbox?: number
   /** Pending clone-to-mother relay replies, when any wait. */
   readonly pendingOutbox?: number
+  /** The clone's birth skills, read from its own `.agents/skills` directory, when any exist. */
+  readonly skills?: readonly string[]
 }
 
 /** One project (one factory): the tools created inside it, sorted by name. */
@@ -57,6 +61,17 @@ export interface ProjectsViewModel {
 
 /** A ToolView under construction. */
 type MutableTool = { -readonly [K in keyof ToolView]: ToolView[K] }
+
+/** Read the clone's birth skill names from its own `.agents/skills` directory; undefined when none exist. */
+export async function readCloneSkills(appPath: string): Promise<readonly string[] | undefined> {
+  const dirents = await readdir(join(appPath, '.agents', 'skills'), { withFileTypes: true }).catch((error: unknown): undefined => {
+    if ((error as NodeJS.ErrnoException).code === 'ENOENT') return undefined
+    throw error
+  })
+  if (dirents === undefined) return undefined
+  const skills = dirents.filter(dirent => dirent.isDirectory() && !dirent.name.startsWith('.')).map(dirent => dirent.name).sort((a, b) => a.localeCompare(b))
+  return skills.length === 0 ? undefined : skills
+}
 
 /** Derive the renderable projects view: one scan plus each tool's spawn record. */
 export async function projectsView(appsDir: string, origin?: string, signal?: AbortSignal): Promise<ProjectsViewModel> {
@@ -81,6 +96,8 @@ export async function projectsView(appsDir: string, origin?: string, signal?: Ab
     const relay = await peekRelay(entry.appPath, signal)
     if (relay.inbox.length > 0) tool.pendingInbox = relay.inbox.length
     if (relay.outbox.length > 0) tool.pendingOutbox = relay.outbox.length
+    const skills = await readCloneSkills(entry.appPath)
+    if (skills !== undefined) tool.skills = [...skills]
     const members = groups.get(project)
     if (members === undefined) groups.set(project, [tool])
     else members.push(tool)
