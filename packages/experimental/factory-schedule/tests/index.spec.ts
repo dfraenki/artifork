@@ -78,11 +78,15 @@ describe('resolveConfig', () => {
       repositoryPath: process.cwd(),
       appsDir: join(process.cwd(), 'apps'),
       intervalMinutes: 0,
+      triggers: false,
+      triggersDir: join(process.cwd(), '.factory', 'triggers'),
     })
-    expect(plugin.resolveConfig({ repositoryPath: '/srv/factory', appsDir: 'tools', intervalMinutes: 30 })).toEqual({
+    expect(plugin.resolveConfig({ repositoryPath: '/srv/factory', appsDir: 'tools', intervalMinutes: 30, triggers: true })).toEqual({
       repositoryPath: '/srv/factory',
       appsDir: '/srv/factory/tools',
       intervalMinutes: 30,
+      triggers: true,
+      triggersDir: '/srv/factory/.factory/triggers',
     })
   })
 
@@ -101,6 +105,7 @@ describe('apply', () => {
     expect(sections.length).toBe(1)
     expect(sections[0]?.name).toBe('factory:schedule')
     expect(sections[0]?.text).toContain('scheduled mutation tick')
+    expect(sections[0]?.text).toContain('event-trigger tick')
     dispose()
   })
 
@@ -116,6 +121,26 @@ describe('apply', () => {
       expect(drained.length).toBe(1)
     }, { timeout: 5_000 })
     expect(drained[0]?.text).toContain('SCHEDULED MUTATION TICK for ticked')
+    dispose()
+    const afterDispose = await drainMotherMessages(app)
+    expect(afterDispose).toEqual([])
+  })
+
+  it('wakes one named tool through the real relay when triggers are on', async () => {
+    const root = join(workspace, 'triggering-root')
+    await mkdir(join(root, 'apps'), { recursive: true })
+    const app = await appFixture(root, 'apps/awakened')
+    const { ctx } = fakeContext(root)
+    const dispose = plugin.apply(ctx, { repositoryPath: root, triggers: true })
+    await new Promise(resolve => setTimeout(resolve, 150))
+    await writeFile(join(root, '.factory', 'triggers', 'awakened.trigger'), 'CI went red on main')
+    let drained: Awaited<ReturnType<typeof drainMotherMessages>> = []
+    await vi.waitFor(async () => {
+      drained = await drainMotherMessages(app)
+      expect(drained.length).toBe(1)
+    }, { timeout: 5_000 })
+    expect(drained[0]?.text).toContain('EVENT TRIGGER TICK for awakened')
+    expect(drained[0]?.text).toContain('Trigger reason: CI went red on main')
     dispose()
     const afterDispose = await drainMotherMessages(app)
     expect(afterDispose).toEqual([])
