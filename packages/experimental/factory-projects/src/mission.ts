@@ -11,6 +11,7 @@ import { dirname, join } from 'node:path'
 import {
   GOAL_FILE_NAME,
   LOOP_STATE_NAME,
+  MUTATION_HOME_NAME,
   PAUSE_FLAG_NAME,
   loadLoopState,
   parseGoal,
@@ -43,6 +44,45 @@ export interface MissionCommit {
   readonly at: string
 }
 
+/** The clone's spending contract, derived from its BUDGET file and loop state. */
+export interface BudgetModel {
+  /** Attempt ceiling from the budget, when the birth set one. */
+  readonly maxAttempts?: number
+  /** Wall-time ceiling in minutes from the budget, when the birth set one. */
+  readonly maxMinutes?: number
+  /** Attempts already spent on the current milestone. */
+  readonly attempts: number
+  /** Whole minutes since the clone's birth commit. */
+  readonly minutes: number
+  /** Whether any ceiling is already reached. */
+  readonly exceeded: boolean
+}
+
+/** The clone's BUDGET file, read from its home; malformed files are no budget. */
+export function buildBudgetState(raw: string | null, attempts: number, birthAt: string | undefined, now: Date): BudgetModel | undefined {
+  if (raw === null) return undefined
+  let parsed: { maxAttempts?: unknown; maxMinutes?: unknown }
+  try {
+    parsed = JSON.parse(raw) as { maxAttempts?: unknown; maxMinutes?: unknown }
+  } catch {
+    return undefined
+  }
+  const limit = (value: unknown): number | undefined =>
+    typeof value === 'number' && Number.isSafeInteger(value) && value > 0 ? value : undefined
+  const maxAttempts = limit(parsed.maxAttempts)
+  const maxMinutes = limit(parsed.maxMinutes)
+  if (maxAttempts === undefined && maxMinutes === undefined) return undefined
+  const birth = birthAt === undefined ? undefined : new Date(birthAt)
+  const minutes = birth === undefined || Number.isNaN(birth.getTime()) ? 0 : Math.max(0, Math.floor((now.getTime() - birth.getTime()) / 60000))
+  return {
+    ...(maxAttempts === undefined ? {} : { maxAttempts }),
+    ...(maxMinutes === undefined ? {} : { maxMinutes }),
+    attempts,
+    minutes,
+    exceeded: (maxAttempts !== undefined && attempts >= maxAttempts) || (maxMinutes !== undefined && minutes >= maxMinutes),
+  }
+}
+
 /** Everything the workshop's mission bar and changes pane need. */
 export interface MissionModel {
   /** Whether the human pause flag is present. */
@@ -61,6 +101,8 @@ export interface MissionModel {
   readonly milestones: readonly MissionMilestone[]
   /** The most recent commits, newest first. */
   readonly commits: readonly MissionCommit[]
+  /** The clone's budget state, when its birth set one. */
+  readonly budget?: BudgetModel
 }
 
 /** Parse one `git log --pretty=format:'%h%x1f%s%x1f%ci'` body; malformed lines are skipped. */
@@ -127,6 +169,12 @@ export async function buildMission(clonePath: string, signal?: AbortSignal): Pro
   }))
   const pause = await readPauseState(clonePath, signal)
   const log = await runGit(clonePath, ['log', '-n', String(COMMITS_MAX), '--pretty=format:%h%x1f%s%x1f%ci'], signal)
+  const commits = parseCommitLog(log)
+  const budgetRaw = await readFile(join(clonePath, MUTATION_HOME_NAME, 'BUDGET.json'), { encoding: 'utf8', signal }).catch((error: unknown) => {
+    if ((error as NodeJS.ErrnoException).code === 'ENOENT') return null
+    throw error
+  })
+  const budget = buildBudgetState(budgetRaw, state.attempts, commits.at(-1)?.at, new Date())
   return {
     paused: pause.paused,
     ...(pause.reason === undefined ? {} : { pauseReason: pause.reason }),
@@ -135,7 +183,8 @@ export async function buildMission(clonePath: string, signal?: AbortSignal): Pro
     attempts: state.attempts,
     lastGreenCommit: state.lastGreenCommit,
     milestones,
-    commits: parseCommitLog(log),
+    commits,
+    ...(budget === undefined ? {} : { budget }),
   }
 }
 

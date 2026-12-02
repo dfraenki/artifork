@@ -11,18 +11,19 @@
  * @module @artifork/experimental-factory-projects/web
  */
 
-import { readFile, readdir, stat } from 'node:fs/promises'
+import { readFile, readdir, stat, writeFile } from 'node:fs/promises'
 import { join, resolve, sep } from 'node:path'
 import type { IncomingMessage } from 'node:http'
 import type { Context } from '@artifork/cordis'
 import type {} from '@artifork/host-webserver'
-import { SPAWN_RECORD_NAME, errorMessage, peekRelay, sendMotherMessage, spawnClone, type SpawnOutcome } from '@artifork/experimental-factory'
+import { REHEARSAL_SKILLS_DIR_NAME, SPAWN_RECORD_NAME, errorMessage, peekRelay, sendMotherMessage, spawnClone } from '@artifork/experimental-factory'
 import { existsSync } from 'node:fs'
 import type { AppStatus, PublishRecord, SkippedApp } from '@artifork/experimental-factory-catalog'
 import { projectsView, previewHref, type ProjectView, type ProjectsViewModel, type ToolView } from './projects.ts'
 import { ensureToolSession, type SessionsController } from './sessions.ts'
 import { buildMission, clearHumanPause, diffSinceGreen, setHumanPause } from './mission.ts'
 import { TOOL_EVENTS_HEADERS, createToolEventStream } from './events.ts'
+import { listSkillProposals, promoteSkillProposal } from './skills.ts'
 
 /** The HTML projects home path. */
 export const PROJECTS_PAGE_PATH = '/factory/projects'
@@ -75,6 +76,12 @@ function renderToolRow(tool: ToolView): string {
   const skills = tool.skills === undefined
     ? ''
     : ` <span class="muted" title="${escapeHtml(tool.skills.join(', '))}">\u{1F9E9} ${String(tool.skills.length)}</span>`
+  const litter = tool.litter === undefined
+    ? ''
+    : ` <span class="muted" title="racing ${String(tool.litter.size)} same-goal siblings">\u{1F3C1} ${String(tool.litter.rank)}/${String(tool.litter.size)}</span>`
+  const proposals = (tool.pendingProposals ?? 0) === 0
+    ? ''
+    : ` <a class="btn badge" href="${WORKSHOP_PREFIX_PATH}${encodeURIComponent(tool.name)}" title="skill proposals waiting to be distilled">\u{1F9EA} ${String(tool.pendingProposals)}</a>`
   const pending = (tool.pendingInbox ?? 0) + (tool.pendingOutbox ?? 0)
   const relayBadge = pending === 0
     ? ''
@@ -85,7 +92,7 @@ function renderToolRow(tool: ToolView): string {
     `${pulse}${statusGlyph(tool.status)} <a href="${WORKSHOP_PREFIX_PATH}${encodeURIComponent(tool.name)}">\u{1F4AC} <strong>${escapeHtml(tool.name)}</strong></a>`,
     ` <a class="btn" href="${WORKSHOP_PREFIX_PATH}${encodeURIComponent(tool.name)}?tab=code" title="browse the clone's files">&lt;/&gt; code</a>`,
     ` <span class="muted">M${tool.milestone}/${tool.milestonesTotal} \u00b7 green at ${escapeHtml(tool.lastGreenCommit.slice(0, 12))}</span>`,
-    `${skills}${publish}${preview}${relayBadge}`,
+    `${litter}${skills}${publish}${preview}${proposals}${relayBadge}`,
     '</li>',
   ].join('')
 }
@@ -181,6 +188,9 @@ export const BIRTH_FORM_HTML = [
   '<label>Tool name <input name="name" required pattern="[A-Za-z0-9._-]+"></label>',
   '<label>Project <input name="project" pattern="[A-Za-z0-9._-]+" placeholder="defaults to the tool\'s own project"></label>',
   '<label>Mutation goal (Markdown, milestones + acceptance criteria) <textarea name="goal" id="goal-input" rows="8" required></textarea></label>',
+  '<label>Litter: how many siblings race this same goal (optional, 1-5) <input name="litter" type="number" min="1" max="5" placeholder="1"></label>',
+  '<label>Budget: max attempts per milestone (optional) <input name="max-attempts" type="number" min="1" placeholder="unbounded"></label>',
+  '<label>Budget: max minutes from birth (optional) <input name="max-minutes" type="number" min="1" placeholder="unbounded"></label>',
   '<div id="templates" class="templates"></div>',
   '<div id="goal-stats" class="muted" aria-live="polite"></div>',
   '<div id="birth-error" class="birth-error" hidden></div>',
@@ -256,8 +266,10 @@ export function renderProjectsPage(view: ProjectsViewModel): string {
     '  const publish = tool.publish === undefined ? "" : \' <span class="muted">\' + esc(tool.publish.decision) + " (" + esc(tool.publish.target) + ")</span>";',
     '  const preview = tool.previewHref === undefined ? "" : " <a class=\\"btn\\" href=\\"" + esc(tool.previewHref) + "\\" target=\\"_blank\\" rel=\\"noopener\\">\\u{1F310} preview</a>";',
     '  const badge = pending === 0 ? "" : " <a class=\\"btn badge\\" href=\\"" + href + "\\" title=\\"pending relay messages\\">\\u2709 " + pending + "</a>";',
+    '  const litter = tool.litter === undefined ? "" : " <span class=\\"muted\\" title=\\"racing " + tool.litter.size + " same-goal siblings\\">\\u{1F3C1} " + tool.litter.rank + "/" + tool.litter.size + "</span>";',
+    '  const proposals = (tool.pendingProposals ?? 0) === 0 ? "" : " <a class=\\"btn badge\\" href=\\"" + href + "\\" title=\\"skill proposals waiting to be distilled\\">\\u{1F9EA} " + tool.pendingProposals + "</a>";',
     '  const skills = tool.skills === undefined ? "" : " <span class=\\"muted\\" title=\\"" + esc(tool.skills.join(", ")) + "\\">\\u{1F9E9} " + tool.skills.length + "</span>";',
-    '  return "<li class=\\"tool\\">" + pulse + glyph + " <a href=\\"" + href + "\\">\\u{1F4AC} <strong>" + esc(tool.name) + "</strong></a> <span class=\\"muted\\">M" + tool.milestone + "/" + tool.milestonesTotal + " \\u00b7 green at " + esc(tool.lastGreenCommit.slice(0, 12)) + "</span>" + skills + publish + preview + badge + "</li>";',
+    '  return "<li class=\\"tool\\">" + pulse + glyph + " <a href=\\"" + href + "\\">\\u{1F4AC} <strong>" + esc(tool.name) + "</strong></a> <span class=\\"muted\\">M" + tool.milestone + "/" + tool.milestonesTotal + " \\u00b7 green at " + esc(tool.lastGreenCommit.slice(0, 12)) + "</span>" + litter + skills + publish + preview + proposals + badge + "</li>";',
     '}',
     'const facts = view => JSON.stringify(view.projects.flatMap(project => project.tools.map(tool => [tool.name, tool.status, tool.milestone, tool.milestonesTotal, tool.lastGreenCommit, tool.pendingInbox ?? 0, tool.pendingOutbox ?? 0])));',
     'let seen = facts(window.__ARTIFORK_VIEW__);',
@@ -396,12 +408,25 @@ export async function readToolFile(clonePath: string, relativePath: string, sign
   return { path: relativePath, content }
 }
 
-/** Validate the birth form: a safe tool name, optional safe project, and a non-empty goal. */
+/** Parse one optional positive-integer form field; empty means unset. */
+function parseOptionalInt(raw: FormDataEntryValue | null | undefined, label: string, max: number | undefined): number | undefined {
+  if (typeof raw !== 'string' || raw.trim().length === 0) return undefined
+  const value = Number(raw)
+  if (!Number.isSafeInteger(value) || value < 1 || (max !== undefined && value > max)) {
+    throw new Error(max === undefined ? `${label} must be a positive integer` : `${label} must be a positive integer up to ${String(max)}`)
+  }
+  return value
+}
+
+/** Validate the birth form: a safe tool name, optional safe project and litter size, and a non-empty goal. */
 export function validateSpawnForm(form: {
   readonly name: FormDataEntryValue | null
   readonly project: FormDataEntryValue | null
   readonly goal: FormDataEntryValue | null
-}): { name: string; project?: string; goal: string } {
+  readonly litter?: FormDataEntryValue | null
+  readonly maxAttempts?: FormDataEntryValue | null
+  readonly maxMinutes?: FormDataEntryValue | null
+}): { name: string; project?: string; goal: string; litter?: number; maxAttempts?: number; maxMinutes?: number } {
   const name = form.name
   if (typeof name !== 'string' || !SAFE_NAME_PATTERN.test(name) || name === '.' || name === '..') {
     throw new Error('tool name must match [A-Za-z0-9._-] and must not be "." or ".."')
@@ -410,14 +435,36 @@ export function validateSpawnForm(form: {
   if (typeof goal !== 'string' || goal.trim().length === 0) {
     throw new Error('the mutation goal must be a non-empty Markdown document')
   }
+  const litter = parseOptionalInt(form.litter, 'litter', 5)
+  const maxAttempts = parseOptionalInt(form.maxAttempts, 'max attempts', undefined)
+  const maxMinutes = parseOptionalInt(form.maxMinutes, 'max minutes', undefined)
+  const options = {
+    ...(litter === undefined ? {} : { litter }),
+    ...(maxAttempts === undefined ? {} : { maxAttempts }),
+    ...(maxMinutes === undefined ? {} : { maxMinutes }),
+  }
   const project = form.project
   if (typeof project === 'string' && project.trim().length > 0) {
     if (!SAFE_NAME_PATTERN.test(project) || project === '.' || project === '..') {
       throw new Error('project must match [A-Za-z0-9._-] and must not be "." or ".."')
     }
-    return { name, project, goal }
+    return { name, project, goal, ...options }
   }
-  return { name, goal }
+  return { name, goal, ...options }
+}
+
+/** Persist the birth form's budget limits into the clone's mutation home; no file when unbounded. */
+export async function writeBudgetLimits(
+  clonePath: string,
+  homePath: string,
+  limits: { readonly maxAttempts?: number; readonly maxMinutes?: number },
+): Promise<void> {
+  if (limits.maxAttempts === undefined && limits.maxMinutes === undefined) return
+  const budget = {
+    ...(limits.maxAttempts === undefined ? {} : { maxAttempts: limits.maxAttempts }),
+    ...(limits.maxMinutes === undefined ? {} : { maxMinutes: limits.maxMinutes }),
+  }
+  await writeFile(join(clonePath, homePath, 'BUDGET.json'), `${JSON.stringify(budget)}\n`)
 }
 
 /** What a successful birth produced, for the result page. */
@@ -496,6 +543,32 @@ export function renderSpawnResultPage(result: SpawnResultView): string {
     `<p>Project <strong>${escapeHtml(result.project)}</strong> \u00b7 clone at <code>${escapeHtml(result.clonePath)}</code> \u00b7 reserved preview port ${String(result.port)}.</p>`,
     `<p>The clone's mutation loop starts when a session drives it (<code>mutation_run</code> in the clone, or the mother through the tool's chat). Open the workshop:</p>`,
     `<p><a href="${WORKSHOP_PREFIX_PATH}${encodeURIComponent(result.name)}">\u{1F4AC} Open ${escapeHtml(result.name)}'s workshop</a></p>`,
+    '</body>',
+    '</html>',
+    '',
+  ].join('\n')
+}
+
+/** Render the birth-result page when a litter of same-goal siblings was forged. */
+export function renderLitterResultPage(results: readonly SpawnResultView[]): string {
+  return [
+    '<!doctype html>',
+    '<html lang="en">',
+    '<head>',
+    '<meta charset="utf-8">',
+    '<title>Litter born</title>',
+    '<style>',
+    ...SURFACE_CSS,
+    'body { margin: 3rem 1rem 3rem 2.6rem; max-width: 40rem; padding: 0 1rem; }',
+    '</style>',
+    '</head>',
+    '<body>',
+    `<h1>\u{1F476} A litter of ${String(results.length)} tools is born</h1>`,
+    '<p>The siblings share one goal and now race each other; the projects page shows their standings.</p>',
+    '<ul>',
+    ...results.map(result => `<li><a href="${WORKSHOP_PREFIX_PATH}${encodeURIComponent(result.name)}">\u{1F4AC} ${escapeHtml(result.name)}</a> \u00b7 port ${String(result.port)}</li>`),
+    '</ul>',
+    `<p><a href="${PROJECTS_PAGE_PATH}">\u{1F4C1} Back to projects</a></p>`,
     '</body>',
     '</html>',
     '',
@@ -606,6 +679,7 @@ export function renderWorkshopPage(tool: ToolView, origin: string | undefined, s
     siblings?.next === undefined ? '' : `<a class="btn" href="${WORKSHOP_PREFIX_PATH}${encodeURIComponent(siblings.next)}" title="next clone in this project">${escapeHtml(siblings.next)} \u203a</a>`,
     `<span class="chip" title="external agents reach this clone through the factory MCP">mcp: clone_${escapeHtml(mcpToolName(tool.name))}</span>`,
     `<span class="chip" title="${escapeHtml(tool.skills === undefined ? 'no rehearsed skills at birth' : tool.skills.join(', '))}">\u{1F9E9} skills: ${String(tool.skills?.length ?? 0)}</span>`,
+    tool.litter === undefined ? '' : `<span class="chip" title="racing ${String(tool.litter.size)} same-goal siblings">\u{1F3C1} ${String(tool.litter.rank)}/${String(tool.litter.size)}</span>`,
     previewHrefValue === undefined ? '' : `<a class="btn" href="${escapeHtml(previewHrefValue)}" target="_blank" rel="noopener">\u{1F310} open preview</a>`,
     '</header>',
     '<div id="mission-bar">',
@@ -614,6 +688,7 @@ export function renderWorkshopPage(tool: ToolView, origin: string | undefined, s
     '<span id="pause-reason" class="muted"></span>',
     '<button id="pause-btn" type="button"></button>',
     '<button id="notify-btn" type="button" hidden title="desktop alerts when unread relay traffic lands while this tab is hidden">\u{1F514} notify</button>',
+    '<button id="promote-btn" type="button" hidden title="distill the clone\'s skill proposals into the mother\'s rehearsal skills, so future spawns are born with them">\u{1F9EA} distill</button>',
     '</div>',
     '<main>',
     `<iframe id="chat" src="${escapeHtml(chatSrc)}" title="Mother chat"></iframe>`,
@@ -757,7 +832,15 @@ export function renderWorkshopPage(tool: ToolView, origin: string | undefined, s
     '    new Notification(baseTitle, { body: unread + " unread relay messages in " + window.__ARTIFORK_TOOL__ });',
     '  }',
     '  lastUnread = unread;',
+    '  const proposals = model.proposals ?? [];',
+    '  const promoteBtn = $("promote-btn");',
+    '  promoteBtn.hidden = proposals.length === 0;',
+    '  promoteBtn.textContent = "\\u{1F9EA} distill " + proposals.length + (proposals.length === 1 ? " skill" : " skills");',
     '}',
+    '$("promote-btn").onclick = async () => {',
+    '  const res = await fetch(window.__ARTIFORK_RELAY_URL__.replace(/\\/relay$/, "/skills"), { method: "POST" });',
+    '  if (res.ok) applyRelay(await res.json());',
+    '};',
     'async function loadRelay() {',
     '  const res = await fetch(window.__ARTIFORK_RELAY_URL__);',
     '  if (!res.ok) return;',
@@ -895,28 +978,45 @@ export async function handleSpawnPost(deps: RouteDeps, request: Request): Promis
   const form = await request.formData()
   let parsed: ReturnType<typeof validateSpawnForm>
   try {
-    parsed = validateSpawnForm({ name: form.get('name'), project: form.get('project'), goal: form.get('goal') })
+    parsed = validateSpawnForm({
+      name: form.get('name'),
+      project: form.get('project'),
+      goal: form.get('goal'),
+      litter: form.get('litter'),
+      maxAttempts: form.get('max-attempts'),
+      maxMinutes: form.get('max-minutes'),
+    })
   } catch (error) {
     return htmlResponse(`<!doctype html><html lang="en"><body><h1>400</h1><p>${escapeHtml(errorMessage(error))}</p><p><a href="${PROJECTS_PAGE_PATH}">back to projects</a></p></body></html>`, 400)
   }
-  let outcome: SpawnOutcome
-  try {
-    outcome = await deps.spawn({
+  const spawnOne = async (toolName: string): Promise<SpawnResultView> => {
+    const outcome = await deps.spawn({
       repositoryPath: deps.repositoryPath,
-      targetPath: join(deps.appsDir, parsed.name),
+      targetPath: join(deps.appsDir, toolName),
       goalMarkdown: parsed.goal,
       ...(parsed.project === undefined ? {} : { project: parsed.project }),
       signal: request.signal,
     })
+    await writeBudgetLimits(join(deps.appsDir, toolName), outcome.record.homePath, parsed)
+    return {
+      name: toolName,
+      project: parsed.project ?? parsed.name,
+      clonePath: join(deps.appsDir, toolName),
+      port: outcome.record.port,
+    }
+  }
+  try {
+    if (parsed.litter === undefined) {
+      return htmlResponse(renderSpawnResultPage(await spawnOne(parsed.name)))
+    }
+    const results: SpawnResultView[] = []
+    for (let index = 1; index <= parsed.litter; index += 1) {
+      results.push(await spawnOne(`${parsed.name}-${String(index)}`))
+    }
+    return htmlResponse(renderLitterResultPage(results))
   } catch (error) {
     return htmlResponse(`<!doctype html><html lang="en"><body><h1>500</h1><p>${escapeHtml(errorMessage(error))}</p><p><a href="${PROJECTS_PAGE_PATH}">back to projects</a></p></body></html>`, 500)
   }
-  return htmlResponse(renderSpawnResultPage({
-    name: parsed.name,
-    project: parsed.project ?? parsed.name,
-    clonePath: join(deps.appsDir, parsed.name),
-    port: outcome.record.port,
-  }))
 }
 
 /** Serve the workshop page for one spawned tool, on its dedicated mother session. */
@@ -948,8 +1048,22 @@ async function serveTree(deps: RouteDeps, name: string, request: Request): Promi
 async function serveRelay(deps: RouteDeps, name: string, request: Request): Promise<Response> {
   const clonePath = resolveToolClone(deps.appsDir, name)
   if (clonePath === undefined) return jsonResponse({ error: 'no spawned tool with that name' }, 404)
-  const peek = await peekRelay(clonePath, request.signal)
-  return jsonResponse({ tool: name, inbox: peek.inbox, outbox: peek.outbox })
+  const [peek, proposals] = await Promise.all([peekRelay(clonePath, request.signal), listSkillProposals(clonePath, request.signal)])
+  return jsonResponse({ tool: name, inbox: peek.inbox, outbox: peek.outbox, proposals })
+}
+
+/** Distill every pending skill proposal into the mother's rehearsal skills, then answer the fresh peek. */
+async function serveSkillsPromote(deps: RouteDeps, name: string, request: Request): Promise<Response> {
+  const clonePath = resolveToolClone(deps.appsDir, name)
+  if (clonePath === undefined) return jsonResponse({ error: 'no spawned tool with that name' }, 404)
+  const proposals = await listSkillProposals(clonePath, request.signal)
+  const results: Array<{ topic: string; result: string }> = []
+  for (const proposal of proposals) {
+    const result = await promoteSkillProposal(clonePath, join(deps.repositoryPath, REHEARSAL_SKILLS_DIR_NAME), proposal.topic, request.signal)
+    results.push({ topic: proposal.topic, result })
+  }
+  const [peek, fresh] = await Promise.all([peekRelay(clonePath, request.signal), listSkillProposals(clonePath, request.signal)])
+  return jsonResponse({ tool: name, inbox: peek.inbox, outbox: peek.outbox, proposals: fresh, results })
 }
 
 /** Send one mother message into the tool's inbox (the relay POST). */
@@ -1050,6 +1164,11 @@ async function serveWorkshopPrefix(deps: RouteDeps, origin: string | undefined, 
     if (request.method === 'POST') return serveRelaySend(deps, name, request)
     if (request.method === 'GET') return serveRelay(deps, name, request)
     return jsonResponse({ error: 'GET peeks the relay; POST sends a mother message' }, 405)
+  }
+  if (action === 'skills') {
+    if (request.method === 'POST') return serveSkillsPromote(deps, name, request)
+    if (request.method === 'GET') return serveRelay(deps, name, request)
+    return jsonResponse({ error: 'POST distills the pending skill proposals' }, 405)
   }
   if (action === undefined) return serveWorkshop(deps, name, origin, request)
   return jsonResponse({ error: 'unknown tool action' }, 404)

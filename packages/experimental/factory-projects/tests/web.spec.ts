@@ -1,10 +1,10 @@
 import { execFile } from 'node:child_process'
 import { chmod, mkdir, mkdtemp, readFile, rm, symlink, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
-import { join } from 'node:path'
+import { basename, join } from 'node:path'
 import { promisify } from 'node:util'
 import type { Context } from '@artifork/cordis'
-import { GOAL_FILE_NAME, MUTATION_HOME_NAME, SPAWN_RECORD_NAME, isPaused, parseGoal, sendCloneReply, sendMotherMessage } from '@artifork/experimental-factory'
+import { GOAL_FILE_NAME, MUTATION_HOME_NAME, REHEARSAL_SKILLS_DIR_NAME, SPAWN_RECORD_NAME, isPaused, parseGoal, sendCloneReply, sendMotherMessage } from '@artifork/experimental-factory'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { projectsView, type ProjectsViewModel, type ToolView } from '../src/projects.ts'
 import {
@@ -21,6 +21,7 @@ import {
   htmlResponse,
   jsonResponse,
   readToolFile,
+  renderLitterResultPage,
   renderProjectsPage,
   renderSpawnResultPage,
   renderWorkshopPage,
@@ -29,7 +30,9 @@ import {
   siblingNames,
   statusGlyph,
   validateSpawnForm,
+  writeBudgetLimits,
 } from '../src/web.ts'
+import { SKILL_PROPOSALS_DIR_NAME } from '../src/skills.ts'
 import { registerProjectsWeb } from '../src/web.ts'
 import { TOOL_SESSION_NAME } from '../src/sessions.ts'
 
@@ -223,6 +226,59 @@ describe('validateSpawnForm', () => {
     expect(() => validateSpawnForm({ name: 'widget', project: null, goal: '   ' })).toThrow('goal')
     expect(() => validateSpawnForm({ name: 'widget', project: '../escape', goal: 'x' })).toThrow('project')
     expect(() => validateSpawnForm({ name: 'widget', project: '..', goal: 'x' })).toThrow('project')
+  })
+
+  it('carries the optional litter size and budget limits', () => {
+    expect(validateSpawnForm({ name: 'widget', goal: '# Goal', litter: '3', maxAttempts: '5', maxMinutes: '90' })).toEqual({
+      name: 'widget',
+      goal: '# Goal',
+      litter: 3,
+      maxAttempts: 5,
+      maxMinutes: 90,
+    })
+    expect(validateSpawnForm({ name: 'widget', goal: '# Goal', litter: '  ' })).toEqual({ name: 'widget', goal: '# Goal' })
+    expect(validateSpawnForm({ name: 'widget', goal: '# Goal', maxAttempts: null, maxMinutes: undefined })).toEqual({ name: 'widget', goal: '# Goal' })
+  })
+
+  it('rejects out-of-range litter sizes and non-positive budget limits', () => {
+    expect(() => validateSpawnForm({ name: 'widget', goal: 'x', litter: '6' })).toThrow('litter')
+    expect(() => validateSpawnForm({ name: 'widget', goal: 'x', litter: '0' })).toThrow('litter')
+    expect(() => validateSpawnForm({ name: 'widget', goal: 'x', litter: 'two' })).toThrow('litter')
+    expect(() => validateSpawnForm({ name: 'widget', goal: 'x', maxAttempts: '0' })).toThrow('max attempts')
+    expect(() => validateSpawnForm({ name: 'widget', goal: 'x', maxAttempts: '1.5' })).toThrow('max attempts')
+    expect(() => validateSpawnForm({ name: 'widget', goal: 'x', maxMinutes: '-3' })).toThrow('max minutes')
+  })
+})
+
+describe('writeBudgetLimits', () => {
+  it('writes nothing when the birth set no limits', async () => {
+    const root = join(workspace, 'budget-none')
+    await mkdir(join(root, '.mutation-home'), { recursive: true })
+    await writeBudgetLimits(root, '.mutation-home', {})
+    await expect(readFile(join(root, '.mutation-home', 'BUDGET.json'), 'utf8')).rejects.toMatchObject({ code: 'ENOENT' })
+  })
+
+  it('persists either or both ceilings', async () => {
+    const root = join(workspace, 'budget-some')
+    await mkdir(join(root, '.mutation-home'), { recursive: true })
+    await writeBudgetLimits(root, '.mutation-home', { maxAttempts: 4 })
+    expect(JSON.parse(await readFile(join(root, '.mutation-home', 'BUDGET.json'), 'utf8'))).toEqual({ maxAttempts: 4 })
+    await writeBudgetLimits(root, '.mutation-home', { maxMinutes: 60 })
+    expect(JSON.parse(await readFile(join(root, '.mutation-home', 'BUDGET.json'), 'utf8'))).toEqual({ maxMinutes: 60 })
+    await writeBudgetLimits(root, '.mutation-home', { maxAttempts: 4, maxMinutes: 60 })
+    expect(JSON.parse(await readFile(join(root, '.mutation-home', 'BUDGET.json'), 'utf8'))).toEqual({ maxAttempts: 4, maxMinutes: 60 })
+  })
+})
+
+describe('renderLitterResultPage', () => {
+  it('lists every forged sibling with its workshop link', () => {
+    const page = renderLitterResultPage([
+      { name: 'widget-1', project: 'suite', clonePath: 'apps/widget-1', port: 40001 },
+      { name: 'widget-2', project: 'suite', clonePath: 'apps/widget-2', port: 40002 },
+    ])
+    expect(page).toContain('A litter of 2 tools is born')
+    expect(page).toContain(`href="${WORKSHOP_PREFIX_PATH}widget-1"`)
+    expect(page).toContain('port 40002')
   })
 })
 
@@ -444,6 +500,18 @@ describe('renderProjectsPage badges', () => {
     expect(renderWorkshopPage(toolView({}), 'http://localhost:8080')).toContain('requestedTab')
   })
 
+  it('flags the litter race and pending skill proposals on the row and the workshop', () => {
+    const page = renderProjectsPage(view(toolView({ litter: { base: 'widget', rank: 1, size: 3 }, pendingProposals: 2 })))
+    expect(page).toContain('racing 3 same-goal siblings')
+    expect(page).toContain('\u{1F3C1} 1/3')
+    expect(page).toContain('\u{1F9EA} 2')
+    expect(page).toContain('skill proposals waiting to be distilled')
+    const shop = renderWorkshopPage(toolView({ litter: { base: 'widget', rank: 2, size: 3 }, pendingProposals: 1 }), 'http://localhost:8080')
+    expect(shop).toContain('racing 3 same-goal siblings')
+    expect(shop).toContain('id="promote-btn"')
+    expect(shop).toContain('__ARTIFORK_RELAY_URL__.replace')
+  })
+
   it('paints every surface page with the shared dark theme', () => {
     for (const page of [renderProjectsPage(view(toolView({}))), renderWorkshopPage(toolView({ previewPort: 34567 }), 'http://localhost:8080'), renderSpawnResultPage({ name: 'wrench', project: 'main', clonePath: 'apps/wrench', port: 1 })]) {
       expect(page).toContain('repeating-conic-gradient')
@@ -525,6 +593,31 @@ describe('handleSpawnPost', () => {
     expect(second.status).toBe(200)
     expect(seen[0]).toEqual({ project: 'suite', target: join(apps, 'widget') })
     expect(seen[1]).toEqual({ target: join(apps, 'lone') })
+  })
+
+  it('forges a litter of same-goal siblings and writes the budget file', async () => {
+    const apps = join(workspace, 'apps-litter')
+    const seen: string[] = []
+    const deps = {
+      repositoryPath: workspace,
+      appsDir: apps,
+      spawn: async (options: { targetPath: string }) => {
+        seen.push(basename(options.targetPath))
+        await mkdir(join(options.targetPath, '.mutation-home'), { recursive: true })
+        return { record: { version: 1, sourceCommit: 'a'.repeat(40), createdAt: '', goalSha256: 'b'.repeat(64), homePath: '.mutation-home', port: 40000 + seen.length }, rehearsedSkills: [] }
+      },
+    }
+    const form = new FormData()
+    form.set('name', 'widget')
+    form.set('goal', '# Goal')
+    form.set('litter', '2')
+    form.set('max-attempts', '5')
+    const response = await handleSpawnPost(deps, new Request('http://localhost/factory/tools', { method: 'POST', body: form }))
+    expect(response.status).toBe(200)
+    expect(await response.text()).toContain('A litter of 2 tools is born')
+    expect(seen).toEqual(['widget-1', 'widget-2'])
+    expect(JSON.parse(await readFile(join(apps, 'widget-1', '.mutation-home', 'BUDGET.json'), 'utf8'))).toEqual({ maxAttempts: 5 })
+    expect(JSON.parse(await readFile(join(apps, 'widget-2', '.mutation-home', 'BUDGET.json'), 'utf8'))).toEqual({ maxAttempts: 5 })
   })
 })
 
@@ -666,6 +759,32 @@ describe('registerProjectsWeb', () => {
     const ghost = await route.resource(new Request(`http://localhost${WORKSHOP_PREFIX_PATH}ghost/relay`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text: 'x' }) }))
     expect(ghost.status).toBe(404)
     await rm(join(toolPath, MUTATION_HOME_NAME, 'relay'), { recursive: true, force: true })
+  })
+
+  it('peeks pending skill proposals on the relay GET and distills them on POST', async () => {
+    const apps = join(workspace, 'served-apps')
+    const toolPath = join(apps, 'served-tool')
+    await mkdir(join(toolPath, SKILL_PROPOSALS_DIR_NAME), { recursive: true })
+    await writeFile(join(toolPath, SKILL_PROPOSALS_DIR_NAME, 'port-picking.md'), 'name: port-picking\n')
+    const { web, service } = fakeWebServer()
+    registerProjectsWeb(fakeCtx(service), { repositoryPath: workspace, appsDir: apps })
+    const route = web.routes.get(WORKSHOP_PREFIX_PATH)!
+    const peek = await route.resource(new Request(`http://localhost${WORKSHOP_PREFIX_PATH}served-tool/relay`))
+    expect((await peek.json() as { proposals: { topic: string; name: string }[] }).proposals).toEqual([{ topic: 'port-picking', name: 'port-picking' }])
+    const distill = await route.resource(new Request(`http://localhost${WORKSHOP_PREFIX_PATH}served-tool/skills`, { method: 'POST' }))
+    expect(distill.status).toBe(200)
+    const body = await distill.json() as { tool: string; results: { topic: string; result: string }[] }
+    expect(body.tool).toBe('served-tool')
+    expect(body.results).toEqual([{ topic: 'port-picking', result: 'promoted' }])
+    expect(await readFile(join(workspace, REHEARSAL_SKILLS_DIR_NAME, 'port-picking.md'), 'utf8')).toContain('name: port-picking')
+    const skillsPeek = await route.resource(new Request(`http://localhost${WORKSHOP_PREFIX_PATH}served-tool/skills`))
+    expect((await skillsPeek.json() as { proposals: unknown[] }).proposals).toEqual([])
+    const ghost = await route.resource(new Request(`http://localhost${WORKSHOP_PREFIX_PATH}ghost/skills`, { method: 'POST' }))
+    expect(ghost.status).toBe(404)
+    const method = await route.resource(new Request(`http://localhost${WORKSHOP_PREFIX_PATH}served-tool/skills`, { method: 'PUT' }))
+    expect(method.status).toBe(405)
+    await rm(join(workspace, REHEARSAL_SKILLS_DIR_NAME), { recursive: true, force: true })
+    await rm(join(toolPath, SKILL_PROPOSALS_DIR_NAME), { recursive: true, force: true })
   })
 
   it('serves the mission panel data for a spawned tool', async () => {

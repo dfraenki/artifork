@@ -12,6 +12,7 @@ import { readdir } from 'node:fs/promises'
 import { join } from 'node:path'
 import { peekRelay, readSpawnRecord } from '@artifork/experimental-factory'
 import { scanApps, type AppStatus, type PublishRecord, type SkippedApp } from '@artifork/experimental-factory-catalog'
+import { listSkillProposals } from './skills.ts'
 
 /** One spawned tool (a clone) as a project page renders it. */
 export interface ToolView {
@@ -39,6 +40,10 @@ export interface ToolView {
   readonly pendingOutbox?: number
   /** The clone's birth skills, read from its own `.agents/skills` directory, when any exist. */
   readonly skills?: readonly string[]
+  /** Skill proposals waiting in the clone's backflow channel, when any exist. */
+  readonly pendingProposals?: number
+  /** The tool's standing inside a same-goal litter, when it races siblings. */
+  readonly litter?: LitterStanding
 }
 
 /** One project (one factory): the tools created inside it, sorted by name. */
@@ -73,10 +78,44 @@ export async function readCloneSkills(appPath: string): Promise<readonly string[
   return skills.length === 0 ? undefined : skills
 }
 
+/** One tool's standing inside a same-goal litter. */
+export interface LitterStanding {
+  /** The base name every litter sibling shares (`base-1`, `base-2`, ...). */
+  readonly base: string
+  /** 1-based position in the race: furthest milestone first, then name. */
+  readonly rank: number
+  /** How many siblings race in the litter. */
+  readonly size: number
+}
+
+const LITTER_NAME_PATTERN = /^(.+)-([1-9]\d*)$/
+
+/**
+ * Detect same-goal litters inside one project: sibling names sharing a
+ * `base-N` pattern with at least two members. The map keys are tool names.
+ */
+export function litterStandings(tools: readonly ToolView[]): ReadonlyMap<string, LitterStanding> {
+  const groups = new Map<string, ToolView[]>()
+  for (const tool of tools) {
+    const match = LITTER_NAME_PATTERN.exec(tool.name)
+    if (match === null) continue
+    const members = groups.get(match[1] as string)
+    if (members === undefined) groups.set(match[1] as string, [tool])
+    else members.push(tool)
+  }
+  const standings = new Map<string, LitterStanding>()
+  for (const [base, members] of groups) {
+    if (members.length < 2) continue
+    const ordered = [...members].sort((a, b) => b.milestone - a.milestone || a.name.localeCompare(b.name))
+    ordered.forEach((tool, index) => standings.set(tool.name, { base, rank: index + 1, size: ordered.length }))
+  }
+  return standings
+}
+
 /** Derive the renderable projects view: one scan plus each tool's spawn record. */
 export async function projectsView(appsDir: string, origin?: string, signal?: AbortSignal): Promise<ProjectsViewModel> {
   const report = await scanApps(appsDir, signal)
-  const groups = new Map<string, ToolView[]>()
+  const groups = new Map<string, MutableTool[]>()
   for (const entry of report.entries) {
     const record = await readSpawnRecord(entry.appPath, signal)
     const project = record?.project ?? entry.name
@@ -98,9 +137,21 @@ export async function projectsView(appsDir: string, origin?: string, signal?: Ab
     if (relay.outbox.length > 0) tool.pendingOutbox = relay.outbox.length
     const skills = await readCloneSkills(entry.appPath)
     if (skills !== undefined) tool.skills = [...skills]
+    const proposals = await listSkillProposals(entry.appPath, signal)
+    if (proposals.length > 0) tool.pendingProposals = proposals.length
     const members = groups.get(project)
     if (members === undefined) groups.set(project, [tool])
     else members.push(tool)
+  }
+  const standings = new Map<string, LitterStanding>()
+  for (const tools of groups.values()) {
+    for (const [name, standing] of litterStandings(tools)) standings.set(name, standing)
+  }
+  for (const tools of groups.values()) {
+    for (const tool of tools) {
+      const standing = standings.get(tool.name)
+      if (standing !== undefined) tool.litter = standing
+    }
   }
   const projects = [...groups.entries()]
     .map(([name, tools]) => ({ name, tools: [...tools].sort((a, b) => a.name.localeCompare(b.name)) }))

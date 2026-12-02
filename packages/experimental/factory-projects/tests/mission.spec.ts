@@ -8,6 +8,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import {
   COMMITS_MAX,
   DIFF_MAX_LINES,
+  buildBudgetState,
   buildMission,
   capDiff,
   clearHumanPause,
@@ -159,6 +160,78 @@ describe('buildMission', () => {
     const resumed = await buildMission(tool)
     expect(resumed.paused).toBe(false)
     expect(resumed.pauseReason).toBeUndefined()
+  })
+
+  it('carries the birth budget from the clone\'s BUDGET file', async () => {
+    await writeFile(join(tool, MUTATION_HOME_NAME, 'BUDGET.json'), `${JSON.stringify({ maxAttempts: 7 })}\n`)
+    const mission = await buildMission(tool)
+    expect(mission.budget).toMatchObject({ maxAttempts: 7 })
+    await rm(join(tool, MUTATION_HOME_NAME, 'BUDGET.json'), { force: true })
+    expect((await buildMission(tool)).budget).toBeUndefined()
+  })
+
+  it('rethrows unexpected BUDGET read failures', async () => {
+    await mkdir(join(tool, MUTATION_HOME_NAME, 'BUDGET.json'))
+    await expect(buildMission(tool)).rejects.toMatchObject({ code: 'EISDIR' })
+    await rm(join(tool, MUTATION_HOME_NAME, 'BUDGET.json'), { recursive: true, force: true })
+  })
+})
+
+describe('buildBudgetState', () => {
+  const now = new Date('2026-01-01T02:00:00.000Z')
+
+  it('answers no budget when the file is absent or malformed', () => {
+    expect(buildBudgetState(null, 3, undefined, now)).toBeUndefined()
+    expect(buildBudgetState('not json', 3, undefined, now)).toBeUndefined()
+  })
+
+  it('answers no budget when neither limit is a positive integer', () => {
+    expect(buildBudgetState('{}', 3, undefined, now)).toBeUndefined()
+    expect(buildBudgetState('{"maxAttempts": 0}', 3, undefined, now)).toBeUndefined()
+    expect(buildBudgetState('{"maxMinutes": 1.5}', 3, undefined, now)).toBeUndefined()
+  })
+
+  it('derives minutes from the birth commit and flags exceeded attempts', () => {
+    expect(buildBudgetState('{"maxAttempts": 3}', 3, '2026-01-01T01:30:00.000Z', now)).toEqual({
+      maxAttempts: 3,
+      attempts: 3,
+      minutes: 30,
+      exceeded: true,
+    })
+  })
+
+  it('flags exceeded minutes without an attempts ceiling', () => {
+    expect(buildBudgetState('{"maxMinutes": 10}', 1, '2026-01-01T01:00:00.000Z', now)).toEqual({
+      maxMinutes: 10,
+      attempts: 1,
+      minutes: 60,
+      exceeded: true,
+    })
+  })
+
+  it('stays under an unspent budget and tolerates missing or unparseable birth commits', () => {
+    expect(buildBudgetState('{"maxAttempts": 5, "maxMinutes": 90}', 2, 'not-a-date', now)).toEqual({
+      maxAttempts: 5,
+      maxMinutes: 90,
+      attempts: 2,
+      minutes: 0,
+      exceeded: false,
+    })
+    expect(buildBudgetState('{"maxAttempts": 5}', 2, undefined, now)).toEqual({
+      maxAttempts: 5,
+      attempts: 2,
+      minutes: 0,
+      exceeded: false,
+    })
+  })
+
+  it('clamps negative wall time to zero minutes', () => {
+    expect(buildBudgetState('{"maxMinutes": 10}', 1, '2026-01-01T03:00:00.000Z', now)).toEqual({
+      maxMinutes: 10,
+      attempts: 1,
+      minutes: 0,
+      exceeded: false,
+    })
   })
 })
 

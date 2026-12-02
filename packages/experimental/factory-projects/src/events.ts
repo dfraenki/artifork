@@ -12,6 +12,7 @@
 import { watch, type FSWatcher } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { MUTATION_HOME_NAME, PAUSE_FLAG_NAME, peekRelay, type RelayMessage } from '@artifork/experimental-factory'
+import { listSkillProposals, type SkillProposal } from './skills.ts'
 import { buildMission, type MissionModel } from './mission.ts'
 
 /** How often the stream pings (or, degraded, pushes a snapshot) between changes. */
@@ -35,6 +36,8 @@ export interface ToolSnapshot {
   readonly inbox: readonly RelayMessage[]
   /** Pending clone-to-mother replies, oldest first. */
   readonly outbox: readonly RelayMessage[]
+  /** The clone's pending skill proposals, newest content first. */
+  readonly proposals: readonly SkillProposal[]
 }
 
 /** The tunable timings of one events stream, overridable for tests. */
@@ -83,8 +86,8 @@ export function createToolEventStream(clonePath: string, signal: AbortSignal, op
 
   const enqueueSnapshot = (): void => {
     chain = chain.then(async () => {
-      const [peek, mission] = await Promise.all([peekRelay(clonePath), buildMission(clonePath)])
-      push(`event: snapshot\ndata: ${JSON.stringify({ mission, inbox: peek.inbox, outbox: peek.outbox } satisfies ToolSnapshot)}\n\n`)
+      const [peek, mission, proposals] = await Promise.all([peekRelay(clonePath), buildMission(clonePath), listSkillProposals(clonePath)])
+      push(`event: snapshot\ndata: ${JSON.stringify({ mission, inbox: peek.inbox, outbox: peek.outbox, proposals } satisfies ToolSnapshot)}\n\n`)
     }).catch(() => undefined)
   }
 
