@@ -25,6 +25,7 @@ jobs:
         id: preflight
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          POLICY_REPOSITORY: ${{ github.repository }}
         shell: bash
         run: |
           if [ -f .github/issue-management/selective-preflight.json ]; then
@@ -40,13 +41,13 @@ jobs:
           fi
       - name: Create Project read token
         id: app-token
-        if: ${{ steps.preflight.outputs.needs-project == 'true' }}
+        if: ${{ steps.preflight.outputs.needs-project == 'true' && vars.ARTIFORK_ISSUE_APP_CLIENT_ID != '' }}
         uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1
         with:
           client-id: ${{ vars.ARTIFORK_ISSUE_APP_CLIENT_ID }}
           private-key: ${{ secrets.ARTIFORK_ISSUE_APP_PRIVATE_KEY }}
-          owner: artifork-harness
-          repositories: artifork-harness
+          owner: ${{ github.repository_owner }}
+          repositories: ${{ github.event.repository.name }}
           permission-issues: read
           permission-organization-projects: read
       # Re-read current state even after an exempt preflight; never replace a failure with an edit skip.
@@ -55,4 +56,5 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
           PROJECT_TOKEN: ${{ steps.app-token.outputs.token }}
+          POLICY_REPOSITORY: ${{ github.repository }}
         run: node .github/issue-management/policy.mjs pr

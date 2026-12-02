@@ -3,7 +3,7 @@
 import fs from 'node:fs'
 import process from 'node:process'
 
-import config from './config.json' with { type: 'json' }
+import config from './config.mjs'
 import { api, projectContext } from './github.mjs'
 import {
   parseReferences,

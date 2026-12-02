@@ -2,7 +2,7 @@
 
 import process from 'node:process'
 
-import config from './config.json' with { type: 'json' }
+import config from './config.mjs'
 
 const API_VERSION = '2026-03-10'
 

@@ -1,6 +1,6 @@
 /** Pure Issue/PR validation, reference parsing, lifecycle decisions, and Project dates. */
 
-import config from './config.json' with { type: 'json' }
+import config from './config.mjs'
 
 const TYPES = new Set(['Idea', 'Feature', 'Bug', 'Research', 'Task'])
 const PRIORITIES = ['p0', 'p1', 'p2', 'p3']
