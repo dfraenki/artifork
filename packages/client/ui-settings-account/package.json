@@ -65,7 +65,7 @@
     "@artifork/deepseek-account": "workspace:*",
     "@artifork/settings": "workspace:*",
     "@testing-library/react": "^16.3.3",
-    "@types/big.js": "^6.2.2",
+    "@types/big.js": "^7.0.0",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "@artifork/client-ui-settings-models": "workspace:*",
