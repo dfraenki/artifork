@@ -405,6 +405,14 @@ describe('renderProjectsPage badges', () => {
       expect(() => new Function(script![1]!)).not.toThrow()
     }
   })
+
+  it('paints every surface page with the shared dark theme', () => {
+    for (const page of [renderProjectsPage(view(toolView({}))), renderWorkshopPage(toolView({ previewPort: 34567 }), 'http://localhost:8080'), renderSpawnResultPage({ name: 'wrench', project: 'main', clonePath: 'apps/wrench', port: 1 })]) {
+      expect(page).toContain('repeating-conic-gradient')
+      expect(page).toContain('--accent-deep')
+      expect(page).toContain('--bg: #0b0d11')
+    }
+  })
 })
 
 describe('handleSpawnPost', () => {
