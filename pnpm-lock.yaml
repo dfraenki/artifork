@@ -554,8 +554,8 @@ importers:
         version: 0.1.9
     devDependencies:
       '@agentclientprotocol/sdk':
-        specifier: 1.4.0
-        version: 1.4.0(zod@4.4.3)
+        specifier: 2.2.0
+        version: 2.2.0(zod@4.4.3)
       '@artifork/acp':
         specifier: workspace:*
         version: link:../../packages/acp/acp
@@ -1277,8 +1277,8 @@ importers:
   packages/acp/acp:
     dependencies:
       '@agentclientprotocol/sdk':
-        specifier: 1.4.0
-        version: 1.4.0(zod@4.4.3)
+        specifier: 2.2.0
+        version: 2.2.0(zod@4.4.3)
       '@artifork/brand':
         specifier: workspace:*
         version: link:../../util/brand
@@ -11254,8 +11254,8 @@ importers:
   packages/experimental/subagent-oar:
     dependencies:
       '@agentclientprotocol/sdk':
-        specifier: ^1.4.0
-        version: 1.4.0(zod@4.4.3)
+        specifier: ^2.2.0
+        version: 2.2.0(zod@4.4.3)
       '@artifork/brand':
         specifier: workspace:*
         version: link:../../util/brand
@@ -16575,8 +16575,8 @@ importers:
   packages/subagent/subagent-acp:
     dependencies:
       '@agentclientprotocol/sdk':
-        specifier: 1.4.0
-        version: 1.4.0(zod@4.4.3)
+        specifier: 2.2.0
+        version: 2.2.0(zod@4.4.3)
       '@artifork/brand':
         specifier: workspace:*
         version: link:../../util/brand
@@ -17447,8 +17447,8 @@ importers:
   packages/test-support/session-snapshot:
     dependencies:
       '@agentclientprotocol/sdk':
-        specifier: 1.4.0
-        version: 1.4.0(zod@4.4.3)
+        specifier: 2.2.0
+        version: 2.2.0(zod@4.4.3)
       '@artifork/cordis-plugin-include':
         specifier: workspace:~
         version: link:../../../vendor/include
@@ -18864,6 +18864,15 @@ packages:
     resolution: {integrity: sha512-/eufudw+aFY1LKLolT6yFE6UMmYRl7fMJ/DEONSIyR6wI3slHWITBsANRGqXEY8FRzqUxwh7QEaGiZHcJPVThg==}
     peerDependencies:
       zod: ^3.25.0 || ^4.0.0
+
+  '@agentclientprotocol/sdk@2.2.0':
+    resolution: {integrity: sha512-o1+eDQVb05yzPY+5v54awHyONU1oeLsbLVavkwrMQaZDuJDh/38pQiXJS4ix4d6QA3Y4bU0lHFRjwg99KKKSaQ==}
+    peerDependencies:
+      '@modelcontextprotocol/server': ^2.4.0
+      zod: ^3.25.76 || ^4.0.0
+    peerDependenciesMeta:
+      '@modelcontextprotocol/server':
+        optional: true
 
   '@algolia/abtesting@1.21.2':
     resolution: {integrity: sha512-uXj0rgk30EpsKvOpuS+R+1XFDrnm56hED1Lz56e8uBkZdKCxw99LS2U8eXBqAHYU8kpkbsnV1GC8velBG070Hg==}
@@ -26595,6 +26604,10 @@ packages:
 snapshots:
 
   '@agentclientprotocol/sdk@1.4.0(zod@4.4.3)':
+    dependencies:
+      zod: 4.4.3
+
+  '@agentclientprotocol/sdk@2.2.0(zod@4.4.3)':
     dependencies:
       zod: 4.4.3
 

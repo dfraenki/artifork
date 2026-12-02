@@ -27,7 +27,7 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "@agentclientprotocol/sdk": "1.4.0",
+    "@agentclientprotocol/sdk": "2.2.0",
     "@artifork/cordis-plugin-include": "workspace:~",
     "@artifork/llm-replay": "workspace:*",
     "@artifork/loader-smoke": "workspace:*",

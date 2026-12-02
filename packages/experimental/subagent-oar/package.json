@@ -39,7 +39,7 @@
     "@artifork/subprocess": "workspace:*"
   },
   "dependencies": {
-    "@agentclientprotocol/sdk": "^1.4.0",
+    "@agentclientprotocol/sdk": "^2.2.0",
     "@artifork/brand": "workspace:*",
     "@artifork/timeout": "workspace:*",
     "@artifork/util-values": "workspace:*",
