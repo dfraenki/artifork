@@ -57,6 +57,7 @@ import {
   type PreparedJsonlMigration,
 } from './generation.ts'
 
+export { scanLog, SessionLogScanner, type SessionLogScan } from './format.ts'
 export type { JsonlCompression } from './format.ts'
 
 /**

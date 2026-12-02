@@ -323,7 +323,7 @@ export function eventLine(event: SessionEvent): string {
   return JSON.stringify(sessionFormatCatalog.encodeCurrentEvent(event as unknown as SessionFormatEvent))
 }
 
-interface SessionLogScan {
+export interface SessionLogScan {
   meta: SessionHeader
   inheritedEventCount: SessionLogOffsetType
   events: SessionEvent[]

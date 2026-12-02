@@ -1,0 +1,37 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/experimental/memory/README.md
+/:
+  en: c07638ab2d48903f
+  zh: ebefb5796c583eca
+/artifork-memory:
+  en: e15ca90acc286f6b
+  zh: 95368e0c89b43098
+/artifork-memory/summary:
+  en: b6dc106410096c39
+  zh: ed7618003d96a6dc
+/artifork-memory/table-of-contents:
+  en: ca5dc537b0599b2a
+  zh: df73942111f5c5c4
+/artifork-memory/use-this-package:
+  en: b7e6f247b606fa99
+  zh: b9b644362e4fdc57
+/artifork-memory/use-this-package/when-to-choose-it:
+  en: d43cf4d7dbf844bf
+  zh: 48556f46aa37a212
+/artifork-memory/use-this-package/minimal-configuration:
+  en: 53a2d3b0c759ce48
+  zh: 54c850959574392a
+/artifork-memory/understand-the-implementation:
+  en: ee4615a04fa6503d
+  zh: ee2c5fb2204a43cf
+/artifork-memory/understand-the-implementation/design-concept:
+  en: 2b42e17a903f250e
+  zh: ef9d6f901bb7021a
+/artifork-memory/understand-the-implementation/source-map:
+  en: 70f637643f6b758d
+  zh: 04ca0077630504ce
+/artifork-memory/known-limitations-and-deferred-work:
+  en: bc82916197b8d2a5
+  zh: 6d336882cc1a50fa
