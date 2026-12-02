@@ -26,6 +26,7 @@ import {
   renderWorkshopPage,
   resolveToolClone,
   safeToolFilePath,
+  siblingNames,
   statusGlyph,
   validateSpawnForm,
 } from '../src/web.ts'
@@ -386,6 +387,7 @@ describe('renderProjectsPage badges', () => {
     expect(page).toContain('__ARTIFORK_TEMPLATES__')
     expect(page).toContain('__ARTIFORK_VIEW__')
     expect(page).toContain('__ARTIFORK_PROJECTS_JSON__')
+    expect(page).toContain('?tab=code')
     expect(page).toContain('data-tool=')
     expect(page).toContain('id="birth-error"')
   })
@@ -406,12 +408,49 @@ describe('renderProjectsPage badges', () => {
     }
   })
 
+  it('links the sibling clones of one project in the workshop header', () => {
+    const middle = renderWorkshopPage(toolView({ name: 'b', project: 'suite' }), 'http://localhost:8080', undefined, { prev: 'a', next: 'c' })
+    expect(middle).toContain('title="previous clone in this project"')
+    expect(middle).toContain('title="next clone in this project"')
+    expect(middle).toContain('href="/factory/tools/a"')
+    expect(middle).toContain('href="/factory/tools/c"')
+    const only = renderWorkshopPage(toolView({ name: 'solo', project: 'suite' }), 'http://localhost:8080')
+    expect(only).not.toContain('previous clone in this project')
+    expect(only).not.toContain('next clone in this project')
+  })
+
+  it('marks every clone as exposed to external agents through the factory mcp', () => {
+    expect(renderWorkshopPage(toolView({ name: 'wrench' }), 'http://localhost:8080')).toContain('mcp: clone_wrench')
+    expect(renderWorkshopPage(toolView({ name: 'my.tool' }), 'http://localhost:8080')).toContain('mcp: clone_my_tool')
+  })
+
+  it('opens the workshop directly on the requested tab', () => {
+    expect(renderWorkshopPage(toolView({}), 'http://localhost:8080')).toContain('URLSearchParams')
+    expect(renderWorkshopPage(toolView({}), 'http://localhost:8080')).toContain('requestedTab')
+  })
+
   it('paints every surface page with the shared dark theme', () => {
     for (const page of [renderProjectsPage(view(toolView({}))), renderWorkshopPage(toolView({ previewPort: 34567 }), 'http://localhost:8080'), renderSpawnResultPage({ name: 'wrench', project: 'main', clonePath: 'apps/wrench', port: 1 })]) {
       expect(page).toContain('repeating-conic-gradient')
       expect(page).toContain('--accent-deep')
       expect(page).toContain('--bg: #0b0d11')
     }
+  })
+})
+
+describe('siblingNames', () => {
+  const projects = [
+    { name: 'suite', tools: [toolView({ name: 'a', project: 'suite' }), toolView({ name: 'b', project: 'suite' }), toolView({ name: 'c', project: 'suite' })] },
+  ]
+
+  it('reads the name-ordered neighbours inside the tool\'s project', () => {
+    expect(siblingNames(projects, 'a')).toEqual({ prev: undefined, next: 'b' })
+    expect(siblingNames(projects, 'b')).toEqual({ prev: 'a', next: 'c' })
+    expect(siblingNames(projects, 'c')).toEqual({ prev: 'b', next: undefined })
+  })
+
+  it('answers empty for a tool outside every project', () => {
+    expect(siblingNames(projects, 'ghost')).toEqual({ prev: undefined, next: undefined })
   })
 })
 

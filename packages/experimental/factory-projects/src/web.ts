@@ -80,6 +80,7 @@ function renderToolRow(tool: ToolView): string {
   return [
     `<li class="tool" data-tool="${escapeHtml(tool.name)}">`,
     `${pulse}${statusGlyph(tool.status)} <a href="${WORKSHOP_PREFIX_PATH}${encodeURIComponent(tool.name)}">\u{1F4AC} <strong>${escapeHtml(tool.name)}</strong></a>`,
+    ` <a class="btn" href="${WORKSHOP_PREFIX_PATH}${encodeURIComponent(tool.name)}?tab=code" title="browse the clone's files">&lt;/&gt; code</a>`,
     ` <span class="muted">M${tool.milestone}/${tool.milestonesTotal} \u00b7 green at ${escapeHtml(tool.lastGreenCommit.slice(0, 12))}</span>`,
     `${publish}${preview}${relayBadge}`,
     '</li>',
@@ -497,8 +498,30 @@ export function renderSpawnResultPage(result: SpawnResultView): string {
   ].join('\n')
 }
 
+/** MCP tool names only allow letters, digits, underscores, and dashes; mirrors factory-mcp's capabilityName. */
+export function mcpToolName(name: string): string {
+  return name.replace(/[^A-Za-z0-9_-]/g, '_')
+}
+
+/** The previous and next clone within the same project, for the workshop's sibling arrows. */
+export interface Siblings {
+  readonly prev: string | undefined
+  readonly next: string | undefined
+}
+
+/** Locate the tool's project and read its name-ordered neighbours. */
+export function siblingNames(projects: readonly ProjectView[], name: string): Siblings {
+  const project = projects.find(candidate => candidate.tools.some(tool => tool.name === name))
+  if (project === undefined) return { prev: undefined, next: undefined }
+  const index = project.tools.findIndex(tool => tool.name === name)
+  return {
+    prev: index === 0 ? undefined : project.tools[index - 1]?.name,
+    next: index === project.tools.length - 1 ? undefined : project.tools[index + 1]?.name,
+  }
+}
+
 /** Render the tool workshop page: the tool's dedicated mother session left, Code/Preview right. */
-export function renderWorkshopPage(tool: ToolView, origin: string | undefined, sessionId?: string): string {
+export function renderWorkshopPage(tool: ToolView, origin: string | undefined, sessionId?: string, siblings?: Siblings): string {
   const chatSrc = sessionId === undefined ? '/' : `/?session=${encodeURIComponent(sessionId)}`
   const previewHrefValue = tool.previewHref ?? (tool.previewPort === undefined ? undefined : previewHref(origin, tool.previewPort))
   return [
@@ -575,6 +598,9 @@ export function renderWorkshopPage(tool: ToolView, origin: string | undefined, s
     `<a href="${PROJECTS_PAGE_PATH}">\u2190 projects</a>`,
     `<strong>${escapeHtml(tool.name)}</strong>`,
     `<span>${statusGlyph(tool.status)} ${escapeHtml(tool.status)} \u00b7 project ${escapeHtml(tool.project)} \u00b7 M${String(tool.milestone)}/${String(tool.milestonesTotal)}</span>`,
+    siblings?.prev === undefined ? '' : `<a class="btn" href="${WORKSHOP_PREFIX_PATH}${encodeURIComponent(siblings.prev)}" title="previous clone in this project">\u2039 ${escapeHtml(siblings.prev)}</a>`,
+    siblings?.next === undefined ? '' : `<a class="btn" href="${WORKSHOP_PREFIX_PATH}${encodeURIComponent(siblings.next)}" title="next clone in this project">${escapeHtml(siblings.next)} \u203a</a>`,
+    `<span class="chip" title="external agents reach this clone through the factory MCP">mcp: clone_${escapeHtml(mcpToolName(tool.name))}</span>`,
     previewHrefValue === undefined ? '' : `<a class="btn" href="${escapeHtml(previewHrefValue)}" target="_blank" rel="noopener">\u{1F310} open preview</a>`,
     '</header>',
     '<div id="mission-bar">',
@@ -648,6 +674,8 @@ export function renderWorkshopPage(tool: ToolView, origin: string | undefined, s
     '  if (which === "changes") void loadChanges();',
     '}',
     'for (const key of Object.keys(panes)) panes[key].onclick = () => press(key);',
+    'const requestedTab = new URLSearchParams(location.search).get("tab");',
+    'if (requestedTab !== null && panes[requestedTab]) press(requestedTab);',
     'function applyMission(model) {',
     '  $("mission-chips").replaceChildren(...model.milestones.map(milestone => {',
     '    const chip = document.createElement("span");',
@@ -885,7 +913,7 @@ async function serveWorkshop(deps: RouteDeps, name: string, origin: string | und
     ...(deps.sessions === undefined ? {} : { sessions: deps.sessions }),
     signal: request.signal,
   })
-  return htmlResponse(renderWorkshopPage(tool, origin, session?.sessionId))
+  return htmlResponse(renderWorkshopPage(tool, origin, session?.sessionId, siblingNames(view.projects, name)))
 }
 
 /** Serve one tool's code tree. */
