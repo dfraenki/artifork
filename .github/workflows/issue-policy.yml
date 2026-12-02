@@ -25,6 +25,7 @@ jobs:
         id: preflight
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          POLICY_REPOSITORY: ${{ github.repository }}
         shell: bash
         run: |
           if [ -f .github/issue-management/selective-preflight.json ]; then
@@ -55,4 +56,5 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
           PROJECT_TOKEN: ${{ steps.app-token.outputs.token }}
+          POLICY_REPOSITORY: ${{ github.repository }}
         run: node .github/issue-management/policy.mjs pr

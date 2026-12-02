@@ -1,6 +1,6 @@
 /** Repository event orchestration and Issue audit comments. */
 
-import config from './config.json' with { type: 'json' }
+import config from './config.mjs'
 import {
   api,
   ensureProjectItem,

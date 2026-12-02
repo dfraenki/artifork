@@ -56,4 +56,5 @@ jobs:
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
           GITHUB_TOKEN: ${{ github.token }}
+          POLICY_REPOSITORY: ${{ github.repository }}
         run: node .github/issue-management/policy.mjs lifecycle
