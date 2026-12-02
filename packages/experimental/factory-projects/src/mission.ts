@@ -17,6 +17,9 @@ import {
   parseGoal,
   runGit,
 } from '@artifork/experimental-factory'
+import { buildBudgetState, type BudgetModel } from '@artifork/experimental-factory'
+
+export { buildBudgetState, type BudgetModel } from '@artifork/experimental-factory'
 
 /** How many recent commits the mission panel shows. */
 export const COMMITS_MAX = 12
@@ -44,44 +47,6 @@ export interface MissionCommit {
   readonly at: string
 }
 
-/** The clone's spending contract, derived from its BUDGET file and loop state. */
-export interface BudgetModel {
-  /** Attempt ceiling from the budget, when the birth set one. */
-  readonly maxAttempts?: number
-  /** Wall-time ceiling in minutes from the budget, when the birth set one. */
-  readonly maxMinutes?: number
-  /** Attempts already spent on the current milestone. */
-  readonly attempts: number
-  /** Whole minutes since the clone's birth commit. */
-  readonly minutes: number
-  /** Whether any ceiling is already reached. */
-  readonly exceeded: boolean
-}
-
-/** The clone's BUDGET file, read from its home; malformed files are no budget. */
-export function buildBudgetState(raw: string | null, attempts: number, birthAt: string | undefined, now: Date): BudgetModel | undefined {
-  if (raw === null) return undefined
-  let parsed: { maxAttempts?: unknown; maxMinutes?: unknown }
-  try {
-    parsed = JSON.parse(raw) as { maxAttempts?: unknown; maxMinutes?: unknown }
-  } catch {
-    return undefined
-  }
-  const limit = (value: unknown): number | undefined =>
-    typeof value === 'number' && Number.isSafeInteger(value) && value > 0 ? value : undefined
-  const maxAttempts = limit(parsed.maxAttempts)
-  const maxMinutes = limit(parsed.maxMinutes)
-  if (maxAttempts === undefined && maxMinutes === undefined) return undefined
-  const birth = birthAt === undefined ? undefined : new Date(birthAt)
-  const minutes = birth === undefined || Number.isNaN(birth.getTime()) ? 0 : Math.max(0, Math.floor((now.getTime() - birth.getTime()) / 60000))
-  return {
-    ...(maxAttempts === undefined ? {} : { maxAttempts }),
-    ...(maxMinutes === undefined ? {} : { maxMinutes }),
-    attempts,
-    minutes,
-    exceeded: (maxAttempts !== undefined && attempts >= maxAttempts) || (maxMinutes !== undefined && minutes >= maxMinutes),
-  }
-}
 
 /** Everything the workshop's mission bar and changes pane need. */
 export interface MissionModel {

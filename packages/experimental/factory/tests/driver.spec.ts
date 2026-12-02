@@ -117,4 +117,25 @@ describe('runRounds', () => {
     expect(report.rounds).toBe(0)
     expect(report.lastReport).toBeUndefined()
   })
+
+  it('stops before the first round when the birth budget is already spent', async () => {
+    const clone = await makeClone('rounds-budget-spent')
+    await mkdir(join(clone, '.mutation-home'), { recursive: true })
+    await writeFile(join(clone, '.mutation-home', 'BUDGET.json'), '{"maxAttempts": 3}\n')
+    await writeFile(
+      join(clone, '.mutation-home', 'loop-state.json'),
+      '{"version":1,"currentMilestone":1,"attempts":3,"lastGreenCommit":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}\n',
+    )
+    const report = await runRounds({ clonePath: clone })
+    expect(report.stoppedBecause).toBe('budget')
+    expect(report.rounds).toBe(0)
+    expect(report.lastReport).toBeUndefined()
+  })
+
+  it('runs normally when the clone has no budget file', async () => {
+    const clone = await makeClone('rounds-no-budget-file')
+    const report = await runRounds({ clonePath: clone, maxRounds: 1 })
+    expect(report.stoppedBecause).toBe('max-rounds')
+    expect(report.rounds).toBe(1)
+  })
 })
