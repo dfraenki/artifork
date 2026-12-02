@@ -16,11 +16,12 @@ import { join, resolve, sep } from 'node:path'
 import type { IncomingMessage } from 'node:http'
 import type { Context } from '@artifork/cordis'
 import type {} from '@artifork/host-webserver'
-import { SPAWN_RECORD_NAME, errorMessage, peekRelay, spawnClone, type SpawnOutcome } from '@artifork/experimental-factory'
+import { SPAWN_RECORD_NAME, errorMessage, peekRelay, sendMotherMessage, spawnClone, type SpawnOutcome } from '@artifork/experimental-factory'
 import { existsSync } from 'node:fs'
 import type { AppStatus, PublishRecord, SkippedApp } from '@artifork/experimental-factory-catalog'
 import { projectsView, previewHref, type ProjectView, type ProjectsViewModel, type ToolView } from './projects.ts'
 import { ensureToolSession, type SessionsController } from './sessions.ts'
+import { buildMission, clearHumanPause, diffSinceGreen, setHumanPause } from './mission.ts'
 
 /** The HTML projects home path. */
 export const PROJECTS_PAGE_PATH = '/factory/projects'
@@ -70,11 +71,16 @@ function renderToolRow(tool: ToolView): string {
   const publish = tool.publish === undefined
     ? ''
     : ` <span class="muted">${escapeHtml(tool.publish.decision)} (${escapeHtml(tool.publish.target)})</span>`
+  const pending = (tool.pendingInbox ?? 0) + (tool.pendingOutbox ?? 0)
+  const relayBadge = pending === 0
+    ? ''
+    : ` <a class="btn badge" href="${WORKSHOP_PREFIX_PATH}${encodeURIComponent(tool.name)}" title="pending relay messages">\u2709 ${String(pending)}</a>`
+  const pulse = tool.status === 'in-progress' ? '<span class="pulse" aria-hidden="true"></span> ' : ''
   return [
     `<li class="tool">`,
-    `${statusGlyph(tool.status)} <a href="${WORKSHOP_PREFIX_PATH}${encodeURIComponent(tool.name)}">\u{1F4AC} <strong>${escapeHtml(tool.name)}</strong></a>`,
+    `${pulse}${statusGlyph(tool.status)} <a href="${WORKSHOP_PREFIX_PATH}${encodeURIComponent(tool.name)}">\u{1F4AC} <strong>${escapeHtml(tool.name)}</strong></a>`,
     ` <span class="muted">M${tool.milestone}/${tool.milestonesTotal} \u00b7 green at ${escapeHtml(tool.lastGreenCommit.slice(0, 12))}</span>`,
-    `${publish}${preview}`,
+    `${publish}${preview}${relayBadge}`,
     '</li>',
   ].join('')
 }
@@ -89,6 +95,63 @@ function renderProjectSection(project: ProjectView): string {
   ].join('')
 }
 
+/** One pre-written mutation goal the birth form offers as a starting point. */
+export interface GoalTemplate {
+  /** The template's button label. */
+  readonly name: string
+  /** The full goal markdown the button fills in. */
+  readonly goal: string
+}
+
+/** The birth form's one-click starting points; every one is a valid goal contract. */
+export const GOAL_TEMPLATES: readonly GoalTemplate[] = [
+  {
+    name: 'Landing page',
+    goal: [
+      '## Milestones',
+      '',
+      '- M1: Structure',
+      '- M2: Style',
+      '',
+      '## Acceptance criteria',
+      '',
+      '- M1: `test -f index.html` the page ships an index.html',
+      '- M2: `grep -q "<style" index.html` the page styles itself inline',
+      '',
+    ].join('\n'),
+  },
+  {
+    name: 'Todo API',
+    goal: [
+      '## Milestones',
+      '',
+      '- M1: Server',
+      '- M2: API',
+      '',
+      '## Acceptance criteria',
+      '',
+      '- M1: `test -f server.mjs` the server entry exists',
+      '- M2: `node --check server.mjs` the server parses',
+      '',
+    ].join('\n'),
+  },
+  {
+    name: 'CLI tool',
+    goal: [
+      '## Milestones',
+      '',
+      '- M1: Entry',
+      '- M2: Polish',
+      '',
+      '## Acceptance criteria',
+      '',
+      '- M1: `test -f cli.mjs` the CLI entry exists',
+      '- M2: `node --check cli.mjs` the CLI parses',
+      '',
+    ].join('\n'),
+  },
+]
+
 /** The birth form: the "what tool shall we build?" question as fields. */
 export const BIRTH_FORM_HTML = [
   '<section class="birth">',
@@ -97,7 +160,9 @@ export const BIRTH_FORM_HTML = [
   '<form method="post" action="' + WORKSHOP_NEW_PATH + '">',
   '<label>Tool name <input name="name" required pattern="[A-Za-z0-9._-]+"></label>',
   '<label>Project <input name="project" pattern="[A-Za-z0-9._-]+" placeholder="defaults to the tool\'s own project"></label>',
-  '<label>Mutation goal (Markdown, milestones + acceptance criteria) <textarea name="goal" rows="8" required></textarea></label>',
+  '<label>Mutation goal (Markdown, milestones + acceptance criteria) <textarea name="goal" id="goal-input" rows="8" required></textarea></label>',
+  '<div id="templates" class="templates"></div>',
+  '<div id="goal-stats" class="muted" aria-live="polite"></div>',
   '<button type="submit">Spawn tool</button>',
   '</form>',
   '</section>',
@@ -118,8 +183,12 @@ export function renderProjectsPage(view: ProjectsViewModel): string {
     '.muted { opacity: 0.65; font-size: 0.9rem; }',
     'ul { list-style: none; padding: 0; } .tool { padding: 0.45rem 0; border-top: 1px solid color-mix(in srgb, currentColor 20%, transparent); }',
     '.btn { border: 1px solid currentColor; border-radius: 999px; padding: 0.05rem 0.55rem; font-size: 0.8rem; text-decoration: none; }',
+    '.badge { background: #d33; border-color: #d33; color: #fff; }',
+    '.pulse { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: currentColor; animation: pulse 1.6s ease-in-out infinite; }',
+    '@keyframes pulse { 50% { opacity: 0.2; } }',
     '.birth { margin-top: 2rem; border-top: 2px solid color-mix(in srgb, currentColor 30%, transparent); padding-top: 1rem; }',
     '.birth label { display: block; margin: 0.6rem 0; } .birth input, .birth textarea { width: 100%; box-sizing: border-box; font: inherit; }',
+    '.templates { display: flex; gap: 0.5rem; flex-wrap: wrap; margin: 0.4rem 0; } .templates button { font: inherit; font-size: 0.8rem; padding: 0.15rem 0.7rem; border-radius: 999px; border: 1px solid currentColor; background: transparent; color: inherit; cursor: pointer; }',
     '</style>',
     '</head>',
     '<body>',
@@ -130,6 +199,25 @@ export function renderProjectsPage(view: ProjectsViewModel): string {
       : view.projects.map(renderProjectSection).join(''),
     view.skipped.length === 0 ? '' : `<h2>Skipped</h2><ul>${view.skipped.map(item => `<li><code>${escapeHtml(item.name)}</code> skipped: ${escapeHtml(item.reason)}</li>`).join('')}</ul>`,
     BIRTH_FORM_HTML,
+    '<script>',
+    `window.__ARTIFORK_TEMPLATES__ = ${JSON.stringify(GOAL_TEMPLATES)};`,
+    'const goalInput = document.getElementById("goal-input");',
+    'const goalStats = document.getElementById("goal-stats");',
+    'goalInput.oninput = () => {',
+    '  const milestones = (goalInput.value.match(/^- M\\d+: /gm) ?? []).length;',
+    '  const criteria = (goalInput.value.match(/^- M\\d+: `/gm) ?? []).length;',
+    '  goalStats.textContent = milestones === 0 && criteria === 0 ? "" : milestones + " milestones \u00b7 " + criteria + " acceptance criteria" + (milestones > 0 && criteria === 0 ? " \u2014 add executable criteria: `- M1: command expectation`" : "");',
+    '};',
+    'const templates = document.getElementById("templates");',
+    'templates.replaceChildren(...window.__ARTIFORK_TEMPLATES__.map(template => {',
+    '  const button = document.createElement("button");',
+    '  button.type = "button";',
+    '  button.textContent = template.name;',
+    '  button.onclick = () => { goalInput.value = template.goal; goalInput.oninput(); };',
+    '  return button;',
+    '}));',
+    'goalInput.oninput();',
+    '</script>',
     `<p class="muted">Generated ${escapeHtml(view.generatedAt)}</p>`,
     '</body>',
     '</html>',
@@ -335,29 +423,62 @@ export function renderWorkshopPage(tool: ToolView, origin: string | undefined, s
     `<title>${escapeHtml(tool.name)} \u00b7 Artifork workshop</title>`,
     '<style>',
     'html, body { height: 100%; margin: 0; font-family: system-ui, sans-serif; color: inherit; }',
+    'body { display: flex; flex-direction: column; }',
     'header { display: flex; align-items: center; gap: 0.75rem; padding: 0.5rem 1rem; border-bottom: 1px solid color-mix(in srgb, currentColor 20%, transparent); }',
     'header a { color: inherit; }',
-    'main { display: flex; height: calc(100% - 3.2rem); }',
+    '#mission-bar { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; padding: 0.35rem 1rem; border-bottom: 1px solid color-mix(in srgb, currentColor 20%, transparent); font-size: 0.85rem; }',
+    '#mission-bar .spacer { flex: 1; }',
+    '.chip { border: 1px solid color-mix(in srgb, currentColor 30%, transparent); border-radius: 999px; padding: 0.05rem 0.6rem; font-size: 0.75rem; white-space: nowrap; }',
+    '.chip.done { opacity: 0.75; }',
+    '.chip.current { background: color-mix(in srgb, currentColor 12%, transparent); }',
+    '.chip.pending { opacity: 0.5; }',
+    '#pause-btn, #preview-reload, #device-buttons button { font: inherit; font-size: 0.8rem; padding: 0.15rem 0.8rem; border-radius: 999px; border: 1px solid currentColor; background: transparent; color: inherit; cursor: pointer; }',
+    'main { flex: 1; display: flex; min-height: 0; }',
     '#chat { flex: 2 1 40%; border: none; border-right: 1px solid color-mix(in srgb, currentColor 20%, transparent); min-width: 18rem; }',
     '#stage { flex: 3 1 60%; display: flex; flex-direction: column; min-width: 0; }',
     '#toggle { display: flex; gap: 0.5rem; padding: 0.4rem 0.75rem; }',
     '#toggle button { font: inherit; padding: 0.2rem 1rem; border-radius: 999px; border: 1px solid currentColor; background: transparent; color: inherit; cursor: pointer; }',
     '#toggle button[aria-pressed="true"] { background: currentColor; }',
     '#toggle button[aria-pressed="true"] span { color: canvas; }',
+    '.tab-badge { display: inline-block; background: #d33; color: #fff; border-radius: 999px; padding: 0 0.45rem; font-size: 0.7rem; margin-left: 0.3rem; }',
     '#panes { flex: 1; display: flex; min-height: 0; }',
-    '#code, #preview, #relay { flex: 1; display: none; min-width: 0; }',
-    '#code.active, #preview.active, #relay.active { display: flex; }',
+    '#code, #changes, #preview, #relay { flex: 1; display: none; min-width: 0; }',
+    '#code.active, #changes.active, #preview.active, #relay.active { display: flex; }',
     '#relay { gap: 0; } .relay-side { flex: 1; overflow: auto; padding: 0.5rem 0.75rem; min-width: 0; } .relay-side + .relay-side { border-left: 1px solid color-mix(in srgb, currentColor 20%, transparent); }',
     '.relay-side h3 { font-size: 0.8rem; margin: 0 0 0.5rem; opacity: 0.65; text-transform: uppercase; letter-spacing: 0.05em; }',
     '.relay-side ul { list-style: none; margin: 0; padding: 0; } .relay-side li { padding: 0.4rem 0; border-top: 1px solid color-mix(in srgb, currentColor 15%, transparent); font-size: 0.8rem; }',
     '.relay-side li .seq { opacity: 0.5; font-size: 0.7rem; display: block; }',
+    '.relay-side li.bubble { border-radius: 0.6rem; margin: 0.3rem 0; padding: 0.4rem 0.6rem; background: color-mix(in srgb, currentColor 8%, transparent); }',
+    '.bubble.mother { margin-right: 15%; }',
+    '.bubble.clone { margin-left: 15%; text-align: right; }',
+    '#relay-form { display: flex; gap: 0.4rem; padding: 0.5rem 0.75rem; border-top: 1px solid color-mix(in srgb, currentColor 20%, transparent); }',
+    '#relay-text { flex: 1; font: inherit; padding: 0.3rem 0.5rem; }',
+    '#relay-send { font: inherit; font-size: 0.8rem; padding: 0.15rem 0.9rem; border-radius: 999px; border: 1px solid currentColor; background: transparent; color: inherit; cursor: pointer; }',
+    '#changes { flex-direction: column; }',
+    '#commits { list-style: none; margin: 0; padding: 0.4rem 0.75rem; font-size: 0.8rem; max-height: 28%; overflow: auto; border-bottom: 1px solid color-mix(in srgb, currentColor 20%, transparent); opacity: 0.85; }',
+    '#diff { flex: 1; overflow: auto; margin: 0; padding: 0.5rem 0.75rem; font-family: ui-monospace, monospace; font-size: 0.8rem; white-space: pre; }',
+    '#diff .add { background: rgba(46, 160, 67, 0.22); }',
+    '#diff .del { background: rgba(229, 83, 75, 0.22); }',
+    '#diff .hunk { opacity: 0.6; }',
+    '#diff .meta { opacity: 0.5; }',
+    '#diff-note { padding: 0.3rem 0.75rem; font-size: 0.8rem; }',
     '#tree { width: 16rem; overflow: auto; border-right: 1px solid color-mix(in srgb, currentColor 20%, transparent); font-size: 0.85rem; }',
     '#tree div { padding: 0.1rem 0.6rem; cursor: pointer; white-space: nowrap; }',
     '#tree div[data-type="dir"] { font-weight: 600; }',
     '#file-pane { flex: 1; display: flex; flex-direction: column; min-width: 0; }',
     '#file-name { padding: 0.3rem 0.75rem; opacity: 0.65; font-size: 0.8rem; }',
-    '#file-content { flex: 1; overflow: auto; margin: 0; padding: 0.75rem; font-family: ui-monospace, monospace; font-size: 0.8rem; white-space: pre; }',
-    '#preview iframe { flex: 1; border: none; width: 100%; }',
+    '#file-content { flex: 1; overflow: auto; margin: 0; padding: 0.5rem 0; font-family: ui-monospace, monospace; font-size: 0.8rem; }',
+    '.cl { display: flex; white-space: pre; padding: 0 0.75rem; }',
+    '.ln { width: 3rem; min-width: 3rem; text-align: right; padding-right: 0.75rem; opacity: 0.4; user-select: none; }',
+    '.lc { white-space: pre; }',
+    '.lc .kw { color: #c678dd; }',
+    '.lc .str { color: #98c379; }',
+    '.lc .com { color: #7f848e; font-style: italic; }',
+    '#preview { flex-direction: column; }',
+    '#preview-bar { display: flex; align-items: center; gap: 0.4rem; padding: 0.3rem 0.75rem; }',
+    '#device-buttons { display: flex; gap: 0.3rem; margin-left: auto; }',
+    '#preview-viewport { flex: 1; display: flex; justify-content: center; min-height: 0; transition: width 0.2s ease; }',
+    '#preview-viewport iframe { height: 100%; border: none; }',
     '.muted { opacity: 0.65; }',
     '</style>',
     '</head>',
@@ -368,27 +489,46 @@ export function renderWorkshopPage(tool: ToolView, origin: string | undefined, s
     `<span>${statusGlyph(tool.status)} ${escapeHtml(tool.status)} \u00b7 project ${escapeHtml(tool.project)} \u00b7 M${String(tool.milestone)}/${String(tool.milestonesTotal)}</span>`,
     previewHrefValue === undefined ? '' : `<a class="btn" href="${escapeHtml(previewHrefValue)}" target="_blank" rel="noopener">\u{1F310} open preview</a>`,
     '</header>',
+    '<div id="mission-bar">',
+    '<span id="mission-chips" aria-live="polite"></span>',
+    '<span class="spacer"></span>',
+    '<span id="pause-reason" class="muted"></span>',
+    '<button id="pause-btn" type="button"></button>',
+    '</div>',
     '<main>',
     `<iframe id="chat" src="${escapeHtml(chatSrc)}" title="Mother chat"></iframe>`,
     '<section id="stage">',
     '<nav id="toggle">',
     '<button id="tab-code" aria-pressed="false" type="button"><span>Code</span></button>',
+    '<button id="tab-changes" aria-pressed="false" type="button"><span>Changes</span></button>',
     '<button id="tab-preview" aria-pressed="true" type="button"><span>Preview</span></button>',
-    '<button id="tab-relay" aria-pressed="false" type="button"><span>Relay</span></button>',
+    '<button id="tab-relay" aria-pressed="false" type="button"><span>Relay</span><span id="relay-badge" class="tab-badge" hidden></span></button>',
     '</nav>',
     '<div id="panes">',
     '<div id="code">',
     '<div id="tree" role="tree" aria-label="Clone files"></div>',
     '<div id="file-pane"><div id="file-name" class="muted">pick a file from the tree</div><pre id="file-content"></pre></div>',
     '</div>',
+    '<div id="changes">',
+    '<ul id="commits"></ul>',
+    '<pre id="diff"></pre>',
+    '<div id="diff-note" class="muted" hidden>diff truncated; open the file in Code for the rest</div>',
+    '</div>',
     '<div id="relay">',
     '<div class="relay-side"><h3>\u2190 mother \u2192 clone</h3><ul id="relay-inbox"></ul></div>',
     '<div class="relay-side"><h3>\u2190 clone \u2192 mother</h3><ul id="relay-outbox"></ul></div>',
+    '<div id="relay-form"><textarea id="relay-text" rows="2" placeholder="write to the clone\'s inbox"></textarea><button id="relay-send" type="button">send</button></div>',
     '</div>',
     '<div id="preview" class="active">',
     previewHrefValue === undefined
       ? '<p class="muted" style="padding:1rem">No preview port: the tool\'s spawn record reserves none. Drive the tool\'s web profile to get a live view.</p>'
-      : `<iframe src="${escapeHtml(previewHrefValue)}" title="${escapeHtml(tool.name)} live preview"></iframe>`,
+      : [
+          '<div id="preview-bar">',
+          '<button id="preview-reload" type="button">\u21bb reload</button>',
+          '<span id="device-buttons"><button type="button" data-w="100%">Desktop</button><button type="button" data-w="768px">Tablet</button><button type="button" data-w="390px">Mobile</button></span>',
+          '</div>',
+          `<div id="preview-viewport"><iframe src="${escapeHtml(previewHrefValue)}" title="${escapeHtml(tool.name)} live preview"></iframe></div>`,
+        ].join(''),
     '</div>',
     '</div>',
     '</section>',
@@ -398,36 +538,103 @@ export function renderWorkshopPage(tool: ToolView, origin: string | undefined, s
     `window.__ARTIFORK_TREE_PREFIX__ = ${JSON.stringify(`${WORKSHOP_PREFIX_PATH}${encodeURIComponent(tool.name)}/tree`)};`,
     `window.__ARTIFORK_FILE_PREFIX__ = ${JSON.stringify(`${WORKSHOP_PREFIX_PATH}${encodeURIComponent(tool.name)}/file?path=`)};`,
     `window.__ARTIFORK_RELAY_URL__ = ${JSON.stringify(`${WORKSHOP_PREFIX_PATH}${encodeURIComponent(tool.name)}/relay`)};`,
-    'const tree = document.getElementById("tree");',
-    'const fileName = document.getElementById("file-name");',
-    'const fileContent = document.getElementById("file-content");',
-    'const panes = { code: document.getElementById("tab-code"), preview: document.getElementById("tab-preview"), relay: document.getElementById("tab-relay") };',
+    `window.__ARTIFORK_MISSION_URL__ = ${JSON.stringify(`${WORKSHOP_PREFIX_PATH}${encodeURIComponent(tool.name)}/mission`)};`,
+    `window.__ARTIFORK_DIFF_URL__ = ${JSON.stringify(`${WORKSHOP_PREFIX_PATH}${encodeURIComponent(tool.name)}/diff`)};`,
+    `window.__ARTIFORK_PAUSE_URL__ = ${JSON.stringify(`${WORKSHOP_PREFIX_PATH}${encodeURIComponent(tool.name)}/pause`)};`,
+    `window.__ARTIFORK_RESUME_URL__ = ${JSON.stringify(`${WORKSHOP_PREFIX_PATH}${encodeURIComponent(tool.name)}/resume`)};`,
+    'const $ = id => document.getElementById(id);',
+    'const tree = $("tree");',
+    'const fileName = $("file-name");',
+    'const fileContent = $("file-content");',
+    'const panes = { code: $("tab-code"), changes: $("tab-changes"), preview: $("tab-preview"), relay: $("tab-relay") };',
+    'const baseTitle = document.title;',
     'function press(which) {',
     '  for (const key of Object.keys(panes)) {',
     '    const active = key === which;',
     '    panes[key].setAttribute("aria-pressed", String(active));',
-    '    document.getElementById(key).classList.toggle("active", active);',
+    '    $(key).classList.toggle("active", active);',
     '  }',
+    '  if (which === "changes") void loadChanges();',
     '}',
     'for (const key of Object.keys(panes)) panes[key].onclick = () => press(key);',
-    'function renderSide(listId, messages) {',
-    '  const list = document.getElementById(listId);',
+    'async function loadMission() {',
+    '  const res = await fetch(window.__ARTIFORK_MISSION_URL__);',
+    '  if (!res.ok) return;',
+    '  const model = await res.json();',
+    '  $("mission-chips").replaceChildren(...model.milestones.map(milestone => {',
+    '    const chip = document.createElement("span");',
+    '    chip.className = "chip " + milestone.status;',
+    '    chip.textContent = (milestone.status === "done" ? "\\u2705 " : milestone.status === "current" ? "\\u25cf " : "\\u00b7 ") + "M" + milestone.id + " " + milestone.title;',
+    '    return chip;',
+    '  }));',
+    '  const button = $("pause-btn");',
+    '  button.dataset.paused = String(model.paused);',
+    '  button.textContent = model.paused ? "\\u25b6 resume" : "\\u23f8 pause";',
+    '  $("pause-reason").textContent = model.paused && model.pauseReason ? "paused: " + model.pauseReason : "";',
+    '  loadCommits(model.commits);',
+    '}',
+    '$("pause-btn").onclick = async () => {',
+    '  const button = $("pause-btn");',
+    '  if (button.dataset.paused === "true") {',
+    '    await fetch(window.__ARTIFORK_RESUME_URL__, { method: "POST" });',
+    '  } else {',
+    '    const reason = window.prompt("Why pause this tool?");',
+    '    if (reason === null) return;',
+    '    await fetch(window.__ARTIFORK_PAUSE_URL__, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ reason }) });',
+    '  }',
+    '  void loadMission();',
+    '};',
+    'function loadCommits(commits) {',
+    '  $("commits").replaceChildren(...commits.map(commit => {',
+    '    const row = document.createElement("li");',
+    '    row.textContent = commit.sha + " " + commit.subject + " \\u00b7 " + commit.at;',
+    '    return row;',
+    '  }));',
+    '}',
+    'async function loadChanges() {',
+    '  const [missionRes, diffRes] = await Promise.all([fetch(window.__ARTIFORK_MISSION_URL__), fetch(window.__ARTIFORK_DIFF_URL__)]);',
+    '  if (missionRes.ok) loadCommits((await missionRes.json()).commits);',
+    '  if (!diffRes.ok) return;',
+    '  const model = await diffRes.json();',
+    '  $("diff").replaceChildren(...model.patch.split("\\n").map(line => {',
+    '    const row = document.createElement("div");',
+    '    row.className = line.startsWith("+++") || line.startsWith("---") ? "meta" : line.startsWith("@@") ? "hunk" : line.startsWith("+") ? "add" : line.startsWith("-") ? "del" : "ctx";',
+    '    row.textContent = line.length === 0 ? " " : line;',
+    '    return row;',
+    '  }));',
+    '  $("diff-note").hidden = !model.truncated;',
+    '}',
+    'function renderSide(listId, messages, side) {',
+    '  const list = $(listId);',
     '  list.replaceChildren(...messages.map(message => {',
     '    const item = document.createElement("li");',
+    '    item.className = "bubble " + side;',
     '    const seq = document.createElement("span");',
     '    seq.className = "seq";',
     '    seq.textContent = "#" + message.seq + " \\u00b7 " + message.createdAt;',
     '    item.append(seq, document.createTextNode(message.text));',
     '    return item;',
     '  }));',
+    '  return messages.length;',
     '}',
     'async function loadRelay() {',
     '  const res = await fetch(window.__ARTIFORK_RELAY_URL__);',
     '  if (!res.ok) return;',
     '  const model = await res.json();',
-    '  renderSide("relay-inbox", model.inbox);',
-    '  renderSide("relay-outbox", model.outbox);',
+    '  renderSide("relay-inbox", model.inbox, "mother");',
+    '  renderSide("relay-outbox", model.outbox, "clone");',
+    '  const badge = $("relay-badge");',
+    '  badge.hidden = model.outbox.length === 0;',
+    '  badge.textContent = String(model.outbox.length);',
+    '  document.title = model.outbox.length === 0 ? baseTitle : "(" + model.outbox.length + ") " + baseTitle;',
     '}',
+    '$("relay-send").onclick = async () => {',
+    '  const box = $("relay-text");',
+    '  const text = box.value.trim();',
+    '  if (text.length === 0) return;',
+    '  const res = await fetch(window.__ARTIFORK_RELAY_URL__, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text }) });',
+    '  if (res.ok) { box.value = ""; void loadRelay(); }',
+    '};',
     'async function loadTree() {',
     '  const res = await fetch(window.__ARTIFORK_TREE_PREFIX__);',
     '  const model = await res.json();',
@@ -451,12 +658,54 @@ export function renderWorkshopPage(tool: ToolView, origin: string | undefined, s
     '  if (!res.ok) { fileName.textContent = "could not read " + row.dataset.path; fileContent.textContent = ""; return; }',
     '  const model = await res.json();',
     '  fileName.textContent = model.path;',
-    '  fileContent.textContent = model.content;',
+    '  renderCode(model.content);',
     '};',
+    'function escapeHtml(text) { return text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;"); }',
+    'const KEYWORDS = /\\b(function|const|let|var|if|else|for|while|return|import|export|from|class|async|await|new|typeof|true|false|null|undefined|def|self|interface|type|enum)\\b/g;',
+    'const TOKEN = /(\\/\\/.*$|#.*$|\\/\\*.*?\\*\\/|"[^"]*"|\\x27[^\\x27]*\\x27|`[^`]*`)/;',
+    'const QUOTED = /^["\\x27`]/;',
+    'function highlightLine(line) {',
+    '  return line.split(TOKEN).map((part, index) => {',
+    '    if (index % 2 === 1) {',
+    '      return "<span class=" + (QUOTED.test(part) ? "str" : "com") + ">" + escapeHtml(part) + "</span>";',
+    '    }',
+    '    return escapeHtml(part).replace(KEYWORDS, "<span class=kw>$&</span>");',
+    '  }).join("");',
+    '}',
+    'function renderCode(content) {',
+    '  const lines = content.split("\\n");',
+    '  fileContent.replaceChildren(...lines.slice(0, 2000).map((line, index) => {',
+    '    const row = document.createElement("div");',
+    '    row.className = "cl";',
+    '    const num = document.createElement("span");',
+    '    num.className = "ln";',
+    '    num.textContent = String(index + 1);',
+    '    const body = document.createElement("span");',
+    '    body.className = "lc";',
+    '    body.innerHTML = highlightLine(line);',
+    '    row.append(num, body);',
+    '    return row;',
+    '  }));',
+    '  if (lines.length > 2000) {',
+    '    const note = document.createElement("div");',
+    '    note.className = "cl muted";',
+    '    note.textContent = "\\u2026 truncated at 2000 lines";',
+    '    fileContent.append(note);',
+    '  }',
+    '}',
+    '$("preview-reload").onclick = () => {',
+    '  const frame = document.querySelector("#preview iframe");',
+    '  if (frame !== null) frame.src = frame.src;',
+    '};',
+    'for (const button of document.querySelectorAll("#device-buttons button")) {',
+    '  button.onclick = () => { $("preview-viewport").style.width = button.dataset.w; };',
+    '}',
     'press("preview");',
+    'void loadMission();',
     'void loadTree();',
     'void loadRelay();',
     'setInterval(() => { void loadRelay(); }, 5000);',
+    'setInterval(() => { void loadMission(); }, 15000);',
     '</script>',
     '</body>',
     '</html>',
@@ -550,6 +799,68 @@ async function serveRelay(deps: RouteDeps, name: string, request: Request): Prom
   return jsonResponse({ tool: name, inbox: peek.inbox, outbox: peek.outbox })
 }
 
+/** Send one mother message into the tool's inbox (the relay POST). */
+async function serveRelaySend(deps: RouteDeps, name: string, request: Request): Promise<Response> {
+  const clonePath = resolveToolClone(deps.appsDir, name)
+  if (clonePath === undefined) return jsonResponse({ error: 'no spawned tool with that name' }, 404)
+  let text: unknown
+  try {
+    text = (await request.json() as { text?: unknown }).text
+  } catch {
+    return jsonResponse({ error: 'the request body must be JSON with a text field' }, 400)
+  }
+  if (typeof text !== 'string') return jsonResponse({ error: 'relay message text must be a string' }, 400)
+  try {
+    const message = await sendMotherMessage(clonePath, text, request.signal)
+    return jsonResponse({ tool: name, message })
+  } catch (error) {
+    return jsonResponse({ error: errorMessage(error) }, 400)
+  }
+}
+
+/** Serve the tool's mission panel data: milestones, pause state, commits. */
+async function serveMission(deps: RouteDeps, name: string, request: Request): Promise<Response> {
+  const clonePath = resolveToolClone(deps.appsDir, name)
+  if (clonePath === undefined) return jsonResponse({ error: 'no spawned tool with that name' }, 404)
+  return jsonResponse({ tool: name, ...(await buildMission(clonePath, request.signal)) })
+}
+
+/** Serve the tool's working diff against its last green commit. */
+async function serveDiff(deps: RouteDeps, name: string, request: Request): Promise<Response> {
+  const clonePath = resolveToolClone(deps.appsDir, name)
+  if (clonePath === undefined) return jsonResponse({ error: 'no spawned tool with that name' }, 404)
+  return jsonResponse({ tool: name, ...(await diffSinceGreen(clonePath, request.signal)) })
+}
+
+/** Pause the tool's loop: the human writes the coach pause flag with a reason. */
+async function servePause(deps: RouteDeps, name: string, request: Request): Promise<Response> {
+  const clonePath = resolveToolClone(deps.appsDir, name)
+  if (clonePath === undefined) return jsonResponse({ error: 'no spawned tool with that name' }, 404)
+  if (request.method !== 'POST') return jsonResponse({ error: 'POST a pause with a reason' }, 405)
+  let reason: unknown
+  try {
+    reason = (await request.json() as { reason?: unknown }).reason
+  } catch {
+    return jsonResponse({ error: 'the request body must be JSON with a reason field' }, 400)
+  }
+  if (typeof reason !== 'string') return jsonResponse({ error: 'a pause must state its reason' }, 400)
+  try {
+    const stated = await setHumanPause(clonePath, reason)
+    return jsonResponse({ tool: name, paused: true, reason: stated })
+  } catch (error) {
+    return jsonResponse({ error: errorMessage(error) }, 400)
+  }
+}
+
+/** Resume the tool's loop: clear the human pause flag. */
+async function serveResume(deps: RouteDeps, name: string, request: Request): Promise<Response> {
+  const clonePath = resolveToolClone(deps.appsDir, name)
+  if (clonePath === undefined) return jsonResponse({ error: 'no spawned tool with that name' }, 404)
+  if (request.method !== 'POST') return jsonResponse({ error: 'POST to resume' }, 405)
+  await clearHumanPause(clonePath)
+  return jsonResponse({ tool: name, paused: false })
+}
+
 /** Serve one clone file's text content. */
 async function serveFile(deps: RouteDeps, name: string, request: Request): Promise<Response> {
   const clonePath = resolveToolClone(deps.appsDir, name)
@@ -570,7 +881,15 @@ async function serveWorkshopPrefix(deps: RouteDeps, origin: string | undefined, 
   const action = slash === -1 ? undefined : rest.slice(slash + 1)
   if (action === 'tree') return serveTree(deps, name, request)
   if (action === 'file') return serveFile(deps, name, request)
-  if (action === 'relay') return serveRelay(deps, name, request)
+  if (action === 'mission') return serveMission(deps, name, request)
+  if (action === 'diff') return serveDiff(deps, name, request)
+  if (action === 'pause') return servePause(deps, name, request)
+  if (action === 'resume') return serveResume(deps, name, request)
+  if (action === 'relay') {
+    if (request.method === 'POST') return serveRelaySend(deps, name, request)
+    if (request.method === 'GET') return serveRelay(deps, name, request)
+    return jsonResponse({ error: 'GET peeks the relay; POST sends a mother message' }, 405)
+  }
   if (action === undefined) return serveWorkshop(deps, name, origin, request)
   return jsonResponse({ error: 'unknown tool action' }, 404)
 }

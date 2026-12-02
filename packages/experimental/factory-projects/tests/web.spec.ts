@@ -4,11 +4,12 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { promisify } from 'node:util'
 import type { Context } from '@artifork/cordis'
-import { GOAL_FILE_NAME, MUTATION_HOME_NAME, SPAWN_RECORD_NAME, sendCloneReply, sendMotherMessage } from '@artifork/experimental-factory'
+import { GOAL_FILE_NAME, MUTATION_HOME_NAME, SPAWN_RECORD_NAME, isPaused, parseGoal, sendCloneReply, sendMotherMessage } from '@artifork/experimental-factory'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
-import type { ToolView } from '../src/projects.ts'
+import { projectsView, type ProjectsViewModel, type ToolView } from '../src/projects.ts'
 import {
   FILE_MAX_BYTES,
+  GOAL_TEMPLATES,
   PROJECTS_JSON_PATH,
   PROJECTS_PAGE_PATH,
   TREE_MAX_ENTRIES,
@@ -327,6 +328,68 @@ describe('renderWorkshopPage', () => {
   })
 })
 
+describe('workshop mission UI', () => {
+  it('renders the mission bar, the changes tab, the relay form, and the preview controls', () => {
+    const page = renderWorkshopPage(toolView({ previewPort: 34567 }), 'http://localhost:8080')
+    expect(page).toContain('id="mission-bar"')
+    expect(page).toContain('id="mission-chips"')
+    expect(page).toContain('id="pause-btn"')
+    expect(page).toContain('id="tab-changes"')
+    expect(page).toContain('id="commits"')
+    expect(page).toContain('id="diff"')
+    expect(page).toContain('id="relay-form"')
+    expect(page).toContain('id="relay-send"')
+    expect(page).toContain('id="relay-badge"')
+    expect(page).toContain('id="preview-reload"')
+    expect(page).toContain('id="device-buttons"')
+    expect(page).toContain('__ARTIFORK_MISSION_URL__')
+    expect(page).toContain('__ARTIFORK_DIFF_URL__')
+    expect(page).toContain('loadCommits')
+    expect(page).toContain('renderCode')
+    expect(page).toContain('highlightLine')
+  })
+
+  it('still renders the preview stage controls for a ported tool', () => {
+    const page = renderWorkshopPage(toolView({ previewPort: 34567 }), 'http://localhost:8080')
+    expect(page).toContain('id="preview-viewport"')
+    expect(page).toContain('src="http://localhost:34567"')
+  })
+})
+
+describe('GOAL_TEMPLATES', () => {
+  it('offers only valid goal contracts', () => {
+    expect(GOAL_TEMPLATES.length).toBeGreaterThan(0)
+    for (const template of GOAL_TEMPLATES) {
+      const parsed = parseGoal(template.goal)
+      expect(parsed.milestones.length).toBeGreaterThan(0)
+      expect(parsed.criteria.length).toBeGreaterThan(0)
+    }
+  })
+})
+
+describe('renderProjectsPage badges', () => {
+  const view = (tool: ToolView): ProjectsViewModel => ({
+    projects: [{ name: 'suite', tools: [tool] }],
+    skipped: [],
+    generatedAt: '2026-01-01T00:00:00.000Z',
+  })
+
+  it('shows the relay badge and the in-progress pulse', () => {
+    const page = renderProjectsPage(view(toolView({ status: 'in-progress', pendingInbox: 2, pendingOutbox: 1 })))
+    expect(page).toContain('class="pulse"')
+    expect(page).toContain('\u2709 3')
+    expect(page).toContain('goal-input')
+    expect(page).toContain('id="templates"')
+    expect(page).toContain('__ARTIFORK_TEMPLATES__')
+  })
+
+  it('shows neither for a quiet complete tool', () => {
+    const page = renderProjectsPage(view(toolView({ status: 'complete' })))
+    expect(page).not.toContain('class="pulse"')
+    expect(page).not.toContain('\u2709')
+  })
+})
+
 describe('handleSpawnPost', () => {
   it('refuses to spawn from a clone checkout', async () => {
     const cloneRoot = join(workspace, 'clone-checkout')
@@ -500,6 +563,112 @@ describe('registerProjectsWeb', () => {
     const unknown = await route.resource(new Request(`http://localhost${WORKSHOP_PREFIX_PATH}ghost/relay`))
     expect(unknown.status).toBe(404)
     await rm(join(tool, MUTATION_HOME_NAME, 'relay'), { recursive: true, force: true })
+  })
+
+  it('sends a mother message through the relay POST and refuses bad bodies', async () => {
+    const apps = join(workspace, 'served-apps')
+    const toolPath = join(apps, 'served-tool')
+    const { web, service } = fakeWebServer()
+    registerProjectsWeb(fakeCtx(service), { repositoryPath: workspace, appsDir: apps })
+    const route = web.routes.get(WORKSHOP_PREFIX_PATH)!
+    const send = await route.resource(new Request(`http://localhost${WORKSHOP_PREFIX_PATH}served-tool/relay`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text: 'steer toward M2' }) }))
+    expect(send.status).toBe(200)
+    expect(await send.json() as { tool: string; message: { text: string } }).toMatchObject({ tool: 'served-tool', message: { text: 'steer toward M2' } })
+    const peek = await route.resource(new Request(`http://localhost${WORKSHOP_PREFIX_PATH}served-tool/relay`))
+    expect(((await peek.json() as { inbox: { text: string }[] }).inbox).map(message => message.text)).toContain('steer toward M2')
+    const malformed = await route.resource(new Request(`http://localhost${WORKSHOP_PREFIX_PATH}served-tool/relay`, { method: 'POST', body: 'not json' }))
+    expect(malformed.status).toBe(400)
+    const nonString = await route.resource(new Request(`http://localhost${WORKSHOP_PREFIX_PATH}served-tool/relay`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text: 5 }) }))
+    expect(nonString.status).toBe(400)
+    const empty = await route.resource(new Request(`http://localhost${WORKSHOP_PREFIX_PATH}served-tool/relay`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text: '   ' }) }))
+    expect(empty.status).toBe(400)
+    const method = await route.resource(new Request(`http://localhost${WORKSHOP_PREFIX_PATH}served-tool/relay`, { method: 'PUT' }))
+    expect(method.status).toBe(405)
+    const ghost = await route.resource(new Request(`http://localhost${WORKSHOP_PREFIX_PATH}ghost/relay`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text: 'x' }) }))
+    expect(ghost.status).toBe(404)
+    await rm(join(toolPath, MUTATION_HOME_NAME, 'relay'), { recursive: true, force: true })
+  })
+
+  it('serves the mission panel data for a spawned tool', async () => {
+    const apps = join(workspace, 'served-apps')
+    const { web, service } = fakeWebServer()
+    registerProjectsWeb(fakeCtx(service), { repositoryPath: workspace, appsDir: apps })
+    const route = web.routes.get(WORKSHOP_PREFIX_PATH)!
+    const mission = await route.resource(new Request(`http://localhost${WORKSHOP_PREFIX_PATH}served-tool/mission`))
+    expect(mission.status).toBe(200)
+    const body = await mission.json() as { tool: string; paused: boolean; milestonesTotal: number; milestones: { id: number; status: string }[]; commits: { subject: string }[] }
+    expect(body.tool).toBe('served-tool')
+    expect(body.paused).toBe(false)
+    expect(body.milestonesTotal).toBe(1)
+    expect(body.milestones[0]).toEqual({ id: 1, title: 'Engine', status: 'current' })
+    expect(body.commits.length).toBeGreaterThan(0)
+    const ghost = await route.resource(new Request(`http://localhost${WORKSHOP_PREFIX_PATH}ghost/mission`))
+    expect(ghost.status).toBe(404)
+  })
+
+  it('serves the working diff against the last green commit', async () => {
+    const apps = join(workspace, 'served-apps')
+    const toolPath = join(apps, 'served-tool')
+    await writeFile(join(toolPath, 'hello.txt'), 'hello world, changed')
+    const { web, service } = fakeWebServer()
+    registerProjectsWeb(fakeCtx(service), { repositoryPath: workspace, appsDir: apps })
+    const route = web.routes.get(WORKSHOP_PREFIX_PATH)!
+    const diff = await route.resource(new Request(`http://localhost${WORKSHOP_PREFIX_PATH}served-tool/diff`))
+    expect(diff.status).toBe(200)
+    const body = await diff.json() as { tool: string; from: string; patch: string }
+    expect(body.tool).toBe('served-tool')
+    expect(body.from).toBe(await git(toolPath, ['rev-parse', 'HEAD']))
+    expect(body.patch).toContain('+hello world, changed')
+    const ghost = await route.resource(new Request(`http://localhost${WORKSHOP_PREFIX_PATH}ghost/diff`))
+    expect(ghost.status).toBe(404)
+    await git(toolPath, ['checkout', '--', 'hello.txt'])
+  })
+
+  it('pauses and resumes the loop through the human pause endpoints', async () => {
+    const apps = join(workspace, 'served-apps')
+    const toolPath = join(apps, 'served-tool')
+    const { web, service } = fakeWebServer()
+    registerProjectsWeb(fakeCtx(service), { repositoryPath: workspace, appsDir: apps })
+    const route = web.routes.get(WORKSHOP_PREFIX_PATH)!
+    const paused = await route.resource(new Request(`http://localhost${WORKSHOP_PREFIX_PATH}served-tool/pause`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ reason: ' need human eyes ' }) }))
+    expect(paused.status).toBe(200)
+    expect(await paused.json() as { tool: string; paused: boolean; reason: string }).toEqual({ tool: 'served-tool', paused: true, reason: 'need human eyes' })
+    expect(await isPaused(toolPath)).toBe(true)
+    const resumed = await route.resource(new Request(`http://localhost${WORKSHOP_PREFIX_PATH}served-tool/resume`, { method: 'POST' }))
+    expect(resumed.status).toBe(200)
+    expect(await resumed.json() as { tool: string; paused: boolean }).toEqual({ tool: 'served-tool', paused: false })
+    expect(await isPaused(toolPath)).toBe(false)
+    const malformed = await route.resource(new Request(`http://localhost${WORKSHOP_PREFIX_PATH}served-tool/pause`, { method: 'POST', body: 'not json' }))
+    expect(malformed.status).toBe(400)
+    const nonString = await route.resource(new Request(`http://localhost${WORKSHOP_PREFIX_PATH}served-tool/pause`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ reason: 7 }) }))
+    expect(nonString.status).toBe(400)
+    const empty = await route.resource(new Request(`http://localhost${WORKSHOP_PREFIX_PATH}served-tool/pause`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ reason: '  ' }) }))
+    expect(empty.status).toBe(400)
+    const wrongMethod = await route.resource(new Request(`http://localhost${WORKSHOP_PREFIX_PATH}served-tool/pause`))
+    expect(wrongMethod.status).toBe(405)
+    const wrongResume = await route.resource(new Request(`http://localhost${WORKSHOP_PREFIX_PATH}served-tool/resume`))
+    expect(wrongResume.status).toBe(405)
+    const ghost = await route.resource(new Request(`http://localhost${WORKSHOP_PREFIX_PATH}ghost/pause`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ reason: 'x' }) }))
+    expect(ghost.status).toBe(404)
+    const ghostResume = await route.resource(new Request(`http://localhost${WORKSHOP_PREFIX_PATH}ghost/resume`, { method: 'POST' }))
+    expect(ghostResume.status).toBe(404)
+  })
+
+  it('counts pending relay traffic on the projects view', async () => {
+    const apps = join(workspace, 'relay-view-apps')
+    const toolPath = await toolFixture(apps, 'relay-tool', 'suite')
+    await sendMotherMessage(toolPath, 'hello', undefined)
+    await sendCloneReply(toolPath, 'hi', undefined)
+    const view = await projectsView(apps)
+    const tool = view.projects.flatMap(project => project.tools).find(entry => entry.name === 'relay-tool')
+    expect(tool?.pendingInbox).toBe(1)
+    expect(tool?.pendingOutbox).toBe(1)
+    await toolFixture(apps, 'quiet-tool', 'suite')
+    const quiet = await projectsView(apps)
+    const quietTool = quiet.projects.flatMap(project => project.tools).find(entry => entry.name === 'quiet-tool')
+    expect(quietTool?.pendingInbox).toBeUndefined()
+    expect(quietTool?.pendingOutbox).toBeUndefined()
+    await rm(join(toolPath, MUTATION_HOME_NAME, 'relay'), { recursive: true, force: true })
   })
 
   it('serves the workshop on the dedicated session, created once', async () => {

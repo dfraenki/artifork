@@ -8,7 +8,7 @@
  * @module @artifork/experimental-factory-projects/projects
  */
 
-import { readSpawnRecord } from '@artifork/experimental-factory'
+import { peekRelay, readSpawnRecord } from '@artifork/experimental-factory'
 import { scanApps, type AppStatus, type PublishRecord, type SkippedApp } from '@artifork/experimental-factory-catalog'
 
 /** One spawned tool (a clone) as a project page renders it. */
@@ -31,6 +31,10 @@ export interface ToolView {
   readonly previewPort?: number
   /** Absolute preview URL on the web server's own host, when the origin is known. */
   readonly previewHref?: string
+  /** Pending mother-to-clone relay messages, when any wait. */
+  readonly pendingInbox?: number
+  /** Pending clone-to-mother relay replies, when any wait. */
+  readonly pendingOutbox?: number
 }
 
 /** One project (one factory): the tools created inside it, sorted by name. */
@@ -74,6 +78,9 @@ export async function projectsView(appsDir: string, origin?: string, signal?: Ab
     if (entry.publish !== undefined) tool.publish = { ...entry.publish }
     if (port !== undefined) tool.previewPort = port
     if (href !== undefined) tool.previewHref = href
+    const relay = await peekRelay(entry.appPath, signal)
+    if (relay.inbox.length > 0) tool.pendingInbox = relay.inbox.length
+    if (relay.outbox.length > 0) tool.pendingOutbox = relay.outbox.length
     const members = groups.get(project)
     if (members === undefined) groups.set(project, [tool])
     else members.push(tool)
