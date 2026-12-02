@@ -91,6 +91,6 @@
     "zod": "4.4.3",
     "@artifork/util-file-drag": "workspace:*",
     "@artifork/client-ui-file-actions": "workspace:*",
-    "tencentcloud-sdk-nodejs-teo": "4.1.330"
+    "tencentcloud-sdk-nodejs-teo": "4.1.333"
   }
 }
