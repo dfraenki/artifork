@@ -1,0 +1,37 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/session/session-log-repair/README.md
+/:
+  en: b51f80f5963a5a75
+  zh: 93d7778a5ebdffd5
+/artifork-session-log-repair:
+  en: d0bfd939d0676b66
+  zh: 7c916ca12d8f8013
+/artifork-session-log-repair/summary:
+  en: f20264b3fa4ebaac
+  zh: ab5bfe26eb0723f8
+/artifork-session-log-repair/table-of-contents:
+  en: ca5dc537b0599b2a
+  zh: 8f24e97207812466
+/artifork-session-log-repair/use-this-package:
+  en: 9e5c0edd5983af06
+  zh: 34d8d0bcd1d42ebe
+/artifork-session-log-repair/use-this-package/when-to-choose-it:
+  en: 587a970d8149703c
+  zh: 93c9d3cbb08aee58
+/artifork-session-log-repair/use-this-package/minimal-usage:
+  en: fa8900ddfb8bd526
+  zh: 74dbd88289df7c07
+/artifork-session-log-repair/understand-the-implementation:
+  en: ee4615a04fa6503d
+  zh: ee2c5fb2204a43cf
+/artifork-session-log-repair/understand-the-implementation/design-concept:
+  en: 9e07de7dd87183df
+  zh: cda3ec99a55859bf
+/artifork-session-log-repair/understand-the-implementation/source-map:
+  en: f438aa58a24d2d48
+  zh: 04ff83763e88d177
+/artifork-session-log-repair/known-limitations-and-deferred-work:
+  en: dbf3e7600185777a
+  zh: 1345ef7f29310459

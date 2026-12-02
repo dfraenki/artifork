@@ -14989,6 +14989,18 @@ importers:
         specifier: workspace:*
         version: link:../session-persistence-jsonl
 
+  packages/session/session-log-repair:
+    devDependencies:
+      '@artifork/session':
+        specifier: workspace:*
+        version: link:../../core/session
+      '@artifork/session-persistence':
+        specifier: workspace:*
+        version: link:../session-persistence
+      '@artifork/session-persistence-jsonl':
+        specifier: workspace:*
+        version: link:../session-persistence-jsonl
+
   packages/session/session-persistence:
     dependencies:
       '@artifork/util-values':
