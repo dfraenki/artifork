@@ -512,6 +512,30 @@ describe('renderProjectsPage badges', () => {
     expect(shop).toContain('__ARTIFORK_RELAY_URL__.replace')
   })
 
+  it('flags a down preview on the row and arms the wake control in the workshop', () => {
+    const page = renderProjectsPage(view(toolView({ health: 'down' })))
+    expect(page).toContain('\u{1F534} down')
+    expect(renderProjectsPage(view(toolView({ health: 'up' })))).not.toContain('\u{1F534} down')
+    const shop = renderWorkshopPage(toolView({ health: 'down', previewPort: 34567 }), 'http://localhost:8080')
+    expect(shop).toContain('\u{1F534} preview down')
+    expect(shop).toContain('__ARTIFORK_REPAIR__')
+    expect(shop).toContain('HEALTH ALERT for widget')
+    expect(shop).toContain('id="wake-btn"')
+    const healthy = renderWorkshopPage(toolView({ health: 'up', previewPort: 34567 }), 'http://localhost:8080')
+    expect(healthy).toContain('\u{1F7E2} preview up')
+  })
+
+  it('carries the adversarial challenge and the budget enforcement into the workshop', () => {
+    const shop = renderWorkshopPage(toolView({ milestone: 2 }), 'http://localhost:8080')
+    expect(shop).toContain('__ARTIFORK_CHALLENGE__')
+    expect(shop).toContain('ADVERSARIAL PASS requested for widget')
+    expect(shop).toContain('id="challenge-btn"')
+    expect(shop).toContain('__ARTIFORK_BUDGET_REASON__')
+    expect(shop).toContain('budgetBtn.hidden')
+    expect(shop).toContain('id="budget-btn"')
+    expect(shop).toContain('id="wake-btn"')
+  })
+
   it('paints every surface page with the shared dark theme', () => {
     for (const page of [renderProjectsPage(view(toolView({}))), renderWorkshopPage(toolView({ previewPort: 34567 }), 'http://localhost:8080'), renderSpawnResultPage({ name: 'wrench', project: 'main', clonePath: 'apps/wrench', port: 1 })]) {
       expect(page).toContain('repeating-conic-gradient')

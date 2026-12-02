@@ -184,6 +184,15 @@ describe('projectsView', () => {
     expect(tools.find(tool => tool.name === 'other-1')?.litter).toBeUndefined()
   })
 
+  it('probes the reserved port and reports the preview health', async () => {
+    await appFixture(workspace, 'probed-tool', { port: 34569 })
+    await appFixture(workspace, 'unprobed-tool')
+    const view = await projectsView(workspace)
+    const tools = view.projects.flatMap(project => project.tools)
+    expect(tools.find(tool => tool.name === 'probed-tool')?.health).toBe('down')
+    expect(tools.find(tool => tool.name === 'unprobed-tool')?.health).toBeUndefined()
+  })
+
   it('counts the clone\'s pending skill proposals on the view', async () => {
     const app = await appFixture(workspace, 'proposing-tool')
     await mkdir(join(app, SKILL_PROPOSALS_DIR_NAME), { recursive: true })

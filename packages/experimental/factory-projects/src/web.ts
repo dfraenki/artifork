@@ -23,6 +23,7 @@ import { projectsView, previewHref, type ProjectView, type ProjectsViewModel, ty
 import { ensureToolSession, type SessionsController } from './sessions.ts'
 import { buildMission, clearHumanPause, diffSinceGreen, setHumanPause } from './mission.ts'
 import { TOOL_EVENTS_HEADERS, createToolEventStream } from './events.ts'
+import { budgetPauseReason, challengeMessage, repairMessage } from './prompts.ts'
 import { listSkillProposals, promoteSkillProposal } from './skills.ts'
 
 /** The HTML projects home path. */
@@ -82,6 +83,9 @@ function renderToolRow(tool: ToolView): string {
   const proposals = (tool.pendingProposals ?? 0) === 0
     ? ''
     : ` <a class="btn badge" href="${WORKSHOP_PREFIX_PATH}${encodeURIComponent(tool.name)}" title="skill proposals waiting to be distilled">\u{1F9EA} ${String(tool.pendingProposals)}</a>`
+  const health = tool.health === 'down'
+    ? ` <a class="btn badge" href="${WORKSHOP_PREFIX_PATH}${encodeURIComponent(tool.name)}" title="preview app not responding; wake its maker">\u{1F534} down</a>`
+    : ''
   const pending = (tool.pendingInbox ?? 0) + (tool.pendingOutbox ?? 0)
   const relayBadge = pending === 0
     ? ''
@@ -92,7 +96,7 @@ function renderToolRow(tool: ToolView): string {
     `${pulse}${statusGlyph(tool.status)} <a href="${WORKSHOP_PREFIX_PATH}${encodeURIComponent(tool.name)}">\u{1F4AC} <strong>${escapeHtml(tool.name)}</strong></a>`,
     ` <a class="btn" href="${WORKSHOP_PREFIX_PATH}${encodeURIComponent(tool.name)}?tab=code" title="browse the clone's files">&lt;/&gt; code</a>`,
     ` <span class="muted">M${tool.milestone}/${tool.milestonesTotal} \u00b7 green at ${escapeHtml(tool.lastGreenCommit.slice(0, 12))}</span>`,
-    `${litter}${skills}${publish}${preview}${proposals}${relayBadge}`,
+    `${health}${litter}${skills}${publish}${preview}${proposals}${relayBadge}`,
     '</li>',
   ].join('')
 }
@@ -266,10 +270,11 @@ export function renderProjectsPage(view: ProjectsViewModel): string {
     '  const publish = tool.publish === undefined ? "" : \' <span class="muted">\' + esc(tool.publish.decision) + " (" + esc(tool.publish.target) + ")</span>";',
     '  const preview = tool.previewHref === undefined ? "" : " <a class=\\"btn\\" href=\\"" + esc(tool.previewHref) + "\\" target=\\"_blank\\" rel=\\"noopener\\">\\u{1F310} preview</a>";',
     '  const badge = pending === 0 ? "" : " <a class=\\"btn badge\\" href=\\"" + href + "\\" title=\\"pending relay messages\\">\\u2709 " + pending + "</a>";',
+    '  const health = tool.health === "down" ? " <a class=\\"btn badge\\" href=\\"" + href + "\\" title=\\"preview app not responding; wake its maker\\">\\u{1F534} down</a>" : "";',
     '  const litter = tool.litter === undefined ? "" : " <span class=\\"muted\\" title=\\"racing " + tool.litter.size + " same-goal siblings\\">\\u{1F3C1} " + tool.litter.rank + "/" + tool.litter.size + "</span>";',
     '  const proposals = (tool.pendingProposals ?? 0) === 0 ? "" : " <a class=\\"btn badge\\" href=\\"" + href + "\\" title=\\"skill proposals waiting to be distilled\\">\\u{1F9EA} " + tool.pendingProposals + "</a>";',
     '  const skills = tool.skills === undefined ? "" : " <span class=\\"muted\\" title=\\"" + esc(tool.skills.join(", ")) + "\\">\\u{1F9E9} " + tool.skills.length + "</span>";',
-    '  return "<li class=\\"tool\\">" + pulse + glyph + " <a href=\\"" + href + "\\">\\u{1F4AC} <strong>" + esc(tool.name) + "</strong></a> <span class=\\"muted\\">M" + tool.milestone + "/" + tool.milestonesTotal + " \\u00b7 green at " + esc(tool.lastGreenCommit.slice(0, 12)) + "</span>" + litter + skills + publish + preview + proposals + badge + "</li>";',
+    '  return "<li class=\\"tool\\">" + pulse + glyph + " <a href=\\"" + href + "\\">\\u{1F4AC} <strong>" + esc(tool.name) + "</strong></a> <span class=\\"muted\\">M" + tool.milestone + "/" + tool.milestonesTotal + " \\u00b7 green at " + esc(tool.lastGreenCommit.slice(0, 12)) + "</span>" + health + litter + skills + publish + preview + proposals + badge + "</li>";',
     '}',
     'const facts = view => JSON.stringify(view.projects.flatMap(project => project.tools.map(tool => [tool.name, tool.status, tool.milestone, tool.milestonesTotal, tool.lastGreenCommit, tool.pendingInbox ?? 0, tool.pendingOutbox ?? 0])));',
     'let seen = facts(window.__ARTIFORK_VIEW__);',
@@ -619,8 +624,8 @@ export function renderWorkshopPage(tool: ToolView, origin: string | undefined, s
     '.chip.done { opacity: 0.75; }',
     '.chip.current { background: var(--accent-deep); border-color: var(--accent-deep); color: #fff; }',
     '.chip.pending { opacity: 0.5; }',
-    '#pause-btn, #preview-reload, #device-buttons button { font: inherit; font-size: 0.8rem; padding: 0.15rem 0.8rem; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--text); cursor: pointer; }',
-    '#pause-btn:hover, #preview-reload:hover, #device-buttons button:hover { border-color: var(--accent); color: var(--accent); }',
+    '#pause-btn, #budget-btn, #challenge-btn, #wake-btn, #preview-reload, #device-buttons button { font: inherit; font-size: 0.8rem; padding: 0.15rem 0.8rem; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--text); cursor: pointer; }',
+    '#pause-btn:hover, #budget-btn:hover, #challenge-btn:hover, #wake-btn:hover, #preview-reload:hover, #device-buttons button:hover { border-color: var(--accent); color: var(--accent); }',
     'main { flex: 1; display: flex; min-height: 0; }',
     '#chat { flex: 2 1 40%; border: none; border-right: 1px solid var(--line); min-width: 18rem; }',
     '#stage { flex: 3 1 60%; display: flex; flex-direction: column; min-width: 0; }',
@@ -680,6 +685,7 @@ export function renderWorkshopPage(tool: ToolView, origin: string | undefined, s
     `<span class="chip" title="external agents reach this clone through the factory MCP">mcp: clone_${escapeHtml(mcpToolName(tool.name))}</span>`,
     `<span class="chip" title="${escapeHtml(tool.skills === undefined ? 'no rehearsed skills at birth' : tool.skills.join(', '))}">\u{1F9E9} skills: ${String(tool.skills?.length ?? 0)}</span>`,
     tool.litter === undefined ? '' : `<span class="chip" title="racing ${String(tool.litter.size)} same-goal siblings">\u{1F3C1} ${String(tool.litter.rank)}/${String(tool.litter.size)}</span>`,
+    tool.health === undefined ? '' : tool.health === 'down' ? '<span class="chip" title="the preview app is not responding on the clone\'s reserved port">\u{1F534} preview down</span>' : '<span class="chip" title="the preview app answers on the clone\'s reserved port">\u{1F7E2} preview up</span>',
     previewHrefValue === undefined ? '' : `<a class="btn" href="${escapeHtml(previewHrefValue)}" target="_blank" rel="noopener">\u{1F310} open preview</a>`,
     '</header>',
     '<div id="mission-bar">',
@@ -689,6 +695,9 @@ export function renderWorkshopPage(tool: ToolView, origin: string | undefined, s
     '<button id="pause-btn" type="button"></button>',
     '<button id="notify-btn" type="button" hidden title="desktop alerts when unread relay traffic lands while this tab is hidden">\u{1F514} notify</button>',
     '<button id="promote-btn" type="button" hidden title="distill the clone\'s skill proposals into the mother\'s rehearsal skills, so future spawns are born with them">\u{1F9EA} distill</button>',
+    '<button id="budget-btn" type="button" hidden title="the birth budget is spent: pause the loop until a human decides what is worth continuing">\u{23F8}\u{FE0F} budget spent</button>',
+    '<button id="challenge-btn" type="button" title="ask this clone to red-team its own current milestone before claiming it green">\u{2694}\u{FE0F} challenge</button>',
+    '<button id="wake-btn" type="button" hidden title="send the clone a repair alert: its preview app stopped responding">\u{1F527} wake the maker</button>',
     '</div>',
     '<main>',
     `<iframe id="chat" src="${escapeHtml(chatSrc)}" title="Mother chat"></iframe>`,
@@ -738,6 +747,9 @@ export function renderWorkshopPage(tool: ToolView, origin: string | undefined, s
     `window.__ARTIFORK_PAUSE_URL__ = ${JSON.stringify(`${WORKSHOP_PREFIX_PATH}${encodeURIComponent(tool.name)}/pause`)};`,
     `window.__ARTIFORK_RESUME_URL__ = ${JSON.stringify(`${WORKSHOP_PREFIX_PATH}${encodeURIComponent(tool.name)}/resume`)};`,
     `window.__ARTIFORK_EVENTS_URL__ = ${JSON.stringify(`${WORKSHOP_PREFIX_PATH}${encodeURIComponent(tool.name)}/events`)};`,
+    `window.__ARTIFORK_CHALLENGE__ = ${JSON.stringify(challengeMessage(tool.name, tool.milestone))};`,
+    `window.__ARTIFORK_REPAIR__ = ${JSON.stringify(repairMessage(tool.name, tool.previewPort ?? 0))};`,
+    `window.__ARTIFORK_BUDGET_REASON__ = ${JSON.stringify(budgetPauseReason())};`,
     'const $ = id => document.getElementById(id);',
     'const tree = $("tree");',
     'const fileName = $("file-name");',
@@ -769,6 +781,8 @@ export function renderWorkshopPage(tool: ToolView, origin: string | undefined, s
     '  button.dataset.paused = String(model.paused);',
     '  button.textContent = model.paused ? "\\u25b6 resume" : "\\u23f8 pause";',
     '  $("pause-reason").textContent = model.paused && model.pauseReason ? "paused: " + model.pauseReason : "";',
+    '  const budgetBtn = $("budget-btn");',
+    '  budgetBtn.hidden = !(model.budget && model.budget.exceeded && !model.paused);',
     '  loadCommits(model.commits);',
     '}',
     'async function loadMission() {',
@@ -785,6 +799,21 @@ export function renderWorkshopPage(tool: ToolView, origin: string | undefined, s
     '    if (reason === null) return;',
     '    await fetch(window.__ARTIFORK_PAUSE_URL__, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ reason }) });',
     '  }',
+    '  void loadMission();',
+    '};',
+    '$("challenge-btn").onclick = async () => {',
+    '  const button = $("challenge-btn");',
+    '  button.disabled = true;',
+    '  const res = await fetch(window.__ARTIFORK_RELAY_URL__, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text: window.__ARTIFORK_CHALLENGE__ }) });',
+    '  button.disabled = false;',
+    '  if (res.ok) button.textContent = "\\u2694\\uFE0F challenge sent";',
+    '};',
+    '$("wake-btn").onclick = async () => {',
+    '  const res = await fetch(window.__ARTIFORK_RELAY_URL__, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text: window.__ARTIFORK_REPAIR__ }) });',
+    '  if (res.ok) $("wake-btn").hidden = true;',
+    '};',
+    '$("budget-btn").onclick = async () => {',
+    '  await fetch(window.__ARTIFORK_PAUSE_URL__, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ reason: window.__ARTIFORK_BUDGET_REASON__ }) });',
     '  void loadMission();',
     '};',
     'function loadCommits(commits) {',
