@@ -193,6 +193,12 @@ describe('projectsView', () => {
     expect(tools.find(tool => tool.name === 'unprobed-tool')?.health).toBeUndefined()
   })
 
+  it('skips the health probe when the feature switch is off', async () => {
+    const view = await projectsView(workspace, undefined, undefined, { healthProbe: false })
+    const tools = view.projects.flatMap(project => project.tools)
+    expect(tools.find(tool => tool.name === 'probed-tool')?.health).toBeUndefined()
+  })
+
   it('counts the clone\'s pending skill proposals on the view', async () => {
     const app = await appFixture(workspace, 'proposing-tool')
     await mkdir(join(app, SKILL_PROPOSALS_DIR_NAME), { recursive: true })

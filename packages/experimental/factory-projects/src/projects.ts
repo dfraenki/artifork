@@ -12,6 +12,7 @@ import { readdir } from 'node:fs/promises'
 import { join } from 'node:path'
 import { peekRelay, readSpawnRecord } from '@artifork/experimental-factory'
 import { scanApps, type AppStatus, type PublishRecord, type SkippedApp } from '@artifork/experimental-factory-catalog'
+import { resolveFeatures, type FeatureOverrides } from './features.ts'
 import { probeHealth, type Health } from './health.ts'
 import { listSkillProposals } from './skills.ts'
 
@@ -116,7 +117,8 @@ export function litterStandings(tools: readonly ToolView[]): ReadonlyMap<string,
 }
 
 /** Derive the renderable projects view: one scan plus each tool's spawn record. */
-export async function projectsView(appsDir: string, origin?: string, signal?: AbortSignal): Promise<ProjectsViewModel> {
+export async function projectsView(appsDir: string, origin?: string, signal?: AbortSignal, features?: FeatureOverrides): Promise<ProjectsViewModel> {
+  const resolved = resolveFeatures(features)
   const report = await scanApps(appsDir, signal)
   const groups = new Map<string, MutableTool[]>()
   for (const entry of report.entries) {
@@ -138,7 +140,7 @@ export async function projectsView(appsDir: string, origin?: string, signal?: Ab
     const relay = await peekRelay(entry.appPath, signal)
     if (relay.inbox.length > 0) tool.pendingInbox = relay.inbox.length
     if (relay.outbox.length > 0) tool.pendingOutbox = relay.outbox.length
-    if (port !== undefined) tool.health = await probeHealth(port)
+    if (port !== undefined && resolved.healthProbe) tool.health = await probeHealth(port)
     const skills = await readCloneSkills(entry.appPath)
     if (skills !== undefined) tool.skills = [...skills]
     const proposals = await listSkillProposals(entry.appPath, signal)

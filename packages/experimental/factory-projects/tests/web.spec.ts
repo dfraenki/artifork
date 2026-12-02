@@ -32,6 +32,7 @@ import {
   validateSpawnForm,
   writeBudgetLimits,
 } from '../src/web.ts'
+import { resolveFeatures } from '../src/features.ts'
 import { SKILL_PROPOSALS_DIR_NAME } from '../src/skills.ts'
 import { registerProjectsWeb } from '../src/web.ts'
 import { TOOL_SESSION_NAME } from '../src/sessions.ts'
@@ -542,6 +543,55 @@ describe('renderProjectsPage badges', () => {
       expect(page).toContain('--accent-deep')
       expect(page).toContain('--bg: #0b0d11')
     }
+  })
+})
+
+describe('feature switches', () => {
+  const view = (tool: ToolView): ProjectsViewModel => ({
+    projects: [{ name: 'suite', tools: [tool] }],
+    skipped: [],
+    generatedAt: '2026-01-01T00:00:00.000Z',
+  })
+  const ALL_OFF = resolveFeatures({ healthProbe: false, wakeMaker: false, challenge: false, budget: false, litters: false, skillBackflow: false, notifications: false })
+
+  it('strips the optional controls from the projects page and birth form', () => {
+    const page = renderProjectsPage(view(toolView({ skills: ['git-discipline'], pendingProposals: 2, litter: { base: 'widget', rank: 1, size: 3 }, health: 'down' })), ALL_OFF)
+    expect(page).not.toContain('name="litter"')
+    expect(page).not.toContain('name="max-attempts"')
+    expect(page).not.toContain('name="max-minutes"')
+    const section = /<section class="project">[\s\S]*?<\/section>/.exec(page)
+    expect(section).not.toBeNull()
+    expect(section![0]).not.toContain('racing 3 same-goal siblings')
+    expect(section![0]).not.toContain('skill proposals waiting to be distilled')
+    expect(page).toContain('__ARTIFORK_FEATURES__')
+    expect(page).toContain('"litters":false')
+  })
+
+  it('strips the optional controls from the workshop page', () => {
+    const page = renderWorkshopPage(toolView({ previewPort: 34567, health: 'down' }), 'http://localhost:8080', undefined, undefined, ALL_OFF)
+    expect(page).not.toContain('id="notify-btn"')
+    expect(page).not.toContain('id="promote-btn"')
+    expect(page).not.toContain('id="budget-btn"')
+    expect(page).not.toContain('id="challenge-btn"')
+    expect(page).not.toContain('id="wake-btn"')
+    expect(page).not.toContain('__ARTIFORK_CHALLENGE__')
+    expect(page).not.toContain('__ARTIFORK_REPAIR__')
+    expect(page).not.toContain('__ARTIFORK_BUDGET_REASON__')
+    expect(page).not.toContain('challenge sent')
+    expect(page).not.toContain('budgetBtn.hidden')
+    expect(page).not.toContain('Notification.requestPermission')
+    expect(page).not.toContain('skills:')
+  })
+
+  it('keeps the base surface untouched with every switch off', () => {
+    const page = renderWorkshopPage(toolView({ previewPort: 34567 }), 'http://localhost:8080', undefined, undefined, ALL_OFF)
+    expect(page).toContain('id="pause-btn"')
+    expect(page).toContain('id="tab-code"')
+    expect(page).toContain('id="tab-relay"')
+    expect(page).toContain('relay-send')
+    const script = /<script>([\s\S]*?)<\/script>/.exec(page)
+    expect(script).not.toBeNull()
+    expect(() => new Function(script![1]!)).not.toThrow()
   })
 })
 
