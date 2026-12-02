@@ -1,0 +1,44 @@
+{
+  "name": "@artifork/experimental-factory-schedule",
+  "description": "Experimental factory scheduler: a deterministic interval that drops scheduled mutation ticks into the in-progress clones' relay inboxes, so the factory keeps steering its tools without a human awake",
+  "version": "0.2.2-alpha.2",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dfraenki/artifork-harness.git",
+    "directory": "packages/experimental/factory-schedule"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/index.js",
+    "lib/types/**/*.d.ts"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@artifork/schemastery": "workspace:~"
+  },
+  "peerDependencies": {
+    "@artifork/cordis": "workspace:~",
+    "@artifork/experimental-factory": "workspace:*",
+    "@artifork/experimental-factory-catalog": "workspace:*",
+    "@artifork/system-prompt": "workspace:*"
+  },
+  "devDependencies": {
+    "@artifork/cordis": "workspace:~",
+    "@artifork/experimental-factory": "workspace:*",
+    "@artifork/experimental-factory-catalog": "workspace:*",
+    "@artifork/system-prompt": "workspace:*"
+  }
+}

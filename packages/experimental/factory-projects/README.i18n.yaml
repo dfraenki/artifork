@@ -3,8 +3,8 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write packages/experimental/factory-projects/README.md
 /:
-  en: 79cdff6d44325153
-  zh: e8d11639972d6417
+  en: 44fb0dad71ecd7c5
+  zh: 27b7c7c4ab2f1c53
 /artifork-experimental-factory-projects:
   en: 6645f6b04cb11e57
   zh: 1b7c0083498b3fe1
@@ -12,17 +12,17 @@
   en: 5531b83525be8301
   zh: 5531b83525be8301
 /artifork-experimental-factory-projects/summary:
-  en: 4aa65b0a34c9cd24
-  zh: 2a39d458965197b6
+  en: d38036722cf43c6b
+  zh: 5f1bb3b7a7b61ea1
 /artifork-experimental-factory-projects/use-this-package:
-  en: 1fd04616b4bec9e1
-  zh: d5bb1f4bf7a34843
+  en: 00bc412ec4bada44
+  zh: 5eb324da3eab4ada
 /artifork-experimental-factory-projects/understand-the-implementation:
-  en: 4c69731f10144753
-  zh: fa7e7407649d3493
+  en: 0dd1bc4060fd9f23
+  zh: 3cec2d92e5cc274c
 /artifork-experimental-factory-projects/model-experience:
-  en: 9e390422a1d20783
-  zh: b8e4d23ea3c4af10
+  en: 6e5433c41963a1c3
+  zh: 7c2d1eeb23897c42
 /artifork-experimental-factory-projects/known-limitations-and-deferred-work:
-  en: 20b03df6dfd6ecc7
-  zh: 97ac94eb62949ece
+  en: ba1e9b4d7687261a
+  zh: f7d62f9202f2b6f1

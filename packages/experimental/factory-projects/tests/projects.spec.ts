@@ -3,10 +3,11 @@ import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { promisify } from 'node:util'
-import { GOAL_FILE_NAME, SPAWN_RECORD_NAME } from '@artifork/experimental-factory'
+import { GOAL_FILE_NAME, LOOP_STATE_NAME, MUTATION_HOME_NAME, SPAWN_RECORD_NAME } from '@artifork/experimental-factory'
 import { PUBLISH_RECORD_NAME } from '@artifork/experimental-factory-catalog'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
-import { previewHref, projectsView } from '../src/projects.ts'
+import { previewHref, projectsView, readCloneSkills } from '../src/projects.ts'
+import { SKILL_PROPOSALS_DIR_NAME } from '../src/skills.ts'
 
 const run = promisify(execFile)
 
@@ -88,6 +89,29 @@ describe('projectsView', () => {
     expect(lone?.tools.map(tool => tool.name)).toEqual(['lone-tool'])
   })
 
+  it('reads the clone\'s birth skills from its own .agents/skills directory', async () => {
+    const app = await appFixture(workspace, 'skilled-tool')
+    await mkdir(join(app, '.agents', 'skills', 'vitest-lane'), { recursive: true })
+    await writeFile(join(app, '.agents', 'skills', 'vitest-lane', 'SKILL.md'), '---\nname: vitest-lane\n---\n')
+    await mkdir(join(app, '.agents', 'skills', '.hidden'), { recursive: true })
+    await mkdir(join(app, '.agents', 'skills', 'git-discipline'), { recursive: true })
+    await writeFile(join(app, '.agents', 'skills', 'git-discipline', 'SKILL.md'), '---\nname: git-discipline\n---\n')
+    const view = await projectsView(workspace)
+    const tool = view.projects.flatMap(project => project.tools).find(entry => entry.name === 'skilled-tool')
+    expect(tool?.skills).toEqual(['git-discipline', 'vitest-lane'])
+  })
+
+  it('answers no skills for a clone without a skills directory', async () => {
+    const app = await appFixture(workspace, 'bare-tool')
+    expect(await readCloneSkills(app)).toBeUndefined()
+    await mkdir(join(app, '.agents', 'skills'), { recursive: true })
+    expect(await readCloneSkills(app)).toBeUndefined()
+  })
+
+  it('rethrows unexpected skills-directory failures', async () => {
+    await expect(readCloneSkills(join(workspace, 'skilled-tool', SPAWN_RECORD_NAME))).rejects.toThrow()
+  })
+
   it('carries status, publish, and the preview link with the spawn port', async () => {
     const app = await appFixture(workspace, 'featured-tool', { port: 34567 })
     await completeApp(app)
@@ -134,5 +158,54 @@ describe('projectsView', () => {
     await writeFile(join(broken, SPAWN_RECORD_NAME), '{}\n')
     const view = await projectsView(workspace)
     expect(view.skipped.map(item => item.name)).toContain('broken-tool')
+  })
+
+  it('ranks a litter of same-goal siblings by milestone, name as the tiebreak', async () => {
+    for (const name of ['widget-1', 'widget-2', 'widget-3']) {
+      const app = await appFixture(workspace, name, { project: 'litter-suite' })
+      await mkdir(join(app, MUTATION_HOME_NAME), { recursive: true })
+      await writeFile(join(app, LOOP_STATE_NAME), `${JSON.stringify({ version: 1, currentMilestone: 1, attempts: 1 })}\n`)
+    }
+    await completeApp(join(workspace, 'widget-3'))
+    await writeFile(join(workspace, 'widget-3', LOOP_STATE_NAME), `${JSON.stringify({ version: 1, currentMilestone: 2, attempts: 2 })}\n`)
+    const view = await projectsView(workspace)
+    const suite = view.projects.find(project => project.name === 'litter-suite')
+    expect(suite?.tools.find(tool => tool.name === 'widget-3')?.litter).toEqual({ base: 'widget', rank: 1, size: 3 })
+    expect(suite?.tools.find(tool => tool.name === 'widget-1')?.litter).toEqual({ base: 'widget', rank: 2, size: 3 })
+    expect(suite?.tools.find(tool => tool.name === 'widget-2')?.litter).toEqual({ base: 'widget', rank: 3, size: 3 })
+  })
+
+  it('leaves lone and cross-project same-suffix tools without a litter', async () => {
+    await appFixture(workspace, 'solo-1', { project: 'alone' })
+    await appFixture(workspace, 'other-1', { project: 'elsewhere' })
+    const view = await projectsView(workspace)
+    const tools = view.projects.flatMap(project => project.tools)
+    expect(tools.find(tool => tool.name === 'solo-1')?.litter).toBeUndefined()
+    expect(tools.find(tool => tool.name === 'other-1')?.litter).toBeUndefined()
+  })
+
+  it('probes the reserved port and reports the preview health', async () => {
+    await appFixture(workspace, 'probed-tool', { port: 34569 })
+    await appFixture(workspace, 'unprobed-tool')
+    const view = await projectsView(workspace)
+    const tools = view.projects.flatMap(project => project.tools)
+    expect(tools.find(tool => tool.name === 'probed-tool')?.health).toBe('down')
+    expect(tools.find(tool => tool.name === 'unprobed-tool')?.health).toBeUndefined()
+  })
+
+  it('skips the health probe when the feature switch is off', async () => {
+    const view = await projectsView(workspace, undefined, undefined, { healthProbe: false })
+    const tools = view.projects.flatMap(project => project.tools)
+    expect(tools.find(tool => tool.name === 'probed-tool')?.health).toBeUndefined()
+  })
+
+  it('counts the clone\'s pending skill proposals on the view', async () => {
+    const app = await appFixture(workspace, 'proposing-tool')
+    await mkdir(join(app, SKILL_PROPOSALS_DIR_NAME), { recursive: true })
+    await writeFile(join(app, SKILL_PROPOSALS_DIR_NAME, 'retry-backoff.md'), 'name: retry-backoff\n')
+    await writeFile(join(app, SKILL_PROPOSALS_DIR_NAME, 'port-picking.md'), 'name: port-picking\n')
+    const view = await projectsView(workspace)
+    const tool = view.projects.flatMap(project => project.tools).find(entry => entry.name === 'proposing-tool')
+    expect(tool?.pendingProposals).toBe(2)
   })
 })

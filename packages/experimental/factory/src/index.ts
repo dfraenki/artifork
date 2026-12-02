@@ -73,6 +73,13 @@ export {
 } from './driver.ts'
 
 export {
+  BUDGET_FILE_NAME,
+  type BudgetModel,
+  budgetExceeded,
+  buildBudgetState,
+} from './budget.ts'
+
+export {
   parseGoal,
   type GoalMilestone,
   type ParsedGoal,
@@ -235,7 +242,7 @@ function renderCheckpoint(value: CheckpointReport & { readonly motherMessages: n
 
 const ROUNDS_OUTPUT_PROPERTIES = {
   rounds: { type: 'number', description: 'Checkpoints executed in this run.' },
-  stoppedBecause: { type: 'string', description: 'complete, paused (coach pause flag), or max-rounds.' },
+  stoppedBecause: { type: 'string', description: 'complete, paused (coach pause flag), budget (birth ceiling spent), or max-rounds.' },
   lastMilestone: { type: 'number', description: 'Milestone of the last checkpoint, when one ran.' },
   lastOutcome: { type: 'string', description: 'Outcome of the last checkpoint, when one ran.' },
   lastDetail: { type: 'string', description: 'Decision rationale of the last checkpoint, when one ran.' },
@@ -720,7 +727,7 @@ function registerCloneTools(ctx: Context, resolved: ResolvedConfig): void {
   ctx.systemPrompt.section({
     name: 'tool:mutation-run',
     order: ctx.systemPrompt.getSectionOrder('TOOL_MUTATION_RUN'),
-    text: 'Call the mutation_run tool to drive checkpoint rounds back to back until the mutation goal reports complete. It stops on its own when a coaching pause flag appears or the round budget runs out, and every round is still gated by mutation_checkpoint. Never use it outside a spawned clone, and never bypass the checkpoint by committing mutation work directly.',
+    text: 'Call the mutation_run tool to drive checkpoint rounds back to back until the mutation goal reports complete. It stops on its own when a coaching pause flag appears, the birth budget is spent, or the round budget runs out, and every round is still gated by mutation_checkpoint. Never use it outside a spawned clone, and never bypass the checkpoint by committing mutation work directly.',
   })
   ctx.tools.register(defineTool({
     name: 'mutation_run',

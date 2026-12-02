@@ -1,7 +1,8 @@
 /**
  * The mutation loop's rounds driver: call the checkpoint back to back until
- * the goal reports complete, a coach pause flag appears, or the round budget
- * runs out. Pure sequencing on top of the deterministic autopilot.
+ * the goal reports complete, a coach pause flag appears, the birth budget is
+ * spent, or the round budget runs out. Pure sequencing on top of the
+ * deterministic autopilot.
  * @module @artifork/experimental-factory/driver
  */
 
@@ -9,6 +10,7 @@ import { access, constants } from 'node:fs/promises'
 import { join } from 'node:path'
 import type { CheckpointReport } from './autopilot.ts'
 import { runCheckpoint } from './autopilot.ts'
+import { budgetExceeded } from './budget.ts'
 
 /**
  * Coach pause flag (L2): when present in the clone, the driver stops before
@@ -31,7 +33,7 @@ export interface RoundsOptions {
 }
 
 /** Why the rounds run stopped. */
-export type RoundsStop = 'complete' | 'paused' | 'max-rounds'
+export type RoundsStop = 'complete' | 'paused' | 'budget' | 'max-rounds'
 
 /** The result of one rounds run: how far it got and the last checkpoint. */
 export interface RoundsReport {
@@ -50,8 +52,9 @@ export async function isPaused(clonePath: string): Promise<boolean> {
 
 /**
  * Run checkpoint rounds back to back until the goal reports `complete`, a
- * coach pause flag appears, or `maxRounds` is reached. A checkpoint error
- * (missing goal, frozen-goal violation, broken state) propagates: fail loud.
+ * coach pause flag appears, the birth budget is spent, or `maxRounds` is
+ * reached. A checkpoint error (missing goal, frozen-goal violation, broken
+ * state) propagates: fail loud.
  */
 export async function runRounds(options: RoundsOptions): Promise<RoundsReport> {
   const maxRounds = options.maxRounds ?? DEFAULT_MAX_ROUNDS
@@ -62,6 +65,13 @@ export async function runRounds(options: RoundsOptions): Promise<RoundsReport> {
       return {
         rounds,
         stoppedBecause: 'paused',
+        ...(lastReport === undefined ? {} : { lastReport }),
+      }
+    }
+    if (await budgetExceeded(options.clonePath)) {
+      return {
+        rounds,
+        stoppedBecause: 'budget',
         ...(lastReport === undefined ? {} : { lastReport }),
       }
     }
