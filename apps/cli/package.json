@@ -119,7 +119,7 @@
     "@artifork/tool-ralph": "workspace:*",
     "@artifork/hooks-codex": "workspace:*",
     "@artifork/hooks-claude-code": "workspace:*",
-    "@agentclientprotocol/sdk": "1.4.0",
+    "@agentclientprotocol/sdk": "2.2.0",
     "@artifork/acp": "workspace:*",
     "@artifork/agent": "workspace:*",
     "@artifork/agent-loop": "workspace:*",
