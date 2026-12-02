@@ -384,12 +384,26 @@ describe('renderProjectsPage badges', () => {
     expect(page).toContain('goal-input')
     expect(page).toContain('id="templates"')
     expect(page).toContain('__ARTIFORK_TEMPLATES__')
+    expect(page).toContain('__ARTIFORK_VIEW__')
+    expect(page).toContain('__ARTIFORK_PROJECTS_JSON__')
+    expect(page).toContain('data-tool=')
+    expect(page).toContain('id="birth-error"')
   })
 
   it('shows neither for a quiet complete tool', () => {
     const page = renderProjectsPage(view(toolView({ status: 'complete' })))
-    expect(page).not.toContain('class="pulse"')
-    expect(page).not.toContain('\u2709')
+    const section = /<section class="project">[\s\S]*?<\/section>/.exec(page)
+    expect(section).not.toBeNull()
+    expect(section![0]).not.toContain('class="pulse"')
+    expect(section![0]).not.toContain('\u2709')
+  })
+
+  it('embeds a syntactically valid inline script on every surface page', () => {
+    for (const page of [renderProjectsPage(view(toolView({}))), renderWorkshopPage(toolView({ previewPort: 34567 }), 'http://localhost:8080')]) {
+      const script = /<script>([\s\S]*?)<\/script>/.exec(page)
+      expect(script).not.toBeNull()
+      expect(() => new Function(script![1]!)).not.toThrow()
+    }
   })
 })
 
