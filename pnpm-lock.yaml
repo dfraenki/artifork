@@ -831,8 +831,8 @@ importers:
         specifier: 0.35.5
         version: 0.35.5(@types/node@22.20.1)
       tencentcloud-sdk-nodejs-teo:
-        specifier: 4.1.330
-        version: 4.1.330(supports-color@9.4.0)
+        specifier: 4.1.333
+        version: 4.1.333(supports-color@9.4.0)
       typescript:
         specifier: ^6.0.3
         version: 6.0.3
@@ -25834,8 +25834,8 @@ packages:
     resolution: {integrity: sha512-FlRJzgFYqSz1blKyN39Jhy/WdK3VuyFkn2+naKJfpwWcSpLF0F9AqSzPAtgorb5/Ezs8sLmFSCuaqFcCw+uIWw==}
     engines: {node: '>=10'}
 
-  tencentcloud-sdk-nodejs-teo@4.1.330:
-    resolution: {integrity: sha512-t23eGzL646ldJMWH/zfdyjsnjDvphYj5ccoKu5nr8ToI1O9u6VVuTHF1fSTlqSZF227qILh8pl/f894BTHIp3w==}
+  tencentcloud-sdk-nodejs-teo@4.1.333:
+    resolution: {integrity: sha512-aP2t7mYUNO+EldVVBifMY32Soe16jA/VakFEMQ6PrKjvmfxyeTab/d+VKn+/ogRz+sjgYwPuUhkVS/t+ufu67w==}
     engines: {node: '>=10'}
 
   text-decoder@1.2.7:
@@ -33915,7 +33915,7 @@ snapshots:
       - encoding
       - supports-color
 
-  tencentcloud-sdk-nodejs-teo@4.1.330(supports-color@9.4.0):
+  tencentcloud-sdk-nodejs-teo@4.1.333(supports-color@9.4.0):
     dependencies:
       tencentcloud-sdk-nodejs-common: 4.1.220(supports-color@9.4.0)
       tslib: 1.13.0
