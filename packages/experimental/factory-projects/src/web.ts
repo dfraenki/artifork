@@ -22,6 +22,7 @@ import type { AppStatus, PublishRecord, SkippedApp } from '@artifork/experimenta
 import { projectsView, previewHref, type ProjectView, type ProjectsViewModel, type ToolView } from './projects.ts'
 import { ensureToolSession, type SessionsController } from './sessions.ts'
 import { buildMission, clearHumanPause, diffSinceGreen, setHumanPause } from './mission.ts'
+import { TOOL_EVENTS_HEADERS, createToolEventStream } from './events.ts'
 
 /** The HTML projects home path. */
 export const PROJECTS_PAGE_PATH = '/factory/projects'
@@ -542,13 +543,16 @@ export function renderWorkshopPage(tool: ToolView, origin: string | undefined, s
     `window.__ARTIFORK_DIFF_URL__ = ${JSON.stringify(`${WORKSHOP_PREFIX_PATH}${encodeURIComponent(tool.name)}/diff`)};`,
     `window.__ARTIFORK_PAUSE_URL__ = ${JSON.stringify(`${WORKSHOP_PREFIX_PATH}${encodeURIComponent(tool.name)}/pause`)};`,
     `window.__ARTIFORK_RESUME_URL__ = ${JSON.stringify(`${WORKSHOP_PREFIX_PATH}${encodeURIComponent(tool.name)}/resume`)};`,
+    `window.__ARTIFORK_EVENTS_URL__ = ${JSON.stringify(`${WORKSHOP_PREFIX_PATH}${encodeURIComponent(tool.name)}/events`)};`,
     'const $ = id => document.getElementById(id);',
     'const tree = $("tree");',
     'const fileName = $("file-name");',
     'const fileContent = $("file-content");',
     'const panes = { code: $("tab-code"), changes: $("tab-changes"), preview: $("tab-preview"), relay: $("tab-relay") };',
+    'let activePane = "preview";',
     'const baseTitle = document.title;',
     'function press(which) {',
+    '  activePane = which;',
     '  for (const key of Object.keys(panes)) {',
     '    const active = key === which;',
     '    panes[key].setAttribute("aria-pressed", String(active));',
@@ -557,10 +561,7 @@ export function renderWorkshopPage(tool: ToolView, origin: string | undefined, s
     '  if (which === "changes") void loadChanges();',
     '}',
     'for (const key of Object.keys(panes)) panes[key].onclick = () => press(key);',
-    'async function loadMission() {',
-    '  const res = await fetch(window.__ARTIFORK_MISSION_URL__);',
-    '  if (!res.ok) return;',
-    '  const model = await res.json();',
+    'function applyMission(model) {',
     '  $("mission-chips").replaceChildren(...model.milestones.map(milestone => {',
     '    const chip = document.createElement("span");',
     '    chip.className = "chip " + milestone.status;',
@@ -572,6 +573,11 @@ export function renderWorkshopPage(tool: ToolView, origin: string | undefined, s
     '  button.textContent = model.paused ? "\\u25b6 resume" : "\\u23f8 pause";',
     '  $("pause-reason").textContent = model.paused && model.pauseReason ? "paused: " + model.pauseReason : "";',
     '  loadCommits(model.commits);',
+    '}',
+    'async function loadMission() {',
+    '  const res = await fetch(window.__ARTIFORK_MISSION_URL__);',
+    '  if (!res.ok) return;',
+    '  applyMission(await res.json());',
     '}',
     '$("pause-btn").onclick = async () => {',
     '  const button = $("pause-btn");',
@@ -617,16 +623,23 @@ export function renderWorkshopPage(tool: ToolView, origin: string | undefined, s
     '  }));',
     '  return messages.length;',
     '}',
-    'async function loadRelay() {',
-    '  const res = await fetch(window.__ARTIFORK_RELAY_URL__);',
-    '  if (!res.ok) return;',
-    '  const model = await res.json();',
+    'function applyRelay(model) {',
     '  renderSide("relay-inbox", model.inbox, "mother");',
     '  renderSide("relay-outbox", model.outbox, "clone");',
     '  const badge = $("relay-badge");',
     '  badge.hidden = model.outbox.length === 0;',
     '  badge.textContent = String(model.outbox.length);',
     '  document.title = model.outbox.length === 0 ? baseTitle : "(" + model.outbox.length + ") " + baseTitle;',
+    '}',
+    'async function loadRelay() {',
+    '  const res = await fetch(window.__ARTIFORK_RELAY_URL__);',
+    '  if (!res.ok) return;',
+    '  applyRelay(await res.json());',
+    '}',
+    'function applySnapshot(snapshot) {',
+    '  applyMission(snapshot.mission);',
+    '  applyRelay(snapshot);',
+    '  if (activePane === "changes") void loadChanges();',
     '}',
     '$("relay-send").onclick = async () => {',
     '  const box = $("relay-text");',
@@ -704,8 +717,13 @@ export function renderWorkshopPage(tool: ToolView, origin: string | undefined, s
     'void loadMission();',
     'void loadTree();',
     'void loadRelay();',
-    'setInterval(() => { void loadRelay(); }, 5000);',
-    'setInterval(() => { void loadMission(); }, 15000);',
+    'if (typeof EventSource === "undefined") {',
+    '  setInterval(() => { void loadRelay(); }, 5000);',
+    '  setInterval(() => { void loadMission(); }, 15000);',
+    '} else {',
+    '  const source = new EventSource(window.__ARTIFORK_EVENTS_URL__);',
+    '  source.addEventListener("snapshot", event => { applySnapshot(JSON.parse(event.data)); });',
+    '}',
     '</script>',
     '</body>',
     '</html>',
@@ -873,6 +891,13 @@ async function serveFile(deps: RouteDeps, name: string, request: Request): Promi
   }
 }
 
+/** Serve one tool's live server-sent-events snapshot stream. */
+async function serveEvents(deps: RouteDeps, name: string, request: Request): Promise<Response> {
+  const clonePath = resolveToolClone(deps.appsDir, name)
+  if (clonePath === undefined) return jsonResponse({ error: 'no spawned tool with that name' }, 404)
+  return new Response(createToolEventStream(clonePath, request.signal), { headers: { ...TOOL_EVENTS_HEADERS } })
+}
+
 /** Dispatch one request under the per-tool prefix to its handler. */
 async function serveWorkshopPrefix(deps: RouteDeps, origin: string | undefined, request: Request): Promise<Response> {
   const rest = new URL(request.url).pathname.slice(WORKSHOP_PREFIX_PATH.length)
@@ -882,6 +907,7 @@ async function serveWorkshopPrefix(deps: RouteDeps, origin: string | undefined, 
   if (action === 'tree') return serveTree(deps, name, request)
   if (action === 'file') return serveFile(deps, name, request)
   if (action === 'mission') return serveMission(deps, name, request)
+  if (action === 'events') return serveEvents(deps, name, request)
   if (action === 'diff') return serveDiff(deps, name, request)
   if (action === 'pause') return servePause(deps, name, request)
   if (action === 'resume') return serveResume(deps, name, request)

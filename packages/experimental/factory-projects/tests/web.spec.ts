@@ -344,6 +344,9 @@ describe('workshop mission UI', () => {
     expect(page).toContain('id="device-buttons"')
     expect(page).toContain('__ARTIFORK_MISSION_URL__')
     expect(page).toContain('__ARTIFORK_DIFF_URL__')
+    expect(page).toContain('__ARTIFORK_EVENTS_URL__')
+    expect(page).toContain('new EventSource(window.__ARTIFORK_EVENTS_URL__)')
+    expect(page).toContain('applySnapshot')
     expect(page).toContain('loadCommits')
     expect(page).toContain('renderCode')
     expect(page).toContain('highlightLine')
@@ -652,6 +655,38 @@ describe('registerProjectsWeb', () => {
     expect(ghost.status).toBe(404)
     const ghostResume = await route.resource(new Request(`http://localhost${WORKSHOP_PREFIX_PATH}ghost/resume`, { method: 'POST' }))
     expect(ghostResume.status).toBe(404)
+  })
+
+  it('streams the live snapshot channel over the events endpoint', async () => {
+    const apps = join(workspace, 'served-apps')
+    const { web, service } = fakeWebServer()
+    registerProjectsWeb(fakeCtx(service), { repositoryPath: workspace, appsDir: apps })
+    const route = web.routes.get(WORKSHOP_PREFIX_PATH)!
+    const ghost = await route.resource(new Request(`http://localhost${WORKSHOP_PREFIX_PATH}ghost/events`))
+    expect(ghost.status).toBe(404)
+    const client = new AbortController()
+    const events = await route.resource(new Request(`http://localhost${WORKSHOP_PREFIX_PATH}served-tool/events`, { signal: client.signal }))
+    expect(events.status).toBe(200)
+    expect(events.headers.get('content-type')).toBe('text/event-stream; charset=utf-8')
+    expect(events.headers.get('cache-control')).toBe('no-store')
+    const reader = events.body!.getReader()
+    try {
+      const decoder = new TextDecoder()
+      let text = ''
+      let snapshot: { mission: { milestones: unknown[] }; inbox: unknown[] } | undefined
+      while (snapshot === undefined) {
+        const { value, done } = await reader.read()
+        if (done) break
+        text += decoder.decode(value)
+        const dataMatch = /^data: (.+)$/m.exec(text)
+        if (dataMatch !== null) snapshot = JSON.parse(dataMatch[1]!) as typeof snapshot
+      }
+      expect(snapshot?.mission.milestones.length).toBeGreaterThan(0)
+      expect(snapshot?.inbox).toEqual([])
+    } finally {
+      await reader.cancel()
+      client.abort()
+    }
   })
 
   it('counts pending relay traffic on the projects view', async () => {
