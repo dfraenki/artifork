@@ -10902,6 +10902,52 @@ importers:
         specifier: workspace:~
         version: link:../../../vendor/cordis
 
+  packages/experimental/memory:
+    dependencies:
+      '@artifork/atomic-write':
+        specifier: workspace:*
+        version: link:../../util/atomic-write
+      '@artifork/schemastery':
+        specifier: link:../../../vendor/schemastery
+        version: link:../../../vendor/schemastery
+      '@artifork/storage-domain':
+        specifier: workspace:*
+        version: link:../../storage/storage-domain
+      zod:
+        specifier: ^4.1.12
+        version: 4.4.3
+    devDependencies:
+      '@artifork/agent':
+        specifier: workspace:*
+        version: link:../../core/agent
+      '@artifork/cordis':
+        specifier: workspace:~
+        version: link:../../../vendor/cordis
+      '@artifork/llm':
+        specifier: workspace:*
+        version: link:../../llm/llm
+      '@artifork/session':
+        specifier: workspace:*
+        version: link:../../core/session
+      '@artifork/storage':
+        specifier: workspace:*
+        version: link:../../storage/storage
+      '@artifork/storage-json':
+        specifier: workspace:*
+        version: link:../../storage/storage-json
+      '@artifork/system-prompt':
+        specifier: workspace:*
+        version: link:../../core/system-prompt
+      '@artifork/tool-executor-native':
+        specifier: workspace:*
+        version: link:../../core/tool-executor-native
+      '@artifork/tool-testkit':
+        specifier: workspace:*
+        version: link:../../test-support/tool-testkit
+      '@artifork/tools':
+        specifier: workspace:*
+        version: link:../../core/tools
+
   packages/experimental/personalized-recommendations:
     dependencies:
       '@artifork/action-cards':

@@ -1,0 +1,55 @@
+{
+  "name": "@artifork/memory",
+  "description": "Cross-session model-facing memory notes over profile domain storage, with keyword-overlap recall",
+  "version": "0.2.2-alpha.2",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dfraenki/artifork-harness.git",
+    "directory": "packages/experimental/memory"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./src/*": "./src/*",
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "lib/types/**/*.d.ts"
+  ],
+  "license": "MIT",
+  "peerDependencies": {
+    "@artifork/cordis": "workspace:~",
+    "@artifork/system-prompt": "workspace:*",
+    "@artifork/tools": "workspace:*"
+  },
+  "dependencies": {
+    "@artifork/atomic-write": "workspace:*",
+    "@artifork/schemastery": "workspace:~",
+    "@artifork/storage-domain": "workspace:*",
+    "zod": "^4.1.12"
+  },
+  "devDependencies": {
+    "@artifork/agent": "workspace:*",
+    "@artifork/cordis": "workspace:~",
+    "@artifork/llm": "workspace:*",
+    "@artifork/session": "workspace:*",
+    "@artifork/storage": "workspace:*",
+    "@artifork/storage-json": "workspace:*",
+    "@artifork/storage-domain": "workspace:*",
+    "@artifork/system-prompt": "workspace:*",
+    "@artifork/tool-executor-native": "workspace:*",
+    "@artifork/tool-testkit": "workspace:*",
+    "@artifork/tools": "workspace:*"
+  }
+}
