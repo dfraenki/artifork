@@ -11416,6 +11416,46 @@ importers:
         specifier: workspace:*
         version: link:../../core/tools
 
+  packages/experimental/tool-context-cost:
+    dependencies:
+      '@artifork/schemastery':
+        specifier: link:../../../vendor/schemastery
+        version: link:../../../vendor/schemastery
+      zod:
+        specifier: ^4.1.12
+        version: 4.4.3
+    devDependencies:
+      '@artifork/agent':
+        specifier: workspace:*
+        version: link:../../core/agent
+      '@artifork/cordis':
+        specifier: workspace:~
+        version: link:../../../vendor/cordis
+      '@artifork/llm':
+        specifier: workspace:*
+        version: link:../../llm/llm
+      '@artifork/session':
+        specifier: workspace:*
+        version: link:../../core/session
+      '@artifork/session-projection':
+        specifier: workspace:*
+        version: link:../../session/session-projection
+      '@artifork/system-prompt':
+        specifier: workspace:*
+        version: link:../../core/system-prompt
+      '@artifork/token-meter':
+        specifier: workspace:*
+        version: link:../../llm/token-meter
+      '@artifork/tool-executor-native':
+        specifier: workspace:*
+        version: link:../../core/tool-executor-native
+      '@artifork/tool-testkit':
+        specifier: workspace:*
+        version: link:../../test-support/tool-testkit
+      '@artifork/tools':
+        specifier: workspace:*
+        version: link:../../core/tools
+
   packages/experimental/tool-ralph:
     dependencies:
       '@artifork/schemastery':

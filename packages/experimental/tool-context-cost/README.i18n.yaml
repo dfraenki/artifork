@@ -1,0 +1,37 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/experimental/tool-context-cost/README.md
+/:
+  en: 3ca88267306a7ce6
+  zh: b5aeb876d554a8a9
+/artifork-tool-context-cost:
+  en: f84bf75e2c598d1b
+  zh: 1d6ba30626ff4749
+/artifork-tool-context-cost/summary:
+  en: 3094cf6dba9bfa18
+  zh: 06b052cc632296af
+/artifork-tool-context-cost/table-of-contents:
+  en: ca5dc537b0599b2a
+  zh: 8f24e97207812466
+/artifork-tool-context-cost/use-this-package:
+  en: 19dcff6718cfe4e7
+  zh: df7e5731d3fb2ada
+/artifork-tool-context-cost/use-this-package/when-to-choose-it:
+  en: 73bf6e64ae937b6e
+  zh: a39772287150a6ef
+/artifork-tool-context-cost/use-this-package/minimal-configuration:
+  en: 7c18f6609012ae6a
+  zh: c13fe8c53a137347
+/artifork-tool-context-cost/understand-the-implementation:
+  en: ee4615a04fa6503d
+  zh: ee2c5fb2204a43cf
+/artifork-tool-context-cost/understand-the-implementation/design-concept:
+  en: 17cb5997796f2def
+  zh: 93784fc435348ab1
+/artifork-tool-context-cost/understand-the-implementation/source-map:
+  en: 30d39b72e17a2bb8
+  zh: c659e08ba03d6047
+/artifork-tool-context-cost/known-limitations-and-deferred-work:
+  en: b704a6dc64a453c9
+  zh: 1bb79b418e8a0188
