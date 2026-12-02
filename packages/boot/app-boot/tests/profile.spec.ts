@@ -354,6 +354,26 @@ describe('loadProfile', () => {
     ])
   })
 
+  it('loads a bundle that declares only the upstream dsh.bundle patch alias', () => {
+    const anchor = stageInstallation({})
+    const bundleDir = join(anchor, '..', 'node_modules', 'legacy')
+    mkdirSync(bundleDir, { recursive: true })
+    writeFileSync(join(bundleDir, 'package.json'), JSON.stringify({
+      name: 'legacy', version: '0.0.0', type: 'module', main: './index.js',
+      dsh: { bundle: { patch: './cordis.patch.yml' } },
+    }))
+    writeFileSync(join(bundleDir, 'index.js'), 'export const packageName = "legacy"\n')
+    writeFileSync(join(bundleDir, 'cordis.patch.yml'), '- insert:\n    - id: a\n      name: legacy\n')
+    const home = tmp()
+    const dir = resolveProfileDir('demo', home)
+    initProfile(dir, ['legacy'])
+    const profile = loadProfile('t', 'demo', anchor, home)
+    expect(profile.layers.map(layer => layer.packageName)).toEqual(['legacy'])
+    expect(composeEntries(profile.layers.map(layer => layer.patches))).toEqual([
+      { id: 'a', name: 'legacy' },
+    ])
+  })
+
   it('auto-initializes only shipped templates and fails loud otherwise', () => {
     const anchor = stageInstallation({})
     const home = tmp()

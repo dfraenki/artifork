@@ -54,6 +54,15 @@ describe('isBundle and artiforkRange', () => {
     expect(isBundle(undefined)).toBe(false)
   })
 
+  it('accepts the upstream dsh.bundle alias under the same patch rule', () => {
+    expect([
+      { patch: 'a.yml' }, { patch: ['a.yml', 'b.yml'] }, { patch: [] }, { patch: [1] }, {}, null,
+    ].map(value => isBundle({ dsh: { bundle: value } }))).toEqual([true, true, true, false, false, false])
+    // An own declaration wins, and an alias without one is still a bundle.
+    expect(isBundle({ artifork: { bundle: { patch: 'own.yml' } }, dsh: { bundle: { patch: 'legacy.yml' } } })).toBe(true)
+    expect(isBundle({ artifork: {}, dsh: { bundle: { patch: 'legacy.yml' } } })).toBe(true)
+  })
+
   it('reads only the boolean true as private', () => {
     expect([true, 'true', false, 1, undefined].map(value => isPrivate({ private: value }))).toEqual([true, false, false, false, false])
     expect(isPrivate(undefined)).toBe(false)

@@ -1,12 +1,12 @@
 /** The CLI and manager share package reconciliation, path anchoring and diagnostics. */
 import { EventEmitter } from 'node:events'
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
-import { join, resolve } from 'node:path'
+import { dirname, join, resolve } from 'node:path'
 import { tmpdir } from 'node:os'
 import { PassThrough } from 'node:stream'
 import { expect, it, onTestFinished, vi } from 'vitest'
 import { getArtiforkRuntimeVersion, initProfile, readProfileManifest } from '@artifork/app-boot'
-import { anchorPathSpec, readProfileRegistry, runPluginCommand, runProfilePnpm, viewProfilePackage } from '../src/operations.ts'
+import { anchorPathSpec, bundleManifest, readProfileRegistry, runPluginCommand, runProfilePnpm, viewProfilePackage } from '../src/operations.ts'
 
 /** The manifest fields an inspection prints. */
 const VIEW_FIELDS = ['name', 'version', 'description', 'artifork'] as const
@@ -1001,6 +1001,23 @@ it('asks the registry through pnpm view in the profile directory, without pnpm\'
   const missing = await viewProfilePackage(dir, 'x', { fields: VIEW_FIELDS, timeoutMs: 5 })
   expect(missing).toMatchObject({ exitCode: null, timedOut: false })
   expect(missing.cause).toMatchObject({ message: 'spawn pnpm ENOENT', code: 'ENOENT' })
+})
+
+it('accepts the upstream dsh.bundle alias as an installable bundle layer', () => {
+  const root = mkdtempSync(join(tmpdir(), 'artifork-operations-dsh-'))
+  onTestFinished(() => rmSync(root, { recursive: true, force: true }))
+  const anchor = join(root, 'runtime', 'package.json')
+  mkdirSync(dirname(anchor), { recursive: true })
+  writeFileSync(anchor, JSON.stringify({ name: 'runtime' }))
+  const profileDir = join(root, 'profile')
+  mkdirSync(profileDir, { recursive: true })
+  writeFileSync(join(profileDir, 'package.json'), JSON.stringify({ name: 'profile' }))
+  const bundleDir = join(profileDir, 'node_modules', 'upstream')
+  mkdirSync(bundleDir, { recursive: true })
+  writeFileSync(join(bundleDir, 'package.json'), JSON.stringify({
+    name: 'upstream', version: '1.0.0', dsh: { bundle: { patch: './cordis.patch.yml' } },
+  }))
+  expect(bundleManifest('upstream', profileDir, anchor)?.name).toBe('upstream')
 })
 
 it('uses application-owned executable arguments and environment for package operations and inspection', async () => {

@@ -6,6 +6,7 @@ import { join, resolve } from 'node:path'
 import { execa } from 'execa'
 import type { EntryOptions } from '@artifork/cordis-plugin-loader'
 import { withFileLock, writeFileAtomic } from '@artifork/atomic-write'
+import { bundleDeclarationOf } from '@artifork/package-manifest'
 import {
   assertBundlePlatform, UnsupportedBundlePlatformError, bundlePatchPaths, initProfile, readProfileManifest,
   resolveBundleDir, resolveProfileDir, loadOverlayPatches, composeEntries, readProfileVersionExemptions,
@@ -75,7 +76,7 @@ export function anchorPathSpec(argument: string, cwd: string): string {
 export function bundleManifest(name: string, dir: string, anchor: string): ProfileManifest | undefined {
   const packageDir = resolveBundleDir('artifork', name, anchor, dir)
   const manifest = readProfileManifest('artifork', packageDir)
-  return manifest.artifork?.bundle?.patch === undefined ? undefined : manifest
+  return bundleDeclarationOf(manifest)?.patch === undefined ? undefined : manifest
 }
 
 /** Atomically save a profile manifest while retaining unrelated fields.
@@ -100,16 +101,17 @@ async function reconcile(before: ProfileManifest, dir: string, anchor: string, o
   for (const name of dependencies) {
     if (beforeDeps.has(name)) continue
     const metadata = bundleManifest(name, dir, anchor)
-    if (metadata?.artifork?.bundle === undefined) {
-      options.onOutput?.(`artifork: warning: ${name} declares no artifork.bundle — installed as a plain dependency, not a profile layer\n`, 'stderr')
+    const declaration = metadata === undefined ? undefined : bundleDeclarationOf(metadata)
+    if (metadata === undefined || declaration === undefined) {
+      options.onOutput?.(`artifork: warning: ${name} declares no artifork.bundle (or its dsh.bundle alias) — installed as a plain dependency, not a profile layer\n`, 'stderr')
       continue
     }
-    try { assertBundlePlatform(metadata.artifork.bundle.platforms, process.platform) } catch (error) {
+    try { assertBundlePlatform(declaration.platforms, process.platform) } catch (error) {
       if (!(error instanceof UnsupportedBundlePlatformError)) throw error
       unsupported.push(`${name}: ${error.message}`)
       continue
     }
-    for (const file of bundlePatchPaths(resolveBundleDir('artifork', name, anchor, dir), metadata.artifork.bundle)) loadOverlayPatches('artifork', file)
+    for (const file of bundlePatchPaths(resolveBundleDir('artifork', name, anchor, dir), declaration)) loadOverlayPatches('artifork', file)
     if (!bundles.includes(name)) {
       bundles.push(name)
     }
