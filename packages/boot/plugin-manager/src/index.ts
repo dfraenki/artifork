@@ -13,6 +13,7 @@ import semver from 'semver'
 import { TypertRemoteService, Remote, RemoteError, remoteErrorOf } from '@artifork/typert-protocol'
 import { detailImageResponse, NPM_FILE_SOURCES } from '@artifork/plugin-detail'
 import type { NpmFileSource } from '@artifork/plugin-detail/types'
+import { bundleDeclarationOf } from '@artifork/package-manifest'
 import { MAX_TIMER_DELAY_MS } from '@artifork/timeout'
 import type {} from '@artifork/client-connection'
 import { readBundleDocument, readBundleImage, type BundleDetailOptions } from './bundle-detail.ts'
@@ -143,9 +144,7 @@ interface InstallationManifest {
 
 /** What a package manifest says about the package: identity, one-liner, and whether it is a bundle. */
 function inspectionOf(kind: 'registry' | 'path', manifest: object, registry: Registry): Extract<PluginSpecInspection, { status: 'accepted' }> {
-  const artifork = (manifest as { artifork?: unknown }).artifork
-  const declared = typeof artifork === 'object' && artifork !== null ? artifork as { bundle?: unknown } : undefined
-  const bundle = declared !== undefined && typeof declared.bundle === 'object' && declared.bundle !== null
+  const bundle = bundleDeclarationOf(manifest as Parameters<typeof bundleDeclarationOf>[0]) !== undefined
   const name = stringField(manifest, 'name')
   const version = stringField(manifest, 'version')
   const description = stringField(manifest, 'description')

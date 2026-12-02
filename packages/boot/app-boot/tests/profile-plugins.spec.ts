@@ -69,6 +69,20 @@ describe('profile plugin inventory', () => {
     ])
   })
 
+  it('reports an upstream dsh-only bundle declaration as a bundle', () => {
+    const location = fixture()
+    writeManifest(location.profileDir, {
+      dependencies: { upstream: '^1' },
+      artifork: { profile: { bundles: [] } },
+    })
+    writeManifest(join(location.profileDir, 'node_modules', 'upstream'), {
+      name: 'upstream', version: '1.0.0', dsh: { bundle: { patch: './cordis.patch.yml' } },
+    })
+    expect(readProfilePlugins(location).dependencies).toEqual([
+      { name: 'upstream', version: '1.0.0', bundle: true, enabled: false },
+    ])
+  })
+
   it('keeps malformed installed metadata visible and accepts an empty profile', () => {
     const location = fixture()
     expect(readProfilePlugins(location)).toEqual({ manifest: {}, dependencies: [] })

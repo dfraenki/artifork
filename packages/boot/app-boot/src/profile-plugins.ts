@@ -1,6 +1,7 @@
 /** Installed profile dependencies and their bundle activation after package-manager operations. */
 
 import { join } from 'node:path'
+import { bundleDeclarationOf } from '@artifork/package-manifest'
 import { assertBundlePlatform } from './bundle-platform.ts'
 import { readProfileManifest, resolveBundleDir, writeProfileManifest, type ProfileManifest } from './profile.ts'
 
@@ -70,7 +71,7 @@ export function readProfilePlugins(location: ProfilePluginLocation): ProfilePlug
     return {
       name,
       version: typeof installed?.version === 'string' ? installed.version : spec,
-      bundle: bundleManifest(location, name)?.artifork?.bundle?.patch !== undefined,
+      bundle: bundleDeclarationOf(bundleManifest(location, name) ?? {})?.patch !== undefined,
       enabled: bundles.includes(name),
     }
   })

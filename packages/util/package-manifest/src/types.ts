@@ -26,6 +26,8 @@ export interface ArtiforkPackageManifest {
   engines?: ArtiforkEnginesManifest
   /** ARTIFORK-specific author declarations. */
   artifork?: ArtiforkManifest
+  /** Upstream DeepSeek Harness author declarations, accepted as an ecosystem-compatibility alias of `artifork`. */
+  dsh?: ArtiforkManifest
 }
 
 /** Public author fields under `package.json.artifork`; a package may declare several roles. */

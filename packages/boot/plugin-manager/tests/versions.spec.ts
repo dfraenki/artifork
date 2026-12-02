@@ -11,6 +11,13 @@ it('reads one version\'s manifest, keeping the asked identity when the answer om
   expect(versionFacts('scalar', 'y', '2.0.0')).toEqual({ manifest: { name: 'y', version: '2.0.0' }, bundle: false })
 })
 
+it('reads the upstream dsh.bundle alias as a bundle and passes its engines through untouched', () => {
+  expect(versionFacts({ name: 'upstream', version: '1.0.0', engines: { dsh: '>=1' }, dsh: { bundle: { patch: './cordis.patch.yml' } } }, 'u', '1.0.0')).toEqual({
+    manifest: { name: 'upstream', version: '1.0.0', engines: { dsh: '>=1' } }, bundle: true,
+  })
+  expect(versionFacts({ dsh: { bundle: 'no' } }, 'y', '2.0.0')).toEqual({ manifest: { name: 'y', version: '2.0.0' }, bundle: false })
+})
+
 it('orders newer semver versions newest first and ignores time and tags that are not objects', () => {
   expect(newerVersions({ versions: ['1.0.0', '1.10.0', '1.2.0', 7], time: 'x', 'dist-tags': [] }, '1.0.0')).toEqual([
     { version: '1.10.0', tags: [], prerelease: false },

@@ -21,6 +21,7 @@ export interface Manifest {
   readonly engines?: unknown
   readonly peerDependencies?: unknown
   readonly artifork?: { readonly bundle?: unknown }
+  readonly dsh?: { readonly bundle?: unknown }
 }
 
 /** Depth limit of the fallback scan, counted in directories below the repository root. */
@@ -54,12 +55,12 @@ export async function readManifest(files: PackageFiles, dir: string): Promise<Ma
 }
 
 /**
- * Whether a manifest declares a ARTIFORK bundle.
+ * Whether a manifest declares a ARTIFORK bundle, including upstream DSH manifests through the `dsh.bundle` alias.
  * @param manifest - parsed manifest, or undefined for a directory without one.
- * @returns true when `artifork.bundle` is an object whose `patch` is a string or an array of strings.
+ * @returns true when `artifork.bundle` (or `dsh.bundle`) is an object whose `patch` is a string or an array of strings.
  */
 export function isBundle(manifest: Manifest | undefined): boolean {
-  const bundle = manifest?.artifork?.bundle
+  const bundle = manifest?.artifork?.bundle ?? manifest?.dsh?.bundle
   if (!isObject(bundle)) return false
   return typeof bundle.patch === 'string' || (Array.isArray(bundle.patch) && bundle.patch.every(file => typeof file === 'string'))
 }

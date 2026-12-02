@@ -27,7 +27,7 @@ import { basename, dirname, join, relative, resolve, sep } from 'node:path'
 import type { EntryOptions } from '@artifork/cordis-plugin-loader'
 import { applyEntryPatches, type PatchOptions } from '@artifork/cordis-plugin-include'
 import { resolveArtiforkHome } from '@artifork/home-paths'
-import type { ArtiforkBundleManifest, ArtiforkPackageManifest } from '@artifork/package-manifest'
+import { bundleDeclarationOf, type ArtiforkBundleManifest, type ArtiforkPackageManifest } from '@artifork/package-manifest'
 import { INSTALLATION_OWNED_PROFILE_TUPLES, PROFILE_TEMPLATES, RETIRED_BUNDLES } from '@artifork/official-bundles'
 import { assertBundlePlatform } from './bundle-platform.ts'
 import { evaluatePluginCompatibility, pluginCompatibilityWarning } from './plugin-compatibility.ts'
@@ -47,7 +47,7 @@ export type ProfileManifest = Partial<ArtiforkPackageManifest>
 /**
  * The patch files a bundle declares, as written: one file for a string
  * `patch`, the listed files in order for an array.
- * @param bundle - the bundle's `artifork.bundle` declaration, as read from package.json.
+ * @param bundle - the bundle's `artifork.bundle` (or `dsh.bundle` alias) declaration, as read from package.json.
  * @returns the package-relative patch file paths in application order.
  * @throws {Error} when `patch` is neither a string nor a list of strings.
  */
@@ -690,9 +690,9 @@ export function loadProfileDirectory(
     try {
       const packageDir = resolveBundleDir(binName, packageName, installAnchor, dir)
       const bundleManifest = readProfileManifest(binName, packageDir)
-      const bundle = bundleManifest.artifork?.bundle
+      const bundle = bundleDeclarationOf(bundleManifest)
       if (bundle === undefined) {
-        throw new Error(`${binName}: profile bundle ${JSON.stringify(packageName)} declares no artifork.bundle in its package.json`)
+        throw new Error(`${binName}: profile bundle ${JSON.stringify(packageName)} declares no artifork.bundle (or its dsh.bundle alias) in its package.json`)
       }
       assertBundlePlatform(bundle.platforms, process.platform)
       // A bundle is not a plugin row, so row admission never reads its own artifork requirements.
